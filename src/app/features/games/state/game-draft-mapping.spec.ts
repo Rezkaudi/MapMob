@@ -2,6 +2,15 @@ import { buildGameDetail } from '../testing/game-fixture';
 import { toGameDraft, toGameFormValue } from './game-draft-mapping';
 import { GameFormValue } from './game-form-group';
 
+const QUESTION: GameFormValue['questions'][number] = {
+  id: null,
+  text: ' ما المشروب؟ ',
+  firstOption: 'القهوة',
+  firstOptionId: null,
+  secondOption: 'الشاي',
+  secondOptionId: null,
+};
+
 const VALUE: GameFormValue = {
   name: '  الأكثرية والأقلية ',
   description: '  ',
@@ -10,7 +19,7 @@ const VALUE: GameFormValue = {
   timeZone: 'Asia/Damascus',
   voteSeconds: 10,
   maxPlayerCount: 50,
-  questions: [{ text: ' ما المشروب؟ ', firstOption: 'القهوة', secondOption: 'الشاي' }],
+  questions: [QUESTION],
   prizeKind: 'cash',
   currency: 'SYP',
   prizeAmount: 50000,
@@ -63,10 +72,36 @@ describe('game draft mapping', () => {
     });
     expect(value.questions).toEqual([
       {
+        id: 'question-1',
         text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
         firstOption: 'القهوة',
+        firstOptionId: 'option-1',
         secondOption: 'الشاي',
+        secondOptionId: 'option-2',
       },
     ]);
+  });
+
+  it('keeps the saved ids of a question and its options from the saved game to the draft', () => {
+    const value = toGameFormValue(buildGameDetail());
+    expect(value.questions[0]).toMatchObject({
+      id: 'question-1',
+      firstOptionId: 'option-1',
+      secondOptionId: 'option-2',
+    });
+    expect(toGameDraft(value).questions[0]).toEqual({
+      id: 'question-1',
+      text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+      options: ['القهوة', 'الشاي'],
+      optionIds: ['option-1', 'option-2'],
+    });
+  });
+
+  it('sends a question added in the form without ids', () => {
+    const draft = toGameDraft({
+      ...VALUE,
+      questions: [{ ...QUESTION, id: null, firstOptionId: null, secondOptionId: null }],
+    });
+    expect(draft.questions[0]).toEqual({ text: 'ما المشروب؟', options: ['القهوة', 'الشاي'] });
   });
 });

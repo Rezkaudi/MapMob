@@ -25,6 +25,10 @@ function requiredText(value = ''): FormControl<string> {
   return new FormControl(value, { nonNullable: true, validators: Validators.required });
 }
 
+function savedId(value: string | undefined): FormControl<string | null> {
+  return new FormControl(value ?? null);
+}
+
 function positiveNumber(value: number | null): FormControl<number | null> {
   return new FormControl(value, [Validators.required, Validators.min(LOWEST_COUNT)]);
 }
@@ -37,9 +41,12 @@ function sponsorRequiredForVoucher(control: AbstractControl): ValidationErrors |
 
 export function createQuestionGroup(question: GameQuestionDraft | null = null) {
   return new FormGroup({
+    id: savedId(question?.id),
     text: requiredText(question?.text),
     firstOption: requiredText(question?.options[0]),
+    firstOptionId: savedId(question?.optionIds?.[0]),
     secondOption: requiredText(question?.options[1]),
+    secondOptionId: savedId(question?.optionIds?.[1]),
   });
 }
 

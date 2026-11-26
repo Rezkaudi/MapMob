@@ -55,12 +55,26 @@ describe('game form group', () => {
   it('replaces the questions with saved ones', () => {
     const form = createGameFormGroup();
     setQuestions(form, [
-      { text: 'أ؟', options: ['1', '2'] },
+      { id: '7', text: 'أ؟', options: ['1', '2'], optionIds: ['70', '71'] },
       { text: 'ب؟', options: ['3', '4'] },
     ]);
     expect(form.controls.questions.getRawValue()).toEqual([
-      { text: 'أ؟', firstOption: '1', secondOption: '2' },
-      { text: 'ب؟', firstOption: '3', secondOption: '4' },
+      {
+        id: '7',
+        text: 'أ؟',
+        firstOption: '1',
+        firstOptionId: '70',
+        secondOption: '2',
+        secondOptionId: '71',
+      },
+      {
+        id: null,
+        text: 'ب؟',
+        firstOption: '3',
+        firstOptionId: null,
+        secondOption: '4',
+        secondOptionId: null,
+      },
     ]);
   });
 

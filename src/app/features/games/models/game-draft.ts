@@ -1,8 +1,12 @@
 import { GamePrize } from './game-prize';
 
 export interface GameQuestionDraft {
+  /** Missing on a question added in the form; the server keeps a saved question only when its id comes back. */
+  readonly id?: string;
   readonly text: string;
   readonly options: readonly string[];
+  /** In the order of `options`. */
+  readonly optionIds?: readonly string[];
 }
 
 /** What the add and edit pages send. */

@@ -129,8 +129,10 @@ export class GameForm {
     setQuestions(
       this.form,
       detail.questions.map((question) => ({
+        id: question.id,
         text: question.text,
         options: question.options.map((option) => option.text),
+        optionIds: question.options.map((option) => option.id),
       })),
     );
     this.form.reset(toGameFormValue(detail));

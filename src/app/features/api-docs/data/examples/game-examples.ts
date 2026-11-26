@@ -91,6 +91,19 @@ export const GAME_DRAFT = {
   },
 } satisfies GameDraft;
 
+export const GAME_EDIT_DRAFT = {
+  ...GAME_DRAFT,
+  questions: [
+    {
+      id: '880',
+      text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+      options: ['القهوة', 'الشاي'],
+      optionIds: ['1760', '1761'],
+    },
+    { text: 'أين تفضّل قضاء العطلة؟', options: ['البحر', 'الجبل'] },
+  ],
+} satisfies GameDraft;
+
 export const GAME_WINNER = {
   id: '3120',
   game: { id: '99', name: 'الأكثرية والأقلية', roundNumber: 99 },

@@ -2,6 +2,7 @@ import { ApiFeature } from '../../models/api-feature';
 import {
   GAME_DETAIL,
   GAME_DRAFT,
+  GAME_EDIT_DRAFT,
   GAME_PAGE,
   GAME_ROW,
   GAME_SUMMARY,
@@ -50,6 +51,21 @@ const DRAFT_FIELDS = [
   field('questions[].text', 'string', '"نص السؤال".'),
   field('questions[].options', 'string[]', 'Exactly two: the first and the second choice.'),
   ...PRIZE_FIELDS,
+];
+
+// The edit page sends the saved ids back; a question added there has none.
+const EDIT_FIELDS = [
+  ...DRAFT_FIELDS,
+  field(
+    'questions[].id',
+    'string',
+    'The saved question id. Missing on a question added on the edit page.',
+  ),
+  field(
+    'questions[].optionIds',
+    'string[]',
+    'The saved option ids, in the order of options. Missing with id.',
+  ),
 ];
 
 const GAME_NOT_FOUND = {
@@ -168,14 +184,18 @@ export const GAMES_FEATURE: ApiFeature = {
       method: 'PUT',
       path: '/games/{id}',
       summary: 'Save the edit page; also "تعديل الموعد" on the banner.',
-      body: { contentType: 'application/json', fields: DRAFT_FIELDS, example: GAME_DRAFT },
+      body: { contentType: 'application/json', fields: EDIT_FIELDS, example: GAME_EDIT_DRAFT },
       response: {
         status: 200,
         description: 'The updated game, as a table row.',
         example: GAME_ROW,
       },
       errors: [GAME_NOT_FOUND, GAME_FINISHED, DRAFT_INVALID],
-      notes: ['Keep the roundNumber. Replace the questions with the ones sent.'],
+      notes: [
+        'Keep the roundNumber.',
+        'Edit a question or option that comes with its id in place, so its id and votes stay. Add the ones without an id. Delete saved questions that are not sent.',
+        'An id that is not part of this game is 422.',
+      ],
     },
     {
       id: 'games-delete',

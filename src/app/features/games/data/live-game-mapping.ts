@@ -1,5 +1,5 @@
 import { GameDetail } from '../models/game-detail';
-import { GameDraft } from '../models/game-draft';
+import { GameDraft, GameQuestionDraft } from '../models/game-draft';
 import { GameEntry } from '../models/game-entry';
 import { GameQuestion } from '../models/game-question';
 import { GameStatus } from '../models/game-status';
@@ -63,7 +63,23 @@ export function toGameDetail(game: LiveGame, deliveredPrizeCount: number): GameD
   };
 }
 
+function withSavedId<T extends object>(body: T, id: string | undefined): T | (T & { id: number }) {
+  return id === undefined ? body : { id: Number(id), ...body };
+}
+
 // The server wants one right answer per question; a majority game has none, so the first is marked.
+function toLiveQuestionBody(question: GameQuestionDraft) {
+  return withSavedId(
+    {
+      question: question.text,
+      options: question.options.map((option, index) =>
+        withSavedId({ option, is_correct: index === 0 }, question.optionIds?.[index]),
+      ),
+    },
+    question.id,
+  );
+}
+
 export function toLiveGameBody(draft: GameDraft) {
   return {
     name: draft.name,
@@ -77,9 +93,6 @@ export function toLiveGameBody(draft: GameDraft) {
     currency_code: draft.prize.value.currency,
     max_winners: draft.prize.maxWinnerCount,
     max_players: draft.maxPlayerCount,
-    questions: draft.questions.map((question) => ({
-      question: question.text,
-      options: question.options.map((option, index) => ({ option, is_correct: index === 0 })),
-    })),
+    questions: draft.questions.map(toLiveQuestionBody),
   };
 }

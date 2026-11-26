@@ -130,4 +130,31 @@ describe('live game mapping', () => {
       ],
     });
   });
+
+  it('sends the saved ids of questions and options, so the server edits them in place', () => {
+    const body = toLiveGameBody({
+      ...DRAFT,
+      questions: [
+        { id: '216', text: 'سؤال؟', options: ['نعم', 'لا'], optionIds: ['438', '439'] },
+        { text: 'جديد؟', options: ['أ', 'ب'] },
+      ],
+    });
+    expect(body.questions).toEqual([
+      {
+        id: 216,
+        question: 'سؤال؟',
+        options: [
+          { id: 438, option: 'نعم', is_correct: true },
+          { id: 439, option: 'لا', is_correct: false },
+        ],
+      },
+      {
+        question: 'جديد؟',
+        options: [
+          { option: 'أ', is_correct: true },
+          { option: 'ب', is_correct: false },
+        ],
+      },
+    ]);
+  });
 });
