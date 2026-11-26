@@ -26,6 +26,8 @@ export interface LiveAd {
   /** The pause and resume answers leave out the counts and the media. */
   readonly views_count?: number;
   readonly clicks_count?: number;
+  readonly unique_users?: number;
+  readonly last_edited_by?: { readonly id: number | string; readonly name: string } | null;
   readonly media?: readonly LiveAdMedia[];
   readonly created_at: string;
   readonly updated_at: string;

@@ -9,6 +9,7 @@ import { OfferFormOptions } from '../models/offer-form-options';
 import { OfferPlace } from '../models/offer-place';
 import { LiveOffer } from './live-offer';
 import { LiveOfferFormOptions } from './live-offer-form-options';
+import { LiveOfferPlace } from './live-offer-place';
 import { LIVE_ACTIVE_OFFER_STATUS } from './live-offer-status';
 import { LiveOfferSummary } from './live-offer-summary';
 
@@ -22,9 +23,17 @@ function toOfferStatus(offer: LiveOffer, today: string): CampaignStatus {
   );
 }
 
-// The server sends no category or address for the store of an offer yet.
-function toOfferPlace(id: number | string, name: string): OfferPlace {
-  return { id: String(id), name, categoryName: '', address: '' };
+function toOfferPlace(
+  id: number | string,
+  name: string,
+  place: LiveOfferPlace | null = null,
+): OfferPlace {
+  return {
+    id: String(id),
+    name,
+    categoryName: place?.categoryName ?? '',
+    address: place?.address ?? '',
+  };
 }
 
 /** `today` is a calendar day written `yyyy-mm-dd`. */
@@ -33,7 +42,7 @@ export function toOffer(offer: LiveOffer, today: string): Offer {
     id: String(offer.id),
     title: offer.title,
     placeName: offer.store_name,
-    categoryName: '',
+    categoryName: offer.category?.name ?? '',
     startsOn: toIsoDay(offer.starts_at),
     endsOn: toIsoDay(offer.ends_at),
     status: toOfferStatus(offer, today),
@@ -45,7 +54,7 @@ export function toOfferDetail(offer: LiveOffer, today: string): OfferDetail {
   return {
     offer: toOffer(offer, today),
     description: offer.description ?? '',
-    place: toOfferPlace(offer.store_id, offer.store_name),
+    place: toOfferPlace(offer.store_id, offer.store_name, offer.place),
     discountPercent: Number.parseFloat(offer.discount_percentage) || 0,
     scope: productId === null ? 'allItems' : 'selectedItems',
     itemIds: productId === null ? [] : [String(productId)],

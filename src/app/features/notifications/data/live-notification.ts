@@ -3,9 +3,9 @@ import { NotificationKind } from '../models/notification-kind';
 import { NotificationStatus } from '../models/notification-status';
 import { RecipientMode } from '../models/recipient-mode';
 
-/** A notification as the live server sends it. The id is written "n12"; its routes take 12. */
+/** A notification as the live server sends it. The id comes as 12 or "n12"; its routes take 12. */
 export interface LiveNotification {
-  readonly id: string;
+  readonly id: number | string;
   readonly title: string;
   readonly body: string;
   readonly audience: NotificationAudience;

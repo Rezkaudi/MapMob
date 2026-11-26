@@ -16,6 +16,8 @@ const LIVE_AD: LiveAd = {
   status: 'active',
   views_count: 120,
   clicks_count: 6,
+  unique_users: 42,
+  last_edited_by: { id: 1, name: 'map mop' },
   media: [IMAGE_MEDIA],
   created_at: '2026-09-22T19:03:07.000000Z',
   updated_at: '2026-10-13T17:11:03.000000Z',
@@ -103,9 +105,17 @@ describe('toAdDetail', () => {
       mediaUrl: 'https://api.test/storage/ads/1.jpg',
       createdOn: '2026-09-22',
       updatedOn: '2026-10-13',
-      updatedBy: 'Admin',
-      metrics: { impressions: 120, clicks: 6, uniqueUsers: 0 },
+      updatedBy: 'map mop',
+      metrics: { impressions: 120, clicks: 6, uniqueUsers: 42 },
     });
+  });
+
+  it('falls back to no users and the team name when the answer leaves them out', () => {
+    const { unique_users: _users, last_edited_by: _editor, ...answer } = LIVE_AD;
+    const detail = toAdDetail(answer, TODAY);
+
+    expect(detail.metrics.uniqueUsers).toBe(0);
+    expect(detail.updatedBy).toBe('Admin');
   });
 
   it('reads an ad with no text and no media', () => {

@@ -1,22 +1,32 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { firstValueFrom } from 'rxjs';
-import { SETTINGS_URL, setUpSettingsRepository } from '../testing/settings-http-testing';
+import { RoleDraft } from '../models/role-draft';
+import { setUpSettingsRepository } from '../testing/settings-http-testing';
 import { RolesHttpRepository } from './roles-http.repository';
 
 const ROLES_URL = 'https://api.test/admin/roles';
-const DRAFT = { name: 'مشرف', description: 'وصف', isActive: true, grants: [] };
+const DRAFT: RoleDraft = {
+  name: 'مشرف',
+  description: 'وصف',
+  isActive: true,
+  grants: ['places:view'],
+};
+const SAVED_BODY = {
+  name: 'مشرف',
+  description: 'وصف',
+  status: 'active',
+  grants: ['places.view'],
+};
 
-function liveRole(id: string, name: string) {
+function liveRole(id: number, name: string) {
   return {
     id,
     name,
-    englishName: name,
-    description: '',
-    icon: 'shield',
-    isFullAccess: false,
+    description: null,
     status: 'active',
-    grants: [],
-    adminCount: 0,
+    isFullAccess: false,
+    grants: ['places.view'],
+    users_count: 0,
   };
 }
 
@@ -28,43 +38,39 @@ describe('RolesHttpRepository', () => {
 
   afterEach(() => http.verify());
 
-  it('keeps only the role name', () => {
-    expect(repository.savesRoleDetails).toBe(false);
-  });
-
   it('lists the dashboard roles, leaving out the app user and store owner roles', async () => {
     const response = firstValueFrom(repository.getRoles());
 
-    http
-      .expectOne(`${SETTINGS_URL}/roles`)
-      .flush([liveRole('1', 'customer'), liveRole('2', 'vendor'), liveRole('3', 'admin')]);
+    http.expectOne(ROLES_URL).flush({
+      data: [liveRole(1, 'customer'), liveRole(2, 'vendor'), liveRole(3, 'admin')],
+    });
 
     const roles = await response;
-    expect(roles.map((role) => [role.id, role.name, role.isActive])).toEqual([
-      ['3', 'admin', true],
+    expect(roles.map((role) => [role.id, role.name, role.grants])).toEqual([
+      ['3', 'admin', ['places:view']],
     ]);
   });
 
-  it('adds a role by name, then reads it back with its counts', async () => {
+  it('adds a role with its details, then reads it back with its counts', async () => {
     const response = firstValueFrom(repository.addRole(DRAFT));
 
     const request = http.expectOne(ROLES_URL);
     expect(request.request.method).toBe('POST');
-    expect(request.request.body).toEqual({ name: 'مشرف' });
+    expect(request.request.body).toEqual(SAVED_BODY);
     request.flush({ data: { id: 7, name: 'مشرف' } });
-    http.expectOne(`${SETTINGS_URL}/roles`).flush([liveRole('7', 'مشرف')]);
+    http.expectOne(`${ROLES_URL}/7`).flush({ data: liveRole(7, 'مشرف') });
 
     expect((await response).id).toBe('7');
   });
 
-  it('renames a role with PUT inside the POST', async () => {
+  it('saves a role with PUT inside the POST', async () => {
     const response = firstValueFrom(repository.updateRole('7', DRAFT));
 
     const request = http.expectOne(`${ROLES_URL}/7`);
     expect(request.request.method).toBe('POST');
-    expect(request.request.body).toEqual({ _method: 'PUT', name: 'مشرف' });
+    expect(request.request.body).toEqual({ _method: 'PUT', ...SAVED_BODY });
     request.flush({ data: { id: 7, name: 'مشرف' } });
-    http.expectOne(`${SETTINGS_URL}/roles`).flush([liveRole('7', 'مشرف')]);
+    http.expectOne(`${ROLES_URL}/7`).flush({ data: liveRole(7, 'مشرف') });
 
     expect((await response).name).toBe('مشرف');
   });

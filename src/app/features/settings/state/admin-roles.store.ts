@@ -4,7 +4,6 @@ import {
   signalStore,
   withComputed,
   withMethods,
-  withProps,
   withState,
 } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
@@ -38,7 +37,6 @@ export const AdminRolesStore = signalStore(
   withState(initialState),
   withRequestStatus(),
   withSaveStatus(),
-  withProps(() => ({ savesRoleDetails: inject(RolesRepository).savesRoleDetails })),
   withComputed(({ isDeleting, saveError }) => ({
     /** A refused delete closes the confirmation, so its reason floats up as a toast instead. */
     deleteError: computed(() => (isDeleting() ? saveError() : null)),

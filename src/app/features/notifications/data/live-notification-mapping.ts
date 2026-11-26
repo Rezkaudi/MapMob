@@ -26,7 +26,7 @@ function toRecipientCount(live: LiveNotification): number {
 
 export function toAppNotification(live: LiveNotification): AppNotification {
   return {
-    id: live.id,
+    id: String(live.id),
     title: live.title,
     body: live.body,
     audience: live.audience,

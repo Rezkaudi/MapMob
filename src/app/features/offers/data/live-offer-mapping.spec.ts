@@ -11,6 +11,8 @@ const LIVE_OFFER: LiveOffer = {
   id: 1,
   store_id: 4,
   store_name: 'متجر السعادة',
+  category: { id: 1, name: 'مطاعم' },
+  place: { id: 4, name: 'متجر السعادة', categoryName: 'مطاعم', address: 'طرطوس - شارع الثورة' },
   product_id: 9,
   scope: { type: 'single_product', product_id: 9, product_name: 'مرتديلا' },
   title: 'عرض الشهر',
@@ -28,11 +30,15 @@ describe('toOffer', () => {
       id: '1',
       title: 'عرض الشهر',
       placeName: 'متجر السعادة',
-      categoryName: '',
+      categoryName: 'مطاعم',
       startsOn: '2026-09-22',
       endsOn: '2026-12-22',
       status: 'active',
     });
+  });
+
+  it('leaves the category empty when the server sends none', () => {
+    expect(toOffer({ ...LIVE_OFFER, category: null }, TODAY).categoryName).toBe('');
   });
 
   it('works out scheduled and expired from the days of an active offer', () => {
@@ -51,11 +57,25 @@ describe('toOfferDetail', () => {
     expect(toOfferDetail(LIVE_OFFER, TODAY)).toEqual({
       offer: toOffer(LIVE_OFFER, TODAY),
       description: 'عرض مميز',
-      place: { id: '4', name: 'متجر السعادة', categoryName: '', address: '' },
+      place: {
+        id: '4',
+        name: 'متجر السعادة',
+        categoryName: 'مطاعم',
+        address: 'طرطوس - شارع الثورة',
+      },
       discountPercent: 20,
       scope: 'selectedItems',
       itemIds: ['9'],
       imageUrl: 'https://api.test/storage/offers/a.jpg',
+    });
+  });
+
+  it('leaves the place category and address empty when the server sends no place', () => {
+    expect(toOfferDetail({ ...LIVE_OFFER, place: null }, TODAY).place).toEqual({
+      id: '4',
+      name: 'متجر السعادة',
+      categoryName: '',
+      address: '',
     });
   });
 

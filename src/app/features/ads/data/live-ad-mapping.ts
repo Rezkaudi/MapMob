@@ -18,7 +18,7 @@ import { LiveAdSummary } from './live-ad-summary';
 const LOWEST_PRIORITY = 1;
 const HIGHEST_PRIORITY = 5;
 const VIDEO_MEDIA_TYPE = 'video';
-// The server has no editor name here; only admins edit ads.
+// Some answers leave out the editor; only admins edit ads.
 const EDITOR_NAME = 'Admin';
 
 // The server allows any number; the panel ranks 1 to 5.
@@ -65,12 +65,11 @@ export function toAdDetail(ad: LiveAd, today: string): AdDetail {
     mediaUrl: ad.media?.[0]?.url ?? null,
     createdOn: toIsoDay(ad.created_at),
     updatedOn: toIsoDay(ad.updated_at),
-    updatedBy: EDITOR_NAME,
-    // The server does not count unique viewers yet.
+    updatedBy: ad.last_edited_by?.name ?? EDITOR_NAME,
     metrics: {
       impressions: ad.views_count ?? 0,
       clicks: ad.clicks_count ?? 0,
-      uniqueUsers: 0,
+      uniqueUsers: ad.unique_users ?? 0,
     },
   };
 }

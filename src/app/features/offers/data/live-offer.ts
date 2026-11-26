@@ -1,8 +1,12 @@
+import { LiveOfferPlace } from './live-offer-place';
+
 export interface LiveOffer {
   /** Ids come back as numbers on reads and as text right after a create. */
   readonly id: number | string;
   readonly store_id: number | string;
   readonly store_name: string;
+  readonly category: { readonly id: number | string; readonly name: string } | null;
+  readonly place: LiveOfferPlace | null;
   readonly product_id: number | string | null;
   readonly scope: {
     readonly type: string;

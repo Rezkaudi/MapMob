@@ -68,6 +68,13 @@ describe('live notification mapping', () => {
     ]);
   });
 
+  it('keeps a number id as text, so the routes can be built from it', () => {
+    const notification = toAppNotification({ ...LIVE, id: 68 });
+
+    expect(notification.id).toBe('68');
+    expect(toLiveNotificationId(notification.id)).toBe('68');
+  });
+
   it('turns the id the server shows into the number its routes take', () => {
     expect(toLiveNotificationId('n12')).toBe('12');
   });

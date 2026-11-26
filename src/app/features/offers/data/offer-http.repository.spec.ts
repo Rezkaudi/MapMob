@@ -17,6 +17,8 @@ const LIVE_OFFER: LiveOffer = {
   id: 2,
   store_id: 4,
   store_name: 'متجر السعادة',
+  category: null,
+  place: null,
   product_id: null,
   scope: { type: 'all_products', product_id: null, product_name: null },
   title: 'عرض الشهر',
