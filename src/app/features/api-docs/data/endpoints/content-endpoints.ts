@@ -41,9 +41,9 @@ const CONTACT_FIELDS = [
   field('supportPhone', 'string'),
   field('supportEmail', 'string (email)'),
   field(
-    'facebookUrl / instagramUrl / telegramUrl / whatsappUrl',
-    'string (url) | null',
-    'null when not used.',
+    'socialLinks',
+    'object[]',
+    'The official MapMob accounts, in sortOrder: { platform, url, sortOrder }. platform is a key from GET /social-platforms. The list replaces the saved one; each url is a full https link.',
   ),
 ];
 

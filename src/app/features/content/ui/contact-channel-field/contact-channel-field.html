@@ -18,8 +18,8 @@
     [class]="skin().iconSlot"
     aria-hidden="true"
   >
-    @if (brandIcon()) {
-      <img class="size-5 max-w-none" alt="" [src]="brandIconUrl()" />
+    @if (iconUrl(); as url) {
+      <img class="size-5 max-w-none rounded-full object-cover" alt="" [src]="url" />
     } @else if (icon()) {
       <app-icon [name]="icon()" [size]="iconSize()" />
     }
@@ -33,6 +33,18 @@
     [formControl]="control()"
     [attr.aria-invalid]="error !== null"
   />
+  @if (isRemovable()) {
+    <button
+      type="button"
+      class="flex shrink-0 text-[#94a3b8] hover:text-closed"
+      [attr.data-testid]="'remove-' + inputId()"
+      [attr.aria-label]="'حذف ' + label()"
+      (click)="removed.emit()"
+    >
+      <!-- The glyph fills a third of its 23px-wide file, so 36 draws the frame's 16px can. -->
+      <app-icon name="trash-soft" [size]="36" />
+    </button>
+  }
 </div>
 @if (error; as message) {
   <p role="alert" class="mt-1 text-start text-[12px]/[16px] text-closed">{{ message }}</p>

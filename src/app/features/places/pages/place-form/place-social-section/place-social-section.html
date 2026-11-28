@@ -12,67 +12,6 @@
       </div>
     }
 
-    <div class="relative">
-      <!-- RTL: the blue plus leads on the right of the words. -->
-      <button
-        type="button"
-        data-testid="add-social-account"
-        class="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-primary bg-[rgba(240,249,255,0.2)] px-4 py-3 text-[14px]/[20px] font-bold text-primary hover:bg-primary-soft"
-        [attr.aria-expanded]="isPickerOpen()"
-        (click)="togglePicker()"
-      >
-        <img src="assets/icons/plus-circle-filled.svg" alt="" class="size-6" />
-        <span>إضافة وسيلة تواصل جديدة</span>
-      </button>
-
-      @if (isPickerOpen()) {
-        <div
-          role="menu"
-          class="absolute inset-x-0 top-full z-20 mt-1 flex flex-col rounded-xl border border-border bg-white p-[5px] shadow-[0_8px_24px_rgba(15,23,42,0.12)]"
-        >
-          @for (choice of availablePlatforms(); track choice.platform.key) {
-            <button
-              type="button"
-              role="menuitem"
-              data-testid="social-platform-choice"
-              class="flex items-center gap-3 rounded-lg px-3 py-2 text-start text-[13px]/[18px] text-text-primary hover:bg-surface-muted"
-              (click)="pick(choice.platform)"
-            >
-              <img [src]="choice.platform.iconUrl" alt="" class="size-7 rounded-full object-cover" />
-              <span>{{ choice.label }}</span>
-            </button>
-          }
-          <button
-            type="button"
-            role="menuitem"
-            data-testid="social-platform-choice"
-            class="flex items-center gap-3 rounded-lg px-3 py-2 text-start text-[13px]/[18px] font-bold text-primary hover:bg-surface-muted"
-            (click)="openDialog()"
-          >
-            <span class="flex size-7 items-center justify-center rounded-full bg-primary-soft">
-              <app-icon name="add" [size]="16" />
-            </span>
-            <span>إضافة منصة جديدة</span>
-          </button>
-        </div>
-      }
-    </div>
+    <app-social-platform-adder [usedKeys]="usedKeys()" (added)="addAccount($event)" />
   </div>
 </app-form-section>
-
-@if (isDialogOpen()) {
-  <app-social-platform-dialog
-    [isBusy]="platformsStore.isCreating()"
-    (submitted)="createPlatform($event)"
-    (cancelled)="closeDialog()"
-  />
-}
-
-@if (platformsStore.createError(); as message) {
-  <app-toast
-    tone="error"
-    title="تعذر إضافة وسيلة التواصل"
-    [message]="message"
-    (dismissed)="platformsStore.clearCreateError()"
-  />
-}

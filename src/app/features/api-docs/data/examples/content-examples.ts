@@ -70,10 +70,11 @@ export const CONTACT_PAGE = {
   englishIntroduction: '<p>We are here to help</p>',
   supportPhone: '0931234567',
   supportEmail: 'support@mapmob.com',
-  facebookUrl: 'https://facebook.com/mapmob',
-  instagramUrl: null,
-  telegramUrl: 'https://t.me/mapmob',
-  whatsappUrl: 'https://wa.me/963931234567',
+  socialLinks: [
+    { platform: 'facebook', url: 'https://facebook.com/mapmob', sortOrder: 0 },
+    { platform: 'telegram', url: 'https://t.me/mapmob', sortOrder: 1 },
+    { platform: 'whatsapp', url: 'https://wa.me/963931234567', sortOrder: 2 },
+  ],
 };
 
 export const PROVIDER_JOIN_PAGE = {

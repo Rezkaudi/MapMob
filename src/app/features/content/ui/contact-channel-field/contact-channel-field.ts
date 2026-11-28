@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { AppIcon } from '../../../../shared/ui/app-icon/app-icon';
 import { touchedError } from '../../../../shared/forms/touched-error';
@@ -45,8 +45,11 @@ export class ContactChannelField {
   readonly icon = input<string>('');
   /** The phone glyph is drawn at 14px; the mail and pin glyphs fill 16px. */
   readonly iconSize = input<number>(16);
-  /** A full-colour logo file, used as is. */
-  readonly brandIcon = input<string>('');
+  /** A full-colour logo or a platform's uploaded icon, used as is. */
+  readonly iconUrl = input<string>('');
+  /** Adds the grey delete button at the end of the box. */
+  readonly isRemovable = input<boolean>(false);
+  readonly removed = output<void>();
   readonly size = input<ContactChannelSize>('regular');
   readonly isRequired = input<boolean>(false);
   /** Phone numbers, emails and links read left to right; an address does not. */
@@ -54,7 +57,6 @@ export class ContactChannelField {
   readonly errorMessage = input<string>('');
 
   protected readonly skin = computed(() => SIZE_SKINS[this.size()]);
-  protected readonly brandIconUrl = computed(() => `assets/icons/${this.brandIcon()}.svg`);
 
   protected get error(): string | null {
     return this.errorMessage() ? touchedError(this.control(), this.errorMessage()) : null;

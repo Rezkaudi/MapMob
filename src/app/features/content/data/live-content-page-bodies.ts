@@ -1,3 +1,4 @@
+import { toLegacyContactLinks, toLiveContactSocialLinks } from './live-contact-social-accounts';
 import { inBothLanguages } from '../../../shared/data/in-both-languages';
 import { setTranslatedField } from '../../../shared/data/set-translated-field';
 import { toTranslatedText } from '../../../shared/data/translated-text';
@@ -48,6 +49,7 @@ export function toLiveContactBody({
   englishTitle,
   introduction,
   englishIntroduction,
+  socialAccounts,
   ...contact
 }: ContactPageDraft) {
   return {
@@ -55,6 +57,8 @@ export function toLiveContactBody({
     title: toTranslatedText(title, englishTitle),
     introduction: toTranslatedText(introduction, englishIntroduction),
     ...contact,
+    socialLinks: toLiveContactSocialLinks(socialAccounts),
+    ...toLegacyContactLinks(socialAccounts),
     status: PUBLISHED_STATUS,
   };
 }

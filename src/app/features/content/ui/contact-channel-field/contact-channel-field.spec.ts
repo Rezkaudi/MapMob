@@ -40,7 +40,7 @@ describe('ContactChannelField', () => {
       inputId: 'contact-telegram',
       control,
       type: 'url',
-      brandIcon: 'brand-telegram',
+      iconUrl: 'assets/icons/brand-telegram.svg',
       size: 'compact',
       isRequired: true,
     });
@@ -82,5 +82,33 @@ describe('ContactChannelField', () => {
       'اكتب بريداً إلكترونياً صحيحاً',
     );
     expect(element.querySelector('input')?.getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('draws any icon file, and a delete button that asks its page to remove the row', () => {
+    const control = new FormControl('https://tiktok.com/@mapmobapp', { nonNullable: true });
+    const { fixture, element } = render({
+      label: 'TikTok',
+      inputId: 'contact-tiktok',
+      control,
+      type: 'url',
+      iconUrl: 'blob:tiktok-icon',
+      size: 'compact',
+      isRemovable: true,
+    });
+    const removed: void[] = [];
+    fixture.componentInstance.removed.subscribe(() => removed.push(undefined));
+
+    expect(element.querySelector('img')?.getAttribute('src')).toBe('blob:tiktok-icon');
+    const button = element.querySelector<HTMLButtonElement>('[data-testid="remove-contact-tiktok"]')!;
+    expect(button.getAttribute('aria-label')).toBe('حذف TikTok');
+    button.click();
+    expect(removed).toHaveLength(1);
+  });
+
+  it('has no delete button unless the row can be removed', () => {
+    const control = new FormControl('', { nonNullable: true });
+    const { element } = render({ label: 'الدعم الهاتفي', inputId: 'contact-phone', control });
+
+    expect(element.querySelector('button')).toBeNull();
   });
 });

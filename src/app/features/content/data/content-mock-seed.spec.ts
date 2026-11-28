@@ -30,7 +30,10 @@ describe('CONTENT_MOCK_SEED', () => {
     expect(CONTENT_MOCK_SEED.about.address).toBe('طرطوس، شارع الثورة');
     expect(CONTENT_MOCK_SEED.legal.terms.body).toContain('1. التعريف بالخدمة');
     expect(CONTENT_MOCK_SEED.legal.privacy.body).toContain('بيانات الموقع');
-    expect(CONTENT_MOCK_SEED.contact.telegramUrl).toBe('https://t.me/mapmobsupport');
+    expect(CONTENT_MOCK_SEED.contact.socialAccounts).toContainEqual({
+      platformKey: 'telegram',
+      url: 'https://t.me/mapmobsupport',
+    });
     expect(CONTENT_MOCK_SEED.providerJoin.title).toBe('انضم إلينا كمقدم خدمة');
   });
 });

@@ -137,15 +137,24 @@ describe('ContentPageHttpRepository', () => {
 
   it('reads and saves the contact page', async () => {
     const contact = buildContactPage();
+    const { socialAccounts, ...texts } = contact;
+    const liveContact = {
+      ...texts,
+      facebookUrl: socialAccounts[0].url,
+      instagramUrl: socialAccounts[1].url,
+      telegramUrl: socialAccounts[2].url,
+      whatsappUrl: socialAccounts[3].url,
+    };
     const read = firstValueFrom(repository.getContactPage());
-    http.expectOne(`${PAGES_URL}/contact`).flush(livePage(contact.title, contact));
+    http.expectOne(`${PAGES_URL}/contact`).flush(livePage(contact.title, liveContact));
     expect(await read).toEqual({ ...contact, englishTitle: '', englishIntroduction: '' });
 
     const saved = firstValueFrom(repository.saveContactPage(contact));
     const request = http.expectOne(`${PAGES_URL}/contact`);
     expect(request.request.method).toBe('POST');
     expect(request.request.body._method).toBe('PUT');
-    request.flush(livePage(contact.title, contact));
+    expect(request.request.body.socialLinks).toHaveLength(4);
+    request.flush(livePage(contact.title, liveContact));
     expect((await saved).supportEmail).toBe(contact.supportEmail);
   });
 

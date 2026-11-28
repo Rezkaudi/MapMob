@@ -87,18 +87,25 @@
       <div>
         <app-content-field-label text="معلومات التواصل الاجتماعي(حسابات MapMob الرسمية)" />
         <div class="mt-2 flex max-w-[675px] flex-col gap-4">
-          @for (channel of socialChannels; track channel.field) {
+          @for (account of form.controls.socialAccounts.controls; track account; let index = $index) {
             <app-contact-channel-field
               size="compact"
               type="url"
-              [label]="channel.label"
-              [inputId]="channel.inputId"
-              [brandIcon]="channel.brandIcon"
+              [label]="labelOf(account)"
+              [inputId]="'contact-' + account.controls.platformKey.value"
+              [iconUrl]="iconOf(account)"
               [isRequired]="true"
-              [control]="form.controls[channel.field]"
+              [isRemovable]="true"
+              [control]="account.controls.url"
               [errorMessage]="messages.link"
+              (removed)="askToRemove(index)"
             />
           }
+          <app-social-platform-adder
+            class="mt-6"
+            [usedKeys]="usedKeys()"
+            (added)="addAccount($event)"
+          />
         </div>
       </div>
     </app-content-form-card>
@@ -118,3 +125,14 @@
   (savedDismissed)="store.dismissSavedMessage()"
   (errorDismissed)="store.clearSaveError()"
 />
+
+@if (accountToRemove() !== null) {
+  <app-confirm-dialog
+    title="حذف وسيلة التواصل من التطبيق؟"
+    message="لا يمكن التراجع عن هذا الإجراء وسيتم حذف وسيلة التواصل من تطبيق كافة المستخدمين فورياً."
+    confirmLabel="حذف المنصة"
+    tone="danger"
+    (confirmed)="confirmRemove()"
+    (cancelled)="cancelRemove()"
+  />
+}

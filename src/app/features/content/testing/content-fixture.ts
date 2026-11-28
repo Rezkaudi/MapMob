@@ -48,10 +48,12 @@ export function buildContactPage(overrides: Partial<ContactPage> = {}): ContactP
     englishIntroduction: 'If you have a question or need help, we are happy to hear from you.',
     supportPhone: '+963 933 123 456',
     supportEmail: 'contact@mapmob.app',
-    facebookUrl: 'https://facebook.com/mapmobapp',
-    instagramUrl: 'https://instagram.com/mapmobapp',
-    telegramUrl: 'https://t.me/mapmobsupport',
-    whatsappUrl: 'https://wa.me/966123456789',
+    socialAccounts: [
+      { platformKey: 'facebook', url: 'https://facebook.com/mapmobapp' },
+      { platformKey: 'instagram', url: 'https://instagram.com/mapmobapp' },
+      { platformKey: 'telegram', url: 'https://t.me/mapmobsupport' },
+      { platformKey: 'whatsapp', url: 'https://wa.me/966123456789' },
+    ],
     ...overrides,
   };
 }

@@ -142,8 +142,33 @@ describe('live content page mapping', () => {
     });
 
     expect(contact.introduction).toBe('<p>نحن هنا</p>');
-    expect(contact.facebookUrl).toBe('');
-    expect(contact.instagramUrl).toBe('https://instagram.com/mapmob');
+    expect(contact.socialAccounts).toEqual([
+      { platformKey: 'instagram', url: 'https://instagram.com/mapmob' },
+    ]);
+  });
+
+  it('reads the contact accounts from the saved list when the server sends one', () => {
+    const contact = toContactPage({
+      title: 'تواصل معنا',
+      status: 'published',
+      updatedAt: SAVED_AT,
+      introduction: null,
+      supportPhone: null,
+      supportEmail: null,
+      facebookUrl: 'https://facebook.com/old',
+      instagramUrl: null,
+      telegramUrl: null,
+      whatsappUrl: null,
+      socialLinks: [
+        { platform: 'tiktok', url: 'https://tiktok.com/@mapmobapp', sortOrder: 1 },
+        { platform: 'facebook', url: 'https://facebook.com/mapmobapp', sortOrder: 0 },
+      ],
+    });
+
+    expect(contact.socialAccounts).toEqual([
+      { platformKey: 'facebook', url: 'https://facebook.com/mapmobapp' },
+      { platformKey: 'tiktok', url: 'https://tiktok.com/@mapmobapp' },
+    ]);
   });
 
   it('reads the join page, with an empty link when none was saved', () => {

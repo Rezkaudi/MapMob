@@ -41,7 +41,7 @@ export const CONTENT_DOMAIN: DbDomain = {
         {
           name: 'fields',
           type: 'json',
-          note: 'Page-only fields: about {phone,email,address,englishAddress}; contact {supportPhone,...,whatsappUrl}; provider-join {registrationFormUrl}.',
+          note: 'Page-only fields: about {phone,email,address,englishAddress}; contact {supportPhone, supportEmail, socialLinks[]}; provider-join {registrationFormUrl}.',
         },
         { name: 'status', type: "enum('published')" },
         adminReference('updated_by_admin_id', ''),

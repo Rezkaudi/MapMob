@@ -104,6 +104,25 @@ describe('live content page bodies', () => {
     expect(body).not.toHaveProperty('englishIntroduction');
     expect(body.supportPhone).toBe(buildContactPage().supportPhone);
     expect(body.status).toBe('published');
+    expect(body).not.toHaveProperty('socialAccounts');
+  });
+
+  it('sends the accounts as a list, and fills the four single links the server still keeps', () => {
+    const body = toLiveContactBody(
+      buildContactPage({
+        socialAccounts: [
+          { platformKey: 'instagram', url: 'https://instagram.com/mapmobapp' },
+          { platformKey: 'tiktok', url: 'https://tiktok.com/@mapmobapp' },
+        ],
+      }),
+    );
+
+    expect(body.socialLinks).toEqual([
+      { platform: 'instagram', url: 'https://instagram.com/mapmobapp', sortOrder: 0 },
+      { platform: 'tiktok', url: 'https://tiktok.com/@mapmobapp', sortOrder: 1 },
+    ]);
+    expect(body.instagramUrl).toBe('https://instagram.com/mapmobapp');
+    expect(body).not.toHaveProperty('facebookUrl');
   });
 
   it('sends a question and its answer in both languages', () => {

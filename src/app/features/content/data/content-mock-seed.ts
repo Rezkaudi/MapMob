@@ -54,10 +54,12 @@ export const CONTENT_MOCK_SEED: ContentMockSeed = {
       'إذا كان لديك أي استفسار أو تحتاج إلى مساعدة، يسعدنا التواصل معك عبر إحدى وسائل الدعم المتاحة.',
     supportPhone: '+963 933 123 456',
     supportEmail: 'contact@mapmob.app',
-    facebookUrl: 'https://facebook.com/mapmobapp',
-    instagramUrl: 'https://instagram.com/mapmobapp',
-    telegramUrl: 'https://t.me/mapmobsupport',
-    whatsappUrl: 'https://wa.me/966123456789',
+    socialAccounts: [
+      { platformKey: 'facebook', url: 'https://facebook.com/mapmobapp' },
+      { platformKey: 'instagram', url: 'https://instagram.com/mapmobapp' },
+      { platformKey: 'telegram', url: 'https://t.me/mapmobsupport' },
+      { platformKey: 'whatsapp', url: 'https://wa.me/966123456789' },
+    ],
   },
   // The frame's title box repeats "الشروط و الأحكام" and its link reads "docs.google.com.forms";
   // both are copy slips, so the seed uses the page's own name and a well-formed address.

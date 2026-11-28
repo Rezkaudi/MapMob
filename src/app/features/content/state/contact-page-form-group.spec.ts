@@ -1,40 +1,49 @@
 import { buildContactPage } from '../testing/content-fixture';
-import { createContactPageFormGroup, toContactPageDraft } from './contact-page-form-group';
+import {
+  createContactPageFormGroup,
+  fillContactPageForm,
+  toContactPageDraft,
+} from './contact-page-form-group';
 
 describe('createContactPageFormGroup', () => {
   it('accepts the saved contact page', () => {
     const form = createContactPageFormGroup();
 
-    form.setValue(buildContactPage());
+    fillContactPageForm(form, buildContactPage());
 
+    expect(form.getRawValue()).toEqual(buildContactPage());
     expect(form.valid).toBe(true);
   });
 
   it('keeps the English title and introduction optional', () => {
     const form = createContactPageFormGroup();
 
-    form.setValue({ ...buildContactPage(), englishTitle: '', englishIntroduction: '' });
+    fillContactPageForm(form, { ...buildContactPage(), englishTitle: '', englishIntroduction: '' });
 
     expect(form.valid).toBe(true);
   });
 
   it('needs every field, a real phone and email, and web links', () => {
     const form = createContactPageFormGroup();
-    form.setValue({
+    fillContactPageForm(form, {
       ...buildContactPage(),
       introduction: ' ',
       supportPhone: 'هاتف',
       supportEmail: 'mapmob',
-      facebookUrl: 'facebook.com/mapmobapp',
-      whatsappUrl: '',
+      socialAccounts: [
+        { platformKey: 'facebook', url: 'facebook.com/mapmobapp' },
+        { platformKey: 'whatsapp', url: '' },
+        { platformKey: 'telegram', url: 'https://t.me/mapmobsupport' },
+      ],
     });
+    const links = form.controls.socialAccounts.controls;
 
     expect(form.controls.introduction.invalid).toBe(true);
     expect(form.controls.supportPhone.invalid).toBe(true);
     expect(form.controls.supportEmail.invalid).toBe(true);
-    expect(form.controls.facebookUrl.invalid).toBe(true);
-    expect(form.controls.whatsappUrl.invalid).toBe(true);
-    expect(form.controls.telegramUrl.valid).toBe(true);
+    expect(links[0].controls.url.invalid).toBe(true);
+    expect(links[1].controls.url.invalid).toBe(true);
+    expect(links[2].controls.url.valid).toBe(true);
   });
 });
 
@@ -45,9 +54,12 @@ describe('toContactPageDraft', () => {
     const draft = toContactPageDraft({
       ...page,
       title: ' تواصل معنا ',
-      telegramUrl: ' https://t.me/x ',
+      socialAccounts: [{ platformKey: 'telegram', url: ' https://t.me/x ' }],
     });
 
-    expect(draft).toEqual({ ...page, telegramUrl: 'https://t.me/x' });
+    expect(draft).toEqual({
+      ...page,
+      socialAccounts: [{ platformKey: 'telegram', url: 'https://t.me/x' }],
+    });
   });
 });

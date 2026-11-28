@@ -1,3 +1,5 @@
+import { ContactSocialAccount } from './contact-social-account';
+
 /** What the "تواصل معنا" screen shows. */
 export interface ContactPage {
   readonly title: string;
@@ -7,8 +9,6 @@ export interface ContactPage {
   readonly englishIntroduction: string;
   readonly supportPhone: string;
   readonly supportEmail: string;
-  readonly facebookUrl: string;
-  readonly instagramUrl: string;
-  readonly telegramUrl: string;
-  readonly whatsappUrl: string;
+  /** In the order the page lists them. */
+  readonly socialAccounts: readonly ContactSocialAccount[];
 }

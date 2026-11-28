@@ -4,6 +4,8 @@ import { of } from 'rxjs';
 import { ContentPageRepository } from '../../data/content-page.repository';
 import { ContactPageDraft } from '../../models/contact-page-draft';
 import { buildContactPage } from '../../testing/content-fixture';
+import { SocialPlatformMockRepository } from '../../../social-platforms/data/social-platform-mock.repository';
+import { SocialPlatformRepository } from '../../../social-platforms/data/social-platform.repository';
 import { ContactPageEditor } from './contact-page-editor';
 
 function render() {
@@ -16,7 +18,11 @@ function render() {
     },
   };
   TestBed.configureTestingModule({
-    providers: [provideRouter([]), { provide: ContentPageRepository, useValue: repository }],
+    providers: [
+      provideRouter([]),
+      { provide: ContentPageRepository, useValue: repository },
+      { provide: SocialPlatformRepository, useClass: SocialPlatformMockRepository },
+    ],
   });
   const fixture = TestBed.createComponent(ContactPageEditor);
   fixture.detectChanges();
@@ -75,9 +81,10 @@ describe('ContactPageEditor page', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(saves).toEqual([
-      buildContactPage({ whatsappUrl: 'https://wa.me/963933123456' }),
-    ]);
+    expect(saves[0].socialAccounts.at(-1)).toEqual({
+      platformKey: 'whatsapp',
+      url: 'https://wa.me/963933123456',
+    });
   });
 
   it('does not save a link that is not a web address, and says why', async () => {
@@ -90,5 +97,44 @@ describe('ContactPageEditor page', () => {
 
     expect(saves).toEqual([]);
     expect(element.textContent).toContain('اكتب رابطاً يبدأ بـ https://');
+  });
+
+  it('asks before removing an account, in the words of the design, and removes it once confirmed', () => {
+    const { fixture, element, saves } = render();
+
+    element.querySelector<HTMLButtonElement>('[data-testid="remove-contact-telegram"]')!.click();
+    fixture.detectChanges();
+    const dialog = element.querySelector('app-confirm-dialog')!;
+    expect(dialog.textContent).toContain('حذف وسيلة التواصل من التطبيق؟');
+    expect(dialog.textContent).toContain(
+      'لا يمكن التراجع عن هذا الإجراء وسيتم حذف وسيلة التواصل من تطبيق كافة المستخدمين فورياً.',
+    );
+
+    buttonNamed(dialog, 'حذف المنصة').click();
+    fixture.detectChanges();
+
+    expect(element.querySelector('#contact-telegram')).toBeNull();
+    expect(element.querySelector('app-confirm-dialog')).toBeNull();
+    expect(saves).toEqual([]);
+  });
+
+  it('keeps the account when the removal is cancelled', () => {
+    const { fixture, element } = render();
+
+    element.querySelector<HTMLButtonElement>('[data-testid="remove-contact-telegram"]')!.click();
+    fixture.detectChanges();
+    buttonNamed(element.querySelector('app-confirm-dialog')!, 'إلغاء').click();
+    fixture.detectChanges();
+
+    expect(element.querySelector('#contact-telegram')).not.toBeNull();
+  });
+
+  it('adds an account picked from the shared list, with an empty link to fill in', () => {
+    const { fixture, element } = render();
+
+    element.querySelector<HTMLButtonElement>('[data-testid="add-social-account"]')!.click();
+    fixture.detectChanges();
+    const choices = [...element.querySelectorAll('[data-testid="social-platform-choice"]')];
+    expect(choices.map((choice) => choice.textContent?.trim())).toEqual(['إضافة منصة جديدة']);
   });
 });

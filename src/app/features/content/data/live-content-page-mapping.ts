@@ -1,3 +1,4 @@
+import { toContactSocialAccounts } from './live-contact-social-accounts';
 import { englishTextOf } from '../../../shared/data/english-text-of';
 import { LiveTranslations } from '../../../shared/data/live-translations';
 import { toIsoDay } from '../../../shared/formatting/iso-day';
@@ -64,10 +65,7 @@ export function toContactPage(live: LiveContactPage): ContactPage {
     englishIntroduction: englishOf(live, 'introduction'),
     supportPhone: live.supportPhone ?? '',
     supportEmail: live.supportEmail ?? '',
-    facebookUrl: live.facebookUrl ?? '',
-    instagramUrl: live.instagramUrl ?? '',
-    telegramUrl: live.telegramUrl ?? '',
-    whatsappUrl: live.whatsappUrl ?? '',
+    socialAccounts: toContactSocialAccounts(live),
   };
 }
 

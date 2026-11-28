@@ -30,7 +30,7 @@ export const SOCIAL_PLATFORMS_FEATURE: ApiFeature = {
   screen: '/admin/places/new',
   permissionModule: 'places',
   intro:
-    'One shared list of social apps (social_platforms), such as Instagram or TikTok. The "وسائل التواصل" section of the place form picks from it, and its "إضافة وسيلة تواصل جديدة" dialog adds to it. Places keep their links in place_social_links.',
+    'One shared list of social apps (social_platforms), such as Instagram or TikTok. The "وسائل التواصل" section of the place form and the MapMob accounts of the "تواصل معنا" page pick from it, and their "إضافة وسيلة تواصل جديدة" dialog adds to it. Places keep their links in place_social_links; the contact page keeps socialLinks in its page fields.',
   endpoints: [
     {
       id: 'social-platforms-list',
