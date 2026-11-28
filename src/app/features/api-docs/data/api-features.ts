@@ -27,6 +27,7 @@ import { REGIONS_FEATURE } from './endpoints/region-endpoints';
 import { REPORTS_FEATURE } from './endpoints/report-endpoints';
 import { REVIEWS_FEATURE } from './endpoints/review-endpoints';
 import { SETTINGS_FEATURE } from './endpoints/settings-endpoints';
+import { SOCIAL_PLATFORMS_FEATURE } from './endpoints/social-platform-endpoints';
 import { STORIES_FEATURE } from './endpoints/story-endpoints';
 import { SUBSCRIPTIONS_FEATURE } from './endpoints/subscription-endpoints';
 import { USERS_FEATURE } from './endpoints/user-endpoints';
@@ -47,6 +48,7 @@ export const API_FEATURES: readonly ApiFeature[] = [
   PAYMENTS_FEATURE,
   GAMES_FEATURE,
   DELIVERY_PLATFORMS_FEATURE,
+  SOCIAL_PLATFORMS_FEATURE,
   REPORTS_FEATURE,
   CONTENT_FEATURE,
   NOTIFICATIONS_FEATURE,

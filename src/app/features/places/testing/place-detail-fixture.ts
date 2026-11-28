@@ -25,6 +25,16 @@ export function createPlaceDetail(overrides: Partial<PlaceDetail> = {}): PlaceDe
       instagram: 'https://instagram.com/alhayatpharmacy',
       telegram: 'https://t.me/alhayatpharmacy',
     },
+    socialAccounts: [
+      {
+        platformKey: 'instagram',
+        links: [
+          { type: 'page', url: 'https://instagram.com/alhayatpharmacy' },
+          { type: 'story', url: 'https://instagram.com/stories/alhayatpharmacy' },
+        ],
+      },
+      { platformKey: 'facebook', links: [{ type: 'page', url: 'https://facebook.com/alhayatpharmacy' }] },
+    ],
     location: {
       city: 'طرطوس',
       region: 'المركز',

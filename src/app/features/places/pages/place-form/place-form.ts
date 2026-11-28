@@ -50,6 +50,7 @@ import { PlaceFormActions } from './place-form-actions/place-form-actions';
 import { PlaceLocationSection } from './place-location-section/place-location-section';
 import { PlaceMerchantAccountSection } from './place-merchant-account-section/place-merchant-account-section';
 import { PlaceMediaSection } from './place-media-section/place-media-section';
+import { PlaceSocialSection } from './place-social-section/place-social-section';
 import { PlaceSubscriptionSection } from './place-subscription-section/place-subscription-section';
 import { ProductsEditor } from './products-editor/products-editor';
 import { WorkingHoursEditor } from './working-hours-editor/working-hours-editor';
@@ -78,6 +79,7 @@ const ALL_DAY_CLOSES_AT = '23:59';
     PlaceLocationSection,
     PlaceMediaSection,
     PlaceMerchantAccountSection,
+    PlaceSocialSection,
     PlaceSubscriptionSection,
     ProductDialog,
     ProductsEditor,

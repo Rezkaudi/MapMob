@@ -1,6 +1,7 @@
 import { resizeDeliveryLinks } from '../../../shared/forms/delivery-link-form';
 import { PlaceDetail } from '../models/place-detail';
 import { PlaceFormGroup, PlaceFormValue } from './place-form-group';
+import { resetSocialAccounts } from './social-account-form';
 
 /** The saved place as the form holds it. */
 export function toPlaceFormValue(detail: PlaceDetail): PlaceFormValue {
@@ -23,11 +24,6 @@ export function toPlaceFormValue(detail: PlaceDetail): PlaceFormValue {
     phone: contact.phone,
     extraPhone: contact.extraPhone,
     website: contact.website,
-    whatsapp: contact.whatsapp,
-    useMainPhoneForWhatsapp: contact.whatsapp === contact.phone,
-    facebook: contact.facebook,
-    instagram: contact.instagram,
-    telegram: contact.telegram,
     description: detail.description,
     englishDescription: detail.englishDescription,
     package: subscription.package,
@@ -37,11 +33,16 @@ export function toPlaceFormValue(detail: PlaceDetail): PlaceFormValue {
       isEnabled: link.isEnabled,
       storeUrl: link.storeUrl ?? '',
     })),
+    socialAccounts: detail.socialAccounts.map((account) => ({
+      platformKey: account.platformKey,
+      links: account.links.map((link) => ({ ...link })),
+    })),
   };
 }
 
 /** Puts the saved place in the form and marks it untouched. */
 export function fillPlaceForm(form: PlaceFormGroup, detail: PlaceDetail): void {
   resizeDeliveryLinks(form.controls.deliveryLinks, detail.deliveryLinks.length);
+  resetSocialAccounts(form.controls.socialAccounts, detail.socialAccounts);
   form.reset(toPlaceFormValue(detail));
 }

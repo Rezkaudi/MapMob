@@ -118,6 +118,20 @@ describe('toPlaceDetail', () => {
     expect(translated.englishDescription).toBe('About');
   });
 
+  it('reads the social cards from the saved links, else from the single contact fields', () => {
+    const socialLinks = [
+      { platform: 'telegram', type: 'post', url: 'https://t.me/happy/9', sortOrder: 0 },
+    ];
+    const contact = { ...LIVE_DETAIL.contact!, whatsapp: '0935' };
+
+    expect(toPlaceDetail({ ...LIVE_DETAIL, socialLinks }, NOW, [], []).socialAccounts).toEqual([
+      { platformKey: 'telegram', links: [{ type: 'post', url: 'https://t.me/happy/9' }] },
+    ]);
+    expect(toPlaceDetail({ ...LIVE_DETAIL, contact }, NOW, [], []).socialAccounts).toEqual([
+      { platformKey: 'whatsapp', links: [{ type: 'page', url: 'https://wa.me/0935' }] },
+    ]);
+  });
+
   it('leaves the owner email empty while the server sends none', () => {
     const owner = { name: 'عبيدة', phone: '0999', extraPhone: null };
     const withoutEmail = toPlaceDetail({ ...LIVE_DETAIL, owner }, NOW, [LIVE_GOLD_PLAN], []);

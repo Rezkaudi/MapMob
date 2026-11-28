@@ -30,6 +30,7 @@
       [regions]="regions()"
     />
     <app-place-details-section id="details" [form]="form" />
+    <app-place-social-section id="social" [accounts]="form.controls.socialAccounts" />
     <app-place-delivery-section
       id="delivery"
       [platforms]="deliveryPlatforms()"

@@ -1,0 +1,115 @@
+<div class="rounded-xl border border-[#e2e8f0] bg-[rgba(248,250,252,0.5)]">
+  <!-- RTL: the platform reads first on the right; the fold and delete buttons sit on the left. -->
+  <header
+    class="flex items-center justify-between rounded-t-xl bg-white px-4 py-3"
+    [class.border-b]="isOpen()"
+    [class.border-[#e2e8f0]]="isOpen()"
+    [class.rounded-b-xl]="!isOpen()"
+  >
+    <div class="flex items-center gap-3">
+      @if (platform(); as known) {
+        <img
+          [src]="known.iconUrl"
+          alt=""
+          class="size-7 rounded-full object-cover shadow-[0_4px_20px_0_rgba(0,0,0,0.12)]"
+        />
+      } @else {
+        <span class="flex size-7 items-center justify-center rounded-full bg-primary text-white">
+          <app-icon name="share" [size]="14" />
+        </span>
+      }
+      <span data-role="platform-name" class="text-[12px]/[16px] font-bold text-[#1e293b]">
+        {{ label() }}
+      </span>
+    </div>
+    <div class="flex items-center gap-1.5 text-[#94a3b8]">
+      <button
+        type="button"
+        data-testid="remove-social-account"
+        class="rounded-md hover:text-closed"
+        [attr.aria-label]="'حذف ' + label()"
+        (click)="removed.emit()"
+      >
+        <app-icon name="trash-soft" [size]="22" />
+      </button>
+      <span class="h-4 w-px bg-[#e2e8f0]" aria-hidden="true"></span>
+      <button
+        type="button"
+        data-testid="toggle-social-account"
+        class="rounded-md text-[#64748b] hover:text-text-primary"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-label]="isOpen() ? 'طي الروابط' : 'إظهار الروابط'"
+        (click)="toggle()"
+      >
+        <app-icon name="chevron-up-soft" [size]="22" [class.rotate-180]="!isOpen()" />
+      </button>
+    </div>
+  </header>
+
+  @if (isOpen()) {
+    <div class="flex flex-col gap-3 p-4" [formGroup]="account()">
+      @for (link of account().controls.links.controls; track link; let index = $index) {
+        <!-- RTL: the type list leads on the right, the address follows, the row buttons end on the left. -->
+        <div data-role="social-link" class="flex items-center gap-2" [formGroup]="link">
+          <div class="relative w-36 shrink-0">
+            <select
+              formControlName="type"
+              class="h-[30px] w-full appearance-none rounded-lg border border-[#cbd5e1] bg-white py-1.5 ps-3 pe-7 text-right text-[12px]/[16px] text-[#334155] outline-none focus-visible:border-primary"
+              aria-label="نوع الرابط"
+            >
+              @for (choice of linkTypeChoices; track choice.value) {
+                <option [value]="choice.value">{{ choice.label }}</option>
+              }
+            </select>
+            <app-icon
+              name="chevron-down-tiny"
+              [size]="8"
+              class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[#64748b]"
+            />
+          </div>
+          <input
+            #urlInput
+            type="url"
+            dir="ltr"
+            formControlName="url"
+            autocomplete="off"
+            class="h-[30px] min-w-0 flex-1 rounded-lg border border-[#cbd5e1] bg-white px-3 text-left text-[12px]/[16px] text-[#334155] outline-none placeholder:text-placeholder focus-visible:border-primary"
+            placeholder="https://"
+            [attr.aria-label]="'رابط ' + label()"
+          />
+          <div class="flex shrink-0 items-center gap-1 text-[#94a3b8]">
+            <button
+              type="button"
+              data-testid="edit-social-link"
+              class="flex size-[30px] items-center justify-center rounded-md hover:text-primary"
+              aria-label="تعديل الرابط"
+              (click)="editLink(index)"
+            >
+              <app-icon name="edit-square" [size]="16" />
+            </button>
+            <button
+              type="button"
+              data-testid="remove-social-link"
+              class="flex size-[30px] items-center justify-center rounded-md hover:text-closed"
+              aria-label="حذف الرابط"
+              (click)="removeLink(index)"
+            >
+              <app-icon name="trash-soft" [size]="22" />
+            </button>
+          </div>
+        </div>
+      }
+      <div class="flex justify-start pt-2">
+        <button
+          type="button"
+          data-testid="add-social-link"
+          class="flex items-center gap-1.5 rounded-lg border border-dashed border-primary bg-[rgba(240,249,255,0.6)] px-3 py-1.5 text-[12px]/[16px] font-bold text-primary hover:bg-primary-soft"
+          (click)="addLink()"
+        >
+          <app-icon name="link-add" [size]="12" />
+          <span>إضافة رابط آخر لهذا الحساب</span>
+        </button>
+      </div>
+    </div>
+  }
+</div>

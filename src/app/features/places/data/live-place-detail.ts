@@ -1,3 +1,4 @@
+import { LivePlaceSocialLink } from './live-place-social-link';
 import { LiveTranslations } from '../../../shared/data/live-translations';
 import { LiveReference } from '../../../core/http/live-reference';
 
@@ -70,6 +71,8 @@ export interface LivePlaceDetail {
       LiveText
     >
   > | null;
+  /** Missing on servers that keep only the single contact fields. */
+  readonly socialLinks?: readonly LivePlaceSocialLink[];
   readonly location: {
     readonly governorate: LiveReference | null;
     readonly area: LiveReference | null;

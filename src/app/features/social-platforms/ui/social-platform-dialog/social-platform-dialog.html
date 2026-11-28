@@ -1,0 +1,116 @@
+<app-form-dialog-frame
+  heading="إضافة وسيلة تواصل جديدة"
+  subheading="أدخل بيانات المنصة الجديدة لتظهر للمستخدمين في تطبيق MapMob"
+  [isBusy]="isBusy()"
+  (closed)="cancelled.emit()"
+>
+  <div class="flex flex-col gap-1">
+    <app-field-label size="compact" text="أيقونة المنصة" [isRequired]="true" />
+    <app-platform-logo-field
+      [hint]="iconHint"
+      [rules]="iconRules"
+      (picked)="onIconPicked($event)"
+      (removed)="onIconRemoved()"
+    />
+    @if (iconError(); as message) {
+      <p role="alert" class="text-start text-[12px]/[16px] text-closed">{{ message }}</p>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1.5">
+    <app-field-label
+      size="compact"
+      text="اسم وسيلة التواصل بالعربية"
+      forId="social-platform-name"
+      [isRequired]="true"
+    />
+    <input
+      id="social-platform-name"
+      type="text"
+      autocomplete="off"
+      class="h-[42px] w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-right text-[14px]/[20px] text-[#1e293b] outline-none placeholder:text-placeholder focus-visible:border-primary"
+      placeholder="تيك توك (TikTok)"
+      [formControl]="form.controls.name"
+    />
+    @if (errors().name; as message) {
+      <p role="alert" class="text-start text-[12px]/[16px] text-closed">{{ message }}</p>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1.5">
+    <app-field-label
+      size="compact"
+      text="اسم وسيلة التواصل بالانكليزي"
+      forId="social-platform-english-name"
+    />
+    <input
+      id="social-platform-english-name"
+      type="text"
+      dir="ltr"
+      autocomplete="off"
+      class="h-[42px] w-full rounded-xl border border-[#cbd5e1] bg-white px-3.5 text-left text-[14px]/[20px] text-[#1e293b] outline-none placeholder:text-placeholder focus-visible:border-primary"
+      placeholder="TikTok"
+      [formControl]="form.controls.englishName"
+    />
+    @if (errors().englishName; as message) {
+      <p role="alert" class="text-start text-[12px]/[16px] text-closed">{{ message }}</p>
+    }
+  </div>
+
+  <div class="flex flex-col gap-1.5">
+    <app-field-label
+      size="compact"
+      text="رابط الحساب الرسمي"
+      forId="social-platform-url"
+      [isRequired]="true"
+    />
+    <!-- The frame left-aligns the Latin address and puts the link mark at its start. -->
+    <div class="relative">
+      <input
+        id="social-platform-url"
+        type="url"
+        dir="ltr"
+        autocomplete="off"
+        class="h-[42px] w-full rounded-xl border border-[#cbd5e1] bg-white py-2.5 pr-3.5 pl-10 text-left text-[14px]/[20px] font-medium text-[#1e293b] outline-none placeholder:text-placeholder focus-visible:border-primary"
+        placeholder="https://tiktok.com/@mapmobapp"
+        [formControl]="form.controls.accountUrl"
+      />
+      <app-icon
+        name="link"
+        [size]="16"
+        class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-text-secondary"
+      />
+    </div>
+    @if (errors().accountUrl; as message) {
+      <p role="alert" class="text-start text-[12px]/[16px] text-closed">{{ message }}</p>
+    }
+  </div>
+
+  <!-- RTL: cancel is written first so it sits on the right; the blue action lands leftmost. -->
+  <button
+    formDialogFooter
+    type="button"
+    data-testid="cancel-social-platform"
+    class="h-11 rounded-lg border border-border bg-white px-5 text-[12px]/[16px] text-text-primary hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-60"
+    [disabled]="isBusy()"
+    (click)="cancelled.emit()"
+  >
+    إلغاء
+  </button>
+  <button
+    formDialogFooter
+    type="button"
+    data-testid="submit-social-platform"
+    class="flex h-11 items-center gap-2.5 rounded-lg border border-primary bg-primary px-5 text-[14px]/[14px] font-bold text-[#f8fafc] hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+    [disabled]="isBusy()"
+    [attr.aria-busy]="isBusy()"
+    (click)="submit()"
+  >
+    @if (isBusy()) {
+      <app-spinner [size]="20" label="جاري الحفظ" />
+    } @else {
+      <app-icon name="add" [size]="20" />
+    }
+    <span>إضافة وسيلة تواصل</span>
+  </button>
+</app-form-dialog-frame>

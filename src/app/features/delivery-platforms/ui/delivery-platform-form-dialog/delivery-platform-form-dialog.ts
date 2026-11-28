@@ -21,7 +21,7 @@ import {
   readDeliveryPlatformFields,
 } from '../../state/delivery-platform-form-group';
 import { DELIVERY_PLATFORM_FORM_COPY } from '../delivery-platform-dialog-copy';
-import { PlatformLogoField } from '../platform-logo-field/platform-logo-field';
+import { PlatformLogoField } from '../../../../shared/ui/platform-logo-field/platform-logo-field';
 import { Spinner } from '../../../../shared/ui/spinner/spinner';
 
 const STATUS_CHOICES = (

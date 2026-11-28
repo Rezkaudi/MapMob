@@ -1,3 +1,4 @@
+import { PlaceSocialAccount } from '../models/place-social-account';
 import { DeliveryLink } from '../../../shared/models/delivery-link';
 import { Place } from '../models/place';
 import { PlaceDetail } from '../models/place-detail';
@@ -75,6 +76,22 @@ const DELIVERY_LINKS: readonly DeliveryLink[] = [
   },
 ];
 
+/** The three cards the add-place design draws, filled in. */
+const SOCIAL_ACCOUNTS: readonly PlaceSocialAccount[] = [
+  {
+    platformKey: 'instagram',
+    links: [{ type: 'page', url: 'https://instagram.com/alhayatpharmacy' }],
+  },
+  {
+    platformKey: 'facebook',
+    links: [{ type: 'page', url: 'https://facebook.com/alhayatpharmacy' }],
+  },
+  {
+    platformKey: 'whatsapp',
+    links: [{ type: 'page', url: 'https://wa.me/966501234567' }],
+  },
+];
+
 export function buildMockPlaceDetail(place: Place): PlaceDetail {
   return {
     id: place.id,
@@ -104,6 +121,7 @@ export function buildMockPlaceDetail(place: Place): PlaceDetail {
       instagram: 'https://instagram.com/alhayatpharmacy',
       telegram: 'https://t.me/alhayatpharmacy',
     },
+    socialAccounts: SOCIAL_ACCOUNTS,
     location: {
       city: place.city,
       region: REGION,

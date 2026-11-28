@@ -36,6 +36,7 @@ import { provideNotificationsFeature } from './features/notifications/notificati
 import { provideOffersFeature } from './features/offers/offers.providers';
 import { providePaymentsFeature } from './features/payments/payments.providers';
 import { providePlacesFeature } from './features/places/places.providers';
+import { provideSocialPlatformsFeature } from './features/social-platforms/social-platforms.providers';
 import { provideReportsFeature } from './features/reports/reports.providers';
 import { provideRegionsFeature } from './features/regions/regions.providers';
 import { provideReviewsFeature } from './features/reviews/reviews.providers';
@@ -83,6 +84,7 @@ export const appConfig: ApplicationConfig = {
     provideRegionsFeature(),
     provideCategoriesFeature(),
     providePlacesFeature(),
+    provideSocialPlatformsFeature(),
     provideAuthFeature(),
     provideMerchantAuthFeature(),
     provideMerchantOverviewFeature(),

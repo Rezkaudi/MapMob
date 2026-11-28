@@ -3,6 +3,8 @@ import {
   setTranslatedFieldOrArabic,
 } from '../../../shared/data/set-translated-field';
 import { PlaceFormValue } from '../state/place-form-group';
+import { readFilledSocialAccounts } from '../state/social-account-form';
+import { appendLiveSocialLinks, toLegacySocialFields } from './live-social-links';
 import { findOwnerLoginChanges } from './owner-login-changes';
 import { PlaceIds } from './live-place-choices';
 import { toLivePlaceStatus } from './live-place-mapping';
@@ -11,13 +13,7 @@ export type StoreSaveMode = 'create' | 'update';
 
 // A new place sends its whole owner; an update sends the owner name and only the login fields that changed.
 const NEW_OWNER_FIELDS = ['ownerName', 'ownerPhone', 'ownerEmail', 'ownerPassword'] as const;
-const OPTIONAL_TEXT_FIELDS = [
-  'extraPhone',
-  'website',
-  'facebook',
-  'instagram',
-  'telegram',
-] as const;
+const OPTIONAL_TEXT_FIELDS = ['extraPhone', 'website'] as const;
 const PASSWORD_CONFIRMATION_FIELD = 'ownerPassword_confirmation';
 
 function setIfFilled(form: FormData, name: string, value: string | null): void {
@@ -39,6 +35,23 @@ function setTranslated(
     return;
   }
   setTranslatedField(form, name, arabic, english);
+}
+
+/**
+ * Sends the link list, and fills the single contact fields from it for servers that read only those.
+ * An update sends them even when empty, so a removed card clears its field.
+ */
+function appendSocialLinks(form: FormData, value: PlaceFormValue, mode: StoreSaveMode): void {
+  const accounts = readFilledSocialAccounts(value.socialAccounts);
+  appendLiveSocialLinks(form, accounts);
+  const legacyFields = toLegacySocialFields(accounts);
+  for (const [field, fieldValue] of Object.entries(legacyFields)) {
+    if (mode === 'update') {
+      form.set(field, fieldValue);
+    } else {
+      setIfFilled(form, field, fieldValue);
+    }
+  }
 }
 
 /** The store's own fields; hours, media, products and links are saved on their own routes. */
@@ -63,10 +76,10 @@ export function toLiveStoreForm(
   form.set('latitude', String(value.latitude));
   form.set('longitude', String(value.longitude));
   form.set('phone', value.phone);
-  setIfFilled(form, 'whatsapp', value.useMainPhoneForWhatsapp ? value.phone : value.whatsapp);
   for (const field of OPTIONAL_TEXT_FIELDS) {
     setIfFilled(form, field, value[field]);
   }
+  appendSocialLinks(form, value, mode);
   form.set('status', toLivePlaceStatus(value.status));
   if (mode === 'create') {
     for (const field of NEW_OWNER_FIELDS) {

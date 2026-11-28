@@ -25,11 +25,7 @@ describe('toPlaceFormValue', () => {
       phone: detail.contact.phone,
       extraPhone: detail.contact.extraPhone,
       website: detail.contact.website,
-      whatsapp: detail.contact.whatsapp,
-      useMainPhoneForWhatsapp: true,
-      facebook: detail.contact.facebook,
-      instagram: detail.contact.instagram,
-      telegram: detail.contact.telegram,
+      socialAccounts: detail.socialAccounts,
       description: detail.description,
       englishDescription: detail.englishDescription,
       package: detail.subscription.package,
@@ -45,21 +41,6 @@ describe('toPlaceFormValue', () => {
     });
   });
 
-  it('unticks the whatsapp box when whatsapp differs from the main phone', () => {
-    const detail = createPlaceDetail({
-      contact: {
-        phone: '0955111111',
-        extraPhone: '',
-        website: '',
-        whatsapp: '0955222222',
-        facebook: '',
-        instagram: '',
-        telegram: '',
-      },
-    });
-
-    expect(toPlaceFormValue(detail).useMainPhoneForWhatsapp).toBe(false);
-  });
 });
 
 describe('fillPlaceForm', () => {
@@ -72,6 +53,7 @@ describe('fillPlaceForm', () => {
       { platformId: '1', isEnabled: true, storeUrl: 'https://beeorder.sy/store/alhayat-pharma' },
       { platformId: '3', isEnabled: false, storeUrl: '' },
     ]);
+    expect(form.controls.socialAccounts.getRawValue()).toEqual(createPlaceDetail().socialAccounts);
     expect(form.controls.name.value).toBe('صيدلية الحياة');
     expect(form.dirty).toBe(false);
   });

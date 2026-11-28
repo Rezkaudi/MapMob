@@ -5,6 +5,7 @@ import { PlaceLocation } from './place-location';
 import { PlaceOffer } from './place-offer';
 import { PlaceOwner } from './place-owner';
 import { PlaceProduct } from './place-product';
+import { PlaceSocialAccount } from './place-social-account';
 import { PlaceStatus } from './place-status';
 import { PlaceSubscription } from './place-subscription';
 import { PlaceVideo } from './place-video';
@@ -28,6 +29,8 @@ export interface PlaceDetail {
   readonly subscription: PlaceSubscription;
   readonly activity: PlaceActivity;
   readonly contact: PlaceContact;
+  /** The cards of the "وسائل التواصل" section, in the order the place shows them. */
+  readonly socialAccounts: readonly PlaceSocialAccount[];
   readonly location: PlaceLocation;
   /** Only the open days. */
   readonly workingHours: readonly WorkingHoursRow[];

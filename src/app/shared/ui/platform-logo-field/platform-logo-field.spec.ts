@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { ICON_HINT, ICON_RULES } from '../../files/icon-rules';
 import { PlatformLogoField } from './platform-logo-field';
 
 const LOGO = new File(['x'], 'talabat.png', { type: 'image/png' });
@@ -54,6 +55,24 @@ describe('PlatformLogoField', () => {
       (fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')?.textContent,
     ).toContain('يُسمح بصيغ JPG و PNG فقط');
     expect(picked).toEqual([]);
+  });
+
+  it('takes the hint and file rules of an icon field', () => {
+    URL.createObjectURL = () => 'blob:icon';
+    const fixture = TestBed.createComponent(PlatformLogoField);
+    fixture.componentRef.setInput('hint', ICON_HINT);
+    fixture.componentRef.setInput('rules', ICON_RULES);
+    fixture.detectChanges();
+    const picked: File[] = [];
+    fixture.componentInstance.picked.subscribe((file) => picked.push(file));
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.textContent).toContain('PNG, JPG, SVG, WEBP (128x128)');
+    expect(element.querySelector('input[type="file"]')?.getAttribute('accept')).toBe(
+      'image/png,image/jpeg,image/svg+xml,image/webp',
+    );
+    pick(fixture, new File(['<svg/>'], 'tiktok.svg', { type: 'image/svg+xml' }));
+    expect(picked).toHaveLength(1);
   });
 
   it('shows the saved logo and reports its removal', () => {

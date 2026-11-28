@@ -17,6 +17,10 @@ describe('toLiveStoreForm', () => {
     expect(form.get('latitude')).toBe('34.89');
     expect(form.get('phone')).toBe('0932222222');
     expect(form.get('whatsapp')).toBe('0932222222');
+    expect(form.get('socialLinks[0][platform]')).toBe('whatsapp');
+    expect(form.get('socialLinks[0][url]')).toBe('https://wa.me/0932222222');
+    expect(form.has('socialLinks[1][platform]')).toBe(false);
+    expect(form.has('facebook')).toBe(false);
     expect(form.get('status')).toBe('active');
     expect(form.get('ownerName')).toBe('أحمد');
     expect(form.get('ownerPhone')).toBe('0931111111');
@@ -110,5 +114,14 @@ describe('toLiveStoreForm', () => {
     const value = { ...buildPlaceSaveRequest().value, status: 'suspended' as const };
 
     expect(toLiveStoreForm(value, IDS, 'create').get('status')).toBe('inactive');
+  });
+
+  it('clears the single contact fields on an update when their card was removed', () => {
+    const form = toLiveStoreForm(buildPlaceSaveRequest().value, IDS, 'update');
+
+    expect(form.get('whatsapp')).toBe('0932222222');
+    expect(form.get('facebook')).toBe('');
+    expect(form.get('instagram')).toBe('');
+    expect(form.get('telegram')).toBe('');
   });
 });

@@ -48,7 +48,7 @@ export const OWNER_PLACE_FEATURE: ApiFeature = {
           field(
             'contact.email / contact.whatsapp / contact.facebook / contact.instagram / contact.telegram',
             'string | null',
-            'null when unset. The three pages are full https URLs.',
+            'null when unset. The three pages are full https URLs. Each is the first page link of that platform in place_social_links.',
           ),
           field(
             'location.governorate / location.area',

@@ -9,11 +9,12 @@ export const CATALOG_DOMAIN: DbDomain = {
   description:
     'Categories, places, and what hangs off a place: hours, ordering apps, media, stories and products.',
   layout: [
-    ['categories', 'delivery_platforms'],
+    ['categories', 'delivery_platforms', 'social_platforms'],
     ['places'],
     [
       'place_working_hours',
       'place_delivery_links',
+      'place_social_links',
       'delivery_referrals',
       'place_media',
       'place_stories',
@@ -92,10 +93,6 @@ export const CATALOG_DOMAIN: DbDomain = {
         { name: 'extra_phone', type: 'varchar(20)', isNullable: true },
         { name: 'email', type: 'varchar(191)', isNullable: true, note: 'Public contact address.' },
         { name: 'website', ...OPTIONAL_TEXT },
-        { name: 'whatsapp', type: 'varchar(20)', isNullable: true },
-        { name: 'facebook', ...OPTIONAL_TEXT },
-        { name: 'instagram', ...OPTIONAL_TEXT },
-        { name: 'telegram', ...OPTIONAL_TEXT },
         { name: 'logo_path', ...OPTIONAL_TEXT },
         { name: 'cover_path', ...OPTIONAL_TEXT, note: 'The wide picture on top of the place.' },
         {
@@ -159,6 +156,40 @@ export const CATALOG_DOMAIN: DbDomain = {
         { name: 'sort_order', type: 'smallint unsigned' },
         ...TIMESTAMPS,
       ],
+    },
+    {
+      name: 'social_platforms',
+      description: 'The shared list of social apps a place can have accounts on.',
+      servedAs: '/social-platforms, socialLinks[].platform on /places/{id}',
+      columns: [
+        ID,
+        {
+          name: 'key',
+          type: 'varchar(40)',
+          key: 'uq',
+          note: 'e.g. instagram. Sent as socialLinks[n][platform].',
+        },
+        { name: 'name', type: 'varchar(60)', note: 'Arabic name.' },
+        { name: 'name_en', type: 'varchar(60)', isNullable: true, note: 'Served as englishName.' },
+        { name: 'icon_path', type: 'varchar(255)' },
+        ...TIMESTAMPS,
+      ],
+    },
+    {
+      name: 'place_social_links',
+      description:
+        'The links of a place, several per platform. /owner/place reads contact.whatsapp / facebook / instagram / telegram from the first page link of each.',
+      servedAs: 'socialLinks on /places/{id}',
+      columns: [
+        ID,
+        foreignKey('place_id', 'places.id', 'Cascade on delete.'),
+        foreignKey('social_platform_id', 'social_platforms.id'),
+        { name: 'type', type: "enum('page','post','story')" },
+        { name: 'url', type: 'varchar(255)' },
+        { name: 'sort_order', type: 'smallint unsigned' },
+        ...TIMESTAMPS,
+      ],
+      indexes: ['INDEX (place_id, sort_order)'],
     },
     {
       name: 'place_delivery_links',

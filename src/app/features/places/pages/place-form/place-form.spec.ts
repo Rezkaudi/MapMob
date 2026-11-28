@@ -1,3 +1,5 @@
+import { SocialPlatformMockRepository } from '../../../social-platforms/data/social-platform-mock.repository';
+import { SocialPlatformRepository } from '../../../social-platforms/data/social-platform.repository';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
@@ -39,7 +41,11 @@ function render(
       }),
   };
   TestBed.configureTestingModule({
-    providers: [provideRouter([]), { provide: PlaceRepository, useValue: repository }],
+    providers: [
+      provideRouter([]),
+      { provide: PlaceRepository, useValue: repository },
+      { provide: SocialPlatformRepository, useClass: SocialPlatformMockRepository },
+    ],
   });
   const fixture = TestBed.createComponent(PlaceForm);
   fixture.componentRef.setInput('id', id);
@@ -87,7 +93,7 @@ function submit(fixture: ReturnType<typeof render>): void {
 }
 
 describe('PlaceForm', () => {
-  it('renders the nine sections of the design, in its order', () => {
+  it('renders the ten sections of the design, in its order', () => {
     const headings: HTMLElement[] = Array.from(
       render().nativeElement.querySelectorAll('app-form-section h2, app-form-section h3'),
     );
@@ -97,6 +103,7 @@ describe('PlaceForm', () => {
       'معلومات حساب التاجر',
       'موقع المكان',
       'تفاصيل المكان',
+      'وسائل التواصل',
       'منصات التوصيل',
       'أوقات العمل',
       'الباقة والحالة',
@@ -320,10 +327,9 @@ describe('PlaceForm', () => {
     expect(fieldValue(fixture, 'input#phone')).toBe(detail.contact.phone);
     expect(fieldValue(fixture, 'input#extra-phone')).toBe(detail.contact.extraPhone);
     expect(fieldValue(fixture, 'input#website')).toBe(detail.contact.website);
-    expect(fieldValue(fixture, 'input#whatsapp')).toBe(detail.contact.whatsapp);
-    expect(fieldValue(fixture, 'input#facebook')).toBe(detail.contact.facebook);
-    expect(fieldValue(fixture, 'input#instagram')).toBe(detail.contact.instagram);
-    expect(fieldValue(fixture, 'input#telegram')).toBe(detail.contact.telegram);
+    expect(fieldValue(fixture, '#social input[type="url"]')).toBe(
+      'https://instagram.com/alhayatpharmacy',
+    );
     expect(fieldValue(fixture, 'textarea#description')).toBe(detail.description);
     expect(fieldValue(fixture, 'select#package')).toBe(detail.subscription.package);
     expect(fieldValue(fixture, 'select#status')).toBe(detail.status);
@@ -490,10 +496,6 @@ describe('PlaceForm', () => {
       'phone',
       'extra-phone',
       'website',
-      'whatsapp',
-      'facebook',
-      'instagram',
-      'telegram',
     ]) {
       expect(element.querySelector(`#${id}`)?.getAttribute('dir'), id).toBe('ltr');
     }
@@ -740,6 +742,7 @@ describe('PlaceForm sections', () => {
           },
         },
         { provide: ActivatedRoute, useValue: { fragment: of(fragment) } },
+        { provide: SocialPlatformRepository, useClass: SocialPlatformMockRepository },
       ],
     });
     const fixture = TestBed.createComponent(PlaceForm);
@@ -758,6 +761,7 @@ describe('PlaceForm sections', () => {
       'merchant-account',
       'location',
       'details',
+      'social',
       'delivery',
       'working-hours',
       'subscription',

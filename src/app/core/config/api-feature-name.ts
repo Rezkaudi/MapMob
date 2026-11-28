@@ -27,6 +27,7 @@ export type ApiFeatureName =
   | 'reports'
   | 'reviews'
   | 'settings'
+  | 'social-platforms'
   | 'stories'
   | 'subscriptions'
   | 'users';

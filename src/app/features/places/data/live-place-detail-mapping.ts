@@ -1,3 +1,4 @@
+import { toPlaceSocialAccounts } from './live-place-social-accounts';
 import { englishTextOf } from '../../../shared/data/english-text-of';
 import { LivePlan } from '../../../shared/data/live-plan';
 import { DeliveryLink } from '../../../shared/models/delivery-link';
@@ -53,6 +54,12 @@ export function toPlaceDetail(
       instagram: live.contact?.instagram ?? '',
       telegram: live.contact?.telegram ?? '',
     },
+    socialAccounts: toPlaceSocialAccounts(live.socialLinks, {
+      whatsapp: live.contact?.whatsapp,
+      facebook: live.contact?.facebook,
+      instagram: live.contact?.instagram,
+      telegram: live.contact?.telegram,
+    }),
     location: {
       city: live.location?.governorate?.name ?? '',
       region: live.location?.area?.name ?? '',

@@ -9,14 +9,15 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { PICTURE_RULES } from '../../../../shared/files/picture-rules';
-import { FileDropzone } from '../../../../shared/ui/file-dropzone/file-dropzone';
-import { findFileError } from '../../../../shared/ui/media-picker/file-rules';
+import { PICTURE_RULES } from '../../files/picture-rules';
+import { FileDropzone } from '../file-dropzone/file-dropzone';
+import { FileRules, findFileError } from '../media-picker/file-rules';
 
 /** Stands in for a file name when the logo came back from the server. */
 const SAVED_LOGO_LABEL = 'الشعار الحالي';
+const PICTURE_HINT = 'الحد الأقصى لحجم الصورة 5 ميجابايت (JPG, PNG)';
 
-/** The dashed "logo" drop zone of the add dialog, or the picked logo with a remove button. */
+/** A dashed drop zone for one logo or icon, or the picked picture with a remove button. */
 @Component({
   selector: 'app-platform-logo-field',
   imports: [FileDropzone],
@@ -26,10 +27,12 @@ const SAVED_LOGO_LABEL = 'الشعار الحالي';
 })
 export class PlatformLogoField {
   readonly savedUrl = input<string | null>(null);
+  readonly hint = input<string>(PICTURE_HINT);
+  readonly rules = input<FileRules>(PICTURE_RULES);
   readonly picked = output<File>();
   readonly removed = output<void>();
 
-  protected readonly accept = PICTURE_RULES.accepted.join(',');
+  protected readonly accept = computed(() => this.rules().accepted.join(','));
   protected readonly previewUrl = linkedSignal(() => this.savedUrl());
   protected readonly pickedName = signal('');
   protected readonly previewName = computed(() => this.pickedName() || SAVED_LOGO_LABEL);
@@ -46,7 +49,7 @@ export class PlatformLogoField {
     if (!file) {
       return;
     }
-    const error = findFileError(file, PICTURE_RULES);
+    const error = findFileError(file, this.rules());
     this.error.set(error);
     if (error) {
       return;

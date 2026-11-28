@@ -9,6 +9,8 @@ export const WHOLE_ERD_LAYOUT: DbDomain['layout'] = [
   [
     'delivery_platforms',
     'place_delivery_links',
+    'social_platforms',
+    'place_social_links',
     'delivery_referrals',
     'place_working_hours',
     'place_media',

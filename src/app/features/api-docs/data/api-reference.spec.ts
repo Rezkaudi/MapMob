@@ -36,7 +36,24 @@ const DAY = /^\d{4}-\d\d-\d\d$/;
 
 describe('the API reference data', () => {
   it('lists every call both apps make, the three the place form needs, and me/logout for each app', () => {
-    expect(countEndpoints(API_FEATURES).total).toBe(201);
+    expect(countEndpoints(API_FEATURES).total).toBe(203);
+  });
+
+  it('keeps one shared list of social platforms the place form adds to', () => {
+    const social = API_FEATURES.find((feature) => feature.id === 'social-platforms');
+    const calls = social?.endpoints.map((endpoint) => `${endpoint.method} ${endpoint.path}`);
+
+    expect(calls).toEqual(['GET /social-platforms', 'POST /social-platforms']);
+  });
+
+  it('saves a place with its social links, not single social fields', () => {
+    const places = API_FEATURES.find((feature) => feature.id === 'places');
+    const create = places?.endpoints.find((endpoint) => endpoint.id === 'places-create');
+    const names = create?.body?.fields.map((one) => one.name) ?? [];
+
+    expect(names).toContain('socialLinks[n][platform]');
+    expect(names).toContain('socialLinks[n][type]');
+    expect(names.some((name) => /facebook|instagram|telegram|whatsapp/.test(name))).toBe(false);
   });
 
   it('lets the admin download the statistics page as a file, one period per chart', () => {

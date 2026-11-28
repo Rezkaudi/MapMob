@@ -4,6 +4,7 @@ export type PlaceEditSection =
   | 'merchant-account'
   | 'location'
   | 'details'
+  | 'social'
   | 'delivery'
   | 'working-hours'
   | 'subscription'

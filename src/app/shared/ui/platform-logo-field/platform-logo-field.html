@@ -17,8 +17,8 @@
   <app-file-dropzone
     appearance="dashed"
     prompt="اسحب وأفلت الصور هنا"
-    hint="الحد الأقصى لحجم الصورة 5 ميجابايت (JPG, PNG)"
-    [accept]="accept"
+    [hint]="hint()"
+    [accept]="accept()"
     [isMultiple]="false"
     (filesPicked)="pick($event)"
   />

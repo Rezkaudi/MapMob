@@ -2,6 +2,7 @@ import { FormArray, FormBuilder, Validators } from '@angular/forms';
 import { DeliveryLinkFormGroup } from '../../../shared/forms/delivery-link-form';
 import { PlacePackage } from '../models/place-package';
 import { PlaceStatus } from '../models/place-status';
+import { SocialAccountFormGroup } from './social-account-form';
 import { NEW_OWNER_PASSWORD_RULES } from './owner-password-rules';
 
 /** Tartus, the city the design centres its map on. */
@@ -31,17 +32,14 @@ export function createPlaceFormGroup(formBuilder: FormBuilder) {
     phone: builder.control('', Validators.required),
     extraPhone: builder.control(''),
     website: builder.control(''),
-    whatsapp: builder.control(''),
-    useMainPhoneForWhatsapp: builder.control(false),
-    facebook: builder.control(''),
-    instagram: builder.control(''),
-    telegram: builder.control(''),
     description: builder.control(''),
     englishDescription: builder.control(''),
     package: builder.control<PlacePackage>(DEFAULT_PACKAGE, Validators.required),
     status: builder.control<PlaceStatus>(DEFAULT_STATUS, Validators.required),
     /** One row per active ordering app, in the order `deliveryPlatforms` lists them. */
     deliveryLinks: new FormArray<DeliveryLinkFormGroup>([]),
+    /** One card per platform of the "وسائل التواصل" section. */
+    socialAccounts: new FormArray<SocialAccountFormGroup>([]),
   });
 }
 

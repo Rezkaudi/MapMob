@@ -4,6 +4,7 @@ import { DELIVERY_LINK_FIELDS, DELIVERY_LINK_WRITE_FIELDS } from './delivery-lin
 export const PLACE_STATUS = 'enum: active | suspended | pending';
 const DAY_NAMES = 'saturday | sunday | monday | tuesday | wednesday | thursday | friday';
 const REF = '{ id, name }';
+const SOCIAL_LINK_TYPE = 'enum: page | post | story';
 
 export const PLACE_ROW_FIELDS = [
   field('id', 'string'),
@@ -51,7 +52,12 @@ export const PLACE_DETAIL_FIELDS = [
   field(
     'contact',
     'object',
-    'phone, and extraPhone / website / whatsapp / facebook / instagram / telegram, each null when unset.',
+    'phone, and extraPhone / website, each null when unset.',
+  ),
+  field(
+    'socialLinks',
+    'object[]',
+    `The "وسائل التواصل" cards, in sortOrder: { platform { key, name, englishName, iconUrl }, type: ${SOCIAL_LINK_TYPE}, url, sortOrder }. A platform can have several links; [] when there are none.`,
   ),
   field('location', 'object', `{ governorate ${REF}, area ${REF}, address, latitude, longitude }`),
   field(
@@ -100,8 +106,20 @@ export const PLACE_WRITE_FIELDS = [
   field('latitude', 'number', '-90 to 90. From the map pin.'),
   field('longitude', 'number', '-180 to 180.'),
   field('phone', 'string', 'The public phone.'),
-  optionalField('extraPhone / whatsapp', 'string'),
-  optionalField('website / facebook / instagram / telegram', 'string (url)', 'Full https URLs.'),
+  optionalField('extraPhone', 'string'),
+  optionalField('website', 'string (url)', 'Full https URL.'),
+  optionalField(
+    'socialLinks[n][platform]',
+    'string',
+    'The key of a social platform from GET /social-platforms, e.g. instagram. The same key may repeat for several links.',
+  ),
+  optionalField('socialLinks[n][type]', SOCIAL_LINK_TYPE, 'Required with each link.'),
+  optionalField('socialLinks[n][url]', 'string (url)', 'Max 255. Full http(s) URL.'),
+  optionalField(
+    'socialLinks[n][sortOrder]',
+    'integer',
+    'From 0, in the order the cards show them. The list replaces the saved one; no rows clears it.',
+  ),
   optionalField('description', 'string', 'Max 2000.'),
   optionalField('englishDescription', 'string', 'Max 2000. The description in English.'),
   field(
