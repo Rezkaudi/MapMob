@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { REVIEW_STATUS_LABEL, ReviewStatus } from '../../models/review-status';
 
 const STATUS_BACKGROUND: Record<ReviewStatus, string> = {
+  pending: 'bg-status-warning',
   published: 'bg-status-success',
   reported: 'bg-status-error',
   hidden: 'bg-text-secondary',

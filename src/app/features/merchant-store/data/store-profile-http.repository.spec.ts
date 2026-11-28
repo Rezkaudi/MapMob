@@ -38,13 +38,25 @@ describe('StoreProfileHttpRepository', () => {
     });
   });
 
-  it("reads the signed-in owner's place", async () => {
+  it("reads the signed-in owner's place with every active delivery platform", async () => {
     const response = firstValueFrom(TestBed.inject(StoreProfileHttpRepository).getProfile());
 
-    const request = TestBed.inject(HttpTestingController).expectOne('https://api.test/owner/store');
+    const http = TestBed.inject(HttpTestingController);
+    const request = http.expectOne('https://api.test/owner/store');
     expect(request.request.method).toBe('GET');
-    request.flush({ data: LIVE_STORE });
-    expect((await response).name).toBe('صيدلية الحياة');
+    request.flush({ data: { ...LIVE_STORE, deliveryLinks: null } });
+    http.expectOne('https://api.test/owner/delivery-platforms').flush({
+      data: [{ id: '1', name: 'x delivery', logo: 'x.png', isActive: true }],
+    });
+    const profile = await response;
+    expect(profile.name).toBe('صيدلية الحياة');
+    expect(profile.deliveryLinks).toEqual([
+      {
+        platform: { id: '1', name: 'x delivery', latinName: 'x delivery', logoUrl: 'x.png' },
+        isEnabled: false,
+        storeUrl: null,
+      },
+    ]);
   });
 
   it('saves the page as one multipart POST with _method=PUT and returns the saved place', async () => {
@@ -56,6 +68,9 @@ describe('StoreProfileHttpRepository', () => {
     expect(request.request.body instanceof FormData).toBe(true);
     expect((request.request.body as FormData).get('name[ar]')).toBe('صيدلية الحياة');
     request.flush({ data: { ...LIVE_STORE, name: { ar: 'صيدلية الحياة الجديدة' } } });
+    TestBed.inject(HttpTestingController)
+      .expectOne('https://api.test/owner/delivery-platforms')
+      .flush({ data: [] });
     expect((await response).name).toBe('صيدلية الحياة الجديدة');
   });
 });

@@ -51,4 +51,17 @@ describe('user detail view', () => {
     expect(row.dateLabel).toBe('تاريخ التقييم: 02 سبتمبر 2026');
     expect(row.rating).toBe(3);
   });
+
+  it('leaves out the parts the server does not send', () => {
+    const [favorite] = buildFavoriteRows(
+      [{ ...DETAIL.favoritePlaces[0], categoryName: '', governorateName: 'طرطوس' }],
+      NOW,
+    );
+    const [review] = buildReviewRows([
+      { ...DETAIL.reviews[0], categoryName: '', locationName: '' },
+    ]);
+
+    expect(favorite.metaLabel).toBe('طرطوس');
+    expect(review.metaLabel).toBe('');
+  });
 });

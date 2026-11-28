@@ -8,7 +8,7 @@ import { LiveOwnerOffer } from './live-owner-offer';
 
 /** `today` is a calendar day written `yyyy-mm-dd`. */
 export function toMerchantOffer(offer: LiveOwnerOffer, today: string): MerchantOffer {
-  const productId = offer.scope.productId ?? offer.productId;
+  const itemIds = itemIdsOf(offer);
   const startsOn = toIsoDay(offer.startsAt);
   const endsOn = toIsoDay(offer.endsAt);
   return {
@@ -16,14 +16,23 @@ export function toMerchantOffer(offer: LiveOwnerOffer, today: string): MerchantO
     title: titleOf(offer.title),
     description: offer.description || null,
     discountPercent: offer.discountPercentage ?? 0,
-    scope: productId === null ? 'allItems' : 'selectedItems',
-    itemIds: productId === null ? [] : [String(productId)],
+    scope: itemIds.length === 0 ? 'allItems' : 'selectedItems',
+    itemIds,
     startsOn,
     endsOn,
     status: statusOf(offer.status, startsOn, endsOn, today),
     imageUrl: offer.imageUrl,
     createdAt: offer.createdAt,
   };
+}
+
+// Older rows carry one productId only, so it stands in when the list is missing.
+function itemIdsOf(offer: LiveOwnerOffer): readonly string[] {
+  if (offer.scope.productIds?.length) {
+    return offer.scope.productIds.map(String);
+  }
+  const productId = offer.scope.productId ?? offer.productId;
+  return productId === null ? [] : [String(productId)];
 }
 
 function titleOf(title: LiveOwnerOffer['title']): string {

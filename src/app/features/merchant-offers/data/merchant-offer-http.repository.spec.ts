@@ -15,7 +15,7 @@ function buildLiveOffer(overrides: Partial<LiveOwnerOffer> = {}): LiveOwnerOffer
   return {
     id: '42',
     productId: '23',
-    scope: { type: 'single_product', productId: '23' },
+    scope: { type: 'selected_products', productId: '23', productIds: ['23', '24'] },
     title: 'خصم 30%',
     description: 'خصم على كامل التشكيلة.',
     imageUrl: null,
@@ -68,7 +68,7 @@ describe('MerchantOfferHttpRepository', () => {
         description: 'خصم على كامل التشكيلة.',
         discountPercent: 30,
         scope: 'selectedItems',
-        itemIds: ['23'],
+        itemIds: ['23', '24'],
         startsOn: '2026-10-20',
         endsOn: '2026-11-15',
         status: 'active',
@@ -92,7 +92,7 @@ describe('MerchantOfferHttpRepository', () => {
           buildLiveOffer({
             id: '4',
             productId: null,
-            scope: { type: 'all_products', productId: null },
+            scope: { type: 'all_products', productId: null, productIds: [] },
             description: '',
           }),
         ],
@@ -169,8 +169,10 @@ describe('MerchantOfferHttpRepository', () => {
     expect(await response).toEqual([{ id: '23', name: 'مرطب', price: 200, currency: 'SYP' }]);
   });
 
-  it('adds an offer with the title in both languages and the first picked product', async () => {
-    const response = firstValueFrom(repository.createOffer(buildOfferDraftFields()));
+  it('adds an offer with the title in both languages and every picked product', async () => {
+    const response = firstValueFrom(
+      repository.createOffer(buildOfferDraftFields({ itemIds: ['product-1', 'product-2'] })),
+    );
 
     const request = http.expectOne(OFFERS_URL);
     expect(request.request.method).toBe('POST');
@@ -182,7 +184,8 @@ describe('MerchantOfferHttpRepository', () => {
     expect(body.get('startsAt')).toBe('2026-09-01');
     expect(body.get('endsAt')).toBe('2026-09-30');
     expect(body.get('status')).toBe('active');
-    expect(body.get('productId')).toBe('product-1');
+    expect(body.getAll('productIds[]')).toEqual(['product-1', 'product-2']);
+    expect(body.has('productId')).toBe(false);
     expect(body.has('_method')).toBe(false);
     request.flush({ status_code: 201, data: buildLiveOffer({ id: '9' }) });
     expect((await response).id).toBe('9');
@@ -198,7 +201,7 @@ describe('MerchantOfferHttpRepository', () => {
     const request = http.expectOne(OFFERS_URL);
     const body = request.request.body as FormData;
     expect(body.get('status')).toBe('inactive');
-    expect(body.has('productId')).toBe(false);
+    expect(body.has('productIds[]')).toBe(false);
     expect(body.has('description[ar]')).toBe(false);
     request.flush({ data: buildLiveOffer() });
     await response;

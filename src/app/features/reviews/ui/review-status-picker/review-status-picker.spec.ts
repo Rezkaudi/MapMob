@@ -14,9 +14,10 @@ function radios(element: HTMLElement): HTMLButtonElement[] {
 }
 
 describe('ReviewStatusPicker', () => {
-  it('offers "الكل" and the three statuses, worded as the filter design writes them', () => {
+  it('offers "الكل" and the four statuses, worded as the filter design writes them', () => {
     expect(radios(render(null).nativeElement).map((radio) => radio.textContent?.trim())).toEqual([
       'الكل',
+      'بانتظار الموافقة',
       'منشور',
       'مُبلّغ عنه',
       'مخفي',
@@ -27,7 +28,7 @@ describe('ReviewStatusPicker', () => {
     const fixture = render('reported');
     const selectedChange = vi.fn();
     fixture.componentInstance.selectedChange.subscribe(selectedChange);
-    const [, published, reported] = radios(fixture.nativeElement);
+    const [, , published, reported] = radios(fixture.nativeElement);
 
     expect(reported.getAttribute('aria-checked')).toBe('true');
     expect(reported.classList).toContain('bg-status-error');

@@ -17,9 +17,10 @@ const LIVE_RATING: Record<ReviewRatingFilter, LiveFilters> = {
   unrated: { is_rated: 0 },
 };
 
-// The server refuses "published" and "reported" as a status; a report is its own flag.
+// The server calls published "approved", and keeps a report as its own flag.
 const LIVE_STATUS: Record<ReviewStatus, LiveFilters> = {
-  published: { is_reported: 0 },
+  pending: { status: 'pending' },
+  published: { status: 'approved', is_reported: 0 },
   reported: { is_reported: 1 },
   hidden: { status: 'hidden' },
 };

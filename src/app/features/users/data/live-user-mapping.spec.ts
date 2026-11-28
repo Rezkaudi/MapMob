@@ -1,5 +1,5 @@
 import { LiveUser } from './live-user';
-import { toAppUser, toUserDetail } from './live-user-mapping';
+import { toAppUser } from './live-user-mapping';
 
 const LIVE_USER: LiveUser = {
   id: 11,
@@ -52,17 +52,5 @@ describe('toAppUser', () => {
   it('shows a dash when the user picked no location', () => {
     expect(toAppUser({ ...LIVE_USER, 'SELECTED LOCATION': null }).governorateName).toBe('—');
     expect(toAppUser({ ...LIVE_USER, 'SELECTED LOCATION': undefined }).governorateName).toBe('—');
-  });
-});
-
-describe('toUserDetail', () => {
-  it('opens the user page with empty activity, since the server sends none yet', () => {
-    expect(toUserDetail(LIVE_USER)).toEqual({
-      user: toAppUser(LIVE_USER),
-      stats: { searchCount: 0, viewedPlaceCount: 0, favoritePlaceCount: 0, reviewCount: 0 },
-      activities: [],
-      favoritePlaces: [],
-      reviews: [],
-    });
   });
 });

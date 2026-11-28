@@ -22,7 +22,7 @@
       description="تابع حدود استخدامك الحالية ضمن باقتك لضمان استمرار ظهور كافة أنشطتك."
     />
     <!-- RTL: the products card comes first, so it sits on the right. -->
-    <ul class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <ul class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
       @for (card of store.usageCards(); track card.title) {
         <li><app-usage-card class="h-full" [card]="card" /></li>
       }

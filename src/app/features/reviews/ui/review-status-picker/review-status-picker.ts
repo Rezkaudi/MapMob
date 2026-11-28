@@ -10,6 +10,11 @@ interface StatusChoice {
 /** The filter design writes "مُبلّغ عنه" with its marks, unlike the table pill. */
 const STATUS_CHOICES: readonly StatusChoice[] = [
   { value: null, label: 'الكل', pickedClasses: 'border-primary bg-primary' },
+  {
+    value: 'pending',
+    label: 'بانتظار الموافقة',
+    pickedClasses: 'border-status-warning bg-status-warning',
+  },
   { value: 'published', label: 'منشور', pickedClasses: 'border-status-success bg-status-success' },
   { value: 'reported', label: 'مُبلّغ عنه', pickedClasses: 'border-[#f43f5e] bg-status-error' },
   { value: 'hidden', label: 'مخفي', pickedClasses: 'border-text-secondary bg-text-secondary' },

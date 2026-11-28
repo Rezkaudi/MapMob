@@ -55,7 +55,7 @@ describe('MerchantSubscriptionStore', () => {
     const { store } = setUp();
 
     expect(store.hero()?.planName).toBe('الباقة الأساسية');
-    expect(store.usageCards()).toHaveLength(4);
+    expect(store.usageCards()).toHaveLength(5);
     expect(store.planCards().map((card) => card.action.kind)).toEqual([
       'downgrade',
       'current',

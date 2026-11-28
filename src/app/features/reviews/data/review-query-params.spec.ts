@@ -39,10 +39,14 @@ describe('toReviewFilterParams', () => {
     expect(entriesOf({ ...PAGE, rating: 'unrated' })).toEqual([['is_rated', '0']]);
   });
 
-  it('sends hidden as the server status, and published or reported as is_reported', () => {
+  it('sends hidden and pending as the server status, published as approved without a report', () => {
     expect(entriesOf({ ...PAGE, status: 'hidden' })).toEqual([['status', 'hidden']]);
+    expect(entriesOf({ ...PAGE, status: 'pending' })).toEqual([['status', 'pending']]);
     expect(entriesOf({ ...PAGE, status: 'reported' })).toEqual([['is_reported', '1']]);
-    expect(entriesOf({ ...PAGE, status: 'published' })).toEqual([['is_reported', '0']]);
+    expect(entriesOf({ ...PAGE, status: 'published' })).toEqual([
+      ['status', 'approved'],
+      ['is_reported', '0'],
+    ]);
   });
 
   it('sends nothing when no filter is picked', () => {

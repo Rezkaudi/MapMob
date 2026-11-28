@@ -64,6 +64,22 @@ describe('ReviewModerationActions', () => {
     expect(hiddenChange).toHaveBeenCalledWith('published');
   });
 
+  it('publishes or hides a review still waiting for approval', () => {
+    const pending = render('approve');
+    const statusChange = vi.fn();
+    pending.componentInstance.statusChange.subscribe(statusChange);
+
+    expect(labelsOf(pending.nativeElement)).toEqual([
+      'نشر التقييم',
+      'إخفاء التقييم',
+      'حذف التقييم نهائياً من المنصة',
+    ]);
+    buttonNamed(pending.nativeElement, 'نشر التقييم').click();
+    buttonNamed(pending.nativeElement, 'إخفاء التقييم').click();
+
+    expect(statusChange.mock.calls).toEqual([['published'], ['hidden']]);
+  });
+
   it('holds every button while a decision is saving', () => {
     const buttons = Array.from(
       (render('settleReport', true).nativeElement as HTMLElement).querySelectorAll('button'),

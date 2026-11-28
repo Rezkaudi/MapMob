@@ -4,7 +4,11 @@ import { LiveOptionalText } from '../../../shared/data/arabic-text-of';
 export interface LiveOwnerOffer {
   readonly id: string;
   readonly productId: string | null;
-  readonly scope: { readonly type: string; readonly productId: string | null };
+  readonly scope: {
+    readonly type: string;
+    readonly productId: string | null;
+    readonly productIds?: readonly string[];
+  };
   readonly title: string | LiveOptionalText;
   readonly description: string | null;
   readonly imageUrl: string | null;

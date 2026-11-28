@@ -6,6 +6,7 @@ import { LiveReview, LiveReviewReport } from './live-review';
 import { LiveReviewedStore, LiveReviewer } from './live-review-people';
 
 const HIDDEN_STATUS = 'hidden';
+const PENDING_STATUS = 'pending';
 const OPEN_REPORT_STATUS = 'pending';
 // The server refuses "published"; "approved" is its word for a review shown after moderation.
 const LIVE_STATUS: Record<ModeratedReviewStatus, string> = {
@@ -23,7 +24,10 @@ function toReviewStatus(review: LiveReview): ReviewStatus {
   if (review.status === HIDDEN_STATUS) {
     return 'hidden';
   }
-  return findOpenReport(review) ? 'reported' : 'published';
+  if (findOpenReport(review)) {
+    return 'reported';
+  }
+  return review.status === PENDING_STATUS ? 'pending' : 'published';
 }
 
 function placeNameOf(review: LiveReview): string {

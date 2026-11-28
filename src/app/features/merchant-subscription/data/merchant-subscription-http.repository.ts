@@ -49,6 +49,7 @@ export class MerchantSubscriptionHttpRepository implements MerchantSubscriptionR
         galleryImages: live.usage.media,
         activeOffers: live.usage.offers,
         adsThisMonth: live.usage.ads,
+        activeStories: live.usage.stories,
       },
       plans: toMerchantPlans(live.availablePlans),
       history: live.history.map(toSubscriptionRecord),

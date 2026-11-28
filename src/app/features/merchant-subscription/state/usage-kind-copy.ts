@@ -52,4 +52,11 @@ export const USAGE_KIND_COPY: Record<keyof PlanUsage, UsageKindCopy> = {
     },
     roomyNoteEnding: '',
   },
+  activeStories: {
+    title: 'القصص النشطة',
+    iconName: 'play-circle',
+    limitWords: { one: 'قصة', two: 'قصتين', few: 'قصص', many: 'قصة' },
+    remainingWords: { one: 'قصة واحدة', two: 'قصتان', few: 'قصص', many: 'قصة' },
+    roomyNoteEnding: ' للنشر',
+  },
 };

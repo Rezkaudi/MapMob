@@ -42,6 +42,7 @@ const USAGE = {
   media: { used: 1, limit: 20 },
   offers: { used: 2, limit: 5 },
   ads: { used: 0, limit: 10 },
+  stories: { used: 2, limit: 20 },
 };
 
 describe('MerchantSubscriptionHttpRepository', () => {
@@ -73,7 +74,7 @@ describe('MerchantSubscriptionHttpRepository', () => {
         current: CURRENT,
         history: [CURRENT],
         availablePlans: [
-          buildLivePlan(),
+          buildLivePlan({ yearlyPrice: 1500000 }),
           buildLivePlan({ id: '2', name: 'المجانية', price: 0, maxAds: 0 }),
           buildLivePlan({ id: '3', name: 'الأساسية', price: 50000 }),
         ],
@@ -113,7 +114,7 @@ describe('MerchantSubscriptionHttpRepository', () => {
       tier: 'featured',
       tagline: '',
       monthlyPrice: 150000,
-      yearlyPrice: null,
+      yearlyPrice: 1500000,
       currency: 'SYP',
       limits: { products: 100, adsPerMonth: 10, activeOffers: 5, galleryImages: 20, videos: 20 },
       features: ['دعم فني'],
@@ -123,6 +124,7 @@ describe('MerchantSubscriptionHttpRepository', () => {
       galleryImages: { used: 1, limit: 20 },
       activeOffers: { used: 2, limit: 5 },
       adsThisMonth: { used: 0, limit: 10 },
+      activeStories: { used: 2, limit: 20 },
     });
     expect(overview.pendingRequest).toEqual({
       id: '1',

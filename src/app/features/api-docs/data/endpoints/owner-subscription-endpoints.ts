@@ -49,6 +49,11 @@ const USAGE_FIELDS = [
     'object',
     '{ used, limit }: ads started this calendar month (Damascus) against limit_ads_per_month.',
   ),
+  field(
+    'usage.activeStories',
+    'object',
+    '{ used, limit }: stories still showing against plans.limit_active_stories.',
+  ),
 ];
 
 const PLAN_FIELDS = [

@@ -17,5 +17,7 @@ describe('ReviewStatusPill', () => {
     expect(pillFor('reported').classList).toContain('bg-status-error');
     expect(pillFor('hidden').textContent?.trim()).toBe('مخفي');
     expect(pillFor('hidden').classList).toContain('bg-text-secondary');
+    expect(pillFor('pending').textContent?.trim()).toBe('بانتظار الموافقة');
+    expect(pillFor('pending').classList).toContain('bg-status-warning');
   });
 });

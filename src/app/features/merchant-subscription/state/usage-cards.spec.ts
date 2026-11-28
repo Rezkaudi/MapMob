@@ -4,12 +4,13 @@ import { buildUsageCards } from './usage-cards';
 describe('usage cards', () => {
   const cards = buildUsageCards(buildOverview().usage);
 
-  it('lists products, pictures, offers then ads, so RTL puts products on the right', () => {
+  it('lists products, pictures, offers, ads then stories, so RTL puts products on the right', () => {
     expect(cards.map((card) => card.title)).toEqual([
       'المنتجات والخدمات',
       'معرض الصور',
       'العروض الترويجية',
       'الإعلانات',
+      'القصص النشطة',
     ]);
   });
 
@@ -19,11 +20,12 @@ describe('usage cards', () => {
       [15, '/ 20 صورة'],
       [2, '/ 5 عروض'],
       [2, '/ 5 إعلانات'],
+      [1, '/ 2 قصتين'],
     ]);
   });
 
   it('works out the used share', () => {
-    expect(cards.map((card) => card.percentText)).toEqual(['80%', '75%', '40%', '40%']);
+    expect(cards.map((card) => card.percentText)).toEqual(['80%', '75%', '40%', '40%', '50%']);
     expect(cards[1].usedPercent).toBe(75);
   });
 
@@ -38,6 +40,7 @@ describe('usage cards', () => {
       'متبقي 5 صور للرفع.',
       'متبقي 3 عروض نشطة.',
       'متبقي 3 إعلانات نشطة.',
+      'متبقي قصة واحدة للنشر.',
     ]);
   });
 

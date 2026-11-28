@@ -10,7 +10,9 @@ import { UserDetail } from '../models/user-detail';
 import { UserQuery } from '../models/user-query';
 import { UserSummary } from '../models/user-summary';
 import { LiveUser } from './live-user';
-import { toAppUser, toUserDetail } from './live-user-mapping';
+import { LiveUserDetail } from './live-user-detail';
+import { toUserDetail } from './live-user-detail-mapping';
+import { toAppUser } from './live-user-mapping';
 import { LiveUserPage } from './live-user-page';
 import { toUserFilterParams, toUserQueryParams } from './user-query-params';
 import { UserRepository } from './user.repository';
@@ -34,7 +36,7 @@ export class UserHttpRepository implements UserRepository {
 
   getUserDetail(id: string): Observable<UserDetail> {
     return this.httpClient
-      .get<LiveEnvelope<LiveUser>>(`${this.usersUrl}/${id}`)
+      .get<LiveEnvelope<LiveUserDetail>>(`${this.usersUrl}/${id}`)
       .pipe(map(({ data }) => toUserDetail(data)));
   }
 

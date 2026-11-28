@@ -15,10 +15,11 @@ const MONTH_YEAR_FORMAT = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
 });
 
 /** Which decision buttons the drawer footer offers. */
-export type ReviewModeration = 'settleReport' | 'hide' | 'show';
+export type ReviewModeration = 'settleReport' | 'approve' | 'hide' | 'show';
 
 const MODERATION_BY_STATUS: Record<ReviewStatus, ReviewModeration> = {
   reported: 'settleReport',
+  pending: 'approve',
   published: 'hide',
   hidden: 'show',
 };

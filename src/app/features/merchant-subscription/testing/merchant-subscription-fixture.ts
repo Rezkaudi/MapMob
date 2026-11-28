@@ -76,6 +76,7 @@ export function buildOverview(
       galleryImages: { used: 15, limit: 20 },
       activeOffers: { used: 2, limit: 5 },
       adsThisMonth: { used: 2, limit: 5 },
+      activeStories: { used: 1, limit: 2 },
     },
     plans: [FREE_PLAN, BASIC_PLAN, FEATURED_PLAN],
     history: [CURRENT_RECORD, FREE_RECORD],

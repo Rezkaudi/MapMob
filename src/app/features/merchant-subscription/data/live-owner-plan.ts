@@ -3,6 +3,7 @@ export interface LiveOwnerPlan {
   readonly id: string;
   readonly name: string;
   readonly price: number;
+  readonly yearlyPrice?: number | null;
   readonly currencyCode: string;
   /** monthly, yearly or custom. */
   readonly billingCycle: string;

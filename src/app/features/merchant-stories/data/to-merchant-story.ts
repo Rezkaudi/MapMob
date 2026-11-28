@@ -11,12 +11,11 @@ export function toMerchantStory(story: LiveOwnerStory): MerchantStory {
     id: String(story.id),
     kind: story.type === VIDEO_KIND ? 'video' : 'image',
     url: story.url,
-    posterUrl: null,
+    posterUrl: story.posterUrl ?? null,
     caption: story.caption,
     status: story.status === ACTIVE_STATUS ? 'active' : 'expired',
     publishedAt: story.createdAt,
     expiresAt: story.expiresAt,
-    // The server does not count story views yet.
-    viewCount: 0,
+    viewCount: story.viewCount ?? 0,
   };
 }

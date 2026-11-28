@@ -35,7 +35,7 @@ export function toStoreProfile(store: LiveOwnerStore): StoreProfile {
     },
     isOpen24Hours: workingHours.every(isOpenAllDay),
     workingHours,
-    deliveryLinks: store.deliveryLinks.map(toDeliveryLink),
+    deliveryLinks: (store.deliveryLinks ?? []).map(toDeliveryLink),
   };
 }
 

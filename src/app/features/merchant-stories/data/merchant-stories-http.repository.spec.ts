@@ -14,6 +14,8 @@ const LIVE_STORY = {
   type: 'image',
   caption: 'نص',
   url: 'https://api.test/storage/14.jpg',
+  posterUrl: null,
+  viewCount: 7,
   status: 'active',
   expiresAt: '2026-10-30T06:37:48+00:00',
   createdAt: '2026-10-29T06:37:48+00:00',
@@ -50,7 +52,16 @@ describe('MerchantStoriesHttpRepository', () => {
     http
       .expectOne((one) => one.url === STORIES_URL)
       .flush({
-        data: [LIVE_STORY, { ...LIVE_STORY, id: '15', status: 'hidden', type: 'video' }],
+        data: [
+          LIVE_STORY,
+          {
+            ...LIVE_STORY,
+            id: '15',
+            status: 'hidden',
+            type: 'video',
+            posterUrl: 'https://api.test/storage/15.jpg',
+          },
+        ],
         meta: { current_page: 1, last_page: 1 },
       });
 
@@ -67,9 +78,10 @@ describe('MerchantStoriesHttpRepository', () => {
       status: 'active',
       publishedAt: '2026-10-29T06:37:48+00:00',
       expiresAt: '2026-10-30T06:37:48+00:00',
-      viewCount: 0,
+      viewCount: 7,
     });
     expect(library.items[1].status).toBe('expired');
+    expect(library.items[1].posterUrl).toBe('https://api.test/storage/15.jpg');
     expect(library.items[1].kind).toBe('video');
   });
 

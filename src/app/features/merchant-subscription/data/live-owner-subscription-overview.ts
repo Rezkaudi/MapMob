@@ -13,6 +13,7 @@ export interface LiveOwnerSubscriptionOverview {
     readonly media: LiveOwnerUsageCount;
     readonly offers: LiveOwnerUsageCount;
     readonly ads: LiveOwnerUsageCount;
+    readonly stories: LiveOwnerUsageCount;
   };
   readonly requests: readonly LiveOwnerPlanRequest[];
 }

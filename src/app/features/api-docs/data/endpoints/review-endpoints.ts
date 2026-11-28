@@ -12,7 +12,7 @@ import {
   pagedExample,
 } from '../shared-fields';
 
-const REVIEW_STATUS = 'enum: published | reported | hidden';
+const REVIEW_STATUS = 'enum: pending | published | reported | hidden';
 
 const REVIEW_FILTER_FIELDS = [
   ...PAGED_QUERY_FIELDS,
@@ -21,7 +21,7 @@ const REVIEW_FILTER_FIELDS = [
     'enum: fiveStars | fourStars | threeStars | twoStars | oneStar | unrated',
     'Exact star counts; unrated is rating null.',
   ),
-  optionalField('status', REVIEW_STATUS),
+  optionalField('status', REVIEW_STATUS, 'pending = a new review an admin has not approved yet.'),
   optionalField('placeName', 'string', 'Part of a place name.'),
   ...dayRangeFields('submittedFrom', 'submittedTo', 'of submission'),
 ];
@@ -135,7 +135,7 @@ export const REVIEWS_FEATURE: ApiFeature = {
           field(
             'status',
             'enum: published | hidden',
-            '"reported" is set by users, never by an admin.',
+            'Publishing approves a pending review. "reported" is set by users and "pending" by a new review, never by an admin.',
           ),
         ],
         example: { status: 'hidden' },

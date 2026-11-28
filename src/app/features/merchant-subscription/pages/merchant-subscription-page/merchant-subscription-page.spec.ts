@@ -53,7 +53,7 @@ describe('MerchantSubscriptionPage', () => {
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('الاشتراكات و الباقات');
     expect(element.querySelector('app-subscription-hero-card')).toBeTruthy();
-    expect(element.querySelectorAll('app-usage-card')).toHaveLength(4);
+    expect(element.querySelectorAll('app-usage-card')).toHaveLength(5);
     expect(element.querySelectorAll('app-plan-offer-card')).toHaveLength(3);
     expect(element.querySelectorAll('app-subscription-history-table tbody tr')).toHaveLength(2);
     expect(

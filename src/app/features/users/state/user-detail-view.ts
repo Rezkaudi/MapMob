@@ -81,7 +81,7 @@ export function buildFavoriteRows(
   return favorites.map((favorite) => ({
     id: favorite.id,
     placeName: favorite.placeName,
-    metaLabel: [favorite.categoryName, favorite.governorateName].join(META_SEPARATOR),
+    metaLabel: joinFilledParts([favorite.categoryName, favorite.governorateName]),
     savedLabel: formatArabicRelativeTime(favorite.savedAt, now),
     ...PLACE_TILES[favorite.placeKind],
   }));
@@ -91,9 +91,18 @@ export function buildReviewRows(reviews: readonly UserReview[]): readonly Review
   return reviews.map((review) => ({
     id: review.id,
     placeName: review.placeName,
-    metaLabel: `تصنيف: ${[review.categoryName, review.locationName].join(META_SEPARATOR)}`,
+    metaLabel: reviewMetaLabelOf(review),
     comment: review.comment,
     dateLabel: `تاريخ التقييم: ${DATE_PIPE.transform(review.reviewedAt)}`,
     rating: review.rating,
   }));
+}
+
+function joinFilledParts(parts: readonly string[]): string {
+  return parts.filter((part) => part !== '').join(META_SEPARATOR);
+}
+
+function reviewMetaLabelOf(review: UserReview): string {
+  const meta = joinFilledParts([review.categoryName, review.locationName]);
+  return meta ? `تصنيف: ${meta}` : '';
 }

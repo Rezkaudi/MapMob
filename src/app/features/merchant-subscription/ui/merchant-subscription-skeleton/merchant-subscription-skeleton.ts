@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Skeleton } from '../../../../shared/ui/skeleton/skeleton';
 
-const USAGE_CARD_COUNT = 4;
+const USAGE_CARD_COUNT = 5;
 const PLAN_CARD_COUNT = 3;
 
 function countTo(total: number): readonly number[] {

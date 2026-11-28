@@ -12,6 +12,7 @@ const CARD_ORDER: readonly (keyof PlanUsage)[] = [
   'galleryImages',
   'activeOffers',
   'adsThisMonth',
+  'activeStories',
 ];
 
 function describeUncapped(copy: UsageKindCopy, used: number): UsageCardView {

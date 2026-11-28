@@ -11,7 +11,7 @@ describe('live review mapping', () => {
     expect(toReview({ ...LIVE_REVIEW, status: 'approved', reports: [] }).status).toBe('published');
   });
 
-  it('reads a pending review as published, with the Arabic place name', () => {
+  it('reads a review still waiting for approval as pending, with the Arabic place name', () => {
     expect(toReview(LIVE_REVIEW)).toEqual({
       id: '7',
       userName: 'خولة',
@@ -19,14 +19,16 @@ describe('live review mapping', () => {
       rating: 3,
       comment: 'جيد',
       createdAt: '2026-10-13T06:51:29.000000Z',
-      status: 'published',
+      status: 'pending',
     });
   });
 
   it('reads a hidden review as hidden, and an open report as reported', () => {
     expect(toReview({ ...LIVE_REVIEW, status: 'hidden' }).status).toBe('hidden');
     expect(toReview(REPORTED).status).toBe('reported');
-    expect(toReview({ ...REPORTED, reports: [{ status: 'rejected' }] }).status).toBe('published');
+    expect(
+      toReview({ ...REPORTED, status: 'approved', reports: [{ status: 'rejected' }] }).status,
+    ).toBe('published');
   });
 
   it('reads no stars and no comment as an unrated empty review', () => {

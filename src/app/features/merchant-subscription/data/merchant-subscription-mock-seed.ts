@@ -88,6 +88,7 @@ export function buildMerchantSubscriptionSeed(): MerchantSubscriptionOverview {
       galleryImages: { used: 15, limit: 20 },
       activeOffers: { used: 2, limit: 5 },
       adsThisMonth: { used: 2, limit: 5 },
+      activeStories: { used: 3, limit: 5 },
     },
     plans: [FREE_PLAN, BASIC_PLAN, FEATURED_PLAN],
     history: [

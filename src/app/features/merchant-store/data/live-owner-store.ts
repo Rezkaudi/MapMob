@@ -25,5 +25,6 @@ export interface LiveOwnerStore {
   readonly longitude: number;
   readonly workingHours: readonly LiveOwnerWorkingDay[];
   readonly socialLinks: readonly LiveOwnerSocialLink[];
-  readonly deliveryLinks: readonly LiveOwnerDeliveryLink[];
+  /** null when the place has no link yet. */
+  readonly deliveryLinks: readonly LiveOwnerDeliveryLink[] | null;
 }

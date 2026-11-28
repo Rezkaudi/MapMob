@@ -21,7 +21,7 @@ function toMerchantPlan(plan: LiveOwnerPlan, allPlans: readonly LiveOwnerPlan[])
     tier: toPlanTier(plan, allPlans),
     tagline: '',
     monthlyPrice: isYearly ? Math.round(plan.price / MONTHS_IN_YEAR) : plan.price,
-    yearlyPrice: isYearly ? plan.price : null,
+    yearlyPrice: plan.yearlyPrice ?? (isYearly ? plan.price : null),
     currency: toCurrencyCode(plan.currencyCode),
     limits: {
       products: plan.maxProducts,

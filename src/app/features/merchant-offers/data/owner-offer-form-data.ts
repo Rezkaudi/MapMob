@@ -5,7 +5,7 @@ const YES = '1';
 
 /**
  * Multipart, so the picture travels with the fields. The server shows the English title,
- * so the one title box fills both languages. It takes one product, so the first picked one goes.
+ * so the one title box fills both languages.
  */
 export function toOwnerOfferFormData(draft: OfferDraftFields): FormData {
   const data = new FormData();
@@ -19,9 +19,8 @@ export function toOwnerOfferFormData(draft: OfferDraftFields): FormData {
   data.set('startsAt', draft.startsOn);
   data.set('endsAt', draft.endsOn);
   data.set('status', draft.status === 'active' ? LIVE_ACTIVE : LIVE_INACTIVE);
-  const [firstItemId] = draft.itemIds;
-  if (draft.scope === 'selectedItems' && firstItemId) {
-    data.set('productId', firstItemId);
+  if (draft.scope === 'selectedItems') {
+    draft.itemIds.forEach((id) => data.append('productIds[]', id));
   }
   if (draft.image) {
     data.set('image', draft.image);

@@ -26,6 +26,28 @@
           >
         </button>
       }
+      @case ('approve') {
+        <button
+          type="button"
+          class="h-9 flex-1 rounded border border-border text-[12px]/[16px] font-bold text-text-primary hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-60"
+          [disabled]="isBusy()"
+          (click)="pressedAction.press('publish'); statusChange.emit('published')"
+        >
+          <app-busy-label [isBusy]="pressedAction.spinning() === 'publish'"
+            >نشر التقييم</app-busy-label
+          >
+        </button>
+        <button
+          type="button"
+          class="h-9 flex-1 rounded bg-accent text-[12px]/[16px] font-bold text-white shadow-[0_1px_2px_0_rgba(0,0,0,0.05)] hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-60"
+          [disabled]="isBusy()"
+          (click)="pressedAction.press('hide'); statusChange.emit('hidden')"
+        >
+          <app-busy-label [isBusy]="pressedAction.spinning() === 'hide'"
+            >إخفاء التقييم</app-busy-label
+          >
+        </button>
+      }
       @case ('hide') {
         <button
           type="button"

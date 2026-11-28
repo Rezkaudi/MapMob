@@ -39,6 +39,14 @@ describe('buildReviewDetailView', () => {
     expect(hidden.moderation).toBe('show');
   });
 
+  it('offers to publish or hide a review still waiting for approval', () => {
+    const pending = buildReviewDetailView(
+      buildReviewDetail({ review: buildReview({ status: 'pending' }), report: null }),
+    );
+
+    expect(pending.moderation).toBe('approve');
+  });
+
   it('leaves out the stars label for a review without stars, and "موثق" for an unverified member', () => {
     const view = buildReviewDetailView(
       buildReviewDetail({

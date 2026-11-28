@@ -11,11 +11,11 @@ const countIn = (host: HTMLElement, role: string): number =>
   host.querySelectorAll(`[data-role="${role}"] app-skeleton`).length;
 
 describe('MerchantSubscriptionSkeleton', () => {
-  it('stands in for the hero, four usage cards, three plans and the history', () => {
+  it('stands in for the hero, five usage cards, three plans and the history', () => {
     const host = render();
 
     expect(countIn(host, 'hero')).toBe(1);
-    expect(countIn(host, 'usage')).toBe(4);
+    expect(countIn(host, 'usage')).toBe(5);
     expect(countIn(host, 'plans')).toBe(3);
     expect(countIn(host, 'history')).toBe(1);
   });

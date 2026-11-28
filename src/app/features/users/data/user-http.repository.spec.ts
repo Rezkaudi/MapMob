@@ -4,7 +4,8 @@ import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { LiveUser } from './live-user';
-import { toAppUser, toUserDetail } from './live-user-mapping';
+import { toUserDetail } from './live-user-detail-mapping';
+import { toAppUser } from './live-user-mapping';
 import { UserHttpRepository } from './user-http.repository';
 
 const BASE_URL = 'https://api.test';

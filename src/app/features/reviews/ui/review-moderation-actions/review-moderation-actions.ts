@@ -6,7 +6,7 @@ import { PressedAction } from '../../../../shared/state/pressed-action';
 import { Spinner } from '../../../../shared/ui/spinner/spinner';
 import { BusyLabel } from '../../../../shared/ui/busy-label/busy-label';
 
-type ModerationAction = 'rejectReport' | 'acceptReport' | 'hide' | 'show' | 'remove';
+type ModerationAction = 'rejectReport' | 'acceptReport' | 'publish' | 'hide' | 'show' | 'remove';
 
 @Component({
   selector: 'app-review-moderation-actions',
