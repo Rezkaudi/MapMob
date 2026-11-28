@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
+import { ActivationStatus } from '../../../shared/models/activation-status';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { LiveEnvelope } from '../../../core/http/live-envelope';
 import { AdminInvitation } from '../models/admin-invitation';
@@ -28,5 +29,15 @@ export class AdminsHttpRepository implements AdminsRepository {
     return this.httpClient
       .post<LiveEnvelope<LiveTeamMember>>(this.adminsUrl, invitation)
       .pipe(map(({ data }) => toDashboardAdmin(data)));
+  }
+
+  changeAdminStatus(id: string, status: ActivationStatus): Observable<DashboardAdmin> {
+    return this.httpClient
+      .patch<LiveEnvelope<LiveTeamMember>>(`${this.adminsUrl}/${id}/status`, { status })
+      .pipe(map(({ data }) => toDashboardAdmin(data)));
+  }
+
+  deleteAdmin(id: string): Observable<void> {
+    return this.httpClient.delete(`${this.adminsUrl}/${id}`).pipe(map(() => undefined));
   }
 }

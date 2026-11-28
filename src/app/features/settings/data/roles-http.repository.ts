@@ -22,9 +22,7 @@ export class RolesHttpRepository implements RolesRepository {
   getRoles(): Observable<readonly AdminRole[]> {
     return this.httpClient
       .get<LiveEnvelope<readonly LiveRole[]>>(this.rolesUrl)
-      .pipe(
-        map(({ data }) => data.filter((role) => !isAppRoleName(role.name)).map(toAdminRole)),
-      );
+      .pipe(map(({ data }) => data.filter((role) => !isAppRoleName(role.name)).map(toAdminRole)));
   }
 
   addRole(draft: RoleDraft): Observable<AdminRole> {

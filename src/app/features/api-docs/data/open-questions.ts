@@ -9,7 +9,7 @@ export const OPEN_QUESTIONS: readonly string[] = [
   'Recording a payment needs payments:add, but the roles matrix only offers "view" for payments. Add it?',
   'How does a subscription become paused? The status exists, but no screen pauses one yet.',
   'Where do pending payments come from, and who confirms them? The summary counts them, but no screen confirms one yet.',
-  'The admin team page lists admins but cannot change a role, suspend or remove an admin. Add endpoints for that now?',
+  "The admin team page can suspend and delete an admin, but not change an admin's role. Add a role change too?",
   'The roles matrix has no "delivery platforms" module, so this reference guards /delivery-platforms with the places permissions. Add its own module instead?',
   'Deleting a delivery platform removes its place links and its referral history. Refuse the delete while places are still linked (switching it off keeps everything), or make it a soft delete?',
   'Place owners send plan change requests (subscription_requests), but no admin screen lists or handles them yet. Which screen should, and does approving one also record the payment?',

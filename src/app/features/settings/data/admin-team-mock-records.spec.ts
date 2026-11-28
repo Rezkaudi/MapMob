@@ -47,6 +47,33 @@ describe('AdminTeamMockRecords', () => {
     expect(records.roles()[0].adminCount).toBe(2);
   });
 
+  it('changes the status of an admin', () => {
+    const records = createRecords();
+
+    const changed = records.changeAdminStatus('admin-2', 'suspended');
+
+    expect(changed.status).toBe('suspended');
+    expect(records.admins().find((admin) => admin.id === 'admin-2')?.status).toBe('suspended');
+  });
+
+  it('deletes an admin, and the role count follows', () => {
+    const records = createRecords();
+
+    records.deleteAdmin('admin-2');
+
+    expect(records.admins().map((admin) => admin.id)).toEqual(['admin-1', 'admin-3']);
+    expect(records.roles()[1].adminCount).toBe(1);
+  });
+
+  it('keeps one active full-access admin, so the dashboard is never locked out', () => {
+    const records = createRecords();
+    const lastOwner = 'لا يمكن إيقاف أو حذف آخر مدير نظام نشط';
+
+    expect(() => records.changeAdminStatus('admin-1', 'suspended')).toThrow(lastOwner);
+    expect(() => records.deleteAdmin('admin-1')).toThrow(lastOwner);
+    expect(() => records.deleteAdmin('missing')).toThrow('لم يتم العثور على المشرف');
+  });
+
   it('refuses an email another admin already uses, or a missing role', () => {
     const records = createRecords();
 

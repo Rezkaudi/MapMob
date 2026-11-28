@@ -7,7 +7,7 @@ import {
   PASSWORD_CHANGE,
   ROLE_DRAFT,
 } from '../examples/settings-examples';
-import { ACTIVATION_STATUS, NO_CONTENT, field } from '../shared-fields';
+import { ACTIVATION_STATUS, NO_CONTENT, STATUS_BODY_FIELDS, field } from '../shared-fields';
 
 const PERMISSION_MODULES =
   'home, places, categories, regions, users, reviews, offers, subscriptions, payments, reports, complaints, notifications, content, system';
@@ -112,6 +112,39 @@ export const SETTINGS_TEAM_ENDPOINTS: readonly ApiEndpoint[] = [
     response: { status: 201, description: 'The new admin row.', example: DASHBOARD_ADMIN },
     notes: [
       'No password is sent. Email a one-time link where the new admin sets their own password.',
+    ],
+  },
+  {
+    id: 'settings-admins-status',
+    method: 'PATCH',
+    path: '/settings/admins/{id}/status',
+    summary: 'Activate or suspend one admin, from the row menu ("تغيير الحالة").',
+    permission: 'system:edit',
+    body: {
+      contentType: 'application/json',
+      fields: STATUS_BODY_FIELDS,
+      example: { status: 'suspended' },
+    },
+    response: {
+      status: 200,
+      description: 'The updated admin row.',
+      example: { ...DASHBOARD_ADMIN, status: 'suspended' },
+    },
+    notes: [
+      'A suspended admin cannot sign in, and their tokens are revoked at once.',
+      'Refuse with 422 and a message when this would leave no active admin with the full-access role.',
+    ],
+  },
+  {
+    id: 'settings-admins-delete',
+    method: 'DELETE',
+    path: '/settings/admins/{id}',
+    summary: 'Delete one admin, from the row menu ("حذف").',
+    permission: 'system:delete',
+    response: NO_CONTENT,
+    notes: [
+      "Revoke the admin's tokens. The role's adminCount drops by one.",
+      'Refuse with 422 and a message when this is the last active admin with the full-access role.',
     ],
   },
   {

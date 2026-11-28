@@ -14,7 +14,12 @@
 @if (store.error(); as error) {
   <app-error-state [message]="error" (retry)="store.loadAdmins()" />
 } @else {
-  <app-admin-table [admins]="store.admins()" [isLoading]="store.isLoading()" />
+  <app-admin-table
+    [admins]="store.admins()"
+    [isLoading]="store.isLoading()"
+    (statusChange)="store.askToChangeStatus($event)"
+    (remove)="store.askToDelete($event)"
+  />
 }
 
 @if (store.isInviteDialogOpen()) {
@@ -33,5 +38,29 @@
     title="تمت إضافة المشرف"
     message="أرسلنا رابط تفعيل الحساب وتعيين كلمة السر إلى بريده الإلكتروني."
     (dismissed)="store.dismissInvitedNotice()"
+  />
+}
+
+@if (confirmCopy(); as copy) {
+  <app-confirm-action-dialog
+    [copy]="copy"
+    [isBusy]="store.isSaving()"
+    (confirmed)="store.confirmAction()"
+    (cancelled)="store.cancelAction()"
+  />
+}
+
+@if (store.actionError(); as error) {
+  <app-toast
+    tone="error"
+    [title]="actionErrorTitle"
+    [message]="error"
+    (dismissed)="store.dismissActionNotice()"
+  />
+} @else if (doneNotice(); as notice) {
+  <app-toast
+    [title]="notice.title"
+    [message]="notice.message"
+    (dismissed)="store.dismissActionNotice()"
   />
 }

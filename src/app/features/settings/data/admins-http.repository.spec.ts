@@ -53,4 +53,25 @@ describe('AdminsHttpRepository', () => {
     const admin = await response;
     expect([admin.id, admin.lastSignInOn]).toEqual(['30', null]);
   });
+
+  it('changes the status of an admin', async () => {
+    const response = firstValueFrom(repository.changeAdminStatus('1', 'suspended'));
+
+    const request = http.expectOne(`${SETTINGS_URL}/admins/1/status`);
+    expect(request.request.method).toBe('PATCH');
+    expect(request.request.body).toEqual({ status: 'suspended' });
+    request.flush({ data: { ...ADMIN, status: 'suspended' } });
+
+    expect((await response).status).toBe('suspended');
+  });
+
+  it('deletes an admin', async () => {
+    const response = firstValueFrom(repository.deleteAdmin('1'));
+
+    const request = http.expectOne(`${SETTINGS_URL}/admins/1`);
+    expect(request.request.method).toBe('DELETE');
+    request.flush(null);
+
+    expect(await response).toBeUndefined();
+  });
 });

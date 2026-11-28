@@ -111,7 +111,6 @@ describe('RoleDialog', () => {
     buttonNamed(element, 'إغلاق').click();
     expect(closes()).toBe(1);
   });
-
 });
 
 describe('RoleDialog while saving', () => {

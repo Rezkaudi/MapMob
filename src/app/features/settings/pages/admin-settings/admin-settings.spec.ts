@@ -14,6 +14,9 @@ function render() {
           getAdmins: () => of([buildDashboardAdmin()]),
           inviteAdmin: (invitation: { fullName: string; email: string; roleId: string }) =>
             of(buildDashboardAdmin({ id: 'admin-9', ...invitation, lastSignInOn: null })),
+          changeAdminStatus: (id: string, status: 'active' | 'suspended') =>
+            of(buildDashboardAdmin({ id, status })),
+          deleteAdmin: () => of(undefined),
         },
       },
       { provide: RolesRepository, useValue: { getRoles: () => of([buildAdminRole()]) } },
@@ -57,5 +60,52 @@ describe('AdminSettings', () => {
     expect(element.querySelector('app-admin-invite-dialog')).toBeNull();
     expect(element.querySelectorAll('tbody tr')).toHaveLength(2);
     expect(element.querySelector('app-toast')?.textContent).toContain('تمت إضافة المشرف');
+  });
+
+  async function pickFromRowMenu(fixture: ReturnType<typeof render>['fixture'], label: string) {
+    const element = fixture.nativeElement as HTMLElement;
+    (element.querySelector('tbody app-row-actions-menu button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const items = element.querySelectorAll<HTMLButtonElement>(
+      '[data-testid="action-menu-panel"] button',
+    );
+    Array.from(items)
+      .find((item) => item.textContent?.trim() === label)
+      ?.click();
+    fixture.detectChanges();
+  }
+
+  async function confirm(fixture: ReturnType<typeof render>['fixture']) {
+    const element = fixture.nativeElement as HTMLElement;
+    const buttons = element.querySelectorAll<HTMLButtonElement>('app-confirm-action-dialog button');
+    Array.from(buttons)
+      .find((button) => button.textContent?.includes('المشرف'))
+      ?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  it('asks before suspending an admin from the row menu, then shows the new status', async () => {
+    const { fixture, element } = render();
+
+    await pickFromRowMenu(fixture, 'تغيير الحالة');
+    expect(element.querySelector('app-confirm-action-dialog')?.textContent).toContain(
+      'هل أنت متأكد من تعطيل حساب مريم محمد؟',
+    );
+    await confirm(fixture);
+
+    expect(element.querySelector('app-confirm-action-dialog')).toBeNull();
+    expect(element.querySelector('tbody app-status-pill')?.textContent?.trim()).toBe('معطل');
+    expect(element.querySelector('app-toast')?.textContent).toContain('تم تعطيل المشرف');
+  });
+
+  it('deletes an admin from the row menu once confirmed', async () => {
+    const { fixture, element } = render();
+
+    await pickFromRowMenu(fixture, 'حذف');
+    await confirm(fixture);
+
+    expect(element.textContent).toContain('لا يوجد مشرفون بعد');
+    expect(element.querySelector('app-toast')?.textContent).toContain('تم حذف المشرف');
   });
 });

@@ -13,7 +13,8 @@
         <th class="ps-[29px]">البريد الالكتروني</th>
         <th class="text-center">الدور</th>
         <th class="text-center">الحالة</th>
-        <th class="pe-[18px] text-center">آخر تسجيل دخول</th>
+        <th class="text-center">آخر تسجيل دخول</th>
+        <th class="text-center">الإجراء</th>
       </tr>
     </thead>
 
@@ -43,17 +44,24 @@
             <td class="text-center">
               <app-status-pill [status]="admin.status" [label]="statusLabels[admin.status]" />
             </td>
-            <td class="pe-[18px] text-center text-[14px] whitespace-nowrap text-text-secondary">
+            <td class="text-center text-[14px] whitespace-nowrap text-text-secondary">
               @if (admin.lastSignInOn; as lastSignInOn) {
                 {{ lastSignInOn | latinDigitDate }}
               } @else {
                 لم يسجل الدخول بعد
               }
             </td>
+            <td class="text-center">
+              <app-row-actions-menu
+                [isPrimaryVisible]="false"
+                (statusChange)="statusChange.emit(admin)"
+                (remove)="remove.emit(admin)"
+              />
+            </td>
           </tr>
         } @empty {
           <tr>
-            <td colspan="5" class="px-6 py-10 text-center text-[14px]/[20px] text-text-secondary">
+            <td colspan="6" class="px-6 py-10 text-center text-[14px]/[20px] text-text-secondary">
               لا يوجد مشرفون بعد. أضف أول مشرف للوحة التحكم.
             </td>
           </tr>

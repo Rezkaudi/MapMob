@@ -36,7 +36,7 @@ const DAY = /^\d{4}-\d\d-\d\d$/;
 
 describe('the API reference data', () => {
   it('lists every call both apps make, the three the place form needs, and me/logout for each app', () => {
-    expect(countEndpoints(API_FEATURES).total).toBe(203);
+    expect(countEndpoints(API_FEATURES).total).toBe(205);
   });
 
   it('keeps one shared list of social platforms the place form adds to', () => {

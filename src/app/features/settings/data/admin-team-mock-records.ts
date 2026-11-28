@@ -1,3 +1,4 @@
+import { ActivationStatus } from '../../../shared/models/activation-status';
 import { AdminInvitation } from '../models/admin-invitation';
 import { AdminRole } from '../models/admin-role';
 import { DashboardAdmin } from '../models/dashboard-admin';
@@ -6,6 +7,7 @@ import { nextMockId } from './next-mock-id';
 
 const ADMIN_ID_PREFIX = 'admin-';
 const ROLE_ID_PREFIX = 'role-';
+const LAST_OWNER_ERROR = 'لا يمكن إيقاف أو حذف آخر مدير نظام نشط';
 
 /** Roles and the admins who hold them, kept together so each role knows its admin count. */
 export class AdminTeamMockRecords {
@@ -38,6 +40,21 @@ export class AdminTeamMockRecords {
     };
     this.adminList = [...this.adminList, admin];
     return admin;
+  }
+
+  changeAdminStatus(id: string, status: ActivationStatus): DashboardAdmin {
+    const admin = this.findAdmin(id);
+    if (status !== 'active') {
+      this.refuseLastOwner(admin);
+    }
+    const changed = { ...admin, status };
+    this.adminList = this.adminList.map((candidate) => (candidate.id === id ? changed : candidate));
+    return changed;
+  }
+
+  deleteAdmin(id: string): void {
+    this.refuseLastOwner(this.findAdmin(id));
+    this.adminList = this.adminList.filter((admin) => admin.id !== id);
   }
 
   addRole(draft: RoleDraft): AdminRole {
@@ -78,6 +95,23 @@ export class AdminTeamMockRecords {
   private withAdminCount(role: AdminRole): AdminRole {
     const adminCount = this.adminList.filter((admin) => admin.roleId === role.id).length;
     return { ...role, adminCount };
+  }
+
+  private refuseLastOwner(admin: DashboardAdmin): void {
+    const activeOwners = this.adminList.filter(
+      (candidate) => candidate.status === 'active' && this.findRole(candidate.roleId).isFullAccess,
+    );
+    if (activeOwners.length === 1 && activeOwners[0].id === admin.id) {
+      throw new Error(LAST_OWNER_ERROR);
+    }
+  }
+
+  private findAdmin(id: string): DashboardAdmin {
+    const admin = this.adminList.find((candidate) => candidate.id === id);
+    if (!admin) {
+      throw new Error('لم يتم العثور على المشرف');
+    }
+    return admin;
   }
 
   private findRole(id: string): AdminRole {

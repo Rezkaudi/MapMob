@@ -49,11 +49,7 @@ export const PLACE_DETAIL_FIELDS = [
     'object',
     '{ name | null, phone, email }. email is the sign-in from place_owner_accounts; the password is never sent.',
   ),
-  field(
-    'contact',
-    'object',
-    'phone, and extraPhone / website, each null when unset.',
-  ),
+  field('contact', 'object', 'phone, and extraPhone / website, each null when unset.'),
   field(
     'socialLinks',
     'object[]',
