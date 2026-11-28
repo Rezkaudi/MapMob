@@ -73,7 +73,7 @@ describe('app routes', () => {
           useValue: {
             getPayments: () => of({ items: [], totalCount: 0 }),
             getSummary: () =>
-              of({ pendingCount: 0, transactionCount: 0, monthTotal: 0, cumulativeTotal: 0 }),
+              of({ todayTotal: 0, transactionCount: 0, monthTotal: 0, cumulativeTotal: 0 }),
           },
         },
         {

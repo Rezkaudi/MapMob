@@ -5,6 +5,7 @@ import { toCurrencyCode } from '../../../shared/money/to-currency-code';
 import { NewPaymentDraft } from '../models/new-payment-draft';
 import { PaymentChanges } from '../models/payment-changes';
 import { Payment } from '../models/payment';
+import { PAYMENT_KINDS, PaymentKind } from '../models/payment-kind';
 import { PaymentDetail, PaymentSubscription } from '../models/payment-detail';
 import { PaymentFormOptions } from '../models/payment-form-options';
 import { PaymentMerchant } from '../models/payment-merchant';
@@ -41,7 +42,12 @@ export function toPayment(row: LivePayment): Payment {
     paymentMethod: toPaymentMethod(row.payment_method),
     paidAt: toIsoDay(row.paid_at ?? row.created_at),
     notes: row.notes ?? '',
+    kind: toPaymentKind(row.payment_type),
   };
+}
+
+function toPaymentKind(type: string | null | undefined): PaymentKind | null {
+  return PAYMENT_KINDS.find((kind) => kind === type) ?? null;
 }
 
 function toPaymentSubscription(subscription: LivePaymentSubscription): PaymentSubscription {
@@ -129,6 +135,7 @@ export function toLivePaymentBody(
     paid_at: draft.paidAt,
     // The server takes any word, so the panel's own two, cash and other, are saved as they are.
     payment_method: draft.paymentMethod,
+    payment_type: draft.kind,
     status: PAID_STATUS,
     notes: draft.notes,
   };

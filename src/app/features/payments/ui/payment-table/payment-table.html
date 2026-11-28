@@ -25,7 +25,7 @@
         <th class="text-center">تاريخ الدفع</th>
         <th class="text-center">طريقة الدفع</th>
         <th class="text-center">رقم الايصال</th>
-        <th class="ps-[7px]">ملاحظات</th>
+        <th class="text-center">نوع الدفعة</th>
         <th class="text-center">الإجراء</th>
       </tr>
     </thead>
@@ -69,9 +69,7 @@
               {{ methodLabels[payment.paymentMethod] }}
             </td>
             <td class="text-center text-text-secondary" dir="ltr">{{ payment.receiptNumber }}</td>
-            <td class="ps-[7px] text-text-secondary">
-              <span class="line-clamp-2">{{ payment.notes }}</span>
-            </td>
+            <td class="text-center text-text-secondary">{{ kindLabelOf(payment) }}</td>
             <!-- The menu sits inside the clickable row, so its clicks must not open the detail too. -->
             <td
               class="text-center"

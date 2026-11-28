@@ -62,6 +62,7 @@ describe('PaymentHttpRepository', () => {
         search: 'PAY',
         sort: 'newest',
         companyName: 'حلب',
+        kind: 'upgrade',
         paymentMethod: 'cash',
         currency: 'SYP',
         paidOn: { from: '2026-11-01', to: '2026-11-08' },
@@ -74,6 +75,7 @@ describe('PaymentHttpRepository', () => {
       ['search', 'PAY'],
       ['sort_by', 'latest'],
       ['store_name', 'حلب'],
+      ['payment_type', 'upgrade'],
       ['payment_method', 'cash'],
       ['currency', 'SYP'],
       ['date_from', '2026-11-01'],
@@ -93,13 +95,14 @@ describe('PaymentHttpRepository', () => {
     request.flush({ data: [], pagination: { total: 0 } });
   });
 
-  it('reads the cards from the summary route, the month card from this month on', async () => {
+  it('reads the cards from the summary route, the month card from this month on and the day card from today', async () => {
     const response = firstValueFrom(repository.getSummary());
 
     const summaries = http.match((candidate) => candidate.url === `${PAYMENTS_URL}/summary`);
     expect(summaries.map((request) => request.request.params.get('date_from'))).toEqual([
       null,
       '2026-10-01',
+      '2026-10-14',
     ]);
     summaries[0].flush({
       data: { total_amount: '900.50', total_count: 7, paid_count: 5, pending_count: 2 },
@@ -107,12 +110,15 @@ describe('PaymentHttpRepository', () => {
     summaries[1].flush({
       data: { total_amount: '120.00', total_count: 2, paid_count: 2, pending_count: 0 },
     });
+    summaries[2].flush({
+      data: { total_amount: '25.00', total_count: 1, paid_count: 1, pending_count: 0 },
+    });
 
     expect(await response).toEqual({
       transactionCount: 7,
-      pendingCount: 2,
       cumulativeTotal: 900.5,
       monthTotal: 120,
+      todayTotal: 25,
     });
   });
 

@@ -63,21 +63,21 @@ export const PAYMENT_ROW = {
   amount: 250000,
   currency: 'SYP',
   paymentMethod: 'cash',
+  kind: 'upgrade',
   status: 'completed',
   paidOn: '2026-09-20',
   notes: null,
 };
 
 export const PAYMENT_SUMMARY = {
-  pendingCount: 4,
-  completedCount: 512,
+  transactionCount: 516,
+  todayTotal: { amount: 250000, currency: 'SYP' },
   monthTotal: { amount: 8420000, currency: 'SYP' },
   allTimeTotal: { amount: 96300000, currency: 'SYP' },
 };
 
 export const PAYMENT_DETAIL = {
   ...PAYMENT_ROW,
-  kind: 'upgrade',
   place: {
     ...PAYMENT_PLACE,
     categoryName: 'مواد غذائية',

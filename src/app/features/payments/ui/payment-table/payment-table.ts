@@ -5,10 +5,11 @@ import { TableEmpty } from '../../../../shared/ui/table-empty/table-empty';
 import { TableSkeleton } from '../../../../shared/ui/table-skeleton/table-skeleton';
 import { PAYMENT_METHOD_LABELS } from '../../models/payment-method-labels';
 import { Payment } from '../../models/payment';
+import { toPaymentKindLabel } from '../../models/payment-kind-labels';
 
 /**
  * Column widths as shares of the design's columns (checkbox 67 / رقم العملية 120 / الشركة 150 /
- * المبلغ 140 / التاريخ 126 / الطريقة 132 / الايصال 140 / ملاحظات 118px) plus a 70px action column.
+ * المبلغ 140 / التاريخ 126 / الطريقة 132 / الايصال 140 / نوع الدفعة 118px) plus a 70px action column.
  */
 const COLUMN_WIDTHS = [
   '6.30%',
@@ -48,4 +49,8 @@ export class PaymentTable {
   protected readonly columnWidths = COLUMN_WIDTHS;
   protected readonly columnCount = COLUMN_WIDTHS.length;
   protected readonly methodLabels = PAYMENT_METHOD_LABELS;
+
+  protected kindLabelOf(payment: Payment): string {
+    return toPaymentKindLabel(payment.kind);
+  }
 }

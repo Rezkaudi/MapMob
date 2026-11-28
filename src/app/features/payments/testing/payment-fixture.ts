@@ -9,6 +9,7 @@ export function buildPaymentDetail(overrides: Partial<PaymentDetail> = {}): Paym
     amount: 25,
     currency: 'USD',
     paymentMethod: 'cash',
+    kind: 'renewal',
     paidAt: '2024-01-12',
     notes: 'اشتراك مميز باقة سنوية',
     company: {

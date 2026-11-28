@@ -53,7 +53,12 @@ describe('PaymentDetailDialog', () => {
 
     expect(element.textContent).toContain('معلومات الدفعة');
     expect(element.textContent).toContain('INV-10254');
-    expect(element.textContent).toContain('USD — دولار أمريكي');
+    const labels = [...element.querySelectorAll('dt')].map((label) => label.textContent?.trim());
+    expect(labels).toContain('نوع الدفعة');
+    const amount = [...element.querySelectorAll('dt')].find((label) => label.textContent?.includes('المبلغ:'));
+    expect(amount?.nextElementSibling?.textContent?.trim()).toBe('25.00 USD');
+    expect(element.textContent).toContain('تجديد الاشتراك');
+    expect(element.textContent).not.toContain('العملة:');
     expect(element.textContent).toContain('الشركة / المتجر');
     expect(element.textContent).toContain('صيدلية الحياة');
     expect(element.textContent).toContain('أحمد محمد');

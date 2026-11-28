@@ -51,10 +51,11 @@ export const PaymentsStore = signalStore(
   }),
   withMethods((store, repository = inject(PaymentRepository)) => {
     const currentPaymentQuery = (): PaymentQuery => {
-      const { companyName, paymentMethod, currency, paidOn } = store.filters();
+      const { companyName, kind, paymentMethod, currency, paidOn } = store.filters();
       return {
         ...store.currentQuery(),
         ...(companyName.trim() ? { companyName: companyName.trim() } : {}),
+        ...(kind ? { kind } : {}),
         ...(paymentMethod ? { paymentMethod } : {}),
         ...(currency ? { currency } : {}),
         ...(paidOn.from || paidOn.to ? { paidOn } : {}),

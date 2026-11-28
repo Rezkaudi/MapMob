@@ -52,6 +52,14 @@ describe('queryPayments', () => {
     ]);
   });
 
+  it('filters by payment type', () => {
+    const payments = [PHARMACY, { ...RESTAURANT, kind: 'new' as const }, { ...GYM, kind: null }];
+
+    expect(queryPayments(payments, { ...FIRST_PAGE, kind: 'new' }).items.map((one) => one.id)).toEqual([
+      'p2',
+    ]);
+  });
+
   it('keeps payments made inside the date range', () => {
     const paidOn = (from: string | null, to: string | null) =>
       queryPayments(PAYMENTS, { ...FIRST_PAGE, paidOn: { from, to } }).items;

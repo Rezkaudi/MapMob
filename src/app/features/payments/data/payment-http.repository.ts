@@ -55,16 +55,18 @@ export class PaymentHttpRepository implements PaymentRepository {
   }
 
   getSummary(): Observable<PaymentSummary> {
-    const monthStart = `${toCalendarDay(this.clock()).slice(0, YEAR_MONTH_LENGTH)}-${FIRST_DAY_OF_MONTH}`;
+    const today = toCalendarDay(this.clock());
+    const monthStart = `${today.slice(0, YEAR_MONTH_LENGTH)}-${FIRST_DAY_OF_MONTH}`;
     return forkJoin({
       allTime: this.readSummary(),
       thisMonth: this.readSummary(monthStart),
+      thisDay: this.readSummary(today),
     }).pipe(
-      map(({ allTime, thisMonth }) => ({
+      map(({ allTime, thisMonth, thisDay }) => ({
         transactionCount: allTime.total_count,
-        pendingCount: allTime.pending_count,
         cumulativeTotal: Number(allTime.total_amount),
         monthTotal: Number(thisMonth.total_amount),
+        todayTotal: Number(thisDay.total_amount),
       })),
     );
   }

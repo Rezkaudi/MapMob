@@ -19,10 +19,6 @@ function sumUsd(entries: readonly PaymentEntry[]): number {
     .reduce((total, entry) => total + entry.amount, 0);
 }
 
-/**
- * A payment recorded manually from a bank transfer ("other") stays "قيد المتابعة"
- * until the platform confirms the transfer landed; cash is confirmed on the spot.
- */
 export function summarizePayments(
   entries: readonly PaymentEntry[],
   today: string,
@@ -30,7 +26,7 @@ export function summarizePayments(
   const currentMonth = yearMonthOf(today);
   return {
     transactionCount: entries.length,
-    pendingCount: entries.filter((entry) => entry.paymentMethod === 'other').length,
+    todayTotal: sumUsd(entries.filter((entry) => entry.paidAt === today)),
     monthTotal: sumUsd(entries.filter((entry) => yearMonthOf(entry.paidAt) === currentMonth)),
     cumulativeTotal: sumUsd(entries),
   };

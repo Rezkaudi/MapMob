@@ -39,6 +39,9 @@ function matchesPaidOn(payment: Payment, query: PaymentQuery): boolean {
 }
 
 function matchesFilters(payment: Payment, query: PaymentQuery): boolean {
+  if (query.kind && payment.kind !== query.kind) {
+    return false;
+  }
   if (query.paymentMethod && payment.paymentMethod !== query.paymentMethod) {
     return false;
   }

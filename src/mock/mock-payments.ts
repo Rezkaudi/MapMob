@@ -19,6 +19,7 @@ export const MOCK_PAYMENTS: readonly PaymentDetail[] = [
     amount: 25,
     currency: 'USD',
     paymentMethod: 'cash',
+    kind: 'renewal',
     paidAt: '2026-09-07',
     notes: 'تم تسجيل الدفعة يدوياً بعد استلام التحويل البنكي لحساب المنصة.',
     company: {
@@ -41,6 +42,7 @@ export const MOCK_PAYMENTS: readonly PaymentDetail[] = [
     amount: 25,
     currency: 'USD',
     paymentMethod: 'cash',
+    kind: 'new',
     paidAt: '2024-01-12',
     notes: 'اشتراك مميز باقة سنوية',
     company: {
@@ -63,6 +65,7 @@ export const MOCK_PAYMENTS: readonly PaymentDetail[] = [
     amount: 40,
     currency: 'USD',
     paymentMethod: 'other',
+    kind: 'upgrade',
     paidAt: '2026-08-20',
     notes: 'تجديد الباقة الأساسية',
     company: {
@@ -85,6 +88,7 @@ export const MOCK_PAYMENTS: readonly PaymentDetail[] = [
     amount: 150000,
     currency: 'SYP',
     paymentMethod: 'cash',
+    kind: 'renewal',
     paidAt: '2026-08-18',
     notes: 'اشتراك باقة النمو',
     company: {
@@ -107,6 +111,7 @@ export const MOCK_PAYMENTS: readonly PaymentDetail[] = [
     amount: 25,
     currency: 'USD',
     paymentMethod: 'other',
+    kind: 'new',
     paidAt: '2026-07-30',
     notes: 'اشتراك الباقة الأساسية',
     company: {
@@ -129,6 +134,7 @@ export const MOCK_PAYMENTS: readonly PaymentDetail[] = [
     amount: 300,
     currency: 'USD',
     paymentMethod: 'cash',
+    kind: 'upgrade',
     paidAt: '2026-07-10',
     notes: 'اشتراك سنوي كامل',
     company: {
@@ -151,6 +157,7 @@ export const MOCK_PAYMENTS: readonly PaymentDetail[] = [
     amount: 75000,
     currency: 'SYP',
     paymentMethod: 'other',
+    kind: 'renewal',
     paidAt: '2026-06-22',
     notes: 'تجديد باقة النمو',
     company: {

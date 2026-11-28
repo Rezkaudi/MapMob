@@ -30,6 +30,7 @@ describe('PaymentFilterPanel', () => {
 
     expect(element.textContent).toContain('تصفية المدفوعات');
     expect(element.textContent).toContain('المتجر / المكان');
+    expect(element.textContent).toContain('نوع الدفعة');
     expect(element.textContent).toContain('طريقة الدفع');
     expect(element.textContent).toContain('العملة');
     expect(element.textContent).toContain('تاريخ الدفع');
@@ -49,6 +50,8 @@ describe('PaymentFilterPanel', () => {
       new Event('input'),
     );
     fixture.detectChanges();
+    buttonNamed(element, 'ترقية الباقة').click();
+    fixture.detectChanges();
     buttonNamed(element, 'نقداً').click();
     fixture.detectChanges();
     buttonNamed(element, 'دولار').click();
@@ -63,6 +66,7 @@ describe('PaymentFilterPanel', () => {
 
     expect(applied).toHaveBeenCalledWith({
       companyName: 'الحياة',
+      kind: 'upgrade',
       paymentMethod: 'cash',
       currency: 'USD',
       paidOn: { from: '2026-08-01', to: '2026-09-02' },

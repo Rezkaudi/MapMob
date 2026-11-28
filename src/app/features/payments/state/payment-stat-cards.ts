@@ -17,7 +17,7 @@ export function buildPaymentStatCards(summary: PaymentSummary | null): readonly 
       icon: ICON,
     },
     { label: 'مدفوعات هذا الشهر', value: `${summary?.monthTotal ?? 0}$`, icon: ICON },
+    { label: 'مدفوعات هذا اليوم', value: `${summary?.todayTotal ?? 0}$`, icon: ICON },
     { label: 'عدد عمليات الدفع', value: `${summary?.transactionCount ?? 0}`, icon: ICON },
-    { label: 'المدفوعات قيد المتابعة', value: `${summary?.pendingCount ?? 0}`, icon: ICON },
   ];
 }

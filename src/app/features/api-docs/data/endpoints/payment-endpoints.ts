@@ -22,6 +22,7 @@ import {
 const PAYMENT_FILTER_FIELDS = [
   ...PAGED_QUERY_FIELDS,
   optionalField('placeName', 'string', 'Part of the place name.'),
+  optionalField('kind', 'enum: new | upgrade | renewal', 'The "نوع الدفعة" chips.'),
   optionalField('paymentMethod', 'enum: cash | other'),
   optionalField('currency', 'enum: SYP | USD'),
   optionalField('status', 'enum: pending | completed'),
@@ -34,6 +35,11 @@ const PAYMENT_ROW_FIELDS = [
   field('amount', 'number', 'In currency.'),
   field('currency', 'enum: SYP | USD'),
   field('paymentMethod', 'enum: cash | other'),
+  field(
+    'kind',
+    'enum: new | upgrade | renewal',
+    'The "نوع الدفعة" column: اشتراك جديد / ترقية الباقة / تجديد الاشتراك. Saved from the add dialog.',
+  ),
   field('status', 'enum: pending | completed'),
   field('paidOn', 'date (yyyy-mm-dd)'),
   field('notes', 'string | null'),
@@ -99,7 +105,12 @@ export const PAYMENTS_FEATURE: ApiFeature = {
         description: 'Counts and totals over the whole table.',
         example: PAYMENT_SUMMARY,
         fields: [
-          field('pendingCount / completedCount', 'integer'),
+          field('transactionCount', 'integer', 'Every payment: the "عدد عمليات الدفع" card.'),
+          field(
+            'todayTotal',
+            'object',
+            '{ amount, currency }: completed payments paid today, Damascus time. The "مدفوعات هذا اليوم" card.',
+          ),
           field(
             'monthTotal',
             'object',
@@ -120,7 +131,6 @@ export const PAYMENTS_FEATURE: ApiFeature = {
         description: 'The row fields at the top level, plus the detail fields.',
         example: PAYMENT_DETAIL,
         fields: [
-          field('kind', 'enum: new | upgrade | renewal'),
           field('place', 'object', '{ id, name, categoryName, ownerName | null, ownerPhone }'),
           field(
             'subscription',

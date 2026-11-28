@@ -16,6 +16,8 @@ import { PAYMENT_CURRENCY_CHOICES } from '../../models/payment-currency-choices'
 import { NO_PAYMENT_FILTERS, PaymentFilters } from '../../models/payment-filters';
 import { PAYMENT_METHOD_CHOICES } from '../../models/payment-method-choices';
 import { PaymentCurrency } from '../../models/payment-currency';
+import { PaymentKind } from '../../models/payment-kind';
+import { PAYMENT_KIND_FILTER_CHOICES } from '../../models/payment-kind-labels';
 import { PaymentMethod } from '../../../../shared/models/payment-method';
 
 /** The 384px popover under "الفلاتر" on the payments page — the compact-filter-popover-card frame. */
@@ -31,6 +33,7 @@ export class PaymentFilterPanel {
   readonly applied = output<PaymentFilters>();
   readonly closed = output<void>();
 
+  protected readonly kindOptions = PAYMENT_KIND_FILTER_CHOICES;
   protected readonly methodOptions = PAYMENT_METHOD_CHOICES;
   protected readonly currencyOptions = PAYMENT_CURRENCY_CHOICES;
   protected readonly draft = linkedSignal(() => this.filters());
@@ -45,6 +48,10 @@ export class PaymentFilterPanel {
 
   protected clearCompanyName(): void {
     this.changeCompanyName('');
+  }
+
+  protected pickKind(kind: string | null): void {
+    this.draft.update((draft) => ({ ...draft, kind: kind as PaymentKind | null }));
   }
 
   protected pickMethod(paymentMethod: string | null): void {

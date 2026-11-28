@@ -48,7 +48,7 @@ describe('PaymentTable', () => {
       'تاريخ الدفع',
       'طريقة الدفع',
       'رقم الايصال',
-      'ملاحظات',
+      'نوع الدفعة',
       'الإجراء',
     ]);
   });
@@ -65,7 +65,17 @@ describe('PaymentTable', () => {
     expect(cells[3]).toBe('١٢ يناير ٢٠٢٤');
     expect(cells[4]).toBe('نقداً');
     expect(cells[5]).toBe('INV-1024');
-    expect(cells[6]).toBe('اشتراك مميز باقة سنوية');
+    expect(cells[6]).toBe('تجديد الاشتراك');
+  });
+
+  it('shows a dash when the server sends no payment type', () => {
+    const [first] = Array.from(
+      (render({ entries: [{ ...PHARMACY, kind: null }] }).nativeElement as HTMLElement).querySelectorAll(
+        'tbody tr',
+      ),
+    );
+
+    expect(cellsOf(first)[7]).toBe('—');
   });
 
   it('marks the selected row and opens the detail from anywhere on the row', () => {

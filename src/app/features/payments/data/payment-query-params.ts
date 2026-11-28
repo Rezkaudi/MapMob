@@ -9,6 +9,7 @@ export function toPaymentFilterParams(query: PaymentQuery): HttpParams {
     search: query.search,
     sort_by: toLiveSort(query.sort),
     store_name: query.companyName,
+    payment_type: query.kind,
     // The server matches one word exactly, and the panel saves every non-cash payment as "other".
     payment_method: query.paymentMethod,
     currency: query.currency,

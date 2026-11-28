@@ -8,7 +8,7 @@ import { buildPaymentDetail } from '../../testing/payment-fixture';
 import { PaymentList } from './payment-list';
 
 const DETAIL = buildPaymentDetail();
-const SUMMARY = { pendingCount: 20, transactionCount: 400, monthTotal: 200, cumulativeTotal: 1200 };
+const SUMMARY = { todayTotal: 20, transactionCount: 400, monthTotal: 200, cumulativeTotal: 1200 };
 
 function createPage(overrides: Partial<PaymentRepository> = {}) {
   const repository: Partial<PaymentRepository> = {
@@ -66,7 +66,7 @@ describe('PaymentList', () => {
       Array.from(element.querySelectorAll('app-stat-card'), (card) =>
         card.querySelector('[data-role="value"]')?.textContent?.trim(),
       ),
-    ).toEqual(['$1200', '200$', '400', '20']);
+    ).toEqual(['$1200', '200$', '20$', '400']);
     expect(element.querySelector('app-payment-toolbar')).toBeTruthy();
     expect(element.querySelectorAll('app-payment-table tbody tr')).toHaveLength(2);
     expect(element.textContent).toContain('من 3000 عملية دفع');

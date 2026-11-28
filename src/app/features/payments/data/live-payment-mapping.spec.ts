@@ -38,7 +38,13 @@ describe('live payment mapping', () => {
       paymentMethod: 'cash',
       paidAt: '2026-10-13',
       notes: 'تم القبض',
+      kind: null,
     });
+  });
+
+  it('reads the payment type when the server sends one, and nothing for a word it does not know', () => {
+    expect(toPayment({ ...LIVE_PAYMENT, payment_type: 'upgrade' }).kind).toBe('upgrade');
+    expect(toPayment({ ...LIVE_PAYMENT, payment_type: 'gift' }).kind).toBeNull();
   });
 
   it('reads any method other than cash as other, and a missing pay day as the record day', () => {
@@ -130,6 +136,7 @@ describe('live payment mapping', () => {
       currency_code: 'USD',
       paid_at: '2026-10-14',
       payment_method: 'cash',
+      payment_type: 'new',
       status: 'paid',
       notes: 'نقداً',
     });

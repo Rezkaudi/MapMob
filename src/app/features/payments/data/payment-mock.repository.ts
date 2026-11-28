@@ -80,6 +80,7 @@ function recordPayment(
     paymentMethod: draft.paymentMethod,
     paidAt: draft.paidAt,
     notes: draft.notes,
+    kind: draft.kind,
   };
 }
 

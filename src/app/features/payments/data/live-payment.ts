@@ -8,6 +8,8 @@ export interface LivePayment {
   readonly payment_method: string;
   readonly receipt_number: string | null;
   readonly notes: string | null;
+  /** new, upgrade or renewal; not sent by today's server. */
+  readonly payment_type?: string | null;
   readonly status: string;
   readonly created_at: string;
 }

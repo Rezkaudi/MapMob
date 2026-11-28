@@ -23,10 +23,11 @@ describe('countActivePaymentFilters', () => {
     expect(
       countActivePaymentFilters({
         companyName: 'الحياة',
+        kind: 'new',
         paymentMethod: 'cash',
         currency: 'USD',
         paidOn: { from: '2026-08-01', to: '2026-09-02' },
       }),
-    ).toBe(4);
+    ).toBe(5);
   });
 });

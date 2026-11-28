@@ -7,7 +7,7 @@ import { buildPaymentDetail } from '../testing/payment-fixture';
 import { PAYMENTS_PAGE_SIZE, PaymentsStore } from './payments.store';
 
 const PHARMACY = buildPaymentDetail();
-const SUMMARY = { pendingCount: 20, transactionCount: 400, monthTotal: 200, cumulativeTotal: 1200 };
+const SUMMARY = { todayTotal: 20, transactionCount: 400, monthTotal: 200, cumulativeTotal: 1200 };
 
 function createStore(overrides: Partial<PaymentRepository> = {}) {
   const requestedQueries: PaymentQuery[] = [];
@@ -40,7 +40,7 @@ describe('PaymentsStore', () => {
 
     expect(store.entries()).toEqual([PHARMACY]);
     expect(store.totalCount()).toBe(1);
-    expect(store.statCards().map((card) => card.value)).toEqual(['$1200', '200$', '400', '20']);
+    expect(store.statCards().map((card) => card.value)).toEqual(['$1200', '200$', '20$', '400']);
   });
 
   it('reports a failed load without blocking the summary', () => {
@@ -59,6 +59,7 @@ describe('PaymentsStore', () => {
     store.applyFilters({
       ...NO_PAYMENT_FILTERS,
       companyName: 'الحياة',
+      kind: 'renewal',
       paymentMethod: 'cash',
       currency: 'USD',
       paidOn: { from: '2026-08-01', to: null },
@@ -68,11 +69,12 @@ describe('PaymentsStore', () => {
       pageIndex: 0,
       pageSize: 4,
       companyName: 'الحياة',
+      kind: 'renewal',
       paymentMethod: 'cash',
       currency: 'USD',
       paidOn: { from: '2026-08-01', to: null },
     });
-    expect(store.activeFilterCount()).toBe(4);
+    expect(store.activeFilterCount()).toBe(5);
   });
 
   it('searches and sorts from the first page', () => {

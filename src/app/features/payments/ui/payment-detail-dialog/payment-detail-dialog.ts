@@ -3,9 +3,9 @@ import { SlashDatePipe } from '../../../../shared/pipes/slash-date.pipe';
 import { AppIcon } from '../../../../shared/ui/app-icon/app-icon';
 import { ErrorState } from '../../../../shared/ui/error-state/error-state';
 import { Skeleton } from '../../../../shared/ui/skeleton/skeleton';
-import { PAYMENT_CURRENCY_FULL_NAMES } from '../../models/payment-currency';
 import { PAYMENT_METHOD_LABELS } from '../../models/payment-method-labels';
 import { PaymentDetail } from '../../models/payment-detail';
+import { toPaymentKindLabel } from '../../models/payment-kind-labels';
 
 /** The centered modal the "detail-payments" frame draws on top of the list, shaped like plan-form-dialog. */
 @Component({
@@ -23,10 +23,13 @@ export class PaymentDetailDialog {
   readonly retry = output<void>();
 
   protected readonly methodLabels = PAYMENT_METHOD_LABELS;
-  protected readonly currencyFullNames = PAYMENT_CURRENCY_FULL_NAMES;
 
   @HostListener('document:keydown.escape')
   protected closeOnEscape(): void {
     this.closed.emit();
+  }
+
+  protected kindLabelOf(detail: PaymentDetail): string {
+    return toPaymentKindLabel(detail.kind);
   }
 }
