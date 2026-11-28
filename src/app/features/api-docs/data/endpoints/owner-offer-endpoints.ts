@@ -28,6 +28,11 @@ const OFFER_FIELDS = [
   field('id', 'string'),
   field('title', 'string'),
   field('description', 'string | null', 'null when the owner left it blank.'),
+  field(
+    'englishTitle / englishDescription',
+    'string | null',
+    'null when none was typed; the app then shows the Arabic text.',
+  ),
   field('discountPercent', 'integer', '1 to 100.'),
   field('scope', 'enum: allItems | selectedItems'),
   field('itemIds[]', 'string[]', 'Ids from GET /owner/products. [] when scope is allItems.'),
@@ -43,6 +48,8 @@ const OFFER_FIELDS = [
 
 const OFFER_WRITE_FIELDS = [
   field('title', 'string', 'Max 120.'),
+  field('englishTitle', 'string', 'Max 120. Required, as the form asks for both.'),
+  optionalField('englishDescription', 'string', 'Max 1000.'),
   field('discountPercent', 'integer', '1 to 100.'),
   field('startsOn / endsOn', 'date (yyyy-mm-dd)', 'endsOn on or after startsOn.'),
   field('status', SAVED_CAMPAIGN_STATUS, 'scheduled and expired are worked out, never sent.'),

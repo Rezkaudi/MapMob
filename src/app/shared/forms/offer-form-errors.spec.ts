@@ -17,10 +17,18 @@ describe('buildOfferFieldErrors', () => {
 
     expect(buildOfferFieldErrors(form)).toEqual({
       title: 'اكتب اسم العرض',
+      englishTitle: null,
       discountPercent: 'اكتب قيمة خصم من 1 إلى 100',
       period: 'يجب أن يكون تاريخ الانتهاء بعد تاريخ البداية أو في يومها',
       itemIds: 'اختر منتجاً أو خدمة واحدة على الأقل',
     });
+  });
+
+  it('asks for the English title when the form needs it', () => {
+    const form = createOfferFieldsFormGroup(true);
+    form.markAllAsTouched();
+
+    expect(buildOfferFieldErrors(form).englishTitle).toBe('اكتب اسم العرض بالانكليزي');
   });
 
   it('asks for both days while one is missing', () => {

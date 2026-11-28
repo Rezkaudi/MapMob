@@ -51,10 +51,13 @@ describe('ContentMockDatabase', () => {
 
     const saved = database.saveAboutPage({
       title: 'من نحن',
+      englishTitle: '',
       summary: '<p>جديد</p>',
+      englishSummary: '',
       phone: '+1',
       email: 'new@mapmob.app',
       address: 'دمشق',
+      englishAddress: '',
       banner: null,
       isBannerRemoved: false,
     });
@@ -86,11 +89,13 @@ describe('ContentMockDatabase', () => {
 
     const saved = database.saveProviderJoinPage({
       title: 'كن شريكاً',
+      englishTitle: '',
       registrationFormUrl: 'https://forms.example.com/join',
     });
 
     expect(saved).toEqual({
       title: 'كن شريكاً',
+      englishTitle: '',
       registrationFormUrl: 'https://forms.example.com/join',
     });
     expect(database.providerJoinPage()).toEqual(saved);
@@ -107,7 +112,9 @@ describe('ContentMockDatabase', () => {
 
     database.saveLegalPage('privacy', {
       title: 'الخصوصية',
+      englishTitle: '',
       body: '<p>نص</p>',
+      englishBody: '',
     });
 
     expect(database.legalPage('privacy').body).toBe('<p>نص</p>');
@@ -127,21 +134,36 @@ describe('ContentMockDatabase', () => {
   it('adds, updates and deletes questions, and stamps the FAQ row', () => {
     const database = createDatabase();
 
-    const added = database.addQuestion({ question: 'جديد؟', answer: 'نعم' });
-    database.updateQuestion('faq-1', { question: 'معدل؟', answer: 'تم' });
+    const added = database.addQuestion({
+      question: 'جديد؟',
+      englishQuestion: '',
+      answer: 'نعم',
+      englishAnswer: '',
+    });
+    database.updateQuestion('faq-1', {
+      question: 'معدل؟',
+      englishQuestion: '',
+      answer: 'تم',
+      englishAnswer: '',
+    });
     database.deleteQuestion('faq-2');
 
     expect(added.id).toBe('faq-3');
     expect(database.listQuestions()).toEqual([
-      { id: 'faq-1', question: 'معدل؟', answer: 'تم' },
-      { id: 'faq-3', question: 'جديد؟', answer: 'نعم' },
+      { id: 'faq-1', question: 'معدل؟', englishQuestion: '', answer: 'تم', englishAnswer: '' },
+      { id: 'faq-3', question: 'جديد؟', englishQuestion: '', answer: 'نعم', englishAnswer: '' },
     ]);
     expect(rowOf(database, 'faq')?.updatedOn).toBe(TODAY);
   });
 
   it('says when a question is missing', () => {
     expect(() =>
-      createDatabase().updateQuestion('missing', { question: 'x', answer: 'y' }),
+      createDatabase().updateQuestion('missing', {
+        question: 'x',
+        englishQuestion: '',
+        answer: 'y',
+        englishAnswer: '',
+      }),
     ).toThrowError('لم يتم العثور على السؤال');
   });
 });

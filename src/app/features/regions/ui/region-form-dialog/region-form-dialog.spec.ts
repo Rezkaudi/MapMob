@@ -31,7 +31,8 @@ describe('RegionFormDialog', () => {
 
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('تعديل المحافظة');
     expect(element.textContent).toContain('تعديل بيانات المحافظة وإدارة حالتها');
-    expect(element.textContent).toContain('اسم المحافظة');
+    expect(element.textContent).toContain('اسم المحافظة عربي');
+    expect(element.textContent).toContain('اسم المحافظة انكليزي');
     expect(element.textContent).toContain('الحالة');
     expect(submitButton(element).textContent?.trim()).toBe('حفظ التغييرات');
   });
@@ -48,6 +49,16 @@ describe('RegionFormDialog', () => {
     ]);
   });
 
+  it('starts from the given English name, written left to right', () => {
+    const element = render({ initialEnglishName: 'Tartous' }).nativeElement as HTMLElement;
+    const english = element.querySelector(
+      '[data-testid="region-english-name"]',
+    ) as HTMLInputElement;
+
+    expect(english.value).toBe('Tartous');
+    expect(english.getAttribute('dir')).toBe('ltr');
+  });
+
   it('sends the trimmed name and the picked status', () => {
     const fixture = render();
     const submitted = vi.fn();
@@ -56,12 +67,21 @@ describe('RegionFormDialog', () => {
 
     nameInput(element).value = '  حماة  ';
     nameInput(element).dispatchEvent(new Event('input'));
+    const english = element.querySelector(
+      '[data-testid="region-english-name"]',
+    ) as HTMLInputElement;
+    english.value = ' Hama ';
+    english.dispatchEvent(new Event('input'));
     statusSelect(element).value = 'suspended';
     statusSelect(element).dispatchEvent(new Event('change'));
     fixture.detectChanges();
     submitButton(element).click();
 
-    expect(submitted).toHaveBeenCalledWith({ name: 'حماة', status: 'suspended' });
+    expect(submitted).toHaveBeenCalledWith({
+      name: 'حماة',
+      englishName: 'Hama',
+      status: 'suspended',
+    });
   });
 
   it('will not send an empty name', () => {

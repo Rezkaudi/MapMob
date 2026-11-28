@@ -28,12 +28,16 @@ const HTML_NOTE =
 const LEGAL_KIND = [field('kind', 'enum: terms | privacy', 'One handler serves both pages.')];
 const FAQ_FIELDS = [
   field('question', 'string', 'Max 200.'),
+  optionalField('englishQuestion', 'string', 'Max 200.'),
   field('answer', 'string (HTML)', HTML_NOTE),
+  optionalField('englishAnswer', 'string (HTML)', 'Max 250 characters, as the dialog counts.'),
 ];
 
 const CONTACT_FIELDS = [
   field('title', 'string'),
+  optionalField('englishTitle', 'string'),
   field('introduction', 'string (HTML)', HTML_NOTE),
+  optionalField('englishIntroduction', 'string (HTML)'),
   field('supportPhone', 'string'),
   field('supportEmail', 'string (email)'),
   field(
@@ -45,6 +49,7 @@ const CONTACT_FIELDS = [
 
 const PROVIDER_JOIN_FIELDS = [
   field('title', 'string'),
+  optionalField('englishTitle', 'string'),
   field(
     'registrationFormUrl',
     'string (url)',
@@ -96,6 +101,11 @@ export const CONTENT_FEATURE: ApiFeature = {
           field('bannerUrl', 'string (url) | null'),
           field('summary', 'string (HTML)'),
           field('title / phone / email / address', 'string'),
+          field(
+            'englishTitle / englishSummary / englishAddress',
+            'string | null',
+            'null when none was typed; the app then shows the Arabic text.',
+          ),
         ],
       },
     },
@@ -108,8 +118,11 @@ export const CONTENT_FEATURE: ApiFeature = {
         contentType: 'multipart/form-data',
         fields: [
           field('title', 'string'),
+          optionalField('englishTitle', 'string'),
           field('summary', 'string (HTML)', HTML_NOTE),
+          optionalField('englishSummary', 'string (HTML)'),
           field('phone / email / address', 'string'),
+          optionalField('englishAddress', 'string'),
           PAGE_STATUS,
           optionalField('banner', 'file (png, jpg, webp; max 5 MB)'),
           field('isBannerRemoved', 'boolean'),
@@ -144,7 +157,13 @@ export const CONTENT_FEATURE: ApiFeature = {
       samplePath: '/content/pages/terms',
       body: {
         contentType: 'application/json',
-        fields: [field('title', 'string'), field('body', 'string (HTML)', HTML_NOTE), PAGE_STATUS],
+        fields: [
+          field('title', 'string'),
+          field('englishTitle', 'string', 'Required, as the form asks for both titles.'),
+          field('body', 'string (HTML)', HTML_NOTE),
+          optionalField('englishBody', 'string (HTML)'),
+          PAGE_STATUS,
+        ],
         example: LEGAL_FORM,
       },
       response: { status: 200, description: 'The saved page.', example: LEGAL_PAGE },

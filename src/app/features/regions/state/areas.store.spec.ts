@@ -8,7 +8,7 @@ import { AreasStore } from './areas.store';
 
 const TARTUS = buildGovernorate({ id: 'governorate-1', name: 'طرطوس' });
 const SAFITA = buildArea({ id: 'area-1', name: 'صافيتا' });
-const DRAFT = { name: 'بانياس', status: 'active' as const };
+const DRAFT = { name: 'بانياس', englishName: '', status: 'active' as const };
 
 function createStore(
   areaOverrides: Partial<AreaRepository> = {},

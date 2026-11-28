@@ -7,7 +7,16 @@ describe('buildGameFormErrors', () => {
   it('shows nothing before the admin touches a field', () => {
     const errors = buildGameFormErrors(createGameFormGroup(), NOW);
     expect(errors.name).toBeNull();
-    expect(errors.questions).toEqual([{ text: null, firstOption: null, secondOption: null }]);
+    expect(errors.questions).toEqual([
+      {
+        text: null,
+        englishText: null,
+        firstOption: null,
+        firstEnglishOption: null,
+        secondOption: null,
+        secondEnglishOption: null,
+      },
+    ]);
   });
 
   it('explains each touched field that is wrong', () => {
@@ -22,7 +31,8 @@ describe('buildGameFormErrors', () => {
     expect(errors.startTime).toBe('اختر وقت انطلاق الجلسة');
     expect(errors.voteSeconds).toBe('أدخل عدد ثوانٍ أكبر من صفر');
     expect(errors.maxPlayerCount).toBe('أدخل لاعبَين على الأقل، أو اترك الحقل فارغاً');
-    expect(errors.questions[0].text).toBe('اكتب نص السؤال');
+    expect(errors.questions[0].text).toBe('اكتب نص السؤال بالعربي');
+    expect(errors.questions[0].englishText).toBe('اكتب نص السؤال بالانكليزي');
   });
 
   it('refuses a start that has already passed', () => {

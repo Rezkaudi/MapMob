@@ -35,6 +35,7 @@ export class CategoryFormDialog {
   readonly cancelled = output<void>();
 
   protected readonly name = linkedSignal(() => this.initialDraft().name);
+  protected readonly englishName = linkedSignal(() => this.initialDraft().englishName);
   protected readonly kind = linkedSignal<CategoryKind>(() => this.initialDraft().kind);
   protected readonly icon = linkedSignal<CategoryIcon>(() => this.initialDraft().icon);
   protected readonly color = linkedSignal<string>(() => this.initialDraft().color);
@@ -46,15 +47,21 @@ export class CategoryFormDialog {
   protected readonly isCreating = computed(() => this.mode() === 'create');
   protected readonly isSubCategory = computed(() => this.kind() === 'sub');
   protected readonly trimmedName = computed(() => this.name().trim());
+  protected readonly trimmedEnglishName = computed(() => this.englishName().trim());
   protected readonly canSubmit = computed(
     () =>
       this.trimmedName().length > 0 &&
+      this.trimmedEnglishName().length > 0 &&
       (!this.isSubCategory() || this.parentId() !== null) &&
       !this.isBusy(),
   );
 
   protected onNameInput(event: Event): void {
     this.name.set((event.target as HTMLInputElement).value);
+  }
+
+  protected onEnglishNameInput(event: Event): void {
+    this.englishName.set((event.target as HTMLInputElement).value);
   }
 
   protected onParentChange(event: Event): void {
@@ -68,6 +75,7 @@ export class CategoryFormDialog {
     }
     this.submitted.emit({
       name: this.trimmedName(),
+      englishName: this.trimmedEnglishName(),
       kind: this.kind(),
       parentId: this.isSubCategory() ? this.parentId() : null,
       icon: this.icon(),

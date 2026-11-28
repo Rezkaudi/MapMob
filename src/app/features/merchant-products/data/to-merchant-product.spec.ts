@@ -12,6 +12,13 @@ const LIVE_PRODUCT = {
 } as unknown as LiveOwnerProduct;
 
 describe('toMerchantProduct', () => {
+  it('reads the Arabic and English names', () => {
+    const product = toMerchantProduct(LIVE_PRODUCT);
+
+    expect(product.name).toBe('قميص');
+    expect(product.englishName).toBe('Shirt');
+  });
+
   it('reads a currency the server wrote in small letters or as its sign', () => {
     const currencies = ['syp', 'ل.س', 'usd'].map(
       (currencyCode) => toMerchantProduct({ ...LIVE_PRODUCT, currencyCode }).currency,

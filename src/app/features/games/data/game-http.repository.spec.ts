@@ -22,7 +22,14 @@ const DRAFT: GameDraft = {
   timeZone: 'Asia/Damascus',
   voteSeconds: 10,
   maxPlayerCount: null,
-  questions: [{ text: 'سؤال؟', options: ['نعم', 'لا'] }],
+  questions: [
+    {
+      text: 'سؤال؟',
+      englishText: 'Question?',
+      options: ['نعم', 'لا'],
+      englishOptions: ['Yes', 'No'],
+    },
+  ],
   prize: {
     kind: 'cash',
     value: { amount: 1000, currency: 'SYP' },
@@ -147,7 +154,13 @@ describe('GameHttpRepository', () => {
 
   it('asks the server for one page of winners and fills each row from its own game', async () => {
     const winners = firstValueFrom(
-      repository.getWinners({ pageIndex: 0, pageSize: 4, search: 'سارة', gameId: '9', sort: 'oldest' }),
+      repository.getWinners({
+        pageIndex: 0,
+        pageSize: 4,
+        search: 'سارة',
+        gameId: '9',
+        sort: 'oldest',
+      }),
     );
 
     const request = http.expectOne((call) => call.url === WINNERS_URL);

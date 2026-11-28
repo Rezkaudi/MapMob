@@ -1,4 +1,6 @@
 import { inBothLanguages } from '../../../shared/data/in-both-languages';
+import { setTranslatedField } from '../../../shared/data/set-translated-field';
+import { toTranslatedText } from '../../../shared/data/translated-text';
 import { AboutPageDraft } from '../models/about-page-draft';
 import { ContactPageDraft } from '../models/contact-page-draft';
 import { FaqQuestionDraft } from '../models/faq-question-draft';
@@ -9,18 +11,21 @@ import { ProviderJoinPageDraft } from '../models/provider-join-page-draft';
 const PUT_OVER_POST = 'PUT';
 // The panel has no drafts: every save publishes the page.
 const PUBLISHED_STATUS = 'published';
+const ENGLISH_ADDRESS_FIELD = 'addressEn';
 
-/** Multipart, so the banner travels with the fields. The server wants 1 or 0 for the flag. */
+/** Multipart, so the banner travels with the fields. The server wants 1 or 0 for the flag; English goes only when typed. */
 export function toLiveAboutForm(draft: AboutPageDraft): FormData {
   const form = new FormData();
   form.set('_method', PUT_OVER_POST);
-  form.set('title[ar]', draft.title);
-  form.set('title[en]', draft.title);
-  form.set('summary[ar]', draft.summary);
-  form.set('summary[en]', draft.summary);
+  setTranslatedField(form, 'title', draft.title, draft.englishTitle);
+  setTranslatedField(form, 'summary', draft.summary, draft.englishSummary);
   form.set('phone', draft.phone);
   form.set('email', draft.email);
   form.set('address', draft.address);
+  // The server keeps one plain address, so the English one goes beside it.
+  if (draft.englishAddress.trim()) {
+    form.set(ENGLISH_ADDRESS_FIELD, draft.englishAddress.trim());
+  }
   form.set('status', PUBLISHED_STATUS);
   form.set('isBannerRemoved', draft.isBannerRemoved ? '1' : '0');
   if (draft.banner) {
@@ -32,26 +37,32 @@ export function toLiveAboutForm(draft: AboutPageDraft): FormData {
 export function toLiveLegalBody(draft: LegalPageDraft) {
   return {
     _method: PUT_OVER_POST,
-    title: inBothLanguages(draft.title),
-    body: inBothLanguages(draft.body),
+    title: toTranslatedText(draft.title, draft.englishTitle),
+    body: toTranslatedText(draft.body, draft.englishBody),
     status: PUBLISHED_STATUS,
   };
 }
 
-export function toLiveContactBody({ title, introduction, ...contact }: ContactPageDraft) {
+export function toLiveContactBody({
+  title,
+  englishTitle,
+  introduction,
+  englishIntroduction,
+  ...contact
+}: ContactPageDraft) {
   return {
     _method: PUT_OVER_POST,
-    title: inBothLanguages(title),
-    introduction: inBothLanguages(introduction),
+    title: toTranslatedText(title, englishTitle),
+    introduction: toTranslatedText(introduction, englishIntroduction),
     ...contact,
     status: PUBLISHED_STATUS,
   };
 }
 
-export function toLiveProviderJoinBody({ title, ...page }: ProviderJoinPageDraft) {
+export function toLiveProviderJoinBody({ title, englishTitle, ...page }: ProviderJoinPageDraft) {
   return {
     _method: PUT_OVER_POST,
-    title: inBothLanguages(title),
+    title: toTranslatedText(title, englishTitle),
     ...page,
     body: inBothLanguages(page.registrationFormUrl),
     status: PUBLISHED_STATUS,
@@ -59,5 +70,8 @@ export function toLiveProviderJoinBody({ title, ...page }: ProviderJoinPageDraft
 }
 
 export function toLiveFaqBody(draft: FaqQuestionDraft) {
-  return { question: inBothLanguages(draft.question), answer: inBothLanguages(draft.answer) };
+  return {
+    question: toTranslatedText(draft.question, draft.englishQuestion),
+    answer: toTranslatedText(draft.answer, draft.englishAnswer),
+  };
 }

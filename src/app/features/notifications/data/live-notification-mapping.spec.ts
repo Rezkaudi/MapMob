@@ -26,7 +26,9 @@ const LIVE: LiveNotification = {
 
 const DRAFT: NotificationDraft = {
   title: 'تحديث جديد',
+  englishTitle: '',
   body: 'نسخة جديدة',
+  englishBody: 'A new version',
   audience: 'users',
   recipientMode: 'selected',
   governorateId: null,
@@ -80,30 +82,46 @@ describe('live notification mapping', () => {
   });
 
   it('sends both languages, the people picked and send-now as publish', () => {
-    const form = toLiveNotificationForm(DRAFT);
+    const form = toLiveNotificationForm(DRAFT, 'create');
 
     expect([form.get('title[ar]'), form.get('title[en]')]).toEqual(['تحديث جديد', 'تحديث جديد']);
+    expect([form.get('body[ar]'), form.get('body[en]')]).toEqual(['نسخة جديدة', 'A new version']);
     expect([form.get('recipientIds[0]'), form.get('recipientIds[1]')]).toEqual(['1', '5']);
     expect(form.get('intent')).toBe('publish');
     expect(form.get('isImageRemoved')).toBe('0');
     expect(form.has('sendAt')).toBe(false);
   });
 
+  it('sends the English title the admin typed, and leaves an empty one out of an update', () => {
+    const typed = toLiveNotificationForm({ ...DRAFT, englishTitle: 'New update' }, 'create');
+    const update = toLiveNotificationForm(DRAFT, 'update');
+
+    expect(typed.get('title[en]')).toBe('New update');
+    expect(update.has('title[en]')).toBe(false);
+    expect(update.get('body[en]')).toBe('A new version');
+  });
+
+  it('reads the English title and body when the server sends them in both languages', () => {
+    const detail = toNotificationDetail({
+      ...LIVE,
+      translations: { title: { ar: 'تحديث', en: 'Update' }, body: { ar: 'نص', en: 'Text' } },
+    });
+
+    expect([detail.englishTitle, detail.englishBody]).toEqual(['Update', 'Text']);
+  });
+
   it('asks the server to schedule a send with a time', () => {
-    const form = toLiveNotificationForm({ ...DRAFT, sendAt: '2030-01-01T10:00' });
+    const form = toLiveNotificationForm({ ...DRAFT, sendAt: '2030-01-01T10:00' }, 'create');
 
     expect(form.get('intent')).toBe('schedule');
     expect(form.get('sendAt')).toBe('2030-01-01T10:00');
   });
 
   it('sends the place only when the people are picked by place', () => {
-    const form = toLiveNotificationForm({
-      ...DRAFT,
-      recipientMode: 'location',
-      recipientIds: [],
-      governorateId: '1',
-      areaId: null,
-    });
+    const form = toLiveNotificationForm(
+      { ...DRAFT, recipientMode: 'location', recipientIds: [], governorateId: '1', areaId: null },
+      'create',
+    );
 
     expect(form.get('governorateId')).toBe('1');
     expect(form.has('areaId')).toBe(false);

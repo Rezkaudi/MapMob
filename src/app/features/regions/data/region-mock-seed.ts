@@ -1,7 +1,10 @@
 import { Area } from '../models/area';
 import { RegionEntry } from '../models/region-entry';
 
-export type GovernorateRecord = Pick<RegionEntry, 'id' | 'name' | 'status' | 'updatedAt'>;
+export type GovernorateRecord = Pick<
+  RegionEntry,
+  'id' | 'name' | 'englishName' | 'status' | 'updatedAt'
+>;
 
 export interface RegionMockSeed {
   readonly governorates: readonly GovernorateRecord[];
@@ -35,6 +38,7 @@ const governorates: GovernorateRecord[] = Object.keys(AREA_NAMES_BY_GOVERNORATE)
   (name, index) => ({
     id: `governorate-${index + 1}`,
     name,
+    englishName: '',
     status: name === SUSPENDED_GOVERNORATE ? 'suspended' : 'active',
     updatedAt: SEED_DATE,
   }),
@@ -45,6 +49,7 @@ const areas: Area[] = governorates.flatMap((governorate) =>
     id: `${governorate.id}-area-${index + 1}`,
     governorateId: governorate.id,
     name,
+    englishName: '',
     subAreaCount: NEIGHBOURHOODS_PER_AREA,
     placeCount: PLACES_PER_AREA,
     status: 'active' as const,

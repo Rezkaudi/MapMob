@@ -5,6 +5,8 @@ export type LiveGameStatus = 'draft' | 'scheduled' | 'active' | 'completed';
 export interface LiveGameOption {
   readonly id: number;
   readonly option: string;
+  /** Not kept by the server yet: the choice in English. */
+  readonly option_en?: string | null;
   readonly is_correct: boolean;
   readonly sort_order: number;
 }
@@ -12,6 +14,8 @@ export interface LiveGameOption {
 export interface LiveGameQuestion {
   readonly id: number;
   readonly question: string;
+  /** Not kept by the server yet: the question in English. */
+  readonly question_en?: string | null;
   readonly sort_order: number;
   readonly options: readonly LiveGameOption[];
 }

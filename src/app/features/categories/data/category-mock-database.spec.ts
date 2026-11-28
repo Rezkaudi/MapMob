@@ -6,6 +6,7 @@ const CAFES = buildCategory({ id: 'm2', name: 'مقاهي', icon: 'coffee', colo
 const SEAFOOD = buildCategory({
   id: 's1',
   name: 'مطاعم بحرية',
+  englishName: '',
   kind: 'sub',
   parentId: 'm1',
   parentName: 'مطاعم',
@@ -30,10 +31,18 @@ describe('CategoryMockDatabase', () => {
   it('adds a new, active, empty sub category at the top with its parent name', () => {
     const database = createDatabase();
 
-    const added = database.add({ name: 'مخابز', kind: 'sub', parentId: 'm2', icon: 'store', color: '#0583EC' });
+    const added = database.add({
+      name: 'مخابز',
+      englishName: '',
+      kind: 'sub',
+      parentId: 'm2',
+      icon: 'store',
+      color: '#0583EC',
+    });
 
     expect(added).toMatchObject({
       name: 'مخابز',
+      englishName: '',
       kind: 'sub',
       parentId: 'm2',
       parentName: 'مقاهي',
@@ -48,6 +57,7 @@ describe('CategoryMockDatabase', () => {
   it('drops the parent of a main category', () => {
     const added = createDatabase().add({
       name: 'فنادق',
+      englishName: '',
       kind: 'main',
       parentId: 'm1',
       icon: 'store',
@@ -60,7 +70,14 @@ describe('CategoryMockDatabase', () => {
 
   it('refuses a sub category without a known main category', () => {
     expect(() =>
-      createDatabase().add({ name: 'مخابز', kind: 'sub', parentId: 'nope', icon: 'store', color: '#0583EC' }),
+      createDatabase().add({
+        name: 'مخابز',
+        englishName: '',
+        kind: 'sub',
+        parentId: 'nope',
+        icon: 'store',
+        color: '#0583EC',
+      }),
     ).toThrowError('اختر التصنيف الرئيسي التابع له');
   });
 
@@ -69,6 +86,7 @@ describe('CategoryMockDatabase', () => {
 
     const updated = database.update('s1', {
       name: 'أسماك',
+      englishName: '',
       kind: 'sub',
       parentId: 'm2',
       icon: 'coffee',
@@ -82,7 +100,14 @@ describe('CategoryMockDatabase', () => {
   it('renames the parent shown on sub categories when a main category is renamed', () => {
     const database = createDatabase();
 
-    database.update('m1', { name: 'مطاعم فاخرة', kind: 'main', parentId: null, icon: 'utensils-crossed', color: '#0583EC' });
+    database.update('m1', {
+      name: 'مطاعم فاخرة',
+      englishName: '',
+      kind: 'main',
+      parentId: null,
+      icon: 'utensils-crossed',
+      color: '#0583EC',
+    });
 
     expect(database.list()[2].parentName).toBe('مطاعم فاخرة');
   });

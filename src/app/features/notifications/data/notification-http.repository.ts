@@ -109,13 +109,16 @@ export class NotificationHttpRepository implements NotificationRepository {
 
   createNotification(draft: NotificationDraft): Observable<AppNotification> {
     return this.httpClient
-      .post<LiveEnvelope<LiveNotification>>(this.notificationsUrl, toLiveNotificationForm(draft))
+      .post<LiveEnvelope<LiveNotification>>(
+        this.notificationsUrl,
+        toLiveNotificationForm(draft, 'create'),
+      )
       .pipe(map(({ data }) => toAppNotification(data)));
   }
 
   // PHP reads a multipart body only on POST, so the update names its real method inside it.
   updateNotification(id: string, draft: NotificationDraft): Observable<AppNotification> {
-    const form = toLiveNotificationForm(draft);
+    const form = toLiveNotificationForm(draft, 'update');
     form.set('_method', 'PUT');
     return this.httpClient
       .post<LiveEnvelope<LiveNotification>>(this.urlOf(id), form)

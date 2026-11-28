@@ -83,13 +83,24 @@
       />
     </div>
     <div class="col-span-2 flex flex-col gap-1">
-      <app-field-label text="وصف المكان" forId="description" />
+      <app-field-label text="وصف المكان بالعربي" forId="description" />
       <textarea
         id="description"
         formControlName="description"
         rows="5"
         placeholder="اكتب وصفاً موجزاً عن المكان وما يقدمه من خدمات..."
         appPlaceFieldControl
+      ></textarea>
+    </div>
+    <div class="col-span-2 flex flex-col gap-1">
+      <app-field-label text="وصف المكان بالانكليزي" forId="english-description" />
+      <textarea
+        id="english-description"
+        formControlName="englishDescription"
+        rows="5"
+        placeholder="Write a short description of the place and its services..."
+        appPlaceFieldControl
+        [isLatin]="true"
       ></textarea>
     </div>
   </div>

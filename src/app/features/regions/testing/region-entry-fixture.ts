@@ -5,6 +5,7 @@ export function buildGovernorate(overrides: Partial<Governorate> = {}): Governor
   return {
     id: 'governorate-1',
     name: 'طرطوس',
+    englishName: '',
     subAreaCount: 5,
     placeCount: 1200,
     status: 'active',
@@ -18,6 +19,7 @@ export function buildArea(overrides: Partial<Area> = {}): Area {
     id: 'area-1',
     governorateId: 'governorate-1',
     name: 'صافيتا',
+    englishName: '',
     subAreaCount: 5,
     placeCount: 1200,
     status: 'active',

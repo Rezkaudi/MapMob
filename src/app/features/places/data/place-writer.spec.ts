@@ -67,6 +67,7 @@ describe('PlaceWriter', () => {
         {
           id: 'abcdefgh-1',
           name: 'بانادول',
+          englishName: '',
           price: 10,
           currency: 'SYP',
           imageUrl: '',
@@ -121,6 +122,7 @@ describe('PlaceWriter', () => {
         {
           id: '3',
           name: 'بانادول',
+          englishName: '',
           price: 12,
           currency: 'SYP',
           imageUrl: '',

@@ -100,7 +100,9 @@ function buildDetail(
   return {
     id,
     title: draft.title,
+    englishTitle: draft.englishTitle,
     body: draft.body,
+    englishBody: draft.englishBody,
     audience: draft.audience,
     recipientMode: draft.recipientMode,
     kind: resolveNotificationKind(draft.recipientMode),

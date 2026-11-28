@@ -7,6 +7,8 @@ import { FaqQuestion } from '../models/faq-question';
 import { FaqQuestionDraft } from '../models/faq-question-draft';
 import { FaqRepository } from './faq.repository';
 import { toLiveFaqBody } from './live-content-page-bodies';
+import { toFaqQuestion } from './live-content-page-mapping';
+import { LiveFaqQuestion } from './live-faq-question';
 
 @Injectable()
 export class FaqHttpRepository implements FaqRepository {
@@ -15,23 +17,23 @@ export class FaqHttpRepository implements FaqRepository {
 
   getQuestions(): Observable<readonly FaqQuestion[]> {
     return this.httpClient
-      .get<LiveEnvelope<readonly FaqQuestion[]>>(this.faqUrl)
-      .pipe(map(({ data }) => data));
+      .get<LiveEnvelope<readonly LiveFaqQuestion[]>>(this.faqUrl)
+      .pipe(map(({ data }) => data.map(toFaqQuestion)));
   }
 
   addQuestion(draft: FaqQuestionDraft): Observable<FaqQuestion> {
     return this.httpClient
-      .post<LiveEnvelope<FaqQuestion>>(this.faqUrl, toLiveFaqBody(draft))
-      .pipe(map(({ data }) => data));
+      .post<LiveEnvelope<LiveFaqQuestion>>(this.faqUrl, toLiveFaqBody(draft))
+      .pipe(map(({ data }) => toFaqQuestion(data)));
   }
 
   updateQuestion(id: string, draft: FaqQuestionDraft): Observable<FaqQuestion> {
     return this.httpClient
-      .post<LiveEnvelope<FaqQuestion>>(`${this.faqUrl}/${id}`, {
+      .post<LiveEnvelope<LiveFaqQuestion>>(`${this.faqUrl}/${id}`, {
         ...toLiveFaqBody(draft),
         _method: 'PUT',
       })
-      .pipe(map(({ data }) => data));
+      .pipe(map(({ data }) => toFaqQuestion(data)));
   }
 
   deleteQuestion(id: string): Observable<void> {

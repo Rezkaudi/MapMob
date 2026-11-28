@@ -25,6 +25,8 @@ export const OFFER_ROW = {
 export const OFFER_DETAIL = {
   ...OFFER_ROW,
   description: 'خصم 20% على منتجات مختارة',
+  englishTitle: 'Offer of the month',
+  englishDescription: '20% off picked products',
   scope: 'selectedItems',
   itemIds: ['5', '9'],
   imageUrl: `${STORAGE}/offers/2.png`,
@@ -44,6 +46,7 @@ export const OFFER_FORM_OPTIONS = {
 
 export const OFFER_FORM = {
   title: 'خصم الشهر',
+  englishTitle: 'Offer of the month',
   discountPercent: 20,
   placeId: '12',
   categoryId: '1',

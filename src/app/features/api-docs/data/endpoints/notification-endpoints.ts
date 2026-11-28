@@ -25,7 +25,9 @@ const SEND_TIME_NOTE =
 
 const NOTIFICATION_FORM_FIELDS = [
   field('title', 'string', 'Max 60.'),
+  optionalField('englishTitle', 'string', 'Max 60.'),
   field('body', 'string', 'Max 250.'),
+  field('englishBody', 'string', 'Max 250. Required, as the form asks for both.'),
   field('audience', AUDIENCE),
   field('recipientMode', 'enum: all | selected | location'),
   optionalField('governorateId', 'string', 'Only with recipientMode location.'),

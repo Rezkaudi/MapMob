@@ -143,10 +143,27 @@ describe('NotificationForm', () => {
     expect(page.element.textContent).toContain('اكتب نص الإشعار التفصيلي');
   });
 
+  it('asks for the title and the body in Arabic and English, each with its own counter', async () => {
+    const page = await createPage();
+    const labelOf = (id: string) =>
+      page.element.querySelector(`label[for="${id}"]`)?.textContent?.replace('*', '').trim();
+
+    expect(labelOf('notification-title')).toBe('عنوان الإشعار بالعربي');
+    expect(labelOf('notification-english-title')).toBe('عنوان الإشعار بالانكليزي');
+    expect(labelOf('notification-body')).toBe('نص الإشعار التفصيلي بالعربي');
+    expect(labelOf('notification-english-body')).toBe('نص الإشعار التفصيلي بالانكليزي');
+    type(page, '#notification-english-title', 'New');
+    expect(page.element.textContent).toContain('60/3');
+    expect(page.element.querySelector('#notification-english-body')?.getAttribute('dir')).toBe(
+      'ltr',
+    );
+  });
+
   it('saves a new notification to send now, then goes back to the list', async () => {
     const page = await createPage();
     type(page, '#notification-title', 'عروض جديدة بانتظارك');
     type(page, '#notification-body', 'اكتشف أحدث العروض.');
+    type(page, '#notification-english-body', 'Discover the latest offers.');
 
     buttonNamed(page, 'حفظ الإشعار').click();
     await settle(page);
@@ -155,6 +172,7 @@ describe('NotificationForm', () => {
     expect(page.saved[0].id).toBeNull();
     expect(page.saved[0].draft).toMatchObject({
       title: 'عروض جديدة بانتظارك',
+      englishBody: 'Discover the latest offers.',
       recipientMode: 'all',
       sendAt: null,
     });

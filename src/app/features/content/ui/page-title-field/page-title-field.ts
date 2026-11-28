@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { touchedError } from '../../../../shared/forms/touched-error';
 import { ContentFieldLabel } from '../content-field-label/content-field-label';
+import { PAGE_TITLE_LANGUAGES, PageTitleLanguageKey } from './page-title-language';
 
-const MISSING_TITLE_MESSAGE = 'اكتب عنوان الصفحة';
-
-/** "عنوان الصفحة": the first field of every content page editor. */
+/** "عنوان الصفحة": the first fields of every content page editor, one per language. */
 @Component({
   selector: 'app-page-title-field',
   imports: [ContentFieldLabel, ReactiveFormsModule],
@@ -15,8 +14,12 @@ const MISSING_TITLE_MESSAGE = 'اكتب عنوان الصفحة';
 })
 export class PageTitleField {
   readonly control = input.required<FormControl<string>>();
+  readonly language = input<PageTitleLanguageKey>('ar');
+  readonly isRequired = input<boolean>(true);
+
+  protected readonly languageCopy = computed(() => PAGE_TITLE_LANGUAGES[this.language()]);
 
   protected get error(): string | null {
-    return touchedError(this.control(), MISSING_TITLE_MESSAGE);
+    return touchedError(this.control(), this.languageCopy().missingMessage);
   }
 }

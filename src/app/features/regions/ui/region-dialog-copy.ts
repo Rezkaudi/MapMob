@@ -29,12 +29,14 @@ const SAVE_CHANGES_LABEL = 'حفظ التغييرات';
 
 export function buildFormCopy(kind: RegionKind, mode: FormMode): RegionFormCopy {
   const { singular, definite } = NOUNS[kind];
-  const nameLabel = `اسم ${definite}`;
+  const nameLabel = `اسم ${definite} عربي`;
+  const englishNameLabel = `اسم ${definite} انكليزي`;
   if (mode === 'edit') {
     return {
       title: `تعديل ${definite}`,
       description: `تعديل بيانات ${definite} وإدارة حالتها`,
       nameLabel,
+      englishNameLabel,
       submitLabel: SAVE_CHANGES_LABEL,
     };
   }
@@ -42,6 +44,7 @@ export function buildFormCopy(kind: RegionKind, mode: FormMode): RegionFormCopy 
     title: `إضافة ${singular}`,
     description: `إضافة ${singular} جديدة للنظام.`,
     nameLabel,
+    englishNameLabel,
     submitLabel: `إضافة ${definite}`,
   };
 }

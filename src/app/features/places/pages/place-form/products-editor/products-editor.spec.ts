@@ -5,6 +5,7 @@ import { PlaceProduct } from '../../../models/place-product';
 const PRODUCT: PlaceProduct = {
   id: 'p1',
   name: 'تنظيف بشرة عميق',
+  englishName: '',
   price: 150,
   currency: 'SYP',
   imageUrl: '',

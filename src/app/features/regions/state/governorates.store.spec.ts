@@ -6,7 +6,7 @@ import { buildGovernorate } from '../testing/region-entry-fixture';
 import { GovernoratesStore } from './governorates.store';
 
 const TARTUS = buildGovernorate();
-const DRAFT = { name: 'حماة', status: 'active' as const };
+const DRAFT = { name: 'حماة', englishName: '', status: 'active' as const };
 
 function createStore(overrides: Partial<GovernorateRepository> = {}) {
   const queries: GovernorateQuery[] = [];

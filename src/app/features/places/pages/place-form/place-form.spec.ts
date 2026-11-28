@@ -141,10 +141,7 @@ describe('PlaceForm', () => {
     );
 
     // RTL packs them left and the first child lands rightmost, so this list is back to front.
-    expect(actions.map((action) => action.textContent?.trim())).toEqual([
-      'حفظ المكان',
-      'إلغاء',
-    ]);
+    expect(actions.map((action) => action.textContent?.trim())).toEqual(['حفظ المكان', 'إلغاء']);
   });
 
   it('holds each gallery picker to what the package allows', () => {
@@ -503,17 +500,34 @@ describe('PlaceForm', () => {
     expect(element.querySelector('#place-name')?.getAttribute('dir')).toBeNull();
   });
 
-  it('keeps four fields in the basic card, as the frame draws it', () => {
+  it('keeps five fields in the basic card, the name in Arabic and English first, as the frame draws it', () => {
     const element: HTMLElement = render().nativeElement;
     const fields = Array.from(element.querySelectorAll('#basic-info input, #basic-info select'));
 
     expect(fields.map((field) => field.id)).toEqual([
       'place-name',
+      'place-english-name',
       'owner-name',
       'main-category',
       'sub-category',
     ]);
     expect(element.querySelector('#owner-extra-phone')).toBeNull();
+  });
+
+  it('names the name, address and description fields by language, English written left to right', () => {
+    const element: HTMLElement = render().nativeElement;
+    const labelOf = (id: string) =>
+      element.querySelector(`label[for="${id}"]`)?.textContent?.replace('*', '').trim();
+
+    expect(labelOf('place-name')).toBe('اسم المكان بالعربي');
+    expect(labelOf('place-english-name')).toBe('اسم المكان بالانكليزي');
+    expect(labelOf('address')).toBe('العنوان بالتفصيل بالعربي');
+    expect(labelOf('english-address')).toBe('العنوان بالتفصيل بالانكليزي');
+    expect(labelOf('description')).toBe('وصف المكان بالعربي');
+    expect(labelOf('english-description')).toBe('وصف المكان بالانكليزي');
+    for (const id of ['place-english-name', 'english-address', 'english-description']) {
+      expect(element.querySelector(`#${id}`)?.getAttribute('dir'), id).toBe('ltr');
+    }
   });
 
   it('asks for the merchant sign-in: email and phone on the first row, password under the email', () => {
@@ -665,10 +679,11 @@ describe('PlaceForm', () => {
     }
   });
 
-  it('spans the detailed address across both columns', () => {
-    const address: HTMLElement = render().nativeElement.querySelector('#address');
+  it('puts the Arabic and English addresses side by side, one column each', () => {
+    const element: HTMLElement = render().nativeElement;
 
-    expect(address.closest('.col-span-2')).not.toBeNull();
+    expect(element.querySelector('#address')?.closest('.col-span-2')).toBeNull();
+    expect(element.querySelector('#english-address')?.closest('.col-span-2')).toBeNull();
   });
 
   it('draws the frame chevron on every dropdown', () => {

@@ -2,7 +2,9 @@ import { toNotificationDraft } from './notification-draft-mapping';
 
 const BASE_VALUE = {
   title: '  عروض جديدة  ',
+  englishTitle: ' New offers ',
   body: ' اكتشف العروض ',
+  englishBody: ' Discover offers ',
   audience: 'users' as const,
   recipientMode: 'location' as const,
   governorateId: 'governorate-1',
@@ -15,11 +17,11 @@ const BASE_VALUE = {
 
 describe('toNotificationDraft', () => {
   it('trims the text, joins the send time and keeps only what the recipient mode reads', () => {
-    expect(
-      toNotificationDraft(BASE_VALUE, { image: null, hadSavedImage: false }),
-    ).toEqual({
+    expect(toNotificationDraft(BASE_VALUE, { image: null, hadSavedImage: false })).toEqual({
       title: 'عروض جديدة',
+      englishTitle: 'New offers',
       body: 'اكتشف العروض',
+      englishBody: 'Discover offers',
       audience: 'users',
       recipientMode: 'location',
       governorateId: 'governorate-1',

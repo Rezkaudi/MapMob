@@ -15,7 +15,7 @@ import { LiveCity } from './live-city';
 import {
   toArea,
   toLiveNewRegionBody,
-  toLiveRegionBody,
+  toLiveAreaUpdateBody,
   toLiveStatusBody,
 } from './live-region-mapping';
 
@@ -39,7 +39,7 @@ export class AreaHttpRepository implements AreaRepository {
   }
 
   updateArea(id: string, draft: RegionDraft): Observable<Area> {
-    return this.save(id, toLiveRegionBody(draft));
+    return this.save(id, toLiveAreaUpdateBody(draft));
   }
 
   setAreaStatus(id: string, status: RegionStatus): Observable<Area> {

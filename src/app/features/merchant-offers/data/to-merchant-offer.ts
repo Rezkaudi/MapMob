@@ -1,3 +1,4 @@
+import { englishTextOf } from '../../../shared/data/english-text-of';
 import { arabicTextOf } from '../../../shared/data/arabic-text-of';
 import { LIVE_ACTIVE } from '../../../shared/data/live-owner-status';
 import { toIsoDay } from '../../../shared/formatting/iso-day';
@@ -14,7 +15,9 @@ export function toMerchantOffer(offer: LiveOwnerOffer, today: string): MerchantO
   return {
     id: String(offer.id),
     title: titleOf(offer.title),
+    englishTitle: englishTitleOf(offer),
     description: offer.description || null,
+    englishDescription: englishTextOf(offer.translations?.['description']) || null,
     discountPercent: offer.discountPercentage ?? 0,
     scope: itemIds.length === 0 ? 'allItems' : 'selectedItems',
     itemIds,
@@ -33,6 +36,12 @@ function itemIdsOf(offer: LiveOwnerOffer): readonly string[] {
   }
   const productId = offer.scope.productId ?? offer.productId;
   return productId === null ? [] : [String(productId)];
+}
+
+function englishTitleOf(offer: LiveOwnerOffer): string {
+  return typeof offer.title === 'string'
+    ? englishTextOf(offer.translations?.['title'])
+    : englishTextOf(offer.title);
 }
 
 function titleOf(title: LiveOwnerOffer['title']): string {

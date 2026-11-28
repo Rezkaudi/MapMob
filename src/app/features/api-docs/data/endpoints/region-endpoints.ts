@@ -6,12 +6,18 @@ import {
   PAGED_QUERY_FIELDS,
   STATUS_BODY_FIELDS,
   field,
+  optionalField,
   pagedExample,
 } from '../shared-fields';
 
 const REGION_ROW_FIELDS = [
   field('id', 'string'),
   field('name', 'string'),
+  field(
+    'englishName',
+    'string | null',
+    'null when none was typed; the app then shows the Arabic text.',
+  ),
   field('subAreaCount', 'integer', 'Governorate: its areas. Area: always 0 for now.'),
   field('placeCount', 'integer'),
   field('status', ACTIVATION_STATUS),
@@ -20,6 +26,7 @@ const REGION_ROW_FIELDS = [
 
 const REGION_DRAFT_FIELDS = [
   field('name', 'string', 'Max 120. Unique in its parent.'),
+  optionalField('englishName', 'string', 'Max 120. The name in English.'),
   field('status', ACTIVATION_STATUS),
 ];
 

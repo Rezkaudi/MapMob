@@ -2,7 +2,7 @@
   <!-- RTL: each row's first field sits on the right. -->
   <div class="grid grid-cols-2 gap-6" [formGroup]="form()">
     <div class="flex flex-col gap-1">
-      <app-field-label text="اسم المكان" forId="place-name" [isRequired]="true" />
+      <app-field-label text="اسم المكان بالعربي" forId="place-name" [isRequired]="true" />
       <input
         id="place-name"
         type="text"
@@ -10,6 +10,18 @@
         placeholder="مثال: صيدلية الحياة"
         appPlaceFieldControl
         fieldTone="strong"
+      />
+    </div>
+    <div class="flex flex-col gap-1">
+      <app-field-label text="اسم المكان بالانكليزي" forId="place-english-name" />
+      <input
+        id="place-english-name"
+        type="text"
+        formControlName="englishName"
+        placeholder="e.g. Al Hayat Pharmacy"
+        appPlaceFieldControl
+        fieldTone="strong"
+        [isLatin]="true"
       />
     </div>
     <div class="flex flex-col gap-1">

@@ -76,7 +76,11 @@ describe('AreaList', () => {
     (element.querySelector('[data-testid="region-submit"]') as HTMLButtonElement).click();
     await fixture.whenStable();
 
-    expect(createArea).toHaveBeenCalledWith('governorate-1', { name: 'بانياس', status: 'active' });
+    expect(createArea).toHaveBeenCalledWith('governorate-1', {
+      name: 'بانياس',
+      englishName: '',
+      status: 'active',
+    });
   });
 
   it('keeps the typed search instead of reopening the governorate', () => {

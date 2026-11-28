@@ -11,7 +11,14 @@ const DRAFT: GameDraft = {
   timeZone: 'Asia/Damascus',
   voteSeconds: 15,
   maxPlayerCount: null,
-  questions: [{ text: 'سؤال؟', options: ['نعم', 'لا'] }],
+  questions: [
+    {
+      text: 'سؤال؟',
+      englishText: 'Question?',
+      options: ['نعم', 'لا'],
+      englishOptions: ['Yes', 'No'],
+    },
+  ],
   prize: {
     kind: 'cash',
     value: { amount: 1000, currency: 'SYP' },

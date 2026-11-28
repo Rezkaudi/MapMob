@@ -9,6 +9,7 @@ describe('toPlaceFormValue', () => {
 
     expect(toPlaceFormValue(detail)).toEqual({
       name: detail.name,
+      englishName: detail.englishName,
       ownerName: detail.owner.name,
       ownerPhone: detail.owner.phone,
       ownerEmail: detail.owner.email,
@@ -18,6 +19,7 @@ describe('toPlaceFormValue', () => {
       city: detail.location.city,
       region: detail.location.region,
       address: detail.location.address,
+      englishAddress: detail.location.englishAddress,
       latitude: detail.location.latitude,
       longitude: detail.location.longitude,
       phone: detail.contact.phone,
@@ -29,6 +31,7 @@ describe('toPlaceFormValue', () => {
       instagram: detail.contact.instagram,
       telegram: detail.contact.telegram,
       description: detail.description,
+      englishDescription: detail.englishDescription,
       package: detail.subscription.package,
       status: detail.status,
       deliveryLinks: [

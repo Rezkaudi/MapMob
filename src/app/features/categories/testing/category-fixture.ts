@@ -4,6 +4,7 @@ export function buildCategory(overrides: Partial<Category> = {}): Category {
   return {
     id: 'category-1',
     name: 'مطاعم',
+    englishName: 'Restaurants',
     kind: 'main',
     parentId: null,
     parentName: null,

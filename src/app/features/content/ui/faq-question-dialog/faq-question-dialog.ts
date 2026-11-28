@@ -49,11 +49,16 @@ export class FaqQuestionDialog implements OnInit {
   });
   private readonly answer = toSignal(this.form.controls.answer.valueChanges, { initialValue: '' });
   protected readonly answerLength = computed(() => this.answer().length);
+  private readonly englishAnswer = toSignal(this.form.controls.englishAnswer.valueChanges, {
+    initialValue: '',
+  });
+  protected readonly englishAnswerLength = computed(() => this.englishAnswer().length);
 
   ngOnInit(): void {
     const dialog = this.dialog();
     if (dialog.mode === 'edit') {
-      this.form.setValue({ question: dialog.question.question, answer: dialog.question.answer });
+      const { question, englishQuestion, answer, englishAnswer } = dialog.question;
+      this.form.setValue({ question, englishQuestion, answer, englishAnswer });
     }
   }
 

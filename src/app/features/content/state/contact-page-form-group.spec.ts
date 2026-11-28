@@ -10,6 +10,14 @@ describe('createContactPageFormGroup', () => {
     expect(form.valid).toBe(true);
   });
 
+  it('keeps the English title and introduction optional', () => {
+    const form = createContactPageFormGroup();
+
+    form.setValue({ ...buildContactPage(), englishTitle: '', englishIntroduction: '' });
+
+    expect(form.valid).toBe(true);
+  });
+
   it('needs every field, a real phone and email, and web links', () => {
     const form = createContactPageFormGroup();
     form.setValue({
@@ -34,9 +42,11 @@ describe('toContactPageDraft', () => {
   it('trims every field', () => {
     const page = buildContactPage();
 
-    const draft = toContactPageDraft(
-      { ...page, title: ' تواصل معنا ', telegramUrl: ' https://t.me/x ' },
-    );
+    const draft = toContactPageDraft({
+      ...page,
+      title: ' تواصل معنا ',
+      telegramUrl: ' https://t.me/x ',
+    });
 
     expect(draft).toEqual({ ...page, telegramUrl: 'https://t.me/x' });
   });

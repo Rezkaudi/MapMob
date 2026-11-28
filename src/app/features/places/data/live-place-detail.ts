@@ -1,3 +1,4 @@
+import { LiveTranslations } from '../../../shared/data/live-translations';
 import { LiveReference } from '../../../core/http/live-reference';
 
 export interface LiveWorkingDay {
@@ -17,6 +18,8 @@ export interface LivePlaceSubscription {
 export interface LivePlaceProduct {
   readonly id: string;
   readonly name: string;
+  /** Not sent yet: the name in both languages. */
+  readonly translations?: LiveTranslations | null;
   readonly price: number;
   readonly currency: string;
   readonly imageUrl: string | null;
@@ -47,6 +50,8 @@ export interface LivePlaceDetail {
   readonly id: string;
   readonly code: string;
   readonly name: string;
+  /** Not sent yet: the name, address and description in both languages. */
+  readonly translations?: LiveTranslations | null;
   readonly publicUrl?: LiveText;
   readonly status: string;
   readonly description?: LiveText;

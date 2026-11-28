@@ -3,7 +3,7 @@ import { ACTIVATION_STATUS_COLUMN, ID, TIMESTAMPS, foreignKey } from './db-colum
 
 const NAME_COLUMNS = [
   { name: 'name_ar', type: 'varchar(120)', note: 'Served as name.' },
-  { name: 'name_en', type: 'varchar(120)', isNullable: true },
+  { name: 'name_en', type: 'varchar(120)', isNullable: true, note: 'Served as englishName.' },
   { name: 'slug', type: 'varchar(140)', key: 'uq' as const, note: 'Made on the server.' },
 ];
 

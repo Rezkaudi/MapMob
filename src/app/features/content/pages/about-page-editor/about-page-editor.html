@@ -15,6 +15,11 @@
   <form class="mt-6 flex flex-1 flex-col" novalidate [formGroup]="form" (ngSubmit)="publish()">
     <app-content-form-card>
       <app-page-title-field [control]="form.controls.title" />
+      <app-page-title-field
+        language="en"
+        [control]="form.controls.englishTitle"
+        [isRequired]="false"
+      />
 
       <!-- A faint rule 16px above the banner section separates it from the title. -->
       <app-about-banner-field
@@ -24,7 +29,7 @@
       />
 
       <div>
-        <app-content-field-label text="نبذة عن التطبيق" [isRequired]="true" />
+        <app-content-field-label text="نبذة عن التطبيق بالعربي" [isRequired]="true" />
         <app-rich-text-editor
           class="mt-2"
           formControlName="summary"
@@ -35,6 +40,17 @@
         @if (summaryError; as message) {
           <p role="alert" class="mt-2 text-start text-[12px]/[16px] text-closed">{{ message }}</p>
         }
+      </div>
+
+      <div data-role="english-summary">
+        <app-content-field-label text="نبذة عن التطبيق بالانكليزي" />
+        <app-rich-text-editor
+          class="mt-2"
+          formControlName="englishSummary"
+          appearance="summary"
+          ariaLabel="نبذة عن التطبيق بالانكليزي"
+          [isLeftToRight]="true"
+        />
       </div>
 
       <div>
@@ -59,12 +75,18 @@
             [errorMessage]="messages.email"
           />
           <app-contact-channel-field
-            label="الموقع الجغرافي / المقر الرئيسي"
+            label="الموقع الجغرافي / المقر الرئيسي بالعربي"
             inputId="about-address"
             icon="contact-pin"
             [isLatin]="false"
             [control]="form.controls.address"
             [errorMessage]="messages.address"
+          />
+          <app-contact-channel-field
+            label="الموقع الجغرافي / المقر الرئيسي بالانكليزي"
+            inputId="about-english-address"
+            icon="contact-pin"
+            [control]="form.controls.englishAddress"
           />
         </div>
       </div>

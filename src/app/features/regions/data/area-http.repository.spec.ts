@@ -7,7 +7,7 @@ import { AreaHttpRepository } from './area-http.repository';
 
 const BASE_URL = 'https://api.test';
 const CITIES_URL = `${BASE_URL}/admin/cities`;
-const DRAFT = { name: 'الصالحية', status: 'active' as const };
+const DRAFT = { name: 'الصالحية', englishName: '', status: 'active' as const };
 const LIVE_CITY = {
   id: 7,
   region_id: 6,
@@ -54,6 +54,7 @@ describe('AreaHttpRepository', () => {
           id: '7',
           governorateId: '6',
           name: 'الصالحية',
+          englishName: '',
           subAreaCount: 0,
           placeCount: 3,
           status: 'active',
@@ -77,14 +78,22 @@ describe('AreaHttpRepository', () => {
     request.flush({ data: LIVE_CITY });
   });
 
-  it('updates an area', () => {
+  it('updates an area without English when none is typed, so the saved English stays', () => {
     repository.updateArea('7', DRAFT).subscribe();
 
     const request = http.expectOne({ method: 'PUT', url: `${CITIES_URL}/7` });
     expect(request.request.body).toEqual({
-      name: { ar: 'الصالحية', en: 'الصالحية' },
+      name: { ar: 'الصالحية' },
       is_active: true,
     });
+    request.flush({ data: LIVE_CITY });
+  });
+
+  it('sends the English area name the admin typed', () => {
+    repository.updateArea('7', { ...DRAFT, englishName: 'Al Salihiya' }).subscribe();
+
+    const request = http.expectOne({ method: 'PUT', url: `${CITIES_URL}/7` });
+    expect(request.request.body.name).toEqual({ ar: 'الصالحية', en: 'Al Salihiya' });
     request.flush({ data: LIVE_CITY });
   });
 

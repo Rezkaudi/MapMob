@@ -87,6 +87,11 @@ describe('CategoryList', () => {
     const name = element.querySelector('[data-testid="category-name"]') as HTMLInputElement;
     name.value = 'فنادق';
     name.dispatchEvent(new Event('input'));
+    const englishName = element.querySelector(
+      '[data-testid="category-english-name"]',
+    ) as HTMLInputElement;
+    englishName.value = 'Hotels';
+    englishName.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     (element.querySelector('[data-testid="category-submit"]') as HTMLButtonElement).click();
     await fixture.whenStable();
@@ -94,6 +99,7 @@ describe('CategoryList', () => {
 
     expect(createCategory).toHaveBeenCalledWith({
       name: 'فنادق',
+      englishName: 'Hotels',
       kind: 'main',
       parentId: null,
       icon: 'utensils-crossed',

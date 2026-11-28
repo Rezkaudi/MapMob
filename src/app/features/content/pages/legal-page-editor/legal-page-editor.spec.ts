@@ -13,7 +13,7 @@ function render(kind: LegalPageKind, overrides: Partial<ContentPageRepository> =
     getLegalPage: () => of(buildLegalPage()),
     saveLegalPage: (_kind, draft) => {
       saves.push(draft);
-      return of({ title: draft.title, body: draft.body });
+      return of({ title: draft.title, englishTitle: '', body: draft.body, englishBody: '' });
     },
     ...overrides,
   };
@@ -75,7 +75,12 @@ describe('LegalPageEditor page', () => {
     await settle(fixture);
 
     expect(saves).toEqual([
-      { title: 'الشروط الجديدة', body: '<p>مرحباً بك في MapMob.</p>' },
+      {
+        title: 'الشروط الجديدة',
+        englishTitle: 'Terms and conditions',
+        body: '<p>مرحباً بك في MapMob.</p>',
+        englishBody: '<p>Welcome to MapMob.</p>',
+      },
     ]);
     expect(element.querySelector('app-toast')?.textContent).toContain('تم حفظ التغييرات');
   });

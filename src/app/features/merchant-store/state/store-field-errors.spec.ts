@@ -41,7 +41,9 @@ describe('findStoreFieldError', () => {
     expect(findStoreFieldError(form, 'whatsapp')).toBe('أدخل رقم واتساب صحيح');
     expect(findStoreFieldError(form, 'email')).toBe('أدخل بريداً إلكترونياً صحيحاً');
     expect(findStoreFieldError(form, 'facebook')).toBe('أدخل رابطاً كاملاً يبدأ بـ https://\u200E');
-    expect(findStoreFieldError(form, 'instagram')).toBe('أدخل رابطاً كاملاً يبدأ بـ https://\u200E');
+    expect(findStoreFieldError(form, 'instagram')).toBe(
+      'أدخل رابطاً كاملاً يبدأ بـ https://\u200E',
+    );
     expect(findStoreFieldError(form, 'telegram')).toBe('أدخل رابطاً كاملاً يبدأ بـ https://\u200E');
   });
   it('collects the message of every field at once', () => {
@@ -52,6 +54,7 @@ describe('findStoreFieldError', () => {
 
     expect(errors.name).toBe('أدخل اسم المتجر');
     expect(errors.telegram).toBeNull();
-    expect(Object.keys(errors)).toHaveLength(9);
+    expect(errors.englishName).toBe('أدخل اسم المتجر بالانكليزي');
+    expect(Object.keys(errors)).toHaveLength(12);
   });
 });

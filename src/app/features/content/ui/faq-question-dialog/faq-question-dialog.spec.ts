@@ -53,6 +53,21 @@ describe('FaqQuestionDialog', () => {
     expect(buttonNamed(element, 'إضافة السؤال')).toBeTruthy();
   });
 
+  it('asks for the question and the answer in English too, each answer with its own count', () => {
+    const { fixture, element } = render({ mode: 'add' });
+    const labelOf = (id: string) =>
+      element.querySelector(`label[for="${id}"]`)?.textContent?.replace(/\s+/g, ' ').trim();
+
+    expect(labelOf('faq-english-question')).toBe('نص السؤال بالانكليزي');
+    expect(labelOf('faq-english-answer')).toBe('نص الإجابة التفصيلية بالانكليزي');
+    expect(element.querySelector('#faq-english-question')?.getAttribute('dir')).toBe('ltr');
+    type(element, '#faq-english-answer', 'Yes');
+    fixture.detectChanges();
+    expect(element.querySelector('[data-role="english-answer-count"]')?.textContent?.trim()).toBe(
+      '3 / 250',
+    );
+  });
+
   it('opens an edit filled with the question and its number', () => {
     const { element } = render({ mode: 'edit', question: buildFaqQuestion(), number: 1 });
 
@@ -66,6 +81,9 @@ describe('FaqQuestionDialog', () => {
     expect((element.querySelector('#faq-answer') as HTMLTextAreaElement).value).toBe(
       'MapMob هو دليل جغرافي ذكي وتفاعلي.',
     );
+    expect((element.querySelector('#faq-english-question') as HTMLInputElement).value).toBe(
+      'What is MapMob?',
+    );
     expect(element.querySelector('[data-role="answer-count"]')?.textContent?.trim()).toBe(
       '34 / 250',
     );
@@ -76,11 +94,19 @@ describe('FaqQuestionDialog', () => {
     const { fixture, element, saved } = render({ mode: 'add' });
     type(element, '#faq-question', ' سؤال جديد؟ ');
     type(element, '#faq-answer', 'جواب واضح');
+    type(element, '#faq-english-question', ' New question? ');
     fixture.detectChanges();
 
     buttonNamed(element, 'إضافة السؤال').click();
 
-    expect(saved).toEqual([{ question: 'سؤال جديد؟', answer: 'جواب واضح' }]);
+    expect(saved).toEqual([
+      {
+        question: 'سؤال جديد؟',
+        englishQuestion: 'New question?',
+        answer: 'جواب واضح',
+        englishAnswer: '',
+      },
+    ]);
   });
 
   it('does not send empty fields, and says what is missing', () => {

@@ -96,10 +96,26 @@ describe('toPlaceDetail', () => {
       city: 'دمشق',
       region: 'داريا',
       address: 'شارع الجمهورية',
+      englishAddress: '',
       latitude: 34.859,
       longitude: 35.8836,
     });
     expect(detail.isOpenNow).toBe(true);
+  });
+
+  it('reads the English name, address and description from translations, else leaves them empty', () => {
+    expect(detail.englishName).toBe('');
+    const translations = {
+      name: { ar: 'مطعم', en: 'Restaurant' },
+      address: { ar: 'شارع', en: 'Street' },
+      description: { ar: 'وصف', en: 'About' },
+    };
+
+    const translated = toPlaceDetail({ ...LIVE_DETAIL, translations }, NOW, [], []);
+
+    expect(translated.englishName).toBe('Restaurant');
+    expect(translated.location.englishAddress).toBe('Street');
+    expect(translated.englishDescription).toBe('About');
   });
 
   it('leaves the owner email empty while the server sends none', () => {
@@ -159,6 +175,7 @@ describe('toPlaceDetail', () => {
       {
         id: '1',
         name: 'لحمة',
+        englishName: '',
         price: 100,
         currency: 'SYP',
         imageUrl: '',

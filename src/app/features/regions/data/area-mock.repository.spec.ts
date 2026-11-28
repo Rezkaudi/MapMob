@@ -8,6 +8,7 @@ const SEED = {
     {
       id: 'gov-1',
       name: 'طرطوس',
+      englishName: '',
       status: 'active' as const,
       updatedAt: '2024-01-12T00:00:00.000Z',
     },
@@ -17,6 +18,7 @@ const SEED = {
       id: 'area-1',
       governorateId: 'gov-1',
       name: 'صافيتا',
+      englishName: '',
       subAreaCount: 5,
       placeCount: 300,
       status: 'active' as const,
@@ -48,9 +50,11 @@ describe('AreaMockRepository', () => {
 
   it('saves a new area, edits it, changes its status and deletes it', async () => {
     const created = await firstValueFrom(
-      repository.createArea('gov-1', { name: 'بانياس', status: 'active' }),
+      repository.createArea('gov-1', { name: 'بانياس', englishName: '', status: 'active' }),
     );
-    await firstValueFrom(repository.updateArea(created.id, { name: 'بانياس', status: 'active' }));
+    await firstValueFrom(
+      repository.updateArea(created.id, { name: 'بانياس', englishName: '', status: 'active' }),
+    );
     const suspended = await firstValueFrom(repository.setAreaStatus(created.id, 'suspended'));
     expect(suspended.status).toBe('suspended');
 

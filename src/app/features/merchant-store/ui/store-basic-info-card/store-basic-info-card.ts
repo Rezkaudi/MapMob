@@ -21,6 +21,7 @@ export class StoreBasicInfoCard {
   readonly coverImageUrl = input.required<string | null>();
   readonly errors = input.required<StoreFieldErrors>();
   readonly descriptionCounter = input.required<string>();
+  readonly englishDescriptionCounter = input<string>('');
   readonly coverPicked = output<File>();
 
   protected readonly nameIconSize = NAME_ICON_SIZE_PX;

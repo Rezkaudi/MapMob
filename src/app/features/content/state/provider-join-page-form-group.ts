@@ -13,6 +13,7 @@ function requiredText(...extraValidators: ValidatorFn[]) {
 export function createProviderJoinPageFormGroup() {
   return new FormGroup({
     title: requiredText(),
+    englishTitle: new FormControl('', { nonNullable: true }),
     registrationFormUrl: requiredText(webAddress),
   });
 }
@@ -23,6 +24,7 @@ export type ProviderJoinPageFormValue = ReturnType<ProviderJoinPageFormGroup['ge
 export function toProviderJoinPageDraft(value: ProviderJoinPageFormValue): ProviderJoinPageDraft {
   return {
     title: value.title.trim(),
+    englishTitle: value.englishTitle.trim(),
     registrationFormUrl: value.registrationFormUrl.trim(),
   };
 }

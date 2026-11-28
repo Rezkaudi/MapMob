@@ -11,9 +11,14 @@ export function createFaqQuestionFormGroup() {
       nonNullable: true,
       validators: [Validators.required, hasText],
     }),
+    englishQuestion: new FormControl('', { nonNullable: true }),
     answer: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, hasText, Validators.maxLength(FAQ_ANSWER_MAX_LENGTH)],
+    }),
+    englishAnswer: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(FAQ_ANSWER_MAX_LENGTH)],
     }),
   });
 }
@@ -21,5 +26,10 @@ export function createFaqQuestionFormGroup() {
 export type FaqQuestionFormGroup = ReturnType<typeof createFaqQuestionFormGroup>;
 
 export function toFaqQuestionDraft(value: FaqQuestionDraft): FaqQuestionDraft {
-  return { question: value.question.trim(), answer: value.answer.trim() };
+  return {
+    question: value.question.trim(),
+    englishQuestion: value.englishQuestion.trim(),
+    answer: value.answer.trim(),
+    englishAnswer: value.englishAnswer.trim(),
+  };
 }

@@ -84,6 +84,7 @@ describe('ProviderJoinPageEditor page', () => {
     expect(saves).toEqual([
       {
         title: 'انضم إلينا كمقدم خدمة',
+        englishTitle: 'Join us as a service provider',
         registrationFormUrl: 'https://forms.app/join',
       },
     ]);

@@ -37,6 +37,8 @@ export function buildDesignSampleOffers(today: string): OfferDetail[] {
       status: row.status,
     },
     description: SAMPLE_DESCRIPTION,
+    englishTitle: '',
+    englishDescription: '',
     place,
     discountPercent: SAMPLE_DISCOUNT_PERCENT,
     scope: 'selectedItems',

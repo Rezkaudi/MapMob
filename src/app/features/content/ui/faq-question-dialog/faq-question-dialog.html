@@ -64,6 +64,20 @@
         </div>
 
         <div class="flex flex-col gap-1.5">
+          <label for="faq-english-question" class="flex h-5 items-center gap-1 text-start">
+            <span class="text-[12px]/[16px] font-bold text-text-primary">نص السؤال بالانكليزي</span>
+          </label>
+          <input
+            id="faq-english-question"
+            type="text"
+            dir="ltr"
+            formControlName="englishQuestion"
+            placeholder="Write the question clearly"
+            class="block w-full rounded border border-text-secondary bg-white px-4 py-2.5 text-start text-[14px]/[20px] font-bold text-text-primary outline-none placeholder:text-[#94a3b8] placeholder-shown:text-[12px]/[16px] placeholder-shown:font-normal focus:border-primary"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
           <!-- RTL: the label on the right, the character count on the left. -->
           <div class="flex h-5 items-center justify-between">
             <label for="faq-answer" class="flex items-center gap-1 text-start">
@@ -94,6 +108,30 @@
           @if (answerError; as message) {
             <p class="text-start text-[12px]/[16px] text-closed">{{ message }}</p>
           }
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex h-5 items-center justify-between">
+            <label for="faq-english-answer" class="flex items-center gap-1 text-start">
+              <span class="text-[12px]/[16px] font-bold text-text-primary"
+                >نص الإجابة التفصيلية بالانكليزي</span
+              >
+            </label>
+            <span
+              data-role="english-answer-count"
+              dir="ltr"
+              class="text-[11px]/[16.5px] font-bold text-[#94a3b8]"
+              >{{ englishAnswerLength() }} / {{ answerMaxLength }}</span
+            >
+          </div>
+          <textarea
+            id="faq-english-answer"
+            dir="ltr"
+            formControlName="englishAnswer"
+            placeholder="Write the answer clearly"
+            class="block min-h-[84px] w-full resize-none rounded border border-text-secondary bg-white px-3.5 pt-[13.25px] pb-[53px] text-start text-[12px]/[19.5px] text-text-secondary outline-none [field-sizing:content] placeholder:text-[#94a3b8] placeholder-shown:leading-4 focus:border-primary"
+            [attr.maxlength]="answerMaxLength"
+          ></textarea>
         </div>
 
         @if (saveError(); as error) {

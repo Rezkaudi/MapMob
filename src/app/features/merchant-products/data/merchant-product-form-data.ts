@@ -1,4 +1,5 @@
 import { liveOwnerStatusOf } from '../../../shared/data/live-owner-status';
+import { setTranslatedField } from '../../../shared/data/set-translated-field';
 import { ProductDraft } from '../../../shared/models/product-draft';
 
 const YES = '1';
@@ -7,7 +8,7 @@ const NO = '0';
 /** Multipart, so a picked picture travels with the fields. */
 export function toNewProductFormData(draft: ProductDraft): FormData {
   const data = new FormData();
-  data.set('name[ar]', draft.name);
+  setTranslatedField(data, 'name', draft.name, draft.englishName);
   data.set('price', String(draft.price));
   data.set('currencyCode', draft.currency);
   data.set('status', liveOwnerStatusOf(draft.isAvailable));

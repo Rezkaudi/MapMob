@@ -19,6 +19,7 @@ import { PRODUCT_AVAILABILITY_CHOICES, availabilityValue } from '../../models/pr
 import { ProductDraft } from '../../models/product-draft';
 import { PRODUCT_FORM_COPY } from './product-form-copy';
 import { Spinner } from '../spinner/spinner';
+import { ADMIN_PRODUCT_NAME_LABELS, ProductNameLabels } from './product-name-labels';
 
 const AVAILABLE = 'available';
 /** Stands in for a file name when the picture came back from the server. */
@@ -36,6 +37,7 @@ export class ProductDialog {
   readonly initialDraft = input<ProductDraft>(EMPTY_PRODUCT_DRAFT);
   /** The merchant frame drops the line under the order link. */
   readonly isOrderUrlHintVisible = input<boolean>(true);
+  readonly nameLabels = input<ProductNameLabels>(ADMIN_PRODUCT_NAME_LABELS);
   readonly isBusy = input<boolean>(false);
   readonly submitted = output<ProductDraft>();
   readonly cancelled = output<void>();
@@ -43,6 +45,7 @@ export class ProductDialog {
   protected readonly copy = computed(() => PRODUCT_FORM_COPY[this.mode()]);
   protected readonly availabilityChoices = PRODUCT_AVAILABILITY_CHOICES;
   protected readonly name = linkedSignal(() => this.initialDraft().name);
+  protected readonly englishName = linkedSignal(() => this.initialDraft().englishName);
   protected readonly price = linkedSignal(() => priceText(this.initialDraft().price));
   protected readonly currency = linkedSignal(() => this.initialDraft().currency);
   protected readonly orderUrl = linkedSignal(() => this.initialDraft().orderUrl);
@@ -60,6 +63,10 @@ export class ProductDialog {
 
   protected onNameInput(event: Event): void {
     this.name.set((event.target as HTMLInputElement).value);
+  }
+
+  protected onEnglishNameInput(event: Event): void {
+    this.englishName.set((event.target as HTMLInputElement).value);
   }
 
   protected onPriceInput(event: Event): void {
@@ -100,6 +107,7 @@ export class ProductDialog {
     }
     this.submitted.emit({
       name: this.name().trim(),
+      englishName: this.englishName().trim(),
       price: Number(this.price()),
       currency: this.currency(),
       isAvailable: this.availability() === AVAILABLE,

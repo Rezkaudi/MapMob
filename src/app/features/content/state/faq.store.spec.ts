@@ -84,11 +84,26 @@ describe('FaqStore', () => {
     store.openAddDialog();
     expect(store.dialog()).toEqual({ mode: 'add' });
 
-    expect(await store.saveQuestion({ question: 'جديد؟', answer: 'نعم' })).toBe(true);
+    expect(
+      await store.saveQuestion({
+        question: 'جديد؟',
+        englishQuestion: '',
+        answer: 'نعم',
+        englishAnswer: '',
+      }),
+    ).toBe(true);
 
-    expect(added).toEqual([{ question: 'جديد؟', answer: 'نعم' }]);
+    expect(added).toEqual([
+      { question: 'جديد؟', englishQuestion: '', answer: 'نعم', englishAnswer: '' },
+    ]);
     expect(store.rows().at(-1)).toEqual({
-      question: { id: 'faq-3', question: 'جديد؟', answer: 'نعم' },
+      question: {
+        id: 'faq-3',
+        question: 'جديد؟',
+        englishQuestion: '',
+        answer: 'نعم',
+        englishAnswer: '',
+      },
       number: 3,
       isExpanded: true,
     });
@@ -101,9 +116,16 @@ describe('FaqStore', () => {
     store.openEditDialog(SECOND);
     expect(store.dialog()).toEqual({ mode: 'edit', question: SECOND, number: 2 });
 
-    await store.saveQuestion({ question: 'معدل؟', answer: 'تم' });
+    await store.saveQuestion({
+      question: 'معدل؟',
+      englishQuestion: '',
+      answer: 'تم',
+      englishAnswer: '',
+    });
 
-    expect(updated).toEqual([['faq-2', { question: 'معدل؟', answer: 'تم' }]]);
+    expect(updated).toEqual([
+      ['faq-2', { question: 'معدل؟', englishQuestion: '', answer: 'تم', englishAnswer: '' }],
+    ]);
     expect(store.rows()[1].question.question).toBe('معدل؟');
     expect(store.dialog()).toBeNull();
   });
@@ -115,7 +137,14 @@ describe('FaqStore', () => {
     store.loadQuestions();
     store.openAddDialog();
 
-    expect(await store.saveQuestion({ question: 'س؟', answer: 'ج' })).toBe(false);
+    expect(
+      await store.saveQuestion({
+        question: 'س؟',
+        englishQuestion: '',
+        answer: 'ج',
+        englishAnswer: '',
+      }),
+    ).toBe(false);
     expect(store.dialog()).toEqual({ mode: 'add' });
     expect(store.saveError()).toBe('تعذر حفظ السؤال');
 

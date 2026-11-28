@@ -44,6 +44,7 @@ const OFFER_ROW_FIELDS = [
 
 const OFFER_FORM_FIELDS = [
   field('title', 'string', 'Max 120.'),
+  optionalField('englishTitle', 'string', 'Max 120.'),
   field('discountPercent', 'integer', '1 to 99.'),
   field('placeId', 'string', 'An active place.'),
   field('categoryId', 'string', 'A category from form-options.'),
@@ -112,6 +113,11 @@ export const OFFERS_FEATURE: ApiFeature = {
         fields: [
           field('(row fields)', '', 'As in the list row.'),
           field('description', 'string'),
+          field(
+            'englishTitle / englishDescription',
+            'string | null',
+            'null when none was typed; the app then shows the Arabic text.',
+          ),
           field('scope', 'enum: allItems | selectedItems'),
           field('itemIds', 'string[]', '[] when scope is allItems.'),
           field('imageUrl', 'string (url) | null'),

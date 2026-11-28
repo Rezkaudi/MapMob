@@ -16,6 +16,11 @@ const NOT_THEIR_PRODUCT = {
 const PRODUCT_FIELDS = [
   field('id', 'string'),
   field('name', 'string'),
+  field(
+    'englishName',
+    'string | null',
+    'The edit dialog fills its English box from it. null when none was typed; the app then shows the Arabic text.',
+  ),
   field('price', 'number', 'An amount in currency, not formatted: 200 means 200 SYP.'),
   field('currency', 'enum: SYP | USD'),
   field(
@@ -30,6 +35,7 @@ const PRODUCT_FIELDS = [
 
 const PRODUCT_WRITE_FIELDS = [
   field('name', 'string', 'Max 120.'),
+  optionalField('englishName', 'string', 'Max 120.'),
   field('price', 'number', '0 or more.'),
   field('currency', 'enum: SYP | USD'),
   field('isAvailable', 'boolean'),

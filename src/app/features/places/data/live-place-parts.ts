@@ -1,3 +1,7 @@
+import {
+  setTranslatedField,
+  setTranslatedFieldOrArabic,
+} from '../../../shared/data/set-translated-field';
 import { toNameSlug } from '../../../shared/data/name-slug';
 import { EditedPlaceProduct } from '../models/edited-place-product';
 import { WorkingDay } from '../models/working-day';
@@ -45,8 +49,11 @@ export function toLiveProductForm(
   }
   form.set('store_id', storeId);
   form.set('category_id', categoryId);
-  form.set('name[ar]', product.name);
-  form.set('name[en]', product.name);
+  if (mode === 'create') {
+    setTranslatedFieldOrArabic(form, 'name', product.name, product.englishName);
+  } else {
+    setTranslatedField(form, 'name', product.name, product.englishName);
+  }
   form.set('price', String(product.price));
   form.set('currency_code', product.currency);
   form.set('status', product.isAvailable ? 'active' : 'inactive');

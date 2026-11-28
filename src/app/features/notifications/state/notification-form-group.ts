@@ -26,6 +26,10 @@ function textControl(maxLength: number) {
   });
 }
 
+function optionalTextControl(maxLength: number) {
+  return new FormControl('', { nonNullable: true, validators: [Validators.maxLength(maxLength)] });
+}
+
 function valueControl<T>(value: T, validators: ValidatorFn[] = []) {
   return new FormControl<T>(value, { nonNullable: true, validators });
 }
@@ -34,7 +38,9 @@ export function buildNotificationFormGroup(now: WallClockNow) {
   return new FormGroup(
     {
       title: textControl(NOTIFICATION_TITLE_MAX_LENGTH),
+      englishTitle: optionalTextControl(NOTIFICATION_TITLE_MAX_LENGTH),
       body: textControl(NOTIFICATION_BODY_MAX_LENGTH),
+      englishBody: textControl(NOTIFICATION_BODY_MAX_LENGTH),
       audience: valueControl<NotificationAudience>('users'),
       recipientMode: valueControl<RecipientMode>('all'),
       governorateId: new FormControl<string | null>(null),
@@ -57,7 +63,9 @@ export function toNotificationFormValue(detail: NotificationDetail): Notificatio
   const moment = keptSendAt ? splitSendAt(keptSendAt) : null;
   return {
     title: detail.title,
+    englishTitle: detail.englishTitle,
     body: detail.body,
+    englishBody: detail.englishBody,
     audience: detail.audience,
     recipientMode: detail.recipientMode,
     governorateId: detail.governorateId,

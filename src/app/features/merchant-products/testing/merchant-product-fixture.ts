@@ -5,6 +5,7 @@ export function buildMerchantProduct(overrides: Partial<MerchantProduct> = {}): 
   return {
     id: 'product-1',
     name: 'مرطب dove',
+    englishName: 'Dove moisturizer',
     price: 200,
     currency: 'SYP',
     imageUrl: null,

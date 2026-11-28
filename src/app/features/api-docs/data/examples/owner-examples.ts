@@ -100,8 +100,10 @@ export const OWNER_PERFORMANCE = {
 
 export const OWNER_PLACE = {
   name: 'صيدلية الحياة',
+  englishName: 'Al Hayat Pharmacy',
   publicUrl: 'https://mapmob.app/store/alhayat-pharmacy',
   description: 'صيدلية تقدم الأدوية والمستلزمات الطبية ومنتجات العناية الشخصية.',
+  englishDescription: 'A pharmacy for medicines, medical supplies and personal care.',
   coverImageUrl: 'https://cdn.mapmob.sy/places/12/cover.jpg',
   mainCategory: { id: '3', name: 'صيدليات' },
   subCategory: { id: '14', name: 'صيدليات ومراكز صحية' },
@@ -117,6 +119,7 @@ export const OWNER_PLACE = {
     governorate: { id: '6', name: 'طرطوس' },
     area: { id: '41', name: 'طرطوس المدينة' },
     address: 'شارع الثورة، بجانب المركز الثقافي، بناء رقم 12',
+    englishAddress: 'Al Thawra Street, next to the cultural centre, building 12',
     latitude: 34.8959,
     longitude: 35.8866,
   },
@@ -178,6 +181,7 @@ export const OWNER_PLACE_UPDATE_FORM = {
 export const OWNER_PRODUCT = {
   id: '5',
   name: 'مرطب dove',
+  englishName: 'Dove moisturizer',
   price: 200,
   currency: 'SYP',
   imageUrl: 'https://cdn.mapmob.sy/storage/products/5.png',
@@ -194,6 +198,7 @@ export const OWNER_PRODUCT_CATALOG = {
     {
       id: '6',
       name: 'سيروم فيتامين C',
+      englishName: 'Vitamin C serum',
       price: 350,
       currency: 'SYP',
       imageUrl: null,
@@ -206,6 +211,7 @@ export const OWNER_PRODUCT_CATALOG = {
 
 export const OWNER_PRODUCT_FORM = {
   name: 'مرطب dove',
+  englishName: 'Dove moisturizer',
   price: 200,
   currency: 'SYP',
   isAvailable: true,

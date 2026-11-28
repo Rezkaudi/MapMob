@@ -109,6 +109,8 @@ describe('MerchantProductsPage', () => {
     fixture.detectChanges();
     expect(host.querySelector('app-product-dialog')).not.toBeNull();
     expect(host.textContent).not.toContain('يستخدم لنقل المستخدم');
+    expect(host.textContent).toContain('اسم المنتج أو الخدمة عربي');
+    expect(host.textContent).toContain('اسم المنتج أو الخدمة انكليزي');
 
     const name = host.querySelector('[data-testid="product-name"]') as HTMLInputElement;
     name.value = 'جل';

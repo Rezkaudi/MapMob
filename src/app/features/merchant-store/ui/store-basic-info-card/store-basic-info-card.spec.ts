@@ -36,16 +36,19 @@ describe('StoreBasicInfoCard', () => {
     expect(form.controls.name.value).toBe('صيدلية الشفاء');
   });
 
-  it('marks both fields required, counts the description and shows errors', () => {
+  it('marks the four fields required, in Arabic then English, counts the description and shows errors', () => {
     const { element } = render();
     const labels = [...element.querySelectorAll('app-store-field label')];
 
     expect(
       labels.map((label) => [...label.children].map((part) => part.textContent?.trim())),
     ).toEqual([
-      ['اسم المتجر التجاري', '*'],
-      ['وصف المتجر ونبذة التعريف', '*'],
+      ['اسم المتجر التجاري بالعربي', '*'],
+      ['اسم المتجر التجاري بالانكليزي', '*'],
+      ['وصف المتجر ونبذة التعريف بالعربي', '*'],
+      ['وصف المتجر ونبذة التعريف بالانكليزي', '*'],
     ]);
+    expect(element.querySelector('#store-english-name')?.getAttribute('dir')).toBe('ltr');
     expect(element.querySelector('[data-role="counter"]')?.textContent?.trim()).toBe('300/39');
     expect(element.querySelector('[role="alert"]')?.textContent?.trim()).toBe('أدخل اسم المتجر');
   });

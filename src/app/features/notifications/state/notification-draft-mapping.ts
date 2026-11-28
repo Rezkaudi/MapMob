@@ -23,7 +23,9 @@ export function toNotificationDraft(
   const isByLocation = value.recipientMode === 'location';
   return {
     title: value.title.trim(),
+    englishTitle: value.englishTitle.trim(),
     body: value.body.trim(),
+    englishBody: value.englishBody.trim(),
     audience: value.audience,
     recipientMode: value.recipientMode,
     governorateId: isByLocation ? value.governorateId : null,

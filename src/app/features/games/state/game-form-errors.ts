@@ -7,8 +7,11 @@ const PAST_START_MESSAGE = 'اختر موعداً لم يمضِ بعد';
 
 export interface GameQuestionErrors {
   readonly text: string | null;
+  readonly englishText: string | null;
   readonly firstOption: string | null;
+  readonly firstEnglishOption: string | null;
   readonly secondOption: string | null;
+  readonly secondEnglishOption: string | null;
 }
 
 export interface GameFormErrors {
@@ -27,9 +30,15 @@ type QuestionGroup = ReturnType<typeof createQuestionGroup>;
 
 function questionErrors({ controls }: QuestionGroup): GameQuestionErrors {
   return {
-    text: touchedError(controls.text, 'اكتب نص السؤال'),
-    firstOption: touchedError(controls.firstOption, 'اكتب الخيار الأول'),
-    secondOption: touchedError(controls.secondOption, 'اكتب الخيار الثاني'),
+    text: touchedError(controls.text, 'اكتب نص السؤال بالعربي'),
+    englishText: touchedError(controls.englishText, 'اكتب نص السؤال بالانكليزي'),
+    firstOption: touchedError(controls.firstOption, 'اكتب الخيار الأول بالعربي'),
+    firstEnglishOption: touchedError(controls.firstEnglishOption, 'اكتب الخيار الأول بالانكليزي'),
+    secondOption: touchedError(controls.secondOption, 'اكتب الخيار الثاني بالعربي'),
+    secondEnglishOption: touchedError(
+      controls.secondEnglishOption,
+      'اكتب الخيار الثاني بالانكليزي',
+    ),
   };
 }
 

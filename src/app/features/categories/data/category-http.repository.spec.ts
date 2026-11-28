@@ -13,6 +13,7 @@ const CATEGORIES_URL = `${BASE_URL}/admin/categories`;
 const ICON_FILE = new File(['x'], 'store.png', { type: 'image/png' });
 const DRAFT: CategoryDraft = {
   name: 'مخابز',
+  englishName: '',
   kind: 'sub',
   parentId: '1',
   icon: 'store',

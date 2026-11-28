@@ -33,6 +33,11 @@ export const OWNER_PLACE_FEATURE: ApiFeature = {
           ),
           field('description', 'string | null'),
           field(
+            'englishName / englishDescription / location.englishAddress',
+            'string | null',
+            'null when none was typed; the app then shows the Arabic text.',
+          ),
+          field(
             'coverImageUrl',
             'string (url) | null',
             'places.cover_path; null draws an empty frame.',
@@ -75,12 +80,15 @@ export const OWNER_PLACE_FEATURE: ApiFeature = {
         contentType: 'multipart/form-data',
         fields: [
           field('name', 'string', 'Max 150.'),
+          field('englishName', 'string', 'Max 150. Required, as the form asks for both.'),
           field('description', 'string', 'Max 300, as the counter on the screen.'),
+          field('englishDescription', 'string', 'Max 300, with its own counter. Required.'),
           field('phone', 'string', 'Digits with an optional leading +, spaces or dashes.'),
           optionalField('email', 'string (email)'),
           optionalField('whatsapp', 'string', 'Same shape as phone.'),
           optionalField('facebook / instagram / telegram', 'string (url)', 'Full https URLs.'),
           field('address', 'string', 'Max 255.'),
+          optionalField('englishAddress', 'string', 'Max 255.'),
           field('latitude', 'number', '-90 to 90. From the map pin.'),
           field('longitude', 'number', '-180 to 180.'),
           field('isOpen24Hours', 'boolean'),

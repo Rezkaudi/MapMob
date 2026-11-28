@@ -8,6 +8,7 @@ import {
 const PRODUCT = {
   id: 'a1b2c3d4-0000',
   name: 'بانادول',
+  englishName: '',
   price: 2500,
   currency: 'SYP' as const,
   imageUrl: '',
@@ -38,6 +39,18 @@ describe('live place parts', () => {
     expect(form.get('currency_code')).toBe('SYP');
     expect(form.get('status')).toBe('inactive');
     expect(form.has('image')).toBe(false);
+  });
+
+  it('sends the English product name, or the Arabic one for a new product without English', () => {
+    const named = toLiveProductForm({ ...PRODUCT, englishName: 'Panadol' }, '52', '8', 'create');
+    const unnamed = toLiveProductForm(PRODUCT, '52', '8', 'create');
+
+    expect(named.get('name[en]')).toBe('Panadol');
+    expect(unnamed.get('name[en]')).toBe('بانادول');
+  });
+
+  it('leaves English out of a product update when it is empty, so the saved English stays', () => {
+    expect(toLiveProductForm(PRODUCT, '52', '8', 'update').has('name[en]')).toBe(false);
   });
 
   it('updates a product with PUT inside a POST, keeping its slug, and sends a new picture', () => {

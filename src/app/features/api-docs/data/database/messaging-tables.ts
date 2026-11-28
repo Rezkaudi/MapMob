@@ -14,7 +14,14 @@ export const MESSAGING_DOMAIN: DbDomain = {
       columns: [
         ID,
         { name: 'title', type: 'varchar(60)' },
+        {
+          name: 'title_en',
+          type: 'varchar(60)',
+          isNullable: true,
+          note: 'English. Served as englishTitle.',
+        },
         { name: 'body', type: 'varchar(250)' },
+        { name: 'body_en', type: 'varchar(250)', note: 'English. Served as englishBody.' },
         { name: 'image_path', type: 'varchar(255)', isNullable: true },
         { name: 'audience', type: "enum('users','places')" },
         {

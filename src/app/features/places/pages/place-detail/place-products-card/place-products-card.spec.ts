@@ -6,6 +6,7 @@ const PRODUCTS: PlaceProduct[] = [
   {
     id: 'p1',
     name: 'سيروم تحت العين',
+    englishName: '',
     price: 200,
     currency: 'SYP',
     imageUrl: 'https://example.com/serum.jpg',
@@ -15,6 +16,7 @@ const PRODUCTS: PlaceProduct[] = [
   {
     id: 'p2',
     name: 'كريم مرطب',
+    englishName: '',
     price: 120,
     currency: 'SYP',
     imageUrl: '',

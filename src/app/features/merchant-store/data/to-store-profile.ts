@@ -1,3 +1,4 @@
+import { englishTextOf } from '../../../shared/data/english-text-of';
 import { arabicTextOf } from '../../../shared/data/arabic-text-of';
 import { DeliveryLink } from '../../../shared/models/delivery-link';
 import { StoreProfile } from '../models/store-profile';
@@ -13,8 +14,10 @@ export function toStoreProfile(store: LiveOwnerStore): StoreProfile {
   const workingHours = toWorkingWeek(store);
   return {
     name: arabicTextOf(store.name) ?? '',
+    englishName: englishTextOf(store.name),
     publicUrl: store.publicUrl,
     description: arabicTextOf(store.description),
+    englishDescription: englishTextOf(store.description) || null,
     coverImageUrl: store.coverImageUrl,
     mainCategory: store.mainCategory,
     subCategory: store.subCategory,
@@ -30,6 +33,7 @@ export function toStoreProfile(store: LiveOwnerStore): StoreProfile {
       governorate: store.region,
       area: store.city,
       address: arabicTextOf(store.address) ?? '',
+      englishAddress: englishTextOf(store.address),
       latitude: store.latitude,
       longitude: store.longitude,
     },

@@ -16,6 +16,11 @@
   <form class="mt-6 flex flex-1 flex-col" novalidate [formGroup]="form" (ngSubmit)="publish()">
     <app-content-form-card class="mb-10 *:min-h-[338px]">
       <app-page-title-field [control]="form.controls.title" />
+      <app-page-title-field
+        language="en"
+        [control]="form.controls.englishTitle"
+        [isRequired]="false"
+      />
       <app-registration-form-url-field [control]="form.controls.registrationFormUrl" />
     </app-content-form-card>
 

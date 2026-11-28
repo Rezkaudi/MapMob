@@ -16,6 +16,16 @@ describe('createStoreProfileFormGroup', () => {
     expect(form.controls.telegram.valid).toBe(true);
   });
 
+  it('needs the English name and description, keeps the English address optional, and caps them', () => {
+    const form = createForm();
+
+    expect(form.controls.englishName.hasError('required')).toBe(true);
+    expect(form.controls.englishDescription.hasError('required')).toBe(true);
+    expect(form.controls.englishAddress.valid).toBe(true);
+    form.controls.englishDescription.setValue('a'.repeat(DESCRIPTION_MAX_LENGTH + 1));
+    expect(form.controls.englishDescription.hasError('maxlength')).toBe(true);
+  });
+
   it('caps the description at 300 characters, as its counter says', () => {
     const form = createForm();
     form.controls.description.setValue('ا'.repeat(DESCRIPTION_MAX_LENGTH + 1));

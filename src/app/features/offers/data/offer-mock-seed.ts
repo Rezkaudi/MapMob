@@ -75,6 +75,8 @@ function buildOfferDetail(index: number, today: string): OfferDetail {
       status: pickStatus(next, startsOn, endsOn, today),
     },
     description,
+    englishTitle: '',
+    englishDescription: '',
     place,
     discountPercent: randomInt(next, LOWEST_DISCOUNT_STEPS, HIGHEST_DISCOUNT_STEPS) * DISCOUNT_STEP,
     scope,

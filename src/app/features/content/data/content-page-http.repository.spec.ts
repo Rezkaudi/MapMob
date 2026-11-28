@@ -90,10 +90,13 @@ describe('ContentPageHttpRepository', () => {
     const response = firstValueFrom(
       repository.saveAboutPage({
         title: 'عن التطبيق',
+        englishTitle: '',
         summary: '<p>x</p>',
+        englishSummary: '',
         phone: '',
         email: '',
         address: '',
+        englishAddress: '',
         banner: null,
         isBannerRemoved: false,
       }),
@@ -110,14 +113,24 @@ describe('ContentPageHttpRepository', () => {
   it('reads and saves a legal page by its kind', async () => {
     const read = firstValueFrom(repository.getLegalPage('privacy'));
     http.expectOne(`${PAGES_URL}/privacy`).flush(livePage('Privacy Policy', { body: null }));
-    expect(await read).toEqual({ title: 'سياسة الخصوصية', body: '' });
+    expect(await read).toEqual({
+      title: 'سياسة الخصوصية',
+      englishTitle: '',
+      body: '',
+      englishBody: '',
+    });
 
     const saved = firstValueFrom(
-      repository.saveLegalPage('terms', { title: 'الشروط', body: '<p>نص</p>' }),
+      repository.saveLegalPage('terms', {
+        title: 'الشروط',
+        englishTitle: '',
+        body: '<p>نص</p>',
+        englishBody: '',
+      }),
     );
     const request = http.expectOne(`${PAGES_URL}/terms`);
     expect(request.request.method).toBe('POST');
-    expect(request.request.body.title).toEqual({ ar: 'الشروط', en: 'الشروط' });
+    expect(request.request.body.title).toEqual({ ar: 'الشروط' });
     request.flush(livePage('الشروط', { body: '<p>نص</p>' }));
     expect((await saved).body).toBe('<p>نص</p>');
   });
@@ -126,7 +139,7 @@ describe('ContentPageHttpRepository', () => {
     const contact = buildContactPage();
     const read = firstValueFrom(repository.getContactPage());
     http.expectOne(`${PAGES_URL}/contact`).flush(livePage(contact.title, contact));
-    expect(await read).toEqual(contact);
+    expect(await read).toEqual({ ...contact, englishTitle: '', englishIntroduction: '' });
 
     const saved = firstValueFrom(repository.saveContactPage(contact));
     const request = http.expectOne(`${PAGES_URL}/contact`);
@@ -142,26 +155,24 @@ describe('ContentPageHttpRepository', () => {
     http
       .expectOne(`${PAGES_URL}/provider-join`)
       .flush(livePage(page.title, { registrationFormUrl: page.registrationFormUrl }));
-    expect(await read).toEqual(page);
+    expect(await read).toEqual({ ...page, englishTitle: '' });
 
     const saved = firstValueFrom(repository.saveProviderJoinPage(page));
     const request = http.expectOne(`${PAGES_URL}/provider-join`);
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual({
       _method: 'PUT',
-      title: { ar: page.title, en: page.title },
+      title: { ar: page.title, en: page.englishTitle },
       registrationFormUrl: page.registrationFormUrl,
       body: { ar: page.registrationFormUrl, en: page.registrationFormUrl },
       status: 'published',
     });
     request.flush(livePage(page.title, { registrationFormUrl: page.registrationFormUrl }));
-    expect(await saved).toEqual(page);
+    expect(await saved).toEqual({ ...page, englishTitle: '' });
   });
 
   it('fails the save when the server answers without the link, so the admin is not told it was kept', async () => {
-    const saved = firstValueFrom(
-      repository.saveProviderJoinPage(buildProviderJoinPage()),
-    );
+    const saved = firstValueFrom(repository.saveProviderJoinPage(buildProviderJoinPage()));
 
     http
       .expectOne(`${PAGES_URL}/provider-join`)
@@ -178,6 +189,6 @@ describe('ContentPageHttpRepository', () => {
       .expectOne(`${PAGES_URL}/provider-join`)
       .flush(livePage(page.title, { kind: 'provider-join', body: page.registrationFormUrl }));
 
-    expect(await saved).toEqual(page);
+    expect(await saved).toEqual({ ...page, englishTitle: '' });
   });
 });

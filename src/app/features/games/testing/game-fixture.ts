@@ -36,9 +36,10 @@ export function buildGameDetail(overrides: Partial<GameDetail> = {}): GameDetail
       {
         id: 'question-1',
         text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+        englishText: 'What drink do most people prefer in the morning?',
         options: [
-          { id: 'option-1', text: 'القهوة', voteCount: null },
-          { id: 'option-2', text: 'الشاي', voteCount: null },
+          { id: 'option-1', text: 'القهوة', englishText: 'Coffee', voteCount: null },
+          { id: 'option-2', text: 'الشاي', englishText: 'Tea', voteCount: null },
         ],
       },
     ],

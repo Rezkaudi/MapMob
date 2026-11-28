@@ -1,3 +1,4 @@
+import { englishTextOf } from '../../../shared/data/english-text-of';
 import { LivePlan } from '../../../shared/data/live-plan';
 import { DeliveryLink } from '../../../shared/models/delivery-link';
 import { CurrencyCode } from '../../../shared/money/currency-code';
@@ -20,13 +21,16 @@ export function toPlaceDetail(
   deliveryLinks: readonly DeliveryLink[],
 ): PlaceDetail {
   const status = toPlaceStatus(live.status);
+  const translations = live.translations ?? {};
   return {
     id: live.id,
     code: live.code,
     name: live.name,
+    englishName: englishTextOf(translations['name']),
     publicUrl: live.publicUrl ?? '',
     status,
     description: live.description ?? '',
+    englishDescription: englishTextOf(translations['description']),
     mainCategory: live.mainCategory?.name ?? '',
     subCategory: live.subCategory?.name ?? '',
     images: live.images.map((image) => image.url),
@@ -53,6 +57,7 @@ export function toPlaceDetail(
       city: live.location?.governorate?.name ?? '',
       region: live.location?.area?.name ?? '',
       address: live.location?.address ?? '',
+      englishAddress: englishTextOf(translations['address']),
       latitude: live.location?.latitude ?? 0,
       longitude: live.location?.longitude ?? 0,
     },
@@ -90,6 +95,7 @@ function toProduct(product: LivePlaceProduct): PlaceProduct {
   return {
     id: product.id,
     name: product.name,
+    englishName: englishTextOf(product.translations?.['name']),
     price: product.price,
     currency: product.currency as CurrencyCode,
     imageUrl: product.imageUrl ?? '',

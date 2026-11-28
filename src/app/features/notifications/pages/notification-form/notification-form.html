@@ -15,30 +15,53 @@
     <div class="flex flex-col gap-6">
       <app-form-card heading="محتوى الإشعار و الرسالة">
         <div class="flex flex-col gap-6">
-          <!-- The design keeps 17px of hint room under the title box, empty or not. -->
-          <app-form-field
-            class="pb-[22px]"
-            label="عنوان الإشعار"
-            forId="notification-title"
-            [isRequired]="true"
-            [isLabelBold]="true"
-            [counter]="titleCounter"
-            [error]="errors.title"
-          >
-            <input
-              id="notification-title"
-              type="text"
-              formControlName="title"
-              placeholder="عروض جديدة بانتظارك"
-              [attr.maxlength]="titleMaxLength"
-              [class]="controlClasses.text"
-              [attr.aria-invalid]="errors.title !== null"
-            />
-          </app-form-field>
+          <!-- RTL: the Arabic title on the right, the English one on its left. -->
+          <div class="grid gap-6 md:grid-cols-2">
+            <!-- The design keeps 17px of hint room under the title box, empty or not. -->
+            <app-form-field
+              class="pb-[22px]"
+              label="عنوان الإشعار بالعربي"
+              forId="notification-title"
+              [isRequired]="true"
+              [isLabelBold]="true"
+              [counter]="titleCounter"
+              [error]="errors.title"
+            >
+              <input
+                id="notification-title"
+                type="text"
+                formControlName="title"
+                placeholder="عروض جديدة بانتظارك"
+                [attr.maxlength]="titleMaxLength"
+                [class]="controlClasses.text"
+                [attr.aria-invalid]="errors.title !== null"
+              />
+            </app-form-field>
+
+            <app-form-field
+              class="pb-[22px]"
+              label="عنوان الإشعار بالانكليزي"
+              forId="notification-english-title"
+              [isLabelBold]="true"
+              [counter]="englishTitleCounter"
+              [error]="errors.englishTitle"
+            >
+              <input
+                id="notification-english-title"
+                type="text"
+                dir="ltr"
+                formControlName="englishTitle"
+                placeholder="New offers are waiting for you"
+                [attr.maxlength]="titleMaxLength"
+                [class]="controlClasses.text"
+                [attr.aria-invalid]="errors.englishTitle !== null"
+              />
+            </app-form-field>
+          </div>
 
           <app-form-field
             class="pb-2.5"
-            label="نص الإشعار التفصيلي"
+            label="نص الإشعار التفصيلي بالعربي"
             forId="notification-body"
             [isRequired]="true"
             [isLabelBold]="true"
@@ -53,6 +76,27 @@
               [attr.maxlength]="bodyMaxLength"
               [class]="controlClasses.textarea"
               [attr.aria-invalid]="errors.body !== null"
+            ></textarea>
+          </app-form-field>
+
+          <app-form-field
+            class="pb-2.5"
+            label="نص الإشعار التفصيلي بالانكليزي"
+            forId="notification-english-body"
+            [isRequired]="true"
+            [isLabelBold]="true"
+            [counter]="englishBodyCounter"
+            [error]="errors.englishBody"
+          >
+            <textarea
+              id="notification-english-body"
+              dir="ltr"
+              formControlName="englishBody"
+              placeholder="Discover the latest offers and places near you now."
+              class="mt-[3px] h-[82px] py-2.5"
+              [attr.maxlength]="bodyMaxLength"
+              [class]="controlClasses.textarea"
+              [attr.aria-invalid]="errors.englishBody !== null"
             ></textarea>
           </app-form-field>
 

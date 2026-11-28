@@ -10,6 +10,7 @@ function createForm() {
 function fillValid(form: ReturnType<typeof createForm>): void {
   form.setValue({
     title: 'خصم 30% على جميع المنتجات',
+    englishTitle: '',
     discountPercent: 30,
     placeId: 'place-7',
     categoryName: 'ألبسة',
@@ -17,6 +18,7 @@ function fillValid(form: ReturnType<typeof createForm>): void {
     endsOn: '2026-09-30',
     status: 'active',
     description: '',
+    englishDescription: '',
     scope: 'allItems',
     itemIds: [],
   });
@@ -84,6 +86,7 @@ describe('buildOfferFormErrors', () => {
 
     expect(buildOfferFormErrors(form)).toEqual({
       title: 'اكتب اسم العرض',
+      englishTitle: null,
       discountPercent: 'اكتب قيمة خصم من 1 إلى 100',
       placeId: 'اختر المتجر أو الشركة المقدمة للعرض',
       categoryName: 'اختر الصنف الرئيسي',

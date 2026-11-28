@@ -131,7 +131,9 @@ export class GameForm {
       detail.questions.map((question) => ({
         id: question.id,
         text: question.text,
+        englishText: question.englishText,
         options: question.options.map((option) => option.text),
+        englishOptions: question.options.map((option) => option.englishText),
         optionIds: question.options.map((option) => option.id),
       })),
     );

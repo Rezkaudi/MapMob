@@ -3,6 +3,8 @@ import { CurrencyCode } from '../../../shared/money/currency-code';
 export interface PlaceProduct {
   readonly id: string;
   readonly name: string;
+  /** Empty when the server keeps no English name. */
+  readonly englishName: string;
   readonly price: number;
   /** The currency the price is in, picked beside the price field. */
   readonly currency: CurrencyCode;

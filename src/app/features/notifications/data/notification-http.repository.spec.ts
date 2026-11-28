@@ -32,7 +32,9 @@ function live(overrides: Partial<LiveNotification> = {}): LiveNotification {
 
 const DRAFT: NotificationDraft = {
   title: 'تحديث جديد',
+  englishTitle: '',
   body: 'نسخة جديدة',
+  englishBody: 'A new version',
   audience: 'users',
   recipientMode: 'all',
   governorateId: null,

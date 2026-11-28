@@ -48,9 +48,20 @@ describe('toStoreProfile', () => {
       governorate: { id: '1', name: 'دمشق' },
       area: { id: '2', name: 'داريا' },
       address: 'شارع الثورة',
+      englishAddress: '',
       latitude: 33.5,
       longitude: 36.3,
     });
+  });
+
+  it('reads the English name and description the server keeps beside the Arabic ones', () => {
+    const profile = toStoreProfile(buildLiveStore());
+
+    expect(profile.englishName).toBe('Alhayat');
+    expect(profile.englishDescription).toBe('pharmacy');
+    expect(
+      toStoreProfile(buildLiveStore({ address: { ar: 'ش', en: 'St' } })).location.englishAddress,
+    ).toBe('St');
   });
 
   it('has no description when the server sends an empty list for it', () => {

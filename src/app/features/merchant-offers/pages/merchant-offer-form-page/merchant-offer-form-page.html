@@ -15,6 +15,7 @@
     <app-form-section heading="المعلومات الأساسية للعرض" icon="info" appearance="compact">
       <app-offer-form-fields
         [form]="form"
+        [languageCopy]="languageCopy"
         [items]="store.items()"
         [image]="image()"
         (imageChange)="image.set($event)"

@@ -13,7 +13,9 @@ export function toStoreProfileFormValue(profile: StoreProfile): StoreProfileForm
   const { contact, location } = profile;
   return {
     name: profile.name,
+    englishName: profile.englishName,
     description: profile.description ?? '',
+    englishDescription: profile.englishDescription ?? '',
     phone: contact.phone,
     email: contact.email ?? '',
     whatsapp: contact.whatsapp ?? '',
@@ -21,6 +23,7 @@ export function toStoreProfileFormValue(profile: StoreProfile): StoreProfileForm
     instagram: contact.instagram ?? '',
     telegram: contact.telegram ?? '',
     address: location.address,
+    englishAddress: location.englishAddress,
     latitude: location.latitude,
     longitude: location.longitude,
     isOpen24Hours: profile.isOpen24Hours,
@@ -45,7 +48,9 @@ export function toStoreProfileUpdate(
 ): StoreProfileUpdate {
   return {
     name: value.name.trim(),
+    englishName: value.englishName.trim(),
     description: toOptionalText(value.description),
+    englishDescription: toOptionalText(value.englishDescription),
     phone: value.phone.trim(),
     email: toOptionalText(value.email),
     whatsapp: toOptionalText(value.whatsapp),
@@ -53,6 +58,7 @@ export function toStoreProfileUpdate(
     instagram: toOptionalText(value.instagram),
     telegram: toOptionalText(value.telegram),
     address: value.address.trim(),
+    englishAddress: value.englishAddress.trim(),
     latitude: value.latitude,
     longitude: value.longitude,
     isOpen24Hours: value.isOpen24Hours,

@@ -5,6 +5,7 @@ describe('toProductDraft', () => {
   it('fills the dialog from a saved product, with empty text for missing links and pictures', () => {
     expect(toProductDraft(buildMerchantProduct())).toEqual({
       name: 'مرطب dove',
+      englishName: 'Dove moisturizer',
       price: 200,
       currency: 'SYP',
       isAvailable: true,

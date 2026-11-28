@@ -7,6 +7,7 @@ describe('toOfferFormValue', () => {
 
     expect(toOfferFormValue(detail)).toEqual({
       title: 'خصم 30% على جميع الأزياء الشتوية',
+      englishTitle: '',
       discountPercent: 30,
       placeId: 'place-7',
       categoryName: 'ألبسة',
@@ -14,6 +15,7 @@ describe('toOfferFormValue', () => {
       endsOn: '2026-09-15',
       status: 'active',
       description: 'احصل على خصم فوري بنسبة 30 % على كامل تشكيلة الشتاء لعام 2026.',
+      englishDescription: '',
       scope: 'selectedItems',
       itemIds: ['place-7-item-1', 'place-7-item-2'],
     });

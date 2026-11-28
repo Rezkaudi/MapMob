@@ -65,7 +65,9 @@ describe('MerchantOfferHttpRepository', () => {
       {
         id: '42',
         title: 'خصم 30%',
+        englishTitle: '',
         description: 'خصم على كامل التشكيلة.',
+        englishDescription: null,
         discountPercent: 30,
         scope: 'selectedItems',
         itemIds: ['23', '24'],
@@ -178,8 +180,9 @@ describe('MerchantOfferHttpRepository', () => {
     expect(request.request.method).toBe('POST');
     const body = request.request.body as FormData;
     expect(body.get('title[ar]')).toBe('خصم 30% على جميع المنتجات');
-    expect(body.get('title[en]')).toBe('خصم 30% على جميع المنتجات');
+    expect(body.get('title[en]')).toBe('30% off all products');
     expect(body.get('description[ar]')).toBe('خصم على كامل التشكيلة.');
+    expect(body.has('description[en]')).toBe(false);
     expect(body.get('discountPercentage')).toBe('30');
     expect(body.get('startsAt')).toBe('2026-09-01');
     expect(body.get('endsAt')).toBe('2026-09-30');
@@ -189,6 +192,34 @@ describe('MerchantOfferHttpRepository', () => {
     expect(body.has('_method')).toBe(false);
     request.flush({ status_code: 201, data: buildLiveOffer({ id: '9' }) });
     expect((await response).id).toBe('9');
+  });
+
+  it('sends the English description when it is typed', async () => {
+    const response = firstValueFrom(
+      repository.createOffer(buildOfferDraftFields({ englishDescription: 'On the whole range.' })),
+    );
+
+    const request = http.expectOne(OFFERS_URL);
+    expect((request.request.body as FormData).get('description[en]')).toBe('On the whole range.');
+    request.flush({ data: buildLiveOffer() });
+    await response;
+  });
+
+  it('reads the English title and description when the server sends them in both languages', async () => {
+    const response = firstValueFrom(repository.getOffer('9'));
+
+    http.expectOne(`${OFFERS_URL}/9`).flush({
+      data: buildLiveOffer({
+        id: '9',
+        title: { ar: 'خصم 30%', en: '30% off' },
+        translations: { description: { ar: 'خصم', en: 'Sale' } },
+      }),
+    });
+
+    const offer = await response;
+    expect(offer.title).toBe('خصم 30%');
+    expect(offer.englishTitle).toBe('30% off');
+    expect(offer.englishDescription).toBe('Sale');
   });
 
   it('saves a draft or a paused offer as inactive, and an offer on everything with no product', async () => {

@@ -43,9 +43,12 @@ export function createQuestionGroup(question: GameQuestionDraft | null = null) {
   return new FormGroup({
     id: savedId(question?.id),
     text: requiredText(question?.text),
+    englishText: requiredText(question?.englishText),
     firstOption: requiredText(question?.options[0]),
+    firstEnglishOption: requiredText(question?.englishOptions[0]),
     firstOptionId: savedId(question?.optionIds?.[0]),
     secondOption: requiredText(question?.options[1]),
+    secondEnglishOption: requiredText(question?.englishOptions[1]),
     secondOptionId: savedId(question?.optionIds?.[1]),
   });
 }

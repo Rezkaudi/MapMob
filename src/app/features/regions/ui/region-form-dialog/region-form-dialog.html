@@ -77,6 +77,25 @@
       </div>
 
       <div class="flex flex-col gap-1">
+        <label
+          for="region-english-name"
+          class="text-start text-[12px]/[16px] font-medium text-[#191c1e]"
+        >
+          {{ copy().englishNameLabel }}
+        </label>
+        <input
+          id="region-english-name"
+          data-testid="region-english-name"
+          type="text"
+          dir="ltr"
+          autocomplete="off"
+          class="h-[42px] w-full rounded border border-[#c0c7d5] bg-white px-4 py-[10px] text-left text-[14px]/[20px] text-text-primary outline-none focus-visible:border-primary"
+          [value]="englishName()"
+          (input)="onEnglishNameInput($event)"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1">
         <label for="region-status" class="text-start text-[12px]/[16px] font-medium text-[#191c1e]">
           الحالة
         </label>

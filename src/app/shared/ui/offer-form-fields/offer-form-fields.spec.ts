@@ -4,6 +4,7 @@ import { createOfferFieldsFormGroup } from '../../forms/offer-form-controls';
 import { OfferItem } from '../../models/offer-item';
 import { UploadedImage } from '../image-upload-field/uploaded-image';
 import { OfferFormFields } from './offer-form-fields';
+import { MERCHANT_OFFER_LANGUAGE_COPY } from './offer-language-copy';
 
 const ITEMS: readonly OfferItem[] = [
   { id: 'product-1', name: 'شامبو 1', price: 200, currency: 'SYP' },
@@ -19,7 +20,8 @@ const ITEMS: readonly OfferItem[] = [
       [image]="image()"
       (imageChange)="image.set($event)"
     >
-      <p data-testid="extra-row">حقول إضافية</p>
+      <p offerPlaceField data-testid="place-field">المتجر</p>
+      <p offerCategoryField data-testid="category-field">الصنف</p>
     </app-offer-form-fields>
   `,
 })
@@ -27,6 +29,16 @@ class HostComponent {
   readonly form = createOfferFieldsFormGroup();
   readonly items = ITEMS;
   readonly image = signal<UploadedImage | null>(null);
+}
+
+@Component({
+  imports: [OfferFormFields],
+  template: ` <app-offer-form-fields [form]="form" [items]="items" [languageCopy]="copy" /> `,
+})
+class MerchantHostComponent {
+  readonly form = createOfferFieldsFormGroup(true);
+  readonly items = ITEMS;
+  readonly copy = MERCHANT_OFFER_LANGUAGE_COPY;
 }
 
 function render() {
@@ -43,24 +55,45 @@ function labels(element: HTMLElement): string[] {
 }
 
 describe('OfferFormFields', () => {
-  it('lays the fields out in the frame order, the projected row after the first pair', () => {
+  it('lays the admin fields out in the frame order: names, place and discount, category and status', () => {
     const { element } = render();
     const grid = element.querySelector('[data-role="offer-fields"]') as HTMLElement;
 
     expect(labels(element)).toEqual([
-      'اسم العرض',
+      'اسم العرض بالعربي',
+      'اسم العرض بالانكليزي',
       'قيمة الخصم',
-      'مدة العرض',
       'حالة العرض',
+      'مدة العرض',
       'وصف العرض',
       'نطاق العرض',
       'صورة العرض',
     ]);
-    expect([...grid.children].map((child) => child.tagName.toLowerCase()).slice(0, 3)).toEqual([
-      'app-form-field',
-      'app-form-field',
-      'p',
+    expect(
+      [...grid.children].slice(0, 6).map((child) => child.getAttribute('data-testid') ?? child.id),
+    ).toEqual(['', '', 'place-field', '', 'category-field', '']);
+    expect(element.querySelector('#offer-english-title')?.getAttribute('dir')).toBe('ltr');
+  });
+
+  it('gives the merchant both names required, discount and status, then both descriptions', () => {
+    const fixture = TestBed.createComponent(MerchantHostComponent);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(labels(element)).toEqual([
+      'اسم العرض عربي',
+      'اسم العرض انكليزي',
+      'قيمة الخصم',
+      'حالة العرض',
+      'مدة العرض',
+      'وصف العرض عربي',
+      'وصف العرض انكليزي',
+      'نطاق العرض',
+      'صورة العرض',
     ]);
+    fixture.componentInstance.form.markAllAsTouched();
+    fixture.detectChanges();
+    expect(element.textContent).toContain('اكتب اسم العرض بالانكليزي');
   });
 
   it('writes what is typed and picked into the form', () => {
@@ -68,6 +101,9 @@ describe('OfferFormFields', () => {
     const title = element.querySelector('#offer-title') as HTMLInputElement;
     title.value = 'خصم الشتاء';
     title.dispatchEvent(new Event('input'));
+    const englishTitle = element.querySelector('#offer-english-title') as HTMLInputElement;
+    englishTitle.value = 'Winter sale';
+    englishTitle.dispatchEvent(new Event('input'));
     const status = element.querySelector('#offer-status') as HTMLSelectElement;
     status.value = 'paused';
     status.dispatchEvent(new Event('change'));
@@ -80,6 +116,7 @@ describe('OfferFormFields', () => {
 
     expect(form.getRawValue()).toMatchObject({
       title: 'خصم الشتاء',
+      englishTitle: 'Winter sale',
       status: 'paused',
       startsOn: '2026-09-01',
       scope: 'selectedItems',

@@ -8,6 +8,7 @@ type ContractCategory = Omit<Category, 'iconUrl'>;
 export const CATEGORY_ROW = {
   id: '1',
   name: 'مطاعم',
+  englishName: 'Restaurants',
   kind: 'main',
   parentId: null,
   parentName: null,
@@ -21,6 +22,7 @@ export const CATEGORY_ROW = {
 export const SUB_CATEGORY_ROW = {
   id: '9',
   name: 'وجبات سريعة',
+  englishName: 'Fast food',
   kind: 'sub',
   parentId: '1',
   parentName: 'مطاعم',
@@ -44,6 +46,7 @@ export const MAIN_CATEGORIES = [
 
 export const CATEGORY_DRAFT = {
   name: 'وجبات سريعة',
+  englishName: 'Fast food',
   parentId: '1',
   icon: 'sandwich',
   color: '#FC0303',

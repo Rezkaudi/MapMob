@@ -1,19 +1,15 @@
+import { setTranslatedField } from '../../../shared/data/set-translated-field';
 import { LIVE_ACTIVE, LIVE_INACTIVE } from '../../../shared/data/live-owner-status';
 import { OfferDraftFields } from '../../../shared/models/offer-draft-fields';
 
 const YES = '1';
 
-/**
- * Multipart, so the picture travels with the fields. The server shows the English title,
- * so the one title box fills both languages.
- */
+/** Multipart, so the picture travels with the fields. English goes only when typed. */
 export function toOwnerOfferFormData(draft: OfferDraftFields): FormData {
   const data = new FormData();
-  data.set('title[ar]', draft.title);
-  data.set('title[en]', draft.title);
+  setTranslatedField(data, 'title', draft.title, draft.englishTitle);
   if (draft.description) {
-    data.set('description[ar]', draft.description);
-    data.set('description[en]', draft.description);
+    setTranslatedField(data, 'description', draft.description, draft.englishDescription);
   }
   data.set('discountPercentage', String(draft.discountPercent));
   data.set('startsAt', draft.startsOn);

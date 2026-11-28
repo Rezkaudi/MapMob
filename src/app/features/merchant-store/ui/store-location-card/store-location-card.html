@@ -30,7 +30,11 @@
       }
     </div>
 
-    <app-store-field label="العنوان التفصيلي" forId="store-address" [error]="errors().address">
+    <app-store-field
+      label="العنوان التفصيلي بالعربي"
+      forId="store-address"
+      [error]="errors().address"
+    >
       <input
         appStoreInput
         id="store-address"
@@ -38,6 +42,20 @@
         autocomplete="street-address"
         aria-required="true"
         [formControl]="form().controls.address"
+      />
+    </app-store-field>
+
+    <app-store-field
+      label="العنوان التفصيلي بالانكليزي"
+      forId="store-english-address"
+      [error]="errors().englishAddress"
+    >
+      <input
+        appStoreInput
+        isLatin
+        id="store-english-address"
+        class="h-11 px-4 py-3 leading-5"
+        [formControl]="form().controls.englishAddress"
       />
     </app-store-field>
   </div>

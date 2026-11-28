@@ -10,6 +10,7 @@ const PARENTS = [
 ];
 const NEW_DRAFT: CategoryDraft = {
   name: '',
+  englishName: '',
   kind: 'main',
   parentId: null,
   icon: 'utensils-crossed',
@@ -30,11 +31,17 @@ function query<T extends Element>(fixture: ReturnType<typeof render>, testId: st
   return (fixture.nativeElement as HTMLElement).querySelector<T>(`[data-testid="${testId}"]`);
 }
 
-function typeName(fixture: ReturnType<typeof render>, name: string): void {
-  const input = query<HTMLInputElement>(fixture, 'category-name')!;
-  input.value = name;
+function typeInto(fixture: ReturnType<typeof render>, testId: string, text: string): void {
+  const input = query<HTMLInputElement>(fixture, testId)!;
+  input.value = text;
   input.dispatchEvent(new Event('input'));
   fixture.detectChanges();
+}
+
+/** Both names are required, so most tests type the two. */
+function typeName(fixture: ReturnType<typeof render>, name: string, englishName = 'Hotels'): void {
+  typeInto(fixture, 'category-name', name);
+  typeInto(fixture, 'category-english-name', englishName);
 }
 
 function captureSubmits(fixture: ReturnType<typeof render>): CategoryDraft[] {
@@ -68,12 +75,25 @@ describe('CategoryFormDialog', () => {
     expect(parent.value).toBe('m1');
   });
 
-  it('keeps submit locked until a name is typed', () => {
+  it('asks for the name in Arabic and in English, both required, English written left to right', () => {
+    const element = render('create').nativeElement as HTMLElement;
+    const labelOf = (id: string) =>
+      element.querySelector(`label[for="${id}"]`)?.textContent?.replace(/\s+/g, ' ').trim();
+
+    expect(labelOf('category-name')).toBe('اسم التصنيف عربي*');
+    expect(labelOf('category-english-name')).toBe('اسم التصنيف انكليزي*');
+    expect(element.querySelector('#category-english-name')?.getAttribute('dir')).toBe('ltr');
+  });
+
+  it('keeps submit locked until both names are typed', () => {
     const fixture = render('create');
     const submit = query<HTMLButtonElement>(fixture, 'category-submit')!;
     expect(submit.disabled).toBe(true);
 
     typeName(fixture, '   ');
+    expect(submit.disabled).toBe(true);
+
+    typeName(fixture, 'فنادق', ' ');
     expect(submit.disabled).toBe(true);
 
     typeName(fixture, 'فنادق');
@@ -84,7 +104,7 @@ describe('CategoryFormDialog', () => {
     const fixture = render('create');
     const submitted = captureSubmits(fixture);
 
-    typeName(fixture, '  فنادق ');
+    typeName(fixture, '  فنادق ', ' Hotels ');
     (
       fixture.nativeElement.querySelectorAll(
         'app-category-icon-picker button',
@@ -94,13 +114,21 @@ describe('CategoryFormDialog', () => {
     query<HTMLButtonElement>(fixture, 'category-submit')!.click();
 
     expect(submitted).toEqual([
-      { name: 'فنادق', kind: 'main', parentId: null, icon: 'store', color: '#0583EC' },
+      {
+        name: 'فنادق',
+        englishName: 'Hotels',
+        kind: 'main',
+        parentId: null,
+        icon: 'store',
+        color: '#0583EC',
+      },
     ]);
   });
 
   it('opens the edit dialog of a sub category without the kind picker', () => {
     const fixture = render('edit', {
       name: 'مطاعم بحرية',
+      englishName: 'Seafood',
       kind: 'sub',
       parentId: 'm2',
       icon: 'coffee',
@@ -112,6 +140,7 @@ describe('CategoryFormDialog', () => {
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('تعديل التصنيف');
     expect(element.querySelector('app-category-kind-picker')).toBeNull();
     expect(query<HTMLInputElement>(fixture, 'category-name')?.value).toBe('مطاعم بحرية');
+    expect(query<HTMLInputElement>(fixture, 'category-english-name')?.value).toBe('Seafood');
     expect(element.textContent).toContain('التصنيف الرئيسي التابع له');
 
     const parent = query<HTMLSelectElement>(fixture, 'category-parent')!;
@@ -122,13 +151,21 @@ describe('CategoryFormDialog', () => {
     query<HTMLButtonElement>(fixture, 'category-submit')!.click();
 
     expect(submitted).toEqual([
-      { name: 'مطاعم بحرية', kind: 'sub', parentId: 'm1', icon: 'coffee', color: '#0583EC' },
+      {
+        name: 'مطاعم بحرية',
+        englishName: 'Seafood',
+        kind: 'sub',
+        parentId: 'm1',
+        icon: 'coffee',
+        color: '#0583EC',
+      },
     ]);
   });
 
   it('hides the parent field when editing a main category', () => {
     const fixture = render('edit', {
       name: 'مطاعم',
+      englishName: 'Restaurants',
       kind: 'main',
       parentId: null,
       icon: 'utensils-crossed',

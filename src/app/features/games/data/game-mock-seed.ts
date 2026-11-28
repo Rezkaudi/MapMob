@@ -57,9 +57,11 @@ function seedGame(round: number, startsAt: string, status: GameStatus): GameDeta
     questions: SAMPLE_QUESTIONS.map((question, index) => ({
       id: `${id}-q${index + 1}`,
       text: question.text,
+      englishText: question.englishText,
       options: question.options.map((text, optionIndex) => ({
         id: `${id}-q${index + 1}-o${optionIndex + 1}`,
         text,
+        englishText: question.englishOptions[optionIndex] ?? '',
         voteCount: isFinished ? 30 + ((round * 7 + index * 13 + optionIndex * 41) % 140) : null,
       })),
     })),

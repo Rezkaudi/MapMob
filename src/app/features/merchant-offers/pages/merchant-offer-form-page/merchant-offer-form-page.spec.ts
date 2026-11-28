@@ -56,6 +56,7 @@ function buttonNamed(root: ParentNode, label: string): HTMLButtonElement {
 
 function fillRequiredFields(page: Page): void {
   type(page, '#offer-title', 'خصم الشتاء');
+  type(page, '#offer-english-title', 'Winter sale');
   type(page, '#offer-discount', '25');
   pickDay(page, 'تاريخ بداية العرض', '2026-09-01');
   pickDay(page, 'تاريخ انتهاء العرض', '2026-09-30');
@@ -106,11 +107,13 @@ describe('MerchantOfferFormPage', () => {
     expect(page.repository.created).toEqual([
       {
         title: 'خصم الشتاء',
+        englishTitle: 'Winter sale',
         discountPercent: 25,
         startsOn: '2026-09-01',
         endsOn: '2026-09-30',
         status: 'active',
         description: '',
+        englishDescription: '',
         scope: 'selectedItems',
         itemIds: ['product-1'],
         image: null,

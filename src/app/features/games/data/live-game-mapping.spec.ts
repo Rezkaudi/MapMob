@@ -9,7 +9,14 @@ const DRAFT: GameDraft = {
   timeZone: 'Asia/Damascus',
   voteSeconds: 10,
   maxPlayerCount: 20,
-  questions: [{ text: 'سؤال؟', options: ['نعم', 'لا'] }],
+  questions: [
+    {
+      text: 'سؤال؟',
+      englishText: 'Question?',
+      options: ['نعم', 'لا'],
+      englishOptions: ['Yes', 'No'],
+    },
+  ],
   prize: {
     kind: 'voucher',
     value: { amount: 1000, currency: 'SYP' },
@@ -65,9 +72,10 @@ describe('live game mapping', () => {
           {
             id: 1,
             question: 'س؟',
+            question_en: 'Q?',
             sort_order: 0,
             options: [
-              { id: 7, option: 'نعم', is_correct: true, sort_order: 0 },
+              { id: 7, option: 'نعم', option_en: 'Yes', is_correct: true, sort_order: 0 },
               { id: 8, option: 'لا', is_correct: false, sort_order: 1 },
             ],
           },
@@ -84,9 +92,10 @@ describe('live game mapping', () => {
       {
         id: '1',
         text: 'س؟',
+        englishText: 'Q?',
         options: [
-          { id: '7', text: 'نعم', voteCount: null },
-          { id: '8', text: 'لا', voteCount: null },
+          { id: '7', text: 'نعم', englishText: 'Yes', voteCount: null },
+          { id: '8', text: 'لا', englishText: '', voteCount: null },
         ],
       },
     ]);
@@ -122,9 +131,10 @@ describe('live game mapping', () => {
       questions: [
         {
           question: 'سؤال؟',
+          question_en: 'Question?',
           options: [
-            { option: 'نعم', is_correct: true },
-            { option: 'لا', is_correct: false },
+            { option: 'نعم', option_en: 'Yes', is_correct: true },
+            { option: 'لا', option_en: 'No', is_correct: false },
           ],
         },
       ],
@@ -135,24 +145,33 @@ describe('live game mapping', () => {
     const body = toLiveGameBody({
       ...DRAFT,
       questions: [
-        { id: '216', text: 'سؤال؟', options: ['نعم', 'لا'], optionIds: ['438', '439'] },
-        { text: 'جديد؟', options: ['أ', 'ب'] },
+        {
+          id: '216',
+          text: 'سؤال؟',
+          englishText: 'Question?',
+          options: ['نعم', 'لا'],
+          englishOptions: ['Yes', 'No'],
+          optionIds: ['438', '439'],
+        },
+        { text: 'جديد؟', englishText: 'New?', options: ['أ', 'ب'], englishOptions: ['A', 'B'] },
       ],
     });
     expect(body.questions).toEqual([
       {
         id: 216,
         question: 'سؤال؟',
+        question_en: 'Question?',
         options: [
-          { id: 438, option: 'نعم', is_correct: true },
-          { id: 439, option: 'لا', is_correct: false },
+          { id: 438, option: 'نعم', option_en: 'Yes', is_correct: true },
+          { id: 439, option: 'لا', option_en: 'No', is_correct: false },
         ],
       },
       {
         question: 'جديد؟',
+        question_en: 'New?',
         options: [
-          { option: 'أ', is_correct: true },
-          { option: 'ب', is_correct: false },
+          { option: 'أ', option_en: 'A', is_correct: true },
+          { option: 'ب', option_en: 'B', is_correct: false },
         ],
       },
     ]);

@@ -58,8 +58,14 @@ describe('AboutPageEditor page', () => {
     expect(channels).toEqual([
       'رقم الهاتف الرسمي',
       'البريد الإلكتروني',
-      'الموقع الجغرافي / المقر الرئيسي',
+      'الموقع الجغرافي / المقر الرئيسي بالعربي',
+      'الموقع الجغرافي / المقر الرئيسي بالانكليزي',
     ]);
+    expect((element.querySelector('#about-english-address') as HTMLInputElement).value).toBe(
+      'Tartus, Al Thawra Street',
+    );
+    expect(element.querySelector('#page-english-title')).not.toBeNull();
+    expect(element.querySelector('[data-role="english-summary"]')).not.toBeNull();
     expect((element.querySelector('#about-address') as HTMLInputElement).value).toBe(
       'طرطوس، شارع الثورة',
     );

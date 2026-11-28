@@ -5,6 +5,7 @@ export function buildPlaceSaveRequest(overrides: Partial<PlaceSaveRequest> = {})
   return {
     value: {
       name: 'صيدلية الأمل',
+      englishName: '',
       ownerName: 'أحمد',
       ownerPhone: '0931111111',
       ownerEmail: 'owner@example.com',
@@ -14,6 +15,7 @@ export function buildPlaceSaveRequest(overrides: Partial<PlaceSaveRequest> = {})
       city: 'tartous Governorate',
       region: 'tartus city',
       address: 'شارع الثورة',
+      englishAddress: '',
       latitude: 34.89,
       longitude: 35.88,
       phone: '0932222222',
@@ -25,6 +27,7 @@ export function buildPlaceSaveRequest(overrides: Partial<PlaceSaveRequest> = {})
       instagram: '',
       telegram: '',
       description: 'صيدلية مناوبة',
+      englishDescription: '',
       package: 'free',
       status: 'active',
       deliveryLinks: [],

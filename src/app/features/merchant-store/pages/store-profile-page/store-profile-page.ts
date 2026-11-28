@@ -75,6 +75,13 @@ export class StoreProfilePage {
     this.formChanges();
     return formatCharacterCount(this.form.controls.description.value, DESCRIPTION_MAX_LENGTH);
   });
+  protected readonly englishDescriptionCounter = computed(() => {
+    this.formChanges();
+    return formatCharacterCount(
+      this.form.controls.englishDescription.value,
+      DESCRIPTION_MAX_LENGTH,
+    );
+  });
   protected readonly workingDayRows = computed(() => {
     this.formChanges();
     return toWorkingDayRows(this.form.controls.workingHours.value);

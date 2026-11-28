@@ -112,7 +112,9 @@ export class MerchantOfferMockDatabase {
     return {
       id,
       title: draft.title,
+      englishTitle: draft.englishTitle,
       description: draft.description || null,
+      englishDescription: draft.englishDescription || null,
       discountPercent: draft.discountPercent,
       scope: draft.scope,
       itemIds: draft.scope === 'selectedItems' ? draft.itemIds : [],

@@ -86,6 +86,8 @@ function buildDetail(
       status: resolveSavedStatus(draft, today),
     },
     description: draft.description,
+    englishTitle: draft.englishTitle,
+    englishDescription: draft.englishDescription,
     place,
     discountPercent: draft.discountPercent,
     scope: draft.scope,

@@ -53,6 +53,8 @@ export function buildNotificationSeed(now: Date, count: number): readonly Notifi
       id: `notification-${index + 1}`,
       title: TITLES[index % TITLES.length],
       body: pickOne(next, BODIES),
+      englishTitle: '',
+      englishBody: '',
       audience: index < LEADING_ALL_ROWS ? 'users' : AUDIENCE_CYCLE[index % AUDIENCE_CYCLE.length],
       recipientMode,
       kind: resolveNotificationKind(recipientMode),

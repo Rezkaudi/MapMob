@@ -48,8 +48,10 @@ const DRAFT_FIELDS = [
   field('voteSeconds', 'integer', '"مهلة التصويت لكل سؤال", 1 or more.'),
   field('maxPlayerCount', 'integer | null', '"العدد الأقصى للاعبين", 2 or more. null = no cap.'),
   field('questions', 'object[]', 'At least one, in order.'),
-  field('questions[].text', 'string', '"نص السؤال".'),
+  field('questions[].text', 'string', '"نص السؤال بالعربي".'),
+  field('questions[].englishText', 'string', '"نص السؤال بالانكليزي". Required.'),
   field('questions[].options', 'string[]', 'Exactly two: the first and the second choice.'),
+  field('questions[].englishOptions', 'string[]', 'The same two choices in English. Required.'),
   ...PRIZE_FIELDS,
 ];
 
@@ -152,8 +154,12 @@ export const GAMES_FEATURE: ApiFeature = {
           field('voteSeconds', 'integer'),
           field('maxPlayerCount', 'integer | null', 'null = no cap.'),
           field('questions[].id', 'string'),
-          field('questions[].text', 'string'),
-          field('questions[].options[]', 'object', '{ id, text, voteCount }. Always two.'),
+          field('questions[].text / questions[].englishText', 'string'),
+          field(
+            'questions[].options[]',
+            'object',
+            '{ id, text, englishText, voteCount }. Always two; one vote counts for both languages.',
+          ),
           field(
             'questions[].options[].voteCount',
             'integer | null',

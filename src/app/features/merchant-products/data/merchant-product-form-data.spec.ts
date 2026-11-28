@@ -23,6 +23,11 @@ describe('toNewProductFormData', () => {
     expect(data.has('isImageRemoved')).toBe(false);
   });
 
+  it('sends the English name when it is typed, and leaves it out when empty', () => {
+    expect(toNewProductFormData({ ...DRAFT, englishName: 'Serum' }).get('name[en]')).toBe('Serum');
+    expect(toNewProductFormData(DRAFT).has('name[en]')).toBe(false);
+  });
+
   it('sends the order link and the picked picture when there are some', () => {
     const picture = new File(['x'], 'serum.png', { type: 'image/png' });
     const data = toNewProductFormData({

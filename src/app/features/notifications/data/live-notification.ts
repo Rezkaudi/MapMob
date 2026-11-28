@@ -1,3 +1,4 @@
+import { LiveTranslations } from '../../../shared/data/live-translations';
 import { NotificationAudience } from '../models/notification-audience';
 import { NotificationKind } from '../models/notification-kind';
 import { NotificationStatus } from '../models/notification-status';
@@ -7,6 +8,8 @@ import { RecipientMode } from '../models/recipient-mode';
 export interface LiveNotification {
   readonly id: number | string;
   readonly title: string;
+  /** Not sent yet: the title and body in both languages. */
+  readonly translations?: LiveTranslations | null;
   readonly body: string;
   readonly audience: NotificationAudience;
   readonly recipientMode: RecipientMode;

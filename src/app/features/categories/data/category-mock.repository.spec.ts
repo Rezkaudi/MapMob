@@ -5,7 +5,13 @@ import { CategoryMockDatabase } from './category-mock-database';
 import { CategoryMockRepository } from './category-mock.repository';
 
 const RESTAURANTS = buildCategory({ id: 'm1', name: 'مطاعم' });
-const SEAFOOD = buildCategory({ id: 's1', name: 'مطاعم بحرية', kind: 'sub', parentId: 'm1' });
+const SEAFOOD = buildCategory({
+  id: 's1',
+  name: 'مطاعم بحرية',
+  englishName: '',
+  kind: 'sub',
+  parentId: 'm1',
+});
 
 describe('CategoryMockRepository', () => {
   let repository: CategoryMockRepository;
@@ -40,7 +46,14 @@ describe('CategoryMockRepository', () => {
 
   it('writes through to the database', async () => {
     const created = await firstValueFrom(
-      repository.createCategory({ name: 'فنادق', kind: 'main', parentId: null, icon: 'store', color: '#0583EC' }),
+      repository.createCategory({
+        name: 'فنادق',
+        englishName: '',
+        kind: 'main',
+        parentId: null,
+        icon: 'store',
+        color: '#0583EC',
+      }),
     );
     await firstValueFrom(repository.updateCategory(created.id, { ...created, name: 'فنادق فخمة' }));
     await firstValueFrom(repository.setCategoryStatus(created.id, 'suspended'));
@@ -57,7 +70,14 @@ describe('CategoryMockRepository', () => {
   it('reports a failed write as an error', async () => {
     await expect(
       firstValueFrom(
-        repository.createCategory({ name: 'مخابز', kind: 'sub', parentId: null, icon: 'store', color: '#0583EC' }),
+        repository.createCategory({
+          name: 'مخابز',
+          englishName: '',
+          kind: 'sub',
+          parentId: null,
+          icon: 'store',
+          color: '#0583EC',
+        }),
       ),
     ).rejects.toThrowError('اختر التصنيف الرئيسي التابع له');
   });

@@ -24,6 +24,8 @@ export function buildOfferDetail(overrides: Partial<OfferDetail> = {}): OfferDet
       endsOn: '2026-09-15',
     }),
     description: 'احصل على خصم فوري بنسبة 30 % على كامل تشكيلة الشتاء لعام 2026.',
+    englishTitle: '',
+    englishDescription: '',
     place: {
       id: 'place-7',
       name: 'ألبسة الجمال',
@@ -41,6 +43,7 @@ export function buildOfferDetail(overrides: Partial<OfferDetail> = {}): OfferDet
 export function buildOfferDraft(overrides: Partial<OfferDraft> = {}): OfferDraft {
   return {
     title: 'خصم 30% على جميع المنتجات',
+    englishTitle: '',
     discountPercent: 30,
     placeId: 'place-7',
     categoryName: 'ألبسة',
@@ -48,6 +51,7 @@ export function buildOfferDraft(overrides: Partial<OfferDraft> = {}): OfferDraft
     endsOn: '2026-09-30',
     status: 'active',
     description: 'خصم على كامل التشكيلة.',
+    englishDescription: '',
     scope: 'selectedItems',
     itemIds: ['place-7-item-1'],
     image: null,

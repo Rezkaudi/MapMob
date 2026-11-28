@@ -1,3 +1,5 @@
+import { englishTextOf } from '../../../shared/data/english-text-of';
+import { setTranslatedFieldOrArabic } from '../../../shared/data/set-translated-field';
 import { toNameSlug } from '../../../shared/data/name-slug';
 import { Category } from '../models/category';
 import { DEFAULT_CATEGORY_COLOR } from '../models/category-color';
@@ -30,6 +32,7 @@ export function toCategory(
   return {
     id: String(category.id),
     name: arabicNameOf(category),
+    englishName: englishTextOf(category.translations?.name),
     kind: category.parent_id === null ? 'main' : 'sub',
     parentId: category.parent_id === null ? null : String(category.parent_id),
     parentName: parentNameOf(category, allCategories),
@@ -42,11 +45,10 @@ export function toCategory(
   };
 }
 
-/** The panel has one name field, so the English name repeats the Arabic one. */
+/** The server needs both names; one saved before English was asked for repeats the Arabic. */
 export function toLiveCategoryForm(draft: CategoryDraft, iconFile: File | null): FormData {
   const form = new FormData();
-  form.set('name[ar]', draft.name);
-  form.set('name[en]', draft.name);
+  setTranslatedFieldOrArabic(form, 'name', draft.name, draft.englishName);
   form.set('slug', toNameSlug(draft.name));
   form.set('parent_id', draft.kind === 'sub' && draft.parentId ? draft.parentId : '');
   form.set('icon_color', draft.color);

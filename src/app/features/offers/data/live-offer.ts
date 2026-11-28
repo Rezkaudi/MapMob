@@ -1,3 +1,4 @@
+import { LiveTranslations } from '../../../shared/data/live-translations';
 import { LiveOfferPlace } from './live-offer-place';
 
 export interface LiveOffer {
@@ -15,6 +16,8 @@ export interface LiveOffer {
   };
   readonly title: string;
   readonly description: string | null;
+  /** Not sent yet: the title and description in both languages. */
+  readonly translations?: LiveTranslations | null;
   readonly image: string | null;
   /** A decimal written as text, like "20.00". */
   readonly discount_percentage: string;

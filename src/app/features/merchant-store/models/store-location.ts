@@ -5,6 +5,8 @@ export interface StoreLocation {
   readonly governorate: NamedReference;
   readonly area: NamedReference;
   readonly address: string;
+  /** Empty when the server keeps no English address. */
+  readonly englishAddress: string;
   readonly latitude: number;
   readonly longitude: number;
 }

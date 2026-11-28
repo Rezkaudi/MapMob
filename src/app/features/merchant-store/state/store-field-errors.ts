@@ -3,14 +3,17 @@ import { StoreProfileFormGroup } from './store-profile-form-group';
 
 export type StoreTextField =
   | 'name'
+  | 'englishName'
   | 'description'
+  | 'englishDescription'
   | 'phone'
   | 'email'
   | 'whatsapp'
   | 'facebook'
   | 'instagram'
   | 'telegram'
-  | 'address';
+  | 'address'
+  | 'englishAddress';
 
 type ErrorMessages = Partial<Record<'required' | 'maxlength' | 'pattern', string>>;
 
@@ -19,7 +22,12 @@ const LINK_MESSAGE = WEB_ADDRESS_MESSAGE;
 /** Checked in this order, so an empty field is asked for before its shape is judged. */
 const MESSAGES: Record<StoreTextField, ErrorMessages> = {
   name: { required: 'أدخل اسم المتجر', maxlength: 'الاسم 150 حرفاً كحد أقصى' },
+  englishName: { required: 'أدخل اسم المتجر بالانكليزي', maxlength: 'الاسم 150 حرفاً كحد أقصى' },
   description: { required: 'أدخل وصف المتجر', maxlength: 'الوصف 300 حرف كحد أقصى' },
+  englishDescription: {
+    required: 'أدخل وصف المتجر بالانكليزي',
+    maxlength: 'الوصف 300 حرف كحد أقصى',
+  },
   phone: { required: 'أدخل رقم الهاتف الأساسي', pattern: 'أدخل رقم هاتف صحيح' },
   email: { pattern: 'أدخل بريداً إلكترونياً صحيحاً' },
   whatsapp: { pattern: 'أدخل رقم واتساب صحيح' },
@@ -27,6 +35,7 @@ const MESSAGES: Record<StoreTextField, ErrorMessages> = {
   instagram: { pattern: LINK_MESSAGE },
   telegram: { pattern: LINK_MESSAGE },
   address: { required: 'أدخل العنوان التفصيلي', maxlength: 'العنوان 255 حرفاً كحد أقصى' },
+  englishAddress: { maxlength: 'العنوان 255 حرفاً كحد أقصى' },
 };
 
 /** The message under a field, shown only once the owner has been there or pressed save. */

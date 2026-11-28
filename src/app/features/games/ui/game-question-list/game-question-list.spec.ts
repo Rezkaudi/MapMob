@@ -6,9 +6,10 @@ import { GameQuestionList } from './game-question-list';
 const VOTED: GameQuestion = {
   id: 'q1',
   text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+  englishText: 'What drink do most people prefer in the morning?',
   options: [
-    { id: 'coffee', text: 'القهوة', voteCount: 124 },
-    { id: 'tea', text: 'الشاي', voteCount: 51 },
+    { id: 'coffee', text: 'القهوة', englishText: 'Coffee', voteCount: 124 },
+    { id: 'tea', text: 'الشاي', englishText: 'Tea', voteCount: 51 },
   ],
 };
 
@@ -43,6 +44,33 @@ describe('GameQuestionList', () => {
     expect((options[0].querySelector('[data-role="bar-fill"]') as HTMLElement).style.width).toBe(
       '71%',
     );
+  });
+
+  it('shows the English question beside the Arabic one, and each choice in both languages with its share', () => {
+    const { element } = render(['q1']);
+    const item = element.querySelector('[data-role="question"]') as HTMLElement;
+    expect(item.querySelector('[data-role="english-question"]')?.textContent).toContain(
+      'Question 1',
+    );
+    expect(item.querySelector('[data-role="english-question"]')?.textContent).toContain(
+      'What drink do most people prefer in the morning?',
+    );
+    const englishOptions = item.querySelectorAll('[data-role="english-option"]');
+    expect(englishOptions[0].textContent).toContain('Coffee');
+    expect(englishOptions[0].textContent).toContain('71%');
+    expect(englishOptions[0].getAttribute('dir')).toBe('ltr');
+    expect(englishOptions[1].textContent).toContain('Tea');
+  });
+
+  it('shows only the Arabic text when the game has no English', () => {
+    const question = {
+      ...VOTED,
+      englishText: '',
+      options: VOTED.options.map((option) => ({ ...option, englishText: '' })),
+    };
+    const { element } = render(['q1'], question);
+    expect(element.querySelector('[data-role="english-question"]')).toBeNull();
+    expect(element.querySelector('[data-role="english-option"]')).toBeNull();
   });
 
   it('leaves the bars out before anyone voted', () => {

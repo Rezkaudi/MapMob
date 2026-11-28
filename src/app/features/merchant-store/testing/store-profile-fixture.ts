@@ -39,8 +39,10 @@ export function buildDeliveryLinks(): DeliveryLink[] {
 export function buildStoreProfile(overrides: Partial<StoreProfile> = {}): StoreProfile {
   return {
     name: 'صيدلية الحياة',
+    englishName: 'Al Hayat Pharmacy',
     publicUrl: 'https://mapmob.app/store/alhayat-pharmacy',
     description: 'صيدلية تقدم الأدوية والمستلزمات الطبية.',
+    englishDescription: 'A pharmacy for medicines and medical supplies.',
     coverImageUrl: 'https://cdn.mapmob.sy/places/12/cover.jpg',
     mainCategory: { id: '3', name: 'صيدليات' },
     subCategory: { id: '14', name: 'صيدليات ومراكز صحية' },
@@ -56,6 +58,7 @@ export function buildStoreProfile(overrides: Partial<StoreProfile> = {}): StoreP
       governorate: { id: '6', name: 'طرطوس' },
       area: { id: '41', name: 'طرطوس المدينة' },
       address: 'شارع الثورة، بجانب المركز الثقافي، بناء رقم 12',
+      englishAddress: 'Al Thawra Street, next to the cultural centre',
       latitude: 34.8959,
       longitude: 35.8866,
     },

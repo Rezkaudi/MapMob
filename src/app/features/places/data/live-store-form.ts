@@ -1,3 +1,7 @@
+import {
+  setTranslatedField,
+  setTranslatedFieldOrArabic,
+} from '../../../shared/data/set-translated-field';
 import { PlaceFormValue } from '../state/place-form-group';
 import { findOwnerLoginChanges } from './owner-login-changes';
 import { PlaceIds } from './live-place-choices';
@@ -22,10 +26,19 @@ function setIfFilled(form: FormData, name: string, value: string | null): void {
   }
 }
 
-/** The panel has one language per field, so the English text repeats the Arabic one. */
-function setTranslated(form: FormData, name: string, value: string): void {
-  form.set(`${name}[ar]`, value);
-  form.set(`${name}[en]`, value);
+/** A new place needs both languages, so empty English repeats the Arabic; an edit leaves it out to keep the saved one. */
+function setTranslated(
+  form: FormData,
+  name: string,
+  arabic: string,
+  english: string,
+  mode: StoreSaveMode,
+): void {
+  if (mode === 'create') {
+    setTranslatedFieldOrArabic(form, name, arabic, english);
+    return;
+  }
+  setTranslatedField(form, name, arabic, english);
 }
 
 /** The store's own fields; hours, media, products and links are saved on their own routes. */
@@ -38,10 +51,10 @@ export function toLiveStoreForm(
   if (mode === 'update') {
     form.set('_method', 'PUT');
   }
-  setTranslated(form, 'name', value.name);
-  setTranslated(form, 'address', value.address);
+  setTranslated(form, 'name', value.name, value.englishName, mode);
+  setTranslated(form, 'address', value.address, value.englishAddress, mode);
   if (value.description) {
-    setTranslated(form, 'description', value.description);
+    setTranslated(form, 'description', value.description, value.englishDescription, mode);
   }
   setIfFilled(form, 'mainCategoryId', ids.mainCategoryId);
   setIfFilled(form, 'subCategoryId', ids.subCategoryId);

@@ -4,7 +4,10 @@ import { RecipientMode } from './recipient-mode';
 /** What the create and edit form sends. */
 export interface NotificationDraft {
   readonly title: string;
+  /** Empty when no English title is typed. */
+  readonly englishTitle: string;
   readonly body: string;
+  readonly englishBody: string;
   readonly audience: NotificationAudience;
   readonly recipientMode: RecipientMode;
   /** Only read when the recipients are picked by place. */

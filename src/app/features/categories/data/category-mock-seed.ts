@@ -7,6 +7,30 @@ const PLACES_PER_MAIN_CATEGORY = 50;
 const PLACES_PER_SUB_CATEGORY = 12;
 const SUSPENDED_CATEGORY = 'حلاقة وتجميل';
 
+const ENGLISH_NAMES: Readonly<Record<string, string>> = {
+  مطاعم: 'Restaurants',
+  'مطاعم بحرية': 'Seafood restaurants',
+  'مطاعم شعبية': 'Local restaurants',
+  'وجبات سريعة': 'Fast food',
+  مقاهي: 'Cafes',
+  محامص: 'Roasteries',
+  'مقاهي شعبية': 'Local cafes',
+  مكتبات: 'Bookshops',
+  قرطاسية: 'Stationery',
+  'كتب مستعملة': 'Used books',
+  'نوادي رياضية': 'Gyms',
+  'صالات حديد': 'Weight rooms',
+  مسابح: 'Swimming pools',
+  تسوق: 'Shopping',
+  سوبرماركت: 'Supermarkets',
+  ملابس: 'Clothes',
+  هدايا: 'Gifts',
+  'صحة وجمال': 'Health and beauty',
+  صيدليات: 'Pharmacies',
+  'حلاقة وتجميل': 'Salons',
+  عطور: 'Perfumes',
+};
+
 interface MainCategorySeed {
   readonly name: string;
   readonly icon: CategoryIcon;
@@ -47,6 +71,7 @@ function buildSeed(): Category[] {
   const mainCategories: Category[] = mains.map(({ id, seed }) => ({
     id,
     name: seed.name,
+    englishName: ENGLISH_NAMES[seed.name] ?? '',
     kind: 'main',
     parentId: null,
     parentName: null,
@@ -61,6 +86,7 @@ function buildSeed(): Category[] {
     seed.subNames.map((name, index) => ({
       id: `${id}-sub-${index + 1}`,
       name,
+      englishName: ENGLISH_NAMES[name] ?? '',
       kind: 'sub',
       parentId: id,
       parentName: seed.name,

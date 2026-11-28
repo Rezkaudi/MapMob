@@ -2,6 +2,7 @@ import {
   toAboutPage,
   toContactPage,
   toContentPage,
+  toFaqQuestion,
   toLegalPage,
   toProviderJoinPage,
 } from './live-content-page-mapping';
@@ -29,6 +30,43 @@ describe('live content page mapping', () => {
     expect(row('contact', 'Contact Us')).toBe('تواصل معنا');
     expect(row('provider-join', 'provider-join')).toBe('انضم إلينا كمقدم خدمة');
     expect(row('about', 'من نحن')).toBe('من نحن');
+  });
+
+  it('reads the English texts when the server sends them in both languages', () => {
+    const meta = { status: 'published' as const, updatedAt: SAVED_AT };
+    const translations = {
+      title: { ar: 'الشروط', en: 'Terms' },
+      body: { ar: '<p>نص</p>', en: '<p>Text</p>' },
+    };
+
+    expect(
+      toLegalPage('terms', { ...meta, title: 'الشروط', body: null, translations }),
+    ).toMatchObject({ englishTitle: 'Terms', englishBody: '<p>Text</p>' });
+    expect(toLegalPage('terms', { ...meta, title: 'الشروط', body: null })).toMatchObject({
+      englishTitle: '',
+      englishBody: '',
+    });
+  });
+
+  it('reads a question with its English text, or empty English when the server sends one language', () => {
+    expect(
+      toFaqQuestion({
+        id: '1',
+        question: 'كيف؟',
+        answer: 'هكذا',
+        translations: {
+          question: { ar: 'كيف؟', en: 'How?' },
+          answer: { ar: 'هكذا', en: 'Like this' },
+        },
+      }),
+    ).toEqual({
+      id: '1',
+      question: 'كيف؟',
+      englishQuestion: 'How?',
+      answer: 'هكذا',
+      englishAnswer: 'Like this',
+    });
+    expect(toFaqQuestion({ id: '2', question: 'س', answer: 'ج' }).englishQuestion).toBe('');
   });
 
   it('opens each editor with the Arabic name in place of an English title', () => {
@@ -67,11 +105,14 @@ describe('live content page mapping', () => {
       }),
     ).toEqual({
       title: 'عن التطبيق',
+      englishTitle: '',
       bannerUrl: null,
       summary: '<p>دليلك</p>',
+      englishSummary: '',
       phone: '',
       email: 'info@mapmob.com',
       address: '',
+      englishAddress: '',
     });
   });
 
@@ -83,7 +124,7 @@ describe('live content page mapping', () => {
         updatedAt: SAVED_AT,
         body: null,
       }),
-    ).toEqual({ title: 'سياسة الخصوصية', body: '' });
+    ).toEqual({ title: 'سياسة الخصوصية', englishTitle: '', body: '', englishBody: '' });
   });
 
   it('reads the contact page', () => {
@@ -113,7 +154,7 @@ describe('live content page mapping', () => {
         updatedAt: SAVED_AT,
         registrationFormUrl: null,
       }),
-    ).toEqual({ title: 'انضم إلينا كمقدم خدمة', registrationFormUrl: '' });
+    ).toEqual({ title: 'انضم إلينا كمقدم خدمة', englishTitle: '', registrationFormUrl: '' });
   });
 
   it('takes the link from body when the server has no link field', () => {

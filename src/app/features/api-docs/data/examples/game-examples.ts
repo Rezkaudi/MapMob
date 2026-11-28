@@ -63,9 +63,10 @@ export const GAME_DETAIL = {
     {
       id: '880',
       text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+      englishText: 'What drink do most people prefer in the morning?',
       options: [
-        { id: '1760', text: 'القهوة', voteCount: 124 },
-        { id: '1761', text: 'الشاي', voteCount: 51 },
+        { id: '1760', text: 'القهوة', englishText: 'Coffee', voteCount: 124 },
+        { id: '1761', text: 'الشاي', englishText: 'Tea', voteCount: 51 },
       ],
     },
   ],
@@ -81,7 +82,12 @@ export const GAME_DRAFT = {
   voteSeconds: 10,
   maxPlayerCount: 500,
   questions: [
-    { text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟', options: ['القهوة', 'الشاي'] },
+    {
+      text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+      englishText: 'What drink do most people prefer in the morning?',
+      options: ['القهوة', 'الشاي'],
+      englishOptions: ['Coffee', 'Tea'],
+    },
   ],
   prize: {
     kind: 'cash',
@@ -97,10 +103,17 @@ export const GAME_EDIT_DRAFT = {
     {
       id: '880',
       text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+      englishText: 'What drink do most people prefer in the morning?',
       options: ['القهوة', 'الشاي'],
+      englishOptions: ['Coffee', 'Tea'],
       optionIds: ['1760', '1761'],
     },
-    { text: 'أين تفضّل قضاء العطلة؟', options: ['البحر', 'الجبل'] },
+    {
+      text: 'أين تفضّل قضاء العطلة؟',
+      englishText: 'Where do you prefer to spend the holiday?',
+      options: ['البحر', 'الجبل'],
+      englishOptions: ['The sea', 'The mountains'],
+    },
   ],
 } satisfies GameDraft;
 

@@ -4,6 +4,8 @@ import { CurrencyCode } from '../../../shared/money/currency-code';
 export interface MerchantProduct {
   readonly id: string;
   readonly name: string;
+  /** Empty when the server keeps no English name. */
+  readonly englishName: string;
   readonly price: number;
   readonly currency: CurrencyCode;
   readonly imageUrl: string | null;

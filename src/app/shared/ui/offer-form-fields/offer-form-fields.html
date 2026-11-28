@@ -1,7 +1,7 @@
 <!-- RTL: the first field of each pair lands in the right column, 24px apart, rows 32px apart. -->
 <div data-role="offer-fields" class="grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2">
   <app-form-field
-    label="اسم العرض"
+    [label]="languageCopy().titleLabel"
     forId="offer-title"
     [isRequired]="true"
     [error]="errors().title"
@@ -15,6 +15,25 @@
       [attr.aria-invalid]="errors().title !== null"
     />
   </app-form-field>
+
+  <app-form-field
+    [label]="languageCopy().englishTitleLabel"
+    forId="offer-english-title"
+    [isRequired]="languageCopy().isEnglishTitleRequired"
+    [error]="errors().englishTitle"
+  >
+    <input
+      id="offer-english-title"
+      type="text"
+      dir="ltr"
+      placeholder="30% off all products"
+      [formControl]="form().controls.englishTitle"
+      [class]="controlClasses.text"
+      [attr.aria-invalid]="errors().englishTitle !== null"
+    />
+  </app-form-field>
+
+  <ng-content select="[offerPlaceField]" />
 
   <app-form-field
     label="قيمة الخصم"
@@ -35,12 +54,7 @@
     />
   </app-form-field>
 
-  <ng-content />
-
-  <!-- The frame gives this row 80px, against 64px for the rows above. -->
-  <app-form-field class="min-h-20" label="مدة العرض" [isRequired]="true" [error]="errors().period">
-    <app-offer-period-fields [range]="period()" (rangeChange)="changePeriod($event)" />
-  </app-form-field>
+  <ng-content select="[offerCategoryField]" />
 
   <app-form-field label="حالة العرض" forId="offer-status" [isRequired]="true">
     <div class="relative">
@@ -60,7 +74,21 @@
     </div>
   </app-form-field>
 
-  <app-form-field class="md:col-span-2" label="وصف العرض" forId="offer-description">
+  <!-- The frame gives this row 80px, and leaves the period alone on it. -->
+  <app-form-field
+    class="min-h-20 md:col-start-1"
+    label="مدة العرض"
+    [isRequired]="true"
+    [error]="errors().period"
+  >
+    <app-offer-period-fields [range]="period()" (rangeChange)="changePeriod($event)" />
+  </app-form-field>
+
+  <app-form-field
+    class="md:col-span-2"
+    [label]="languageCopy().descriptionLabel"
+    forId="offer-description"
+  >
     <textarea
       id="offer-description"
       placeholder="اكتب وصفاً موجزاً عن العرض ..."
@@ -69,6 +97,23 @@
       [class]="controlClasses.textarea"
     ></textarea>
   </app-form-field>
+
+  @if (languageCopy().englishDescriptionLabel; as englishDescriptionLabel) {
+    <app-form-field
+      class="md:col-span-2"
+      [label]="englishDescriptionLabel"
+      forId="offer-english-description"
+    >
+      <textarea
+        id="offer-english-description"
+        dir="ltr"
+        placeholder="Write a short description of the offer..."
+        class="h-[100px] py-3"
+        [formControl]="form().controls.englishDescription"
+        [class]="controlClasses.textarea"
+      ></textarea>
+    </app-form-field>
+  }
 
   <app-form-field class="py-2 md:col-span-2 [&>div]:gap-3" label="نطاق العرض" [isRequired]="true">
     <app-offer-scope-picker

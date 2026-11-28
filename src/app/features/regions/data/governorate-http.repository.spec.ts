@@ -10,7 +10,7 @@ import {
 
 const BASE_URL = 'https://api.test';
 const REGIONS_URL = `${BASE_URL}/admin/regions`;
-const DRAFT = { name: 'طرطوس', status: 'active' as const };
+const DRAFT = { name: 'طرطوس', englishName: '', status: 'active' as const };
 const LIVE_REGION = {
   id: 6,
   name: { ar: 'محافظة طرطوس', en: 'Tartous' },
@@ -22,6 +22,7 @@ const LIVE_REGION = {
 const GOVERNORATE = {
   id: '6',
   name: 'محافظة طرطوس',
+  englishName: 'Tartous',
   subAreaCount: 2,
   placeCount: 5,
   status: 'suspended',
@@ -69,7 +70,7 @@ describe('GovernorateHttpRepository', () => {
     expect(await response).toEqual(GOVERNORATE);
   });
 
-  it('creates a governorate with the one name in both languages', () => {
+  it('creates a governorate with the Arabic name as English when none is typed', () => {
     repository.createGovernorate(DRAFT).subscribe();
 
     const request = http.expectOne({ method: 'POST', url: REGIONS_URL });
@@ -78,6 +79,14 @@ describe('GovernorateHttpRepository', () => {
       slug: 'طرطوس',
       is_active: true,
     });
+    request.flush({ data: LIVE_REGION });
+  });
+
+  it('sends the English name the admin typed', () => {
+    repository.updateGovernorate('6', { ...DRAFT, englishName: 'Tartous' }).subscribe();
+
+    const request = http.expectOne({ method: 'PUT', url: `${REGIONS_URL}/6` });
+    expect(request.request.body.name).toEqual({ ar: 'طرطوس', en: 'Tartous' });
     request.flush({ data: LIVE_REGION });
   });
 

@@ -42,12 +42,36 @@ function render(id?: string) {
     type('#game-question-0-text', 'ما المشروب؟');
     type('#game-question-0-first', 'القهوة');
     type('#game-question-0-second', 'الشاي');
+    type('#game-question-0-english-text', 'What drink?');
+    type('#game-question-0-english-first', 'Coffee');
+    type('#game-question-0-english-second', 'Tea');
     fixture.detectChanges();
   };
   return { fixture, element, repository, router, fillRequired, type };
 }
 
 describe('GameForm', () => {
+  it('asks for each question and its two choices in Arabic, then in English, all required', () => {
+    const { element } = render();
+    const question = element.querySelector('app-game-question-fields') as HTMLElement;
+    const labels = [...question.querySelectorAll('label')].map((label) =>
+      label.textContent?.replace('*', '').trim(),
+    );
+
+    expect(labels).toEqual([
+      'نص السؤال بالعربي',
+      'الخيار الأول بالعربي',
+      'الخيار الثاني بالعربي',
+      'نص السؤال بالانكليزي',
+      'الخيار الأول بالانكليزي',
+      'الخيار الثاني بالانكليزي',
+    ]);
+    expect(question.querySelectorAll('label span[aria-hidden="true"]')).toHaveLength(6);
+    expect(question.querySelector('#game-question-0-english-text')?.getAttribute('dir')).toBe(
+      'ltr',
+    );
+  });
+
   it('draws the three cards of the add frame', () => {
     const { element } = render();
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('إنشاء لعبة جديدة');
@@ -98,7 +122,14 @@ describe('GameForm', () => {
 
     const draft = vi.mocked(repository.createGame!).mock.calls[0][0] as GameDraft;
     expect(draft.startsAt).toBe('2026-10-15T18:00:00+03:00');
-    expect(draft.questions).toEqual([{ text: 'ما المشروب؟', options: ['القهوة', 'الشاي'] }]);
+    expect(draft.questions).toEqual([
+      {
+        text: 'ما المشروب؟',
+        englishText: 'What drink?',
+        options: ['القهوة', 'الشاي'],
+        englishOptions: ['Coffee', 'Tea'],
+      },
+    ]);
     expect(router.navigateByUrl).toHaveBeenCalledWith('/admin/games');
   });
 

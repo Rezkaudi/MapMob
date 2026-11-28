@@ -5,13 +5,15 @@ describe('buildFormCopy', () => {
     expect(buildFormCopy('governorate', 'create')).toEqual({
       title: 'إضافة محافظة',
       description: 'إضافة محافظة جديدة للنظام.',
-      nameLabel: 'اسم المحافظة',
+      nameLabel: 'اسم المحافظة عربي',
+      englishNameLabel: 'اسم المحافظة انكليزي',
       submitLabel: 'إضافة المحافظة',
     });
     expect(buildFormCopy('governorate', 'edit')).toEqual({
       title: 'تعديل المحافظة',
       description: 'تعديل بيانات المحافظة وإدارة حالتها',
-      nameLabel: 'اسم المحافظة',
+      nameLabel: 'اسم المحافظة عربي',
+      englishNameLabel: 'اسم المحافظة انكليزي',
       submitLabel: 'حفظ التغييرات',
     });
   });
@@ -20,7 +22,8 @@ describe('buildFormCopy', () => {
     expect(buildFormCopy('area', 'create')).toMatchObject({
       title: 'إضافة منطقة',
       description: 'إضافة منطقة جديدة للنظام.',
-      nameLabel: 'اسم المنطقة',
+      nameLabel: 'اسم المنطقة عربي',
+      englishNameLabel: 'اسم المنطقة انكليزي',
       submitLabel: 'إضافة المنطقة',
     });
     expect(buildFormCopy('area', 'edit')).toMatchObject({

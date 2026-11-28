@@ -18,13 +18,25 @@ describe('createAboutPageFormGroup', () => {
 
   it('needs every field, a phone number made of digits and a real email', () => {
     const form = createAboutPageFormGroup();
-    form.setValue({ title: ' ', summary: '', phone: 'رقم', email: 'mapmob', address: '' });
+    form.setValue({
+      title: ' ',
+      englishTitle: '',
+      summary: '',
+      englishSummary: '',
+      phone: 'رقم',
+      email: 'mapmob',
+      address: '',
+      englishAddress: '',
+    });
 
     expect(form.controls.title.invalid).toBe(true);
     expect(form.controls.summary.invalid).toBe(true);
     expect(form.controls.phone.invalid).toBe(true);
     expect(form.controls.email.invalid).toBe(true);
     expect(form.controls.address.invalid).toBe(true);
+    expect(form.controls.englishTitle.valid).toBe(true);
+    expect(form.controls.englishSummary.valid).toBe(true);
+    expect(form.controls.englishAddress.valid).toBe(true);
 
     form.controls.phone.setValue('+963 933 123 456');
     form.controls.email.setValue('contact@mapmob.app');
@@ -44,10 +56,13 @@ describe('toAboutPageDraft', () => {
 
     expect(draft).toEqual({
       title: 'عن التطبيق',
+      englishTitle: 'About the app',
       summary: buildAboutPage().summary,
+      englishSummary: buildAboutPage().englishSummary,
       phone: '+963 933 123 456',
       email: 'contact@mapmob.app',
       address: 'طرطوس، شارع الثورة',
+      englishAddress: 'Tartus, Al Thawra Street',
       banner: null,
       isBannerRemoved: false,
     });

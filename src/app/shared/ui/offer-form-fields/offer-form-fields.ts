@@ -21,10 +21,11 @@ import { UploadedImage } from '../image-upload-field/uploaded-image';
 import { AppIcon } from '../app-icon/app-icon';
 import { OfferPeriodFields } from '../offer-period-fields/offer-period-fields';
 import { OfferScopePicker } from '../offer-scope-picker/offer-scope-picker';
+import { ADMIN_OFFER_LANGUAGE_COPY, OfferLanguageCopy } from './offer-language-copy';
 
 /**
- * The fields every offer form shares, in the frame's two-column grid. A page adds its own row
- * after the first pair by projecting it (the admin's place and category).
+ * The fields every offer form shares, in the frame's two-column grid. The admin page projects
+ * its place beside the discount and its category beside the status.
  */
 @Component({
   selector: 'app-offer-form-fields',
@@ -45,6 +46,7 @@ export class OfferFormFields {
   readonly items = input.required<readonly OfferItem[]>();
   readonly isItemsLoading = input<boolean>(false);
   readonly image = input<UploadedImage | null>(null);
+  readonly languageCopy = input<OfferLanguageCopy>(ADMIN_OFFER_LANGUAGE_COPY);
   readonly imageChange = output<UploadedImage | null>();
 
   protected readonly controlClasses = FORM_CONTROL_CLASSES;

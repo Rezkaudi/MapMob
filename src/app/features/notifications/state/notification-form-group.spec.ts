@@ -10,7 +10,11 @@ const NOW = '2026-09-08T10:00';
 
 function validForm() {
   const form = buildNotificationFormGroup(() => NOW);
-  form.patchValue({ title: 'عروض جديدة بانتظارك', body: 'اكتشف أحدث العروض.' });
+  form.patchValue({
+    title: 'عروض جديدة بانتظارك',
+    body: 'اكتشف أحدث العروض.',
+    englishBody: 'Discover the latest offers.',
+  });
   return form;
 }
 
@@ -20,7 +24,9 @@ describe('buildNotificationFormGroup', () => {
 
     expect(value).toMatchObject({
       title: '',
+      englishTitle: '',
       body: '',
+      englishBody: '',
       audience: 'users',
       recipientMode: 'all',
       recipientIds: [],
@@ -42,6 +48,18 @@ describe('buildNotificationFormGroup', () => {
     expect(form.controls.title.valid).toBe(false);
     form.controls.body.setValue('ن'.repeat(121));
     expect(form.controls.body.valid).toBe(false);
+  });
+
+  it('needs the English body, and keeps the English title optional, both within their lengths', () => {
+    const form = validForm();
+    expect(form.controls.englishTitle.valid).toBe(true);
+
+    form.controls.englishTitle.setValue('e'.repeat(61));
+    expect(form.controls.englishTitle.valid).toBe(false);
+    form.controls.englishBody.setValue('  ');
+    expect(form.controls.englishBody.valid).toBe(false);
+    form.controls.englishBody.setValue('e'.repeat(121));
+    expect(form.controls.englishBody.valid).toBe(false);
   });
 
   it('needs at least one picked recipient, or a governorate when picking by place', () => {
@@ -83,7 +101,9 @@ describe('toNotificationFormValue', () => {
       ),
     ).toEqual({
       title: 'عروض جديدة بالقرب منك',
+      englishTitle: 'New offers near you',
       body: 'اكتشف أحدث العروض والخصومات المتوفرة بالقرب منك.',
+      englishBody: 'Discover the latest offers and discounts near you.',
       audience: 'users',
       recipientMode: 'location',
       governorateId: 'governorate-1',

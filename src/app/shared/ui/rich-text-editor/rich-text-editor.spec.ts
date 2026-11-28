@@ -47,6 +47,15 @@ function buttonLabeled(root: HTMLElement, label: string): HTMLButtonElement {
 describe('RichTextEditor', () => {
   afterEach(() => vi.restoreAllMocks());
 
+  it('writes English text left to right when asked', () => {
+    const fixture = TestBed.createComponent(RichTextEditor);
+    fixture.componentRef.setInput('ariaLabel', 'Page content');
+    fixture.componentRef.setInput('isLeftToRight', true);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[role="textbox"]').getAttribute('dir')).toBe('ltr');
+  });
+
   it('shows the form value as rich text, with unsafe markup removed', () => {
     const { area } = render();
 

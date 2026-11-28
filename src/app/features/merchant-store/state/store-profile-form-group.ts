@@ -11,7 +11,12 @@ export function createStoreProfileFormGroup(formBuilder: FormBuilder) {
   const builder = formBuilder.nonNullable;
   return builder.group({
     name: builder.control('', [Validators.required, Validators.maxLength(NAME_MAX_LENGTH)]),
+    englishName: builder.control('', [Validators.required, Validators.maxLength(NAME_MAX_LENGTH)]),
     description: builder.control('', [
+      Validators.required,
+      Validators.maxLength(DESCRIPTION_MAX_LENGTH),
+    ]),
+    englishDescription: builder.control('', [
       Validators.required,
       Validators.maxLength(DESCRIPTION_MAX_LENGTH),
     ]),
@@ -22,6 +27,7 @@ export function createStoreProfileFormGroup(formBuilder: FormBuilder) {
     instagram: builder.control('', webAddress),
     telegram: builder.control('', webAddress),
     address: builder.control('', [Validators.required, Validators.maxLength(ADDRESS_MAX_LENGTH)]),
+    englishAddress: builder.control('', Validators.maxLength(ADDRESS_MAX_LENGTH)),
     latitude: builder.control(0),
     longitude: builder.control(0),
     isOpen24Hours: builder.control(false),

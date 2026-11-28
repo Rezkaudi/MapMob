@@ -27,6 +27,7 @@ const STATUS_OPTIONS: readonly SelectOption[] = (
 export class RegionFormDialog {
   readonly copy = input.required<RegionFormCopy>();
   readonly initialName = input<string>('');
+  readonly initialEnglishName = input<string>('');
   readonly initialStatus = input<RegionStatus>('active');
   /** Set when adding or editing an area: its governorate is shown but cannot change. */
   readonly lockedGovernorateName = input<string>('');
@@ -36,12 +37,17 @@ export class RegionFormDialog {
 
   protected readonly statusOptions = STATUS_OPTIONS;
   protected readonly name = linkedSignal(() => this.initialName());
+  protected readonly englishName = linkedSignal(() => this.initialEnglishName());
   protected readonly status = linkedSignal(() => this.initialStatus());
   protected readonly trimmedName = computed(() => this.name().trim());
   protected readonly canSubmit = computed(() => this.trimmedName().length > 0 && !this.isBusy());
 
   protected onNameInput(event: Event): void {
     this.name.set((event.target as HTMLInputElement).value);
+  }
+
+  protected onEnglishNameInput(event: Event): void {
+    this.englishName.set((event.target as HTMLInputElement).value);
   }
 
   protected onStatusChange(event: Event): void {
@@ -53,7 +59,11 @@ export class RegionFormDialog {
     if (!this.canSubmit()) {
       return;
     }
-    this.submitted.emit({ name: this.trimmedName(), status: this.status() });
+    this.submitted.emit({
+      name: this.trimmedName(),
+      englishName: this.englishName().trim(),
+      status: this.status(),
+    });
   }
 
   @HostListener('document:keydown.escape')

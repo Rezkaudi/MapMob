@@ -1,3 +1,4 @@
+import { MERCHANT_PRODUCT_NAME_LABELS } from '../../../../shared/ui/product-dialog/product-name-labels';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AddButton } from '../../../../shared/ui/add-button/add-button';
 import { CountTiles } from '../../../../shared/ui/count-tiles/count-tiles';
@@ -32,6 +33,7 @@ import { ProductToolbar } from '../../ui/product-toolbar/product-toolbar';
 })
 export class MerchantProductsPage {
   protected readonly store = inject(MerchantProductsStore);
+  protected readonly productNameLabels = MERCHANT_PRODUCT_NAME_LABELS;
 
   constructor() {
     this.store.load();

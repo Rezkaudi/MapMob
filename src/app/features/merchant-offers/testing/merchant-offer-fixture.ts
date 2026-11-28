@@ -6,7 +6,9 @@ export function buildMerchantOffer(overrides: Partial<MerchantOffer> = {}): Merc
   return {
     id: 'offer-1',
     title: 'خصم 30% على موسم الخريف',
+    englishTitle: '30% off this autumn',
     description: 'احصل على خصم فوري بنسبة 30 % على كامل تشكيلة الشتاء لعام 2026.',
+    englishDescription: null,
     discountPercent: 30,
     scope: 'selectedItems',
     itemIds: ['product-1', 'product-2', 'product-3'],
@@ -33,11 +35,13 @@ export function buildMerchantOfferCatalog(
 export function buildOfferDraftFields(overrides: Partial<OfferDraftFields> = {}): OfferDraftFields {
   return {
     title: 'خصم 30% على جميع المنتجات',
+    englishTitle: '30% off all products',
     discountPercent: 30,
     startsOn: '2026-09-01',
     endsOn: '2026-09-30',
     status: 'active',
     description: 'خصم على كامل التشكيلة.',
+    englishDescription: '',
     scope: 'selectedItems',
     itemIds: ['product-1'],
     image: null,

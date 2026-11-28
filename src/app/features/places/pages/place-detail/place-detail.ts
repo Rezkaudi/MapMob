@@ -80,8 +80,8 @@ export class PlaceDetail {
   );
   protected readonly editedProductDraft = computed<ProductDraft>(() => {
     const product = this.editedProduct() ?? EMPTY_PRODUCT_DRAFT;
-    const { name, price, currency, isAvailable, imageUrl, orderUrl } = product;
-    return { name, price, currency, isAvailable, imageUrl, imageFile: null, orderUrl };
+    const { name, englishName, price, currency, isAvailable, imageUrl, orderUrl } = product;
+    return { name, englishName, price, currency, isAvailable, imageUrl, imageFile: null, orderUrl };
   });
   protected readonly removeProductCopy = computed(() => {
     const product = this.productToRemove();

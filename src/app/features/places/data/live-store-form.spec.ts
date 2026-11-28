@@ -26,8 +26,36 @@ describe('toLiveStoreForm', () => {
     expect(form.has('_method')).toBe(false);
   });
 
+  it('sends the English name, address and description the admin typed', () => {
+    const value = {
+      ...buildPlaceSaveRequest().value,
+      englishName: 'Al Amal Pharmacy',
+      englishAddress: 'Al Thawra Street',
+      englishDescription: 'Open all night',
+    };
+
+    const form = toLiveStoreForm(value, IDS, 'create');
+
+    expect(form.get('name[en]')).toBe('Al Amal Pharmacy');
+    expect(form.get('address[en]')).toBe('Al Thawra Street');
+    expect(form.get('description[en]')).toBe('Open all night');
+  });
+
+  it('leaves English out of an update when it is empty, so the saved English stays', () => {
+    const form = toLiveStoreForm(buildPlaceSaveRequest().value, IDS, 'update');
+
+    expect(form.get('name[ar]')).toBe('صيدلية الأمل');
+    expect(form.has('name[en]')).toBe(false);
+    expect(form.has('address[en]')).toBe(false);
+    expect(form.has('description[en]')).toBe(false);
+  });
+
   it('sends the owner name on an update, and no sign-in fields without a new password', () => {
-    const value = { ...buildPlaceSaveRequest().value, ownerName: ' أحمد الجديد ', ownerPassword: '' };
+    const value = {
+      ...buildPlaceSaveRequest().value,
+      ownerName: ' أحمد الجديد ',
+      ownerPassword: '',
+    };
 
     const form = toLiveStoreForm(value, IDS, 'update');
 

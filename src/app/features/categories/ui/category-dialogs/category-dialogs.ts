@@ -12,6 +12,7 @@ import { CategoryFormDialog } from '../category-form-dialog/category-form-dialog
 /** The add dialog opens on a main category with the icon the design marks as the default. */
 const NEW_CATEGORY_DRAFT: CategoryDraft = {
   name: '',
+  englishName: '',
   kind: 'main',
   parentId: null,
   icon: DEFAULT_CATEGORY_ICON,
@@ -44,6 +45,7 @@ export class CategoryDialogs {
       draft: entry
         ? {
             name: entry.name,
+            englishName: entry.englishName,
             kind: entry.kind,
             parentId: entry.parentId,
             icon: entry.icon,

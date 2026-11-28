@@ -4,9 +4,10 @@ import { toGameQuestionViews } from './game-question-views';
 const VOTED: GameQuestion = {
   id: 'question-1',
   text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+  englishText: 'What drink do most people prefer in the morning?',
   options: [
-    { id: 'coffee', text: 'القهوة', voteCount: 124 },
-    { id: 'tea', text: 'الشاي', voteCount: 51 },
+    { id: 'coffee', text: 'القهوة', englishText: 'Coffee', voteCount: 124 },
+    { id: 'tea', text: 'الشاي', englishText: 'Tea', voteCount: 51 },
   ],
 };
 
@@ -16,6 +17,13 @@ describe('toGameQuestionViews', () => {
     expect(views.map((view) => view.ordinalLabel)).toEqual(['السؤال الأول', 'السؤال الثاني']);
     expect(views[0].number).toBe(1);
     expect(views[0].voteSecondsText).toBe('10 ثوانٍ');
+  });
+
+  it('gives each question its English label and text, as the frame shows them beside the Arabic', () => {
+    const [view] = toGameQuestionViews([VOTED], 10);
+    expect(view.englishLabel).toBe('Question 1');
+    expect(view.englishText).toBe('What drink do most people prefer in the morning?');
+    expect(view.options.map((option) => option.englishText)).toEqual(['Coffee', 'Tea']);
   });
 
   it('falls back to the number past the tenth question', () => {
@@ -29,6 +37,7 @@ describe('toGameQuestionViews', () => {
       id: 'coffee',
       letter: 'أ',
       text: 'القهوة',
+      englishText: 'Coffee',
       isLeading: true,
       percent: 71,
       percentText: '71%',

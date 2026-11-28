@@ -37,9 +37,11 @@ export function toGameRecord(draft: GameDraft, keys: GameRecordKeys): GameDetail
     questions: draft.questions.map((question, questionIndex) => ({
       id: `${keys.id}-q${questionIndex + 1}`,
       text: question.text,
+      englishText: question.englishText,
       options: question.options.map((text, optionIndex) => ({
         id: `${keys.id}-q${questionIndex + 1}-o${optionIndex + 1}`,
         text,
+        englishText: question.englishOptions[optionIndex] ?? '',
         voteCount: null,
       })),
     })),

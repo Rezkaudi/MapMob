@@ -12,13 +12,20 @@ function requiredText(...extraValidators: ReturnType<typeof Validators.pattern>[
   });
 }
 
+function optionalText() {
+  return new FormControl('', { nonNullable: true });
+}
+
 export function createAboutPageFormGroup() {
   return new FormGroup({
     title: requiredText(),
+    englishTitle: optionalText(),
     summary: requiredText(),
+    englishSummary: optionalText(),
     phone: requiredText(phoneNumber),
     email: requiredText(contactEmail),
     address: requiredText(),
+    englishAddress: optionalText(),
   });
 }
 
@@ -41,10 +48,13 @@ export function toAboutPageDraft(
 ): AboutPageDraft {
   return {
     title: value.title.trim(),
+    englishTitle: value.englishTitle.trim(),
     summary: value.summary,
+    englishSummary: value.englishSummary,
     phone: value.phone.trim(),
     email: value.email.trim(),
     address: value.address.trim(),
+    englishAddress: value.englishAddress.trim(),
     banner: extras.banner?.file ?? null,
     isBannerRemoved: extras.hadSavedBanner && extras.banner === null,
   };

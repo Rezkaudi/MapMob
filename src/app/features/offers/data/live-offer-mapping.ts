@@ -1,3 +1,4 @@
+import { englishTextOf } from '../../../shared/data/english-text-of';
 import { toIsoDay } from '../../../shared/formatting/iso-day';
 import { LiveReference } from '../../../core/http/live-reference';
 import { CampaignStatus } from '../../../shared/models/campaign-status';
@@ -54,6 +55,8 @@ export function toOfferDetail(offer: LiveOffer, today: string): OfferDetail {
   return {
     offer: toOffer(offer, today),
     description: offer.description ?? '',
+    englishTitle: englishTextOf(offer.translations?.['title']),
+    englishDescription: englishTextOf(offer.translations?.['description']),
     place: toOfferPlace(offer.store_id, offer.store_name, offer.place),
     discountPercent: Number.parseFloat(offer.discount_percentage) || 0,
     scope: productId === null ? 'allItems' : 'selectedItems',

@@ -7,7 +7,9 @@ describe('buildNotificationFormErrors', () => {
   it('shows nothing before the admin has touched the form', () => {
     expect(buildNotificationFormErrors(buildNotificationFormGroup(() => NOW))).toEqual({
       title: null,
+      englishTitle: null,
       body: null,
+      englishBody: null,
       governorateId: null,
       recipientIds: null,
       sendTime: null,
@@ -21,7 +23,9 @@ describe('buildNotificationFormErrors', () => {
 
     expect(buildNotificationFormErrors(form)).toEqual({
       title: 'اكتب عنوان الإشعار',
+      englishTitle: null,
       body: 'اكتب نص الإشعار التفصيلي',
+      englishBody: 'اكتب نص الإشعار التفصيلي بالانكليزي',
       governorateId: null,
       recipientIds: 'اختر مستلماً واحداً على الأقل',
       sendTime: 'اختر تاريخ الإرسال وساعته',

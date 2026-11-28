@@ -15,6 +15,7 @@ import {
   toOfferFieldsValue,
 } from '../../../../shared/forms/offer-draft-mapping';
 import { OFFER_FORM_COPY } from '../../../../shared/forms/offer-form-copy';
+import { MERCHANT_OFFER_LANGUAGE_COPY } from '../../../../shared/ui/offer-form-fields/offer-language-copy';
 import { createOfferFieldsFormGroup } from '../../../../shared/forms/offer-form-controls';
 import { ErrorState } from '../../../../shared/ui/error-state/error-state';
 import { FormActionBar } from '../../../../shared/ui/form-action-bar/form-action-bar';
@@ -52,7 +53,10 @@ export class MerchantOfferFormPage {
   private readonly router = inject(Router);
 
   protected readonly store = inject(MerchantOfferFormStore);
-  protected readonly form = createOfferFieldsFormGroup();
+  protected readonly form = createOfferFieldsFormGroup(
+    MERCHANT_OFFER_LANGUAGE_COPY.isEnglishTitleRequired,
+  );
+  protected readonly languageCopy = MERCHANT_OFFER_LANGUAGE_COPY;
   protected readonly offersUrl = MERCHANT_OFFERS_URL;
   /** View state only: the picture picked or kept in the form. */
   protected readonly image = signal<UploadedImage | null>(null);

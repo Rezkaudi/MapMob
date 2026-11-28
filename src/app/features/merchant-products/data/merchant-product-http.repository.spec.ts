@@ -59,6 +59,7 @@ describe('MerchantProductHttpRepository', () => {
     expect(catalog.items[0]).toEqual({
       id: '9',
       name: 'سيروم',
+      englishName: 'serum',
       price: 350,
       currency: 'SYP',
       imageUrl: null,

@@ -120,6 +120,17 @@ export class NotificationForm {
     return formatCharacterCount(this.form.controls.body.value, NOTIFICATION_BODY_MAX_LENGTH);
   }
 
+  protected get englishTitleCounter(): string {
+    return formatCharacterCount(
+      this.form.controls.englishTitle.value,
+      NOTIFICATION_TITLE_MAX_LENGTH,
+    );
+  }
+
+  protected get englishBodyCounter(): string {
+    return formatCharacterCount(this.form.controls.englishBody.value, NOTIFICATION_BODY_MAX_LENGTH);
+  }
+
   protected changeAudience(audience: NotificationAudience): void {
     this.form.patchValue({ audience, recipientIds: [] });
   }

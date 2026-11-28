@@ -14,10 +14,13 @@ export interface PlaceDetail {
   readonly id: string;
   readonly code: string;
   readonly name: string;
+  /** Empty when the server keeps no English name. */
+  readonly englishName: string;
   /** The place's public page on MapMob; the QR card encodes it. */
   readonly publicUrl: string;
   readonly status: PlaceStatus;
   readonly description: string;
+  readonly englishDescription: string;
   readonly mainCategory: string;
   readonly subCategory: string;
   readonly images: readonly string[];

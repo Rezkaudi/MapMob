@@ -17,7 +17,9 @@ describe('store profile form mapping', () => {
 
     expect(toStoreProfileFormValue(profile)).toEqual({
       name: 'صيدلية الحياة',
+      englishName: 'Al Hayat Pharmacy',
       description: '',
+      englishDescription: 'A pharmacy for medicines and medical supplies.',
       phone: '+963 944 123 456',
       email: '',
       whatsapp: '+963 944 123 456',
@@ -25,6 +27,7 @@ describe('store profile form mapping', () => {
       instagram: '',
       telegram: 'https://t.me/alhayatpharmacy',
       address: 'شارع الثورة، بجانب المركز الثقافي، بناء رقم 12',
+      englishAddress: 'Al Thawra Street, next to the cultural centre',
       latitude: 34.8959,
       longitude: 35.8866,
       isOpen24Hours: false,

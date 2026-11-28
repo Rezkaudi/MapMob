@@ -83,7 +83,11 @@ describe('GovernorateList', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(createGovernorate).toHaveBeenCalledWith({ name: 'حماة', status: 'active' });
+    expect(createGovernorate).toHaveBeenCalledWith({
+      name: 'حماة',
+      englishName: '',
+      status: 'active',
+    });
     expect(element.querySelector('[role="dialog"]')).toBeNull();
   });
 

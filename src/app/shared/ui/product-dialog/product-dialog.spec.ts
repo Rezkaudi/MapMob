@@ -23,11 +23,33 @@ describe('ProductDialog', () => {
     expect(text).toContain('إضافة منتج أو خدمة');
     expect(text).toContain('أضف بيانات المنتج أو الخدمة ليظهر ضمن صفحة المكان.');
     expect(text).toContain('الصورة');
-    expect(text).toContain('اسم المنتج أو الخدمة');
+    expect(text).toContain('اسم المنتج بالعربي');
+    expect(text).toContain('اسم المنتج بالانكليزي');
     expect(text).toContain('السعر');
     expect(text).toContain('الحالة');
     expect(text).toContain('رابط الطلب');
     expect(text).toContain('يستخدم لنقل المستخدم إلى منصة أو تطبيق الطلب الخارجي.');
+  });
+
+  it('puts the Arabic name on the right and the English one beside it, written left to right', () => {
+    const element: HTMLElement = build().nativeElement;
+    const names = Array.from(element.querySelectorAll('[data-testid="product-names"] input'));
+
+    expect(names.map((field) => field.id)).toEqual(['product-name', 'product-english-name']);
+    expect(element.querySelector('#product-english-name')?.getAttribute('dir')).toBe('ltr');
+  });
+
+  it('takes the name labels of the merchant frame', () => {
+    const fixture = TestBed.createComponent(ProductDialog);
+    fixture.componentRef.setInput('nameLabels', {
+      arabic: 'اسم المنتج أو الخدمة عربي',
+      english: 'اسم المنتج أو الخدمة انكليزي',
+    });
+    fixture.detectChanges();
+    const text = fixture.nativeElement.textContent;
+
+    expect(text).toContain('اسم المنتج أو الخدمة عربي');
+    expect(text).toContain('اسم المنتج أو الخدمة انكليزي');
   });
 
   it('keeps the submit button disabled until a name and a price are given', () => {
@@ -50,6 +72,7 @@ describe('ProductDialog', () => {
     fixture.componentInstance.submitted.subscribe((draft) => drafts.push(draft));
 
     typeInto(fixture, 'product-name', 'سيروم تحت العين');
+    typeInto(fixture, 'product-english-name', ' Eye serum ');
     typeInto(fixture, 'product-price', '200');
     typeInto(fixture, 'product-order-url', 'https://shop.example.com/serum');
     fixture.nativeElement.querySelector('[data-testid="submit-product"]').click();
@@ -57,6 +80,7 @@ describe('ProductDialog', () => {
     expect(drafts).toEqual([
       {
         name: 'سيروم تحت العين',
+        englishName: 'Eye serum',
         price: 200,
         currency: 'SYP',
         isAvailable: true,
@@ -127,6 +151,7 @@ describe('ProductDialog', () => {
     fixture.componentRef.setInput('mode', 'edit');
     fixture.componentRef.setInput('initialDraft', {
       name: 'سيروم',
+      englishName: '',
       price: 200,
       currency: 'SYP',
       isAvailable: false,
@@ -210,7 +235,7 @@ describe('ProductDialog', () => {
     const host: HTMLElement = build().nativeElement;
 
     const labels = [...host.querySelectorAll('app-field-label label')];
-    expect(labels).toHaveLength(5);
+    expect(labels).toHaveLength(6);
     expect(labels.every((label) => label.classList.contains('text-[12px]/[16px]'))).toBe(true);
     expect(host.querySelector('footer')?.classList).toContain('mt-1');
     expect(host.querySelector('app-currency-select')?.classList).toContain('end-2');

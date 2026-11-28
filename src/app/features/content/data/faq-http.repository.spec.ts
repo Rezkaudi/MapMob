@@ -6,11 +6,22 @@ import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { FaqHttpRepository } from './faq-http.repository';
 
 const FAQ_URL = 'https://api.test/admin/content/faq';
-const DRAFT = { question: 'سؤال؟', answer: 'جواب' };
-const SAVED = { id: '2', ...DRAFT };
+const DRAFT = {
+  question: 'سؤال؟',
+  englishQuestion: 'Question?',
+  answer: 'جواب',
+  englishAnswer: '',
+};
+const SAVED = {
+  id: '2',
+  question: 'سؤال؟',
+  englishQuestion: '',
+  answer: 'جواب',
+  englishAnswer: '',
+};
 const IN_BOTH_LANGUAGES = {
-  question: { ar: 'سؤال؟', en: 'سؤال؟' },
-  answer: { ar: 'جواب', en: 'جواب' },
+  question: { ar: 'سؤال؟', en: 'Question?' },
+  answer: { ar: 'جواب' },
 };
 
 describe('FaqHttpRepository', () => {

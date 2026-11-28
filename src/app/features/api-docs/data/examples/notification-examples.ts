@@ -7,7 +7,9 @@ import type { NotificationSummary } from '../../../notifications/models/notifica
 export const NOTIFICATION_ROW = {
   id: 'n1',
   title: 'تحديث جديد',
+  englishTitle: 'New update',
   body: 'نسخة جديدة من التطبيق متوفرة الآن',
+  englishBody: 'A new version of the app is available now',
   audience: 'users',
   recipientMode: 'location',
   kind: 'private',

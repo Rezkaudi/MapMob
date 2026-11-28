@@ -2,7 +2,9 @@ import { NotificationFormGroup } from './notification-form-group';
 
 export interface NotificationFormErrors {
   readonly title: string | null;
+  readonly englishTitle: string | null;
   readonly body: string | null;
+  readonly englishBody: string | null;
   readonly governorateId: string | null;
   readonly recipientIds: string | null;
   readonly sendTime: string | null;
@@ -10,14 +12,18 @@ export interface NotificationFormErrors {
 
 const MESSAGES = {
   title: 'اكتب عنوان الإشعار',
+  englishTitle: 'اكتب عنوان الإشعار بالانكليزي في 60 حرفاً أو أقل',
   body: 'اكتب نص الإشعار التفصيلي',
+  englishBody: 'اكتب نص الإشعار التفصيلي بالانكليزي',
   governorateId: 'اختر المحافظة',
   recipientIds: 'اختر مستلماً واحداً على الأقل',
   sendTimeRequired: 'اختر تاريخ الإرسال وساعته',
   sendTimePassed: 'يجب أن يكون موعد الإرسال بعد الوقت الحالي',
 };
 
-function textError(form: NotificationFormGroup, field: 'title' | 'body'): string | null {
+type TextField = 'title' | 'englishTitle' | 'body' | 'englishBody';
+
+function textError(form: NotificationFormGroup, field: TextField): string | null {
   const control = form.controls[field];
   return control.touched && control.invalid ? MESSAGES[field] : null;
 }
@@ -45,7 +51,9 @@ export function buildNotificationFormErrors(form: NotificationFormGroup): Notifi
   const { governorateId, recipientIds } = form.controls;
   return {
     title: textError(form, 'title'),
+    englishTitle: textError(form, 'englishTitle'),
     body: textError(form, 'body'),
+    englishBody: textError(form, 'englishBody'),
     governorateId: groupError(
       form,
       governorateId.touched,

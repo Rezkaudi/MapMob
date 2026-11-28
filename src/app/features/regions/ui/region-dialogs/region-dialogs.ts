@@ -31,6 +31,7 @@ export class RegionDialogs {
     return {
       copy: buildFormCopy(this.kind(), request.mode),
       name: request.entry?.name ?? '',
+      englishName: request.entry?.englishName ?? '',
       status: request.entry?.status ?? 'active',
     };
   });

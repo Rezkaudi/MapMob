@@ -12,6 +12,8 @@ const DESCRIPTION =
 const IMAGES = 'assets/images';
 const SUB_CATEGORY = 'خدمات عامة';
 const REGION = 'المركز';
+const ENGLISH_DESCRIPTION = 'Al Hayat Pharmacy offers a wide range of medicines and care products.';
+const ENGLISH_ADDRESS = 'Al Thawra Street, next to the public garden';
 const ADDRESS = 'شارع الثورة، بجانب الحديقة العامة';
 
 const WORKING_HOURS = [
@@ -27,6 +29,7 @@ const OFFER_COUNT = 3;
 const PRODUCTS: readonly PlaceProduct[] = Array.from({ length: PRODUCT_COUNT }, (_, index) => ({
   id: `product-${index + 1}`,
   name: 'سيروم تحت العين',
+  englishName: 'Under-eye serum',
   price: 200,
   currency: 'SYP',
   imageUrl: `${IMAGES}/product-facial.jpg`,
@@ -77,9 +80,11 @@ export function buildMockPlaceDetail(place: Place): PlaceDetail {
     id: place.id,
     code: place.code,
     name: place.name,
+    englishName: '',
     publicUrl: place.publicUrl,
     status: place.status,
     description: DESCRIPTION,
+    englishDescription: ENGLISH_DESCRIPTION,
     mainCategory: place.category,
     subCategory: SUB_CATEGORY,
     images: GALLERY,
@@ -103,6 +108,7 @@ export function buildMockPlaceDetail(place: Place): PlaceDetail {
       city: place.city,
       region: REGION,
       address: ADDRESS,
+      englishAddress: ENGLISH_ADDRESS,
       latitude: 34.889,
       longitude: 35.886,
     },

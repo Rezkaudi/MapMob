@@ -36,6 +36,7 @@ function toOptionView(
     id: option.id,
     letter: OPTION_LETTERS[index] ?? String(index + 1),
     text: option.text,
+    englishText: option.englishText,
     isLeading: totalVotes > 0 && votes === leadingVotes,
     percent,
     percentText: `${percent}%`,
@@ -57,6 +58,8 @@ function toQuestionView(
     number: index + 1,
     ordinalLabel: ordinalLabelOf(index + 1),
     text: question.text,
+    englishLabel: `Question ${index + 1}`,
+    englishText: question.englishText,
     voteSecondsText: formatArabicCount(voteSeconds, SECOND_WORDS),
     hasResults,
     options: question.options.map((option, optionIndex) =>

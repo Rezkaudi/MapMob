@@ -36,6 +36,11 @@ export const PLACE_DETAIL_FIELDS = [
   ),
   field('description', 'string | null'),
   field('mainCategory', 'object', REF),
+  field(
+    'englishName / englishDescription / englishAddress',
+    'string | null',
+    'The English name, description and detailed address the edit form shows. null when none was typed; the app then shows the Arabic text.',
+  ),
   field('subCategory', 'object | null', REF),
   field('isOpenNow', 'boolean', 'From the working hours, in Damascus time.'),
   field(
@@ -77,6 +82,7 @@ export const PLACE_DETAIL_FIELDS = [
 
 export const PLACE_WRITE_FIELDS = [
   field('name', 'string', 'Max 150.'),
+  optionalField('englishName', 'string', 'Max 150. The place name in English.'),
   optionalField('ownerName', 'string', 'Max 100.'),
   field('ownerPhone', 'string', 'Syrian number, 10 digits starting 09, e.g. 0931234567.'),
   field(
@@ -90,12 +96,14 @@ export const PLACE_WRITE_FIELDS = [
   field('governorateId', 'string'),
   field('areaId', 'string', 'Must belong to governorateId.'),
   field('address', 'string', 'Max 255.'),
+  optionalField('englishAddress', 'string', 'Max 255. The detailed address in English.'),
   field('latitude', 'number', '-90 to 90. From the map pin.'),
   field('longitude', 'number', '-180 to 180.'),
   field('phone', 'string', 'The public phone.'),
   optionalField('extraPhone / whatsapp', 'string'),
   optionalField('website / facebook / instagram / telegram', 'string (url)', 'Full https URLs.'),
   optionalField('description', 'string', 'Max 2000.'),
+  optionalField('englishDescription', 'string', 'Max 2000. The description in English.'),
   field(
     'planId',
     'string',
@@ -126,6 +134,7 @@ export const PLACE_WRITE_FIELDS = [
     'string',
     'Plan limit: free 3, basic 10, featured 50 products.',
   ),
+  optionalField('products[n][englishName]', 'string', 'The product name in English.'),
   optionalField('products[n][price]', 'number', '0 or more.'),
   optionalField('products[n][currency]', 'enum: SYP | USD'),
   optionalField('products[n][isAvailable]', 'boolean', 'Default true.'),

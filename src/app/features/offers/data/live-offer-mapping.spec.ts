@@ -57,6 +57,8 @@ describe('toOfferDetail', () => {
     expect(toOfferDetail(LIVE_OFFER, TODAY)).toEqual({
       offer: toOffer(LIVE_OFFER, TODAY),
       description: 'عرض مميز',
+      englishTitle: '',
+      englishDescription: '',
       place: {
         id: '4',
         name: 'متجر السعادة',

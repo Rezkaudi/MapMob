@@ -13,7 +13,7 @@
 
     <div class="flex flex-col gap-4">
       <app-store-field
-        label="اسم المتجر التجاري"
+        label="اسم المتجر التجاري بالعربي"
         forId="store-name"
         icon="store-badge"
         [iconSize]="nameIconSize"
@@ -33,7 +33,27 @@
       </app-store-field>
 
       <app-store-field
-        label="وصف المتجر ونبذة التعريف"
+        label="اسم المتجر التجاري بالانكليزي"
+        forId="store-english-name"
+        icon="store-badge"
+        [iconSize]="nameIconSize"
+        [isIconMuted]="true"
+        [isRequired]="true"
+        [error]="errors().englishName"
+      >
+        <!-- LTR: 40px on the left clears the icon, 16px on the right. -->
+        <input
+          appStoreInput
+          isLatin
+          id="store-english-name"
+          class="h-11 py-3 ps-10 pe-4 leading-5 text-[#191c1e]!"
+          aria-required="true"
+          [formControl]="form().controls.englishName"
+        />
+      </app-store-field>
+
+      <app-store-field
+        label="وصف المتجر ونبذة التعريف بالعربي"
         forId="store-description"
         [isRequired]="true"
         [counter]="descriptionCounter()"
@@ -46,6 +66,24 @@
           class="h-[145px] resize-none px-4 pt-[15px] pb-3 leading-[22.75px]"
           aria-required="true"
           [formControl]="form().controls.description"
+        ></textarea>
+      </app-store-field>
+
+      <app-store-field
+        label="وصف المتجر ونبذة التعريف بالانكليزي"
+        forId="store-english-description"
+        [isRequired]="true"
+        [counter]="englishDescriptionCounter()"
+        [error]="errors().englishDescription"
+      >
+        <textarea
+          appStoreInput
+          isMuted
+          isLatin
+          id="store-english-description"
+          class="h-[145px] resize-none px-4 pt-[15px] pb-3 leading-[22.75px]"
+          aria-required="true"
+          [formControl]="form().controls.englishDescription"
         ></textarea>
       </app-store-field>
     </div>

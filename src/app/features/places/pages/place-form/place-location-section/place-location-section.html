@@ -22,8 +22,8 @@
         </select>
       </app-place-select-frame>
     </div>
-    <div class="col-span-2 flex flex-col gap-1">
-      <app-field-label text="العنوان بالتفصيل" forId="address" [isRequired]="true" />
+    <div class="flex flex-col gap-1">
+      <app-field-label text="العنوان بالتفصيل بالعربي" forId="address" [isRequired]="true" />
       <input
         id="address"
         type="text"
@@ -31,6 +31,18 @@
         placeholder="الشارع، رقم المبنى..."
         appPlaceFieldControl
         fieldTone="strong"
+      />
+    </div>
+    <div class="flex flex-col gap-1">
+      <app-field-label text="العنوان بالتفصيل بالانكليزي" forId="english-address" />
+      <input
+        id="english-address"
+        type="text"
+        formControlName="englishAddress"
+        placeholder="Street, building number..."
+        appPlaceFieldControl
+        fieldTone="strong"
+        [isLatin]="true"
       />
     </div>
 

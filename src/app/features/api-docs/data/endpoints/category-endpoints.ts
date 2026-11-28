@@ -20,6 +20,11 @@ const CATEGORY_COLORS =
 const CATEGORY_FIELDS = [
   field('id', 'string'),
   field('name', 'string'),
+  field(
+    'englishName',
+    'string | null',
+    'null only on a category saved before English was asked for.',
+  ),
   field('kind', 'enum: main | sub', 'Worked out from parentId.'),
   field('parentId / parentName', 'string | null', 'null on a main category.'),
   field('icon', 'string', 'A Lucide icon NAME such as utensils-crossed. Not a file.'),
@@ -31,6 +36,7 @@ const CATEGORY_FIELDS = [
 
 const CATEGORY_DRAFT_FIELDS = [
   field('name', 'string', 'Max 100. Unique among siblings.'),
+  field('englishName', 'string', 'Max 100. Required, as the form asks for both names.'),
   field(
     'parentId',
     'string | null',

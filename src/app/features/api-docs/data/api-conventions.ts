@@ -46,6 +46,7 @@ export const API_CONVENTIONS: readonly DocsSection[] = [
       'Ids are strings in JSON ("12", not 12). Another record is referenced as a small object, { id, name }, never as a bare name.',
       'One word per idea across the whole API: a business on the map is always a place (never a store, company or merchant). Plan tiers are always free | basic | featured.',
       "Text comes back in the admin's language (Arabic) as one plain string. Read Accept-Language; default ar.",
+      'Text the admin or the place owner types in two languages travels as two fields: the Arabic one under its plain name (name, title, description) and the English one with an english prefix (englishName, englishTitle, englishDescription). Store both. Every read an edit form opens returns both, so the English box is filled; englishX is null when none was typed, and the app then shows the Arabic text. A save that leaves englishX out keeps the saved English.',
       'State is a word, not a flag: status is active | suspended for anything that can be switched on and off. Each field lists its allowed words.',
       'A missing value is null, never "" and never left out. Lists are [] when empty.',
       'Return data, not display text: dates, numbers and codes. The dashboard formats labels such as "منذ 3 أيام" or "01:24" itself.',

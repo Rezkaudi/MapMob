@@ -21,6 +21,7 @@
         (imageChange)="image.set($event)"
       >
         <app-form-field
+          offerPlaceField
           label="المتجر/الشركة المقدمة للعرض"
           forId="offer-place"
           [isRequired]="true"
@@ -51,6 +52,7 @@
         </app-form-field>
 
         <app-form-field
+          offerCategoryField
           label="الصنيف الرئيسي لهذه الشركة/المتجر"
           forId="offer-category"
           [isRequired]="true"

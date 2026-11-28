@@ -13,7 +13,9 @@ type GameQuestionValue = GameFormValue['questions'][number];
 function toQuestionDraft(question: GameQuestionValue): GameQuestionDraft {
   const draft = {
     text: question.text.trim(),
+    englishText: question.englishText.trim(),
     options: [question.firstOption.trim(), question.secondOption.trim()],
+    englishOptions: [question.firstEnglishOption.trim(), question.secondEnglishOption.trim()],
   };
   if (question.id === null) {
     return draft;
@@ -56,9 +58,12 @@ export function toGameFormValue(detail: GameDetail): GameFormValue {
     questions: detail.questions.map((question) => ({
       id: question.id,
       text: question.text,
+      englishText: question.englishText,
       firstOption: question.options[0]?.text ?? '',
+      firstEnglishOption: question.options[0]?.englishText ?? '',
       firstOptionId: question.options[0]?.id ?? null,
       secondOption: question.options[1]?.text ?? '',
+      secondEnglishOption: question.options[1]?.englishText ?? '',
       secondOptionId: question.options[1]?.id ?? null,
     })),
     prizeKind: detail.prize.kind,

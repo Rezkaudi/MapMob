@@ -7,6 +7,7 @@ const SEED_PRODUCTS: readonly Omit<MerchantProduct, 'updatedAt'>[] = [
   {
     id: 'product-1',
     name: 'مرطب dove',
+    englishName: '',
     price: 200,
     currency: 'SYP',
     imageUrl: null,
@@ -16,6 +17,7 @@ const SEED_PRODUCTS: readonly Omit<MerchantProduct, 'updatedAt'>[] = [
   {
     id: 'product-2',
     name: 'سيروم فيتامين C',
+    englishName: '',
     price: 350,
     currency: 'SYP',
     imageUrl: null,
@@ -25,6 +27,7 @@ const SEED_PRODUCTS: readonly Omit<MerchantProduct, 'updatedAt'>[] = [
   {
     id: 'product-3',
     name: 'تنظيف بشرة عميق',
+    englishName: '',
     price: 500,
     currency: 'SYP',
     imageUrl: null,

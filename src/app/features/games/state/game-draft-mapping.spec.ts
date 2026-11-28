@@ -5,9 +5,12 @@ import { GameFormValue } from './game-form-group';
 const QUESTION: GameFormValue['questions'][number] = {
   id: null,
   text: ' ما المشروب؟ ',
+  englishText: ' What drink? ',
   firstOption: 'القهوة',
+  firstEnglishOption: ' Coffee ',
   firstOptionId: null,
   secondOption: 'الشاي',
+  secondEnglishOption: 'Tea',
   secondOptionId: null,
 };
 
@@ -36,7 +39,14 @@ describe('game draft mapping', () => {
       timeZone: 'Asia/Damascus',
       voteSeconds: 10,
       maxPlayerCount: 50,
-      questions: [{ text: 'ما المشروب؟', options: ['القهوة', 'الشاي'] }],
+      questions: [
+        {
+          text: 'ما المشروب؟',
+          englishText: 'What drink?',
+          options: ['القهوة', 'الشاي'],
+          englishOptions: ['Coffee', 'Tea'],
+        },
+      ],
       prize: {
         kind: 'cash',
         value: { amount: 50000, currency: 'SYP' },
@@ -74,9 +84,12 @@ describe('game draft mapping', () => {
       {
         id: 'question-1',
         text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+        englishText: 'What drink do most people prefer in the morning?',
         firstOption: 'القهوة',
+        firstEnglishOption: 'Coffee',
         firstOptionId: 'option-1',
         secondOption: 'الشاي',
+        secondEnglishOption: 'Tea',
         secondOptionId: 'option-2',
       },
     ]);
@@ -92,7 +105,9 @@ describe('game draft mapping', () => {
     expect(toGameDraft(value).questions[0]).toEqual({
       id: 'question-1',
       text: 'ما المشروب الذي يفضله معظم الأشخاص في الصباح؟',
+      englishText: 'What drink do most people prefer in the morning?',
       options: ['القهوة', 'الشاي'],
+      englishOptions: ['Coffee', 'Tea'],
       optionIds: ['option-1', 'option-2'],
     });
   });
@@ -102,6 +117,11 @@ describe('game draft mapping', () => {
       ...VALUE,
       questions: [{ ...QUESTION, id: null, firstOptionId: null, secondOptionId: null }],
     });
-    expect(draft.questions[0]).toEqual({ text: 'ما المشروب؟', options: ['القهوة', 'الشاي'] });
+    expect(draft.questions[0]).toEqual({
+      text: 'ما المشروب؟',
+      englishText: 'What drink?',
+      options: ['القهوة', 'الشاي'],
+      englishOptions: ['Coffee', 'Tea'],
+    });
   });
 });

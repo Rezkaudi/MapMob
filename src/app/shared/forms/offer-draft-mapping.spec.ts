@@ -2,11 +2,13 @@ import { toOfferDraftFields, toOfferFieldsValue } from './offer-draft-mapping';
 
 const SAVED = {
   title: 'خصم الخريف',
+  englishTitle: 'Autumn sale',
   discountPercent: 30,
   startsOn: '2026-09-01',
   endsOn: '2026-09-15',
   status: 'scheduled' as const,
   description: 'على كل شيء.',
+  englishDescription: 'On everything.',
   scope: 'selectedItems' as const,
   itemIds: ['a', 'b'],
 };
@@ -19,6 +21,7 @@ describe('toOfferFieldsValue', () => {
 
   it('shows a description saved as null as an empty box', () => {
     expect(toOfferFieldsValue({ ...SAVED, description: null }).description).toBe('');
+    expect(toOfferFieldsValue({ ...SAVED, englishDescription: null }).englishDescription).toBe('');
   });
 });
 
@@ -38,16 +41,24 @@ describe('toOfferDraftFields', () => {
 
     expect(
       toOfferDraftFields(
-        { ...value, title: '  خصم  ', description: ' نص ' },
+        {
+          ...value,
+          title: '  خصم  ',
+          englishTitle: ' Sale ',
+          description: ' نص ',
+          englishDescription: ' Text ',
+        },
         { image, hadSavedImage: false, status: 'paused' },
       ),
     ).toEqual({
       title: 'خصم',
+      englishTitle: 'Sale',
       discountPercent: 30,
       startsOn: '2026-09-01',
       endsOn: '2026-09-15',
       status: 'paused',
       description: 'نص',
+      englishDescription: 'Text',
       scope: 'selectedItems',
       itemIds: ['a', 'b'],
       image: file,

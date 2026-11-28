@@ -5,8 +5,11 @@ import { OfferScope } from '../../../shared/models/offer-scope';
 export interface MerchantOffer {
   readonly id: string;
   readonly title: string;
+  /** Empty when the server sends no English title. */
+  readonly englishTitle: string;
   /** null when the owner left it blank. */
   readonly description: string | null;
+  readonly englishDescription: string | null;
   readonly discountPercent: number;
   readonly scope: OfferScope;
   /** Only filled when the scope is `selectedItems`. */

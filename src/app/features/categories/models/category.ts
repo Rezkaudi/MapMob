@@ -5,6 +5,8 @@ import { CategoryStatus } from './category-status';
 export interface Category {
   readonly id: string;
   readonly name: string;
+  /** Empty when the server keeps no English name of its own. */
+  readonly englishName: string;
   readonly kind: CategoryKind;
   /** Set only on a sub category. */
   readonly parentId: string | null;

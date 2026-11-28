@@ -8,10 +8,17 @@ const SEED = {
     {
       id: 'gov-1',
       name: 'طرطوس',
+      englishName: '',
       status: 'active' as const,
       updatedAt: '2024-01-12T00:00:00.000Z',
     },
-    { id: 'gov-2', name: 'حمص', status: 'active' as const, updatedAt: '2024-01-12T00:00:00.000Z' },
+    {
+      id: 'gov-2',
+      name: 'حمص',
+      englishName: '',
+      status: 'active' as const,
+      updatedAt: '2024-01-12T00:00:00.000Z',
+    },
   ],
   areas: [],
 };
@@ -40,16 +47,16 @@ describe('GovernorateMockRepository', () => {
 
   it('saves a new governorate, edits it, changes its status and deletes it', async () => {
     const created = await firstValueFrom(
-      repository.createGovernorate({ name: 'حماة', status: 'active' }),
+      repository.createGovernorate({ name: 'حماة', englishName: '', status: 'active' }),
     );
     await firstValueFrom(
-      repository.updateGovernorate(created.id, { name: 'حماه', status: 'active' }),
+      repository.updateGovernorate(created.id, { name: 'حماه', englishName: '', status: 'active' }),
     );
     const suspended = await firstValueFrom(
       repository.setGovernorateStatus(created.id, 'suspended'),
     );
 
-    expect(suspended).toMatchObject({ name: 'حماه', status: 'suspended' });
+    expect(suspended).toMatchObject({ name: 'حماه', englishName: '', status: 'suspended' });
 
     await firstValueFrom(repository.deleteGovernorate(created.id));
     const page = await firstValueFrom(repository.getGovernorates({ pageIndex: 0, pageSize: 5 }));

@@ -14,6 +14,7 @@ export function createPlaceFormGroup(formBuilder: FormBuilder) {
   const builder = formBuilder.nonNullable;
   return builder.group({
     name: builder.control('', Validators.required),
+    englishName: builder.control(''),
     ownerName: builder.control(''),
     ownerPhone: builder.control('', Validators.required),
     ownerEmail: builder.control('', [Validators.required, Validators.email]),
@@ -24,6 +25,7 @@ export function createPlaceFormGroup(formBuilder: FormBuilder) {
     city: builder.control('', Validators.required),
     region: builder.control('', Validators.required),
     address: builder.control('', Validators.required),
+    englishAddress: builder.control(''),
     latitude: builder.control(DEFAULT_LATITUDE),
     longitude: builder.control(DEFAULT_LONGITUDE),
     phone: builder.control('', Validators.required),
@@ -35,6 +37,7 @@ export function createPlaceFormGroup(formBuilder: FormBuilder) {
     instagram: builder.control(''),
     telegram: builder.control(''),
     description: builder.control(''),
+    englishDescription: builder.control(''),
     package: builder.control<PlacePackage>(DEFAULT_PACKAGE, Validators.required),
     status: builder.control<PlaceStatus>(DEFAULT_STATUS, Validators.required),
     /** One row per active ordering app, in the order `deliveryPlatforms` lists them. */

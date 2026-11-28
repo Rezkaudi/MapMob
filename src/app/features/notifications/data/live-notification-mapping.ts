@@ -1,3 +1,8 @@
+import { englishTextOf } from '../../../shared/data/english-text-of';
+import {
+  setTranslatedField,
+  setTranslatedFieldOrArabic,
+} from '../../../shared/data/set-translated-field';
 import { AppNotification } from '../models/notification';
 import { NotificationDetail } from '../models/notification-detail';
 import { NotificationDraft } from '../models/notification-draft';
@@ -41,6 +46,8 @@ export function toAppNotification(live: LiveNotification): AppNotification {
 export function toNotificationDetail(live: LiveNotification): NotificationDetail {
   return {
     ...toAppNotification(live),
+    englishTitle: englishTextOf(live.translations?.['title']),
+    englishBody: englishTextOf(live.translations?.['body']),
     imageUrl: live.imageUrl,
     governorateId: live.governorateId,
     areaId: live.areaId,
@@ -53,13 +60,20 @@ function toLiveIntent(draft: NotificationDraft): LiveIntent {
   return draft.sendAt ? 'schedule' : 'publish';
 }
 
-/** Multipart, because a notification can carry a picture. */
-export function toLiveNotificationForm(draft: NotificationDraft): FormData {
+export type NotificationSaveMode = 'create' | 'update';
+
+/**
+ * Multipart, because a notification can carry a picture. A new one needs an English title, so an
+ * empty one repeats the Arabic; an update leaves it out, as the server sends no English back.
+ */
+export function toLiveNotificationForm(
+  draft: NotificationDraft,
+  mode: NotificationSaveMode,
+): FormData {
   const form = new FormData();
-  form.set('title[ar]', draft.title);
-  form.set('title[en]', draft.title);
-  form.set('body[ar]', draft.body);
-  form.set('body[en]', draft.body);
+  const setTitle = mode === 'create' ? setTranslatedFieldOrArabic : setTranslatedField;
+  setTitle(form, 'title', draft.title, draft.englishTitle);
+  setTranslatedField(form, 'body', draft.body, draft.englishBody);
   form.set('audience', draft.audience);
   form.set('recipientMode', draft.recipientMode);
   form.set('intent', toLiveIntent(draft));

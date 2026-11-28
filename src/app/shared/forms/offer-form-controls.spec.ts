@@ -3,11 +3,13 @@ import { createOfferFieldsFormGroup } from './offer-form-controls';
 function fillValid(form: ReturnType<typeof createOfferFieldsFormGroup>): void {
   form.setValue({
     title: 'خصم 30% على جميع المنتجات',
+    englishTitle: '',
     discountPercent: 30,
     startsOn: '2026-09-01',
     endsOn: '2026-09-30',
     status: 'active',
     description: '',
+    englishDescription: '',
     scope: 'allItems',
     itemIds: [],
   });
@@ -37,6 +39,18 @@ describe('createOfferFieldsFormGroup', () => {
     form.controls.discountPercent.setValue(30);
     form.controls.title.setValue('   ');
     expect(form.valid).toBe(false);
+  });
+
+  it('needs the English title only when the form asks for it', () => {
+    const optional = createOfferFieldsFormGroup();
+    const required = createOfferFieldsFormGroup(true);
+    fillValid(optional);
+    fillValid(required);
+
+    expect(optional.valid).toBe(true);
+    expect(required.valid).toBe(false);
+    required.controls.englishTitle.setValue('30% off everything');
+    expect(required.valid).toBe(true);
   });
 
   it('needs the last day on or after the first, and an item when only picked items count', () => {

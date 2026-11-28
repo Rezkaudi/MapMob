@@ -92,12 +92,12 @@ export class OfferHttpRepository implements OfferRepository {
   }
 
   createOffer(draft: OfferDraft): Observable<Offer> {
-    return this.saveOffer(this.offersUrl, toOfferFormData(draft));
+    return this.saveOffer(this.offersUrl, toOfferFormData(draft, 'create'));
   }
 
   // PHP reads form data on POST only, so the update names its real method in the body.
   updateOffer(id: string, draft: OfferDraft): Observable<Offer> {
-    const body = toOfferFormData(draft);
+    const body = toOfferFormData(draft, 'update');
     body.set('_method', 'PUT');
     return this.saveOffer(`${this.offersUrl}/${id}`, body);
   }

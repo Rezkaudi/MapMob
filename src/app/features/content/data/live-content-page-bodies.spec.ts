@@ -1,9 +1,10 @@
-import { buildContactPage } from '../testing/content-fixture';
+import { buildContactPage, buildProviderJoinPage } from '../testing/content-fixture';
 import {
   toLiveAboutForm,
   toLiveContactBody,
   toLiveFaqBody,
   toLiveLegalBody,
+  toLiveProviderJoinBody,
 } from './live-content-page-bodies';
 
 describe('live content page bodies', () => {
@@ -12,20 +13,24 @@ describe('live content page bodies', () => {
 
     const form = toLiveAboutForm({
       title: 'عن التطبيق',
+      englishTitle: 'About the app',
       summary: '<p>دليلك</p>',
+      englishSummary: '<p>Your guide</p>',
       phone: '0936318327',
       email: 'info@mapmob.com',
       address: 'طرطوس',
+      englishAddress: 'Tartus',
       banner,
       isBannerRemoved: false,
     });
 
     expect(form.get('_method')).toBe('PUT');
-    expect([form.get('title[ar]'), form.get('title[en]')]).toEqual(['عن التطبيق', 'عن التطبيق']);
+    expect([form.get('title[ar]'), form.get('title[en]')]).toEqual(['عن التطبيق', 'About the app']);
     expect([form.get('summary[ar]'), form.get('summary[en]')]).toEqual([
       '<p>دليلك</p>',
-      '<p>دليلك</p>',
+      '<p>Your guide</p>',
     ]);
+    expect([form.get('address'), form.get('addressEn')]).toEqual(['طرطوس', 'Tartus']);
     expect(form.get('banner')).toBeInstanceOf(File);
     expect(form.get('isBannerRemoved')).toBe('0');
     expect(form.get('status')).toBe('published');
@@ -34,41 +39,84 @@ describe('live content page bodies', () => {
   it('says 1 when the admin removed the banner', () => {
     const form = toLiveAboutForm({
       title: 'x',
+      englishTitle: '',
       summary: '',
+      englishSummary: '',
       phone: '',
       email: '',
       address: '',
+      englishAddress: '',
       banner: null,
       isBannerRemoved: true,
     });
 
     expect(form.get('isBannerRemoved')).toBe('1');
     expect(form.has('banner')).toBe(false);
+    expect(form.has('title[en]')).toBe(false);
+    expect(form.has('summary[en]')).toBe(false);
+    expect(form.has('addressEn')).toBe(false);
   });
 
   it('sends a legal page as JSON with both languages, always published', () => {
-    expect(toLiveLegalBody({ title: 'الشروط', body: '<p>نص</p>' })).toEqual({
+    expect(
+      toLiveLegalBody({
+        title: 'الشروط',
+        englishTitle: 'Terms',
+        body: '<p>نص</p>',
+        englishBody: '<p>Text</p>',
+      }),
+    ).toEqual({
       _method: 'PUT',
-      title: { ar: 'الشروط', en: 'الشروط' },
-      body: { ar: '<p>نص</p>', en: '<p>نص</p>' },
+      title: { ar: 'الشروط', en: 'Terms' },
+      body: { ar: '<p>نص</p>', en: '<p>Text</p>' },
       status: 'published',
     });
+  });
+
+  it('leaves out English that is empty, so the saved English stays', () => {
+    const body = toLiveLegalBody({
+      title: 'الشروط',
+      englishTitle: 'Terms',
+      body: '<p>نص</p>',
+      englishBody: '',
+    });
+
+    expect(body.body).toEqual({ ar: '<p>نص</p>' });
+  });
+
+  it('sends the provider-join title in both languages', () => {
+    const body = toLiveProviderJoinBody(buildProviderJoinPage({ englishTitle: 'Join us' }));
+
+    expect(body.title).toEqual({ ar: buildProviderJoinPage().title, en: 'Join us' });
+    expect(body).not.toHaveProperty('englishTitle');
   });
 
   it('sends the contact page as JSON with the introduction in both languages', () => {
     const body = toLiveContactBody(buildContactPage());
 
     expect(body._method).toBe('PUT');
-    expect(body.title).toEqual({ ar: 'تواصل معنا', en: 'تواصل معنا' });
-    expect(body.introduction.ar).toBe(body.introduction.en);
+    expect(body.title).toEqual({ ar: 'تواصل معنا', en: 'Contact us' });
+    expect(body.introduction).toEqual({
+      ar: buildContactPage().introduction,
+      en: buildContactPage().englishIntroduction,
+    });
+    expect(body).not.toHaveProperty('englishTitle');
+    expect(body).not.toHaveProperty('englishIntroduction');
     expect(body.supportPhone).toBe(buildContactPage().supportPhone);
     expect(body.status).toBe('published');
   });
 
   it('sends a question and its answer in both languages', () => {
-    expect(toLiveFaqBody({ question: 'كيف؟', answer: '<p>هكذا</p>' })).toEqual({
-      question: { ar: 'كيف؟', en: 'كيف؟' },
-      answer: { ar: '<p>هكذا</p>', en: '<p>هكذا</p>' },
+    expect(
+      toLiveFaqBody({
+        question: 'كيف؟',
+        englishQuestion: 'How?',
+        answer: '<p>هكذا</p>',
+        englishAnswer: '',
+      }),
+    ).toEqual({
+      question: { ar: 'كيف؟', en: 'How?' },
+      answer: { ar: '<p>هكذا</p>' },
     });
   });
 });

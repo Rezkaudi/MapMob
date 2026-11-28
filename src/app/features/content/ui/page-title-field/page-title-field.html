@@ -1,9 +1,14 @@
 <!-- Label, 8px, the 50px box, then the 24px line the design leaves free, where a message shows. -->
-<app-content-field-label text="عنوان الصفحة" forId="page-title" [isRequired]="true" />
+<app-content-field-label
+  [text]="languageCopy().label"
+  [forId]="languageCopy().fieldId"
+  [isRequired]="isRequired()"
+/>
 <input
-  id="page-title"
   type="text"
   class="mt-2 block h-[50px] w-full rounded border bg-white px-4 py-3 text-start text-[16px]/[24px] font-bold text-text-primary outline-none focus:border-primary"
+  [id]="languageCopy().fieldId"
+  [attr.dir]="languageCopy().isLeftToRight ? 'ltr' : null"
   [class]="error ? 'border-closed' : 'border-text-secondary'"
   [formControl]="control()"
   [attr.aria-invalid]="error !== null"

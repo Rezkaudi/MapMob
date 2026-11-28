@@ -45,6 +45,7 @@ export class MerchantProductMockDatabase {
     return {
       id,
       name: draft.name,
+      englishName: draft.englishName,
       price: draft.price,
       currency: draft.currency,
       imageUrl: draft.imageUrl || null,

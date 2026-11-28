@@ -22,6 +22,8 @@ export function buildNotificationDetail(
 ): NotificationDetail {
   return {
     ...buildNotification(),
+    englishTitle: 'New offers near you',
+    englishBody: 'Discover the latest offers and discounts near you.',
     imageUrl: null,
     governorateId: null,
     areaId: null,
@@ -35,7 +37,9 @@ export function buildNotificationDraft(
 ): NotificationDraft {
   return {
     title: 'عروض جديدة بانتظارك',
+    englishTitle: '',
     body: 'اكتشف أحدث العروض والأماكن القريبة منك الآن.',
+    englishBody: 'Discover the latest offers and places near you now.',
     audience: 'users',
     recipientMode: 'all',
     governorateId: null,

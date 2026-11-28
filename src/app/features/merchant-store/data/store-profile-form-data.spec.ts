@@ -20,6 +20,14 @@ describe('toStoreProfileFormData', () => {
     expect(data.get('longitude')).toBe('35.8866');
   });
 
+  it('sends the English name, description and address beside the Arabic ones', () => {
+    const data = toStoreProfileFormData(buildUpdate());
+
+    expect(data.get('name[en]')).toBe('Al Hayat Pharmacy');
+    expect(data.get('description[en]')).toBe('A pharmacy for medicines and medical supplies.');
+    expect(data.get('address[en]')).toBe('Al Thawra Street, next to the cultural centre');
+  });
+
   it('sends the social pages as a list of platform and link', () => {
     const data = toStoreProfileFormData(buildUpdate());
 

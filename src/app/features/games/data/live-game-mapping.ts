@@ -43,9 +43,11 @@ function toGameQuestion(question: LiveGameQuestion): GameQuestion {
   return {
     id: String(question.id),
     text: question.question,
+    englishText: question.question_en ?? '',
     options: question.options.map((option) => ({
       id: String(option.id),
       text: option.option,
+      englishText: option.option_en ?? '',
       voteCount: null,
     })),
   };
@@ -72,8 +74,12 @@ function toLiveQuestionBody(question: GameQuestionDraft) {
   return withSavedId(
     {
       question: question.text,
+      question_en: question.englishText,
       options: question.options.map((option, index) =>
-        withSavedId({ option, is_correct: index === 0 }, question.optionIds?.[index]),
+        withSavedId(
+          { option, option_en: question.englishOptions[index] ?? '', is_correct: index === 0 },
+          question.optionIds?.[index],
+        ),
       ),
     },
     question.id,

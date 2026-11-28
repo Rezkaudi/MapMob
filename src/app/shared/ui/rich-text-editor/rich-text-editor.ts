@@ -46,6 +46,8 @@ export class RichTextEditor implements ControlValueAccessor {
   readonly appearance = input<RichTextAppearance>('document');
   readonly ariaLabel = input.required<string>();
   readonly isInvalid = input<boolean>(false);
+  /** English text reads left to right. */
+  readonly isLeftToRight = input<boolean>(false);
 
   private readonly runner = inject(EditingCommandRunner);
   private readonly sanitizer = inject(DomSanitizer);

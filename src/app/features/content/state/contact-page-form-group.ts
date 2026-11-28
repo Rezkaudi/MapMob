@@ -13,7 +13,9 @@ function requiredText(...extraValidators: ValidatorFn[]) {
 export function createContactPageFormGroup() {
   return new FormGroup({
     title: requiredText(),
+    englishTitle: new FormControl('', { nonNullable: true }),
     introduction: requiredText(),
+    englishIntroduction: new FormControl('', { nonNullable: true }),
     supportPhone: requiredText(phoneNumber),
     supportEmail: requiredText(contactEmail),
     facebookUrl: requiredText(webAddress),

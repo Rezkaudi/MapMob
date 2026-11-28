@@ -6,7 +6,12 @@ import { LegalPageDraft } from '../models/legal-page-draft';
 import { buildLegalPage } from '../testing/content-fixture';
 import { LegalPageEditorStore } from './legal-page-editor.store';
 
-const DRAFT: LegalPageDraft = { title: 'الخصوصية', body: '<p>جديد</p>' };
+const DRAFT: LegalPageDraft = {
+  title: 'الخصوصية',
+  englishTitle: '',
+  body: '<p>جديد</p>',
+  englishBody: '',
+};
 
 function createStore(overrides: Partial<ContentPageRepository> = {}) {
   const loadedKinds: LegalPageKind[] = [];
@@ -18,7 +23,7 @@ function createStore(overrides: Partial<ContentPageRepository> = {}) {
     },
     saveLegalPage: (kind, draft) => {
       saves.push([kind, draft]);
-      return of({ title: draft.title, body: draft.body });
+      return of({ title: draft.title, englishTitle: '', body: draft.body, englishBody: '' });
     },
     ...overrides,
   };
@@ -61,7 +66,12 @@ describe('LegalPageEditorStore', () => {
     expect(await store.save(DRAFT)).toBe(true);
 
     expect(saves).toEqual([['privacy', DRAFT]]);
-    expect(store.page()).toEqual({ title: 'الخصوصية', body: '<p>جديد</p>' });
+    expect(store.page()).toEqual({
+      title: 'الخصوصية',
+      englishTitle: '',
+      body: '<p>جديد</p>',
+      englishBody: '',
+    });
     expect(store.isSavedMessageShown()).toBe(true);
 
     store.dismissSavedMessage();
