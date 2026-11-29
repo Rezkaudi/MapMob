@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { MOCK_PLANS } from '../../data/plan-mock-samples';
+import { SAMPLE_PLANS } from '../../testing/plan-samples';
 import { PackagePlan } from '../../models/package-plan';
 import { PlanDraft } from '../../models/plan-draft';
 import { PlanFormDialog } from './plan-form-dialog';
 import { tryEveryWayOut } from '../../../../shared/testing/try-every-way-out';
 
-const basic = MOCK_PLANS.find((plan) => plan.id === 'basic') as PackagePlan;
-const featured = MOCK_PLANS.find((plan) => plan.id === 'featured') as PackagePlan;
+const basic = SAMPLE_PLANS.find((plan) => plan.id === 'basic') as PackagePlan;
+const featured = SAMPLE_PLANS.find((plan) => plan.id === 'featured') as PackagePlan;
 
 function render(plan: PackagePlan = basic) {
   const fixture = TestBed.createComponent(PlanFormDialog);

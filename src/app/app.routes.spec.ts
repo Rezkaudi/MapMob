@@ -15,12 +15,9 @@ import { NotificationRepository } from './features/notifications/data/notificati
 import { PaymentRepository } from './features/payments/data/payment.repository';
 import { ReportsRepository } from './features/reports/data/reports.repository';
 import { AccountRepository } from './features/settings/data/account.repository';
-import { PlanMockDatabase } from './features/subscriptions/data/plan-mock-database';
-import { MOCK_PLANS } from './features/subscriptions/data/plan-mock-samples';
-import { SubscriptionMockDatabase } from './features/subscriptions/data/subscription-mock-database';
-import { SubscriptionMockRepository } from './features/subscriptions/data/subscription-mock.repository';
 import { StoryRepository } from './features/stories/data/story.repository';
 import { SubscriptionRepository } from './features/subscriptions/data/subscription.repository';
+import { SAMPLE_PLANS } from './features/subscriptions/testing/plan-samples';
 
 const USER = { id: 'user-admin', name: 'أحمد', role: 'Admin', avatarUrl: null, token: 'token' };
 
@@ -43,9 +40,22 @@ describe('app routes', () => {
           },
         },
         // Feature repositories live in `app.config.ts`, which these route tests do not load.
-        { provide: PlanMockDatabase, useFactory: () => new PlanMockDatabase(MOCK_PLANS) },
-        { provide: SubscriptionMockDatabase, useFactory: () => new SubscriptionMockDatabase([]) },
-        { provide: SubscriptionRepository, useClass: SubscriptionMockRepository },
+        {
+          provide: SubscriptionRepository,
+          useValue: {
+            getPlans: () => of(SAMPLE_PLANS),
+            getSummary: () =>
+              of({
+                topPlanName: '',
+                topPlanSubscriberCount: 0,
+                availablePlanCount: 0,
+                endingSoonCount: 0,
+                activeSubscriberCount: 0,
+                activeSubscriberShare: 0,
+              }),
+            getSubscriptions: () => of({ items: [], totalCount: 0 }),
+          },
+        },
         {
           provide: DeliveryPlatformRepository,
           useValue: {
@@ -127,15 +137,6 @@ describe('app routes', () => {
     await harness.navigateByUrl('/admin/dashboard');
 
     expect(TestBed.inject(Location).path()).toBe('/login?role=admin');
-  });
-
-  it('serves the API reference at /docs to a signed-out visitor, outside the admin shell', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/docs');
-
-    expect(TestBed.inject(Location).path()).toBe('/docs');
-    expect(harness.fixture.nativeElement.querySelector('app-api-docs')).toBeTruthy();
-    expect(harness.fixture.nativeElement.querySelector('app-sidebar')).toBeNull();
   });
 
   it('sends the root URL of a signed-out visitor to the login page', async () => {

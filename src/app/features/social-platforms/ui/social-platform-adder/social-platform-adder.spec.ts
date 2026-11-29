@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { SocialPlatformMockRepository } from '../../data/social-platform-mock.repository';
+import { FakeSocialPlatformRepository } from '../../testing/fake-social-platform.repository';
 import { SocialPlatformRepository } from '../../data/social-platform.repository';
 import { SocialPlatformAddition } from '../../models/social-platform-addition';
 import { SocialPlatformAdder } from './social-platform-adder';
@@ -9,7 +9,7 @@ const ICON = new File(['<svg/>'], 'tiktok.svg', { type: 'image/svg+xml' });
 function render(usedKeys: readonly string[] = ['instagram']) {
   URL.createObjectURL = () => 'blob:icon';
   TestBed.configureTestingModule({
-    providers: [{ provide: SocialPlatformRepository, useClass: SocialPlatformMockRepository }],
+    providers: [{ provide: SocialPlatformRepository, useClass: FakeSocialPlatformRepository }],
   });
   const fixture = TestBed.createComponent(SocialPlatformAdder);
   fixture.componentRef.setInput('usedKeys', usedKeys);

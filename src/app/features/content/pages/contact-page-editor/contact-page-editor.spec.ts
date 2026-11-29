@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { ContentPageRepository } from '../../data/content-page.repository';
 import { ContactPageDraft } from '../../models/contact-page-draft';
 import { buildContactPage } from '../../testing/content-fixture';
-import { SocialPlatformMockRepository } from '../../../social-platforms/data/social-platform-mock.repository';
+import { FakeSocialPlatformRepository } from '../../../social-platforms/testing/fake-social-platform.repository';
 import { SocialPlatformRepository } from '../../../social-platforms/data/social-platform.repository';
 import { ContactPageEditor } from './contact-page-editor';
 
@@ -21,7 +21,7 @@ function render() {
     providers: [
       provideRouter([]),
       { provide: ContentPageRepository, useValue: repository },
-      { provide: SocialPlatformRepository, useClass: SocialPlatformMockRepository },
+      { provide: SocialPlatformRepository, useClass: FakeSocialPlatformRepository },
     ],
   });
   const fixture = TestBed.createComponent(ContactPageEditor);

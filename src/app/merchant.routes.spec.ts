@@ -10,9 +10,9 @@ import { AuthStore } from './features/auth/state/auth.store';
 import { MerchantAuthRepository } from './features/merchant-auth/data/merchant-auth.repository';
 import { MerchantOverviewRepository } from './features/merchant-overview/data/merchant-overview.repository';
 import {
-  MERCHANT_OVERVIEW_SEED,
-  buildStorePerformanceSeed,
-} from './features/merchant-overview/data/merchant-overview-mock-seed';
+  MERCHANT_OVERVIEW_FIXTURE,
+  buildStorePerformanceFixture,
+} from './features/merchant-overview/testing/merchant-overview-fixture';
 import { StoreProfileRepository } from './features/merchant-store/data/store-profile.repository';
 import { buildStoreProfile } from './features/merchant-store/testing/store-profile-fixture';
 import { MerchantProductRepository } from './features/merchant-products/data/merchant-product.repository';
@@ -48,8 +48,8 @@ describe('merchant routes', () => {
         {
           provide: MerchantOverviewRepository,
           useValue: {
-            getOverview: () => of(MERCHANT_OVERVIEW_SEED),
-            getPerformance: () => of(buildStorePerformanceSeed('monthly')),
+            getOverview: () => of(MERCHANT_OVERVIEW_FIXTURE),
+            getPerformance: () => of(buildStorePerformanceFixture('monthly')),
           },
         },
         {

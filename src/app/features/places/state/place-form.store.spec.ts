@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { PlaceRepository } from '../data/place.repository';
 import { createPlaceDetail } from '../testing/place-detail-fixture';
-import { PLACE_MOCK_FORM_CHOICES } from '../data/place-mock-form-choices';
+import { PLACE_FORM_CHOICES_FIXTURE } from '../testing/place-form-choices-fixture';
 import { buildPlaceSaveRequest } from '../testing/place-save-request-fixture';
 import { PlaceFormStore } from './place-form.store';
 
@@ -13,7 +13,7 @@ function createStore(overrides: Partial<PlaceRepository> = {}) {
       asked.push(id);
       return of(createPlaceDetail({ id }));
     },
-    getPlaceFormChoices: () => of(PLACE_MOCK_FORM_CHOICES),
+    getPlaceFormChoices: () => of(PLACE_FORM_CHOICES_FIXTURE),
     ...overrides,
   };
   TestBed.configureTestingModule({
@@ -66,7 +66,7 @@ describe('PlaceFormStore', () => {
 
     store.load(null);
 
-    expect(store.choices()).toEqual(PLACE_MOCK_FORM_CHOICES);
+    expect(store.choices()).toEqual(PLACE_FORM_CHOICES_FIXTURE);
   });
 
   it('saves the form and answers with the saved id', async () => {

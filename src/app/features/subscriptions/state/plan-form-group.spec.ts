@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { MOCK_PLANS } from '../data/plan-mock-samples';
+import { SAMPLE_PLANS } from '../testing/plan-samples';
 import { PackagePlan } from '../models/package-plan';
 import { buildPlanFormGroup, toPlanDraft } from './plan-form-group';
 
-const basic = MOCK_PLANS.find((plan) => plan.id === 'basic') as PackagePlan;
+const basic = SAMPLE_PLANS.find((plan) => plan.id === 'basic') as PackagePlan;
 
 describe('buildPlanFormGroup', () => {
   it('fills the form from the package being edited', () => {
@@ -68,7 +68,7 @@ describe('toPlanDraft', () => {
   });
 
   it('keeps an unlimited allowance as null rather than zero', () => {
-    const featured = MOCK_PLANS.find((plan) => plan.id === 'featured') as PackagePlan;
+    const featured = SAMPLE_PLANS.find((plan) => plan.id === 'featured') as PackagePlan;
 
     const draft = toPlanDraft(buildPlanFormGroup(featured));
 

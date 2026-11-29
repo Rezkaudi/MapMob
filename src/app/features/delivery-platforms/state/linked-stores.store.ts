@@ -8,7 +8,7 @@ import { DeliveryPlatformEntry } from '../models/delivery-platform-entry';
 import { LinkedStore } from '../models/linked-store';
 import { SelectOption } from '../../../shared/ui/select-field/select-option';
 import { LinkedStoreFilter } from '../models/linked-store-filter';
-import { listStoreCategories } from './linked-store-filter';
+import { listStoreCategories } from './linked-store-categories';
 import { buildLinkedStoreRows } from './linked-store-rows';
 
 const NO_STORES_MESSAGE = 'لا توجد متاجر مرتبطة بهذه المنصة بعد';

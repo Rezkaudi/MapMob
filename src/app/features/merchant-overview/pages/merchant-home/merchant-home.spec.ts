@@ -4,9 +4,9 @@ import { of, throwError } from 'rxjs';
 import { CLOCK } from '../../../../core/config/clock';
 import { MerchantOverviewRepository } from '../../data/merchant-overview.repository';
 import {
-  MERCHANT_OVERVIEW_SEED,
-  buildStorePerformanceSeed,
-} from '../../data/merchant-overview-mock-seed';
+  MERCHANT_OVERVIEW_FIXTURE,
+  buildStorePerformanceFixture,
+} from '../../testing/merchant-overview-fixture';
 import { MerchantHome } from './merchant-home';
 
 function render(repository: Partial<MerchantOverviewRepository>) {
@@ -23,8 +23,8 @@ function render(repository: Partial<MerchantOverviewRepository>) {
 }
 
 const WORKING_REPOSITORY: Partial<MerchantOverviewRepository> = {
-  getOverview: () => of(MERCHANT_OVERVIEW_SEED),
-  getPerformance: (period) => of(buildStorePerformanceSeed(period)),
+  getOverview: () => of(MERCHANT_OVERVIEW_FIXTURE),
+  getPerformance: (period) => of(buildStorePerformanceFixture(period)),
 };
 
 describe('MerchantHome', () => {
@@ -76,7 +76,7 @@ describe('MerchantHome', () => {
   it('offers a retry when the overview cannot load', () => {
     const element = render({
       getOverview: () => throwError(() => new Error('تعذر تحميل البيانات')),
-      getPerformance: () => of(buildStorePerformanceSeed('monthly')),
+      getPerformance: () => of(buildStorePerformanceFixture('monthly')),
     });
 
     expect(element.querySelector('app-error-state')!.textContent).toContain('تعذر تحميل البيانات');

@@ -1,4 +1,4 @@
-import { SocialPlatformMockRepository } from '../../../social-platforms/data/social-platform-mock.repository';
+import { FakeSocialPlatformRepository } from '../../../social-platforms/testing/fake-social-platform.repository';
 import { SocialPlatformRepository } from '../../../social-platforms/data/social-platform.repository';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
@@ -6,7 +6,7 @@ import { TestBed } from '@angular/core/testing';
 import { NEVER, Observable, of, throwError } from 'rxjs';
 import { MediaPicker } from '../../../../shared/ui/media-picker/media-picker';
 import { PlaceRepository } from '../../data/place.repository';
-import { PLACE_MOCK_FORM_CHOICES } from '../../data/place-mock-form-choices';
+import { PLACE_FORM_CHOICES_FIXTURE } from '../../testing/place-form-choices-fixture';
 import { PlaceDetail } from '../../models/place-detail';
 import { PlaceFormChoices } from '../../models/place-form-choices';
 import { PlaceSaveRequest } from '../../models/place-save-request';
@@ -16,7 +16,7 @@ import { PlaceForm } from './place-form';
 const savedRequests: { id: string | null; request: PlaceSaveRequest }[] = [];
 
 const CHOICES_WITH_SUB_CATEGORIES: PlaceFormChoices = {
-  ...PLACE_MOCK_FORM_CHOICES,
+  ...PLACE_FORM_CHOICES_FIXTURE,
   mainCategories: [
     { id: '8', name: 'صيدلية', subCategories: [{ id: '20', name: 'صيدلية ليلية' }] },
     { id: '9', name: 'مطعم', subCategories: [] },
@@ -26,7 +26,7 @@ const CHOICES_WITH_SUB_CATEGORIES: PlaceFormChoices = {
 function render(
   id: string | undefined = '',
   getPlace?: (id: string) => Observable<PlaceDetail>,
-  choices: PlaceFormChoices = PLACE_MOCK_FORM_CHOICES,
+  choices: PlaceFormChoices = PLACE_FORM_CHOICES_FIXTURE,
   savePlace?: PlaceRepository['savePlace'],
 ) {
   TestBed.resetTestingModule();
@@ -44,7 +44,7 @@ function render(
     providers: [
       provideRouter([]),
       { provide: PlaceRepository, useValue: repository },
-      { provide: SocialPlatformRepository, useClass: SocialPlatformMockRepository },
+      { provide: SocialPlatformRepository, useClass: FakeSocialPlatformRepository },
     ],
   });
   const fixture = TestBed.createComponent(PlaceForm);
@@ -738,11 +738,11 @@ describe('PlaceForm sections', () => {
           provide: PlaceRepository,
           useValue: {
             getPlace: (id: string) => of(createPlaceDetail({ id })),
-            getPlaceFormChoices: () => of(PLACE_MOCK_FORM_CHOICES),
+            getPlaceFormChoices: () => of(PLACE_FORM_CHOICES_FIXTURE),
           },
         },
         { provide: ActivatedRoute, useValue: { fragment: of(fragment) } },
-        { provide: SocialPlatformRepository, useClass: SocialPlatformMockRepository },
+        { provide: SocialPlatformRepository, useClass: FakeSocialPlatformRepository },
       ],
     });
     const fixture = TestBed.createComponent(PlaceForm);
@@ -784,7 +784,7 @@ describe('PlaceForm sections', () => {
 
 describe('PlaceForm while saving', () => {
   it('spins on the save button until every part of the place is saved', () => {
-    const fixture = render('', undefined, PLACE_MOCK_FORM_CHOICES, () => NEVER);
+    const fixture = render('', undefined, PLACE_FORM_CHOICES_FIXTURE, () => NEVER);
     fillRequiredFields(fixture);
 
     submit(fixture);

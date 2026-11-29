@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { FormArray } from '@angular/forms';
-import { SocialPlatformMockRepository } from '../../../../social-platforms/data/social-platform-mock.repository';
+import { FakeSocialPlatformRepository } from '../../../../social-platforms/testing/fake-social-platform.repository';
 import { SocialPlatformRepository } from '../../../../social-platforms/data/social-platform.repository';
 import {
   SocialAccountFormGroup,
@@ -13,7 +13,7 @@ const ICON = new File(['<svg/>'], 'tiktok.svg', { type: 'image/svg+xml' });
 function render() {
   URL.createObjectURL = () => 'blob:icon';
   TestBed.configureTestingModule({
-    providers: [{ provide: SocialPlatformRepository, useClass: SocialPlatformMockRepository }],
+    providers: [{ provide: SocialPlatformRepository, useClass: FakeSocialPlatformRepository }],
   });
   const accounts = new FormArray<SocialAccountFormGroup>([
     createSocialAccountGroup({

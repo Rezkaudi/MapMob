@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { PagedResult } from '../../../core/models/paged-result';
-import { MOCK_PLANS } from '../data/plan-mock-samples';
+import { SAMPLE_PLANS } from '../testing/plan-samples';
 import { Subscription } from '../models/subscription';
 import { SubscriptionRepository } from '../data/subscription.repository';
 import { PackagePlan } from '../models/package-plan';
@@ -32,22 +32,22 @@ class FakeRepository implements SubscriptionRepository {
     if (this.plansError) {
       return throwError(() => new Error(this.plansError!));
     }
-    return of(this.hasNoPlans ? [] : MOCK_PLANS);
+    return of(this.hasNoPlans ? [] : SAMPLE_PLANS);
   }
 
   updatePlan(id: string, draft: PlanDraft): Observable<PackagePlan> {
     if (this.saveError) {
       return throwError(() => new Error(this.saveError!));
     }
-    return of({ ...MOCK_PLANS[1], id, name: draft.name });
+    return of({ ...SAMPLE_PLANS[1], id, name: draft.name });
   }
 
   createPlan(draft: PlanDraft): Observable<PackagePlan> {
-    return of({ ...MOCK_PLANS[1], id: 'new-plan', name: draft.name });
+    return of({ ...SAMPLE_PLANS[1], id: 'new-plan', name: draft.name });
   }
 
   setPlanActive(id: string, isActive: boolean): Observable<PackagePlan> {
-    return of({ ...MOCK_PLANS[0], id, isActive });
+    return of({ ...SAMPLE_PLANS[0], id, isActive });
   }
 
   deletePlan(id: string): Observable<void> {

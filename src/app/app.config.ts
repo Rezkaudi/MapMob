@@ -7,7 +7,6 @@ import localeAr from '@angular/common/locales/ar';
 import { routes } from './app.routes';
 import { provideApiBaseUrl } from './core/config/api-base-url';
 import { provideMerchantSupportUrl } from './core/config/merchant-support-url';
-import { provideUseMockApi } from './core/config/use-mock-api';
 import { apiErrorInterceptor } from './core/http/api-error.interceptor';
 import { writeLockInterceptor } from './core/http/write-lock.interceptor';
 import { authTokenInterceptor } from './features/auth/data/auth-token.interceptor';
@@ -63,7 +62,6 @@ export const appConfig: ApplicationConfig = {
     ),
     { provide: LOCALE_ID, useValue: 'ar' },
     provideApiBaseUrl(),
-    provideUseMockApi(),
     provideMerchantSupportUrl(),
     provideAdsFeature(),
     provideComplaintsFeature(),
