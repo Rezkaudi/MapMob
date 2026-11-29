@@ -33,9 +33,7 @@ describe('summarizeLiveSubscriptions', () => {
   });
 
   it('reports zeros when there is nothing yet', () => {
-    expect(
-      summarizeLiveSubscriptions([], { total_count: 0, active_count: 0 }),
-    ).toEqual({
+    expect(summarizeLiveSubscriptions([], { total_count: 0, active_count: 0 })).toEqual({
       topPlanName: '',
       topPlanSubscriberCount: 0,
       availablePlanCount: 0,

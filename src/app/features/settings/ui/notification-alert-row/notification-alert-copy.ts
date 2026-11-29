@@ -15,12 +15,6 @@ export const NOTIFICATION_ALERT_COPY: Record<NotificationAlertKind, Notification
     icon: 'alert-flag',
     toneClasses: 'bg-closed/16 text-closed',
   },
-  'place-awaiting-approval': {
-    title: 'متجر أو شركة جديدة بانتظار الاعتماد',
-    description: 'إشعار عند إتمام تسجيل متجر جديد وطلب المراجعة للنشر',
-    icon: 'alert-monitor',
-    toneClasses: 'bg-primary/16 text-primary',
-  },
   'review-reported': {
     title: 'تقييم تم الإبلاغ عنه كمخالف',
     description: 'إشعار فوري عند الإبلاغ عن تعليق مسيء أو غير لائق للمراجعة',

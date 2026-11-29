@@ -41,11 +41,12 @@ describe('PlanFormDialog', () => {
     expect(input?.value).toBe('أساسية');
   });
 
-  it('draws a stepper for each of the five allowances, the last one for stories', () => {
+  it('draws a stepper for the four allowances of the design, with no stories one', () => {
     const steppers = element(render()).querySelectorAll('app-limit-stepper');
 
-    expect(steppers).toHaveLength(5);
-    expect(steppers[4].textContent).toContain('القصص النشطة');
+    expect(steppers).toHaveLength(4);
+    expect(steppers[3].textContent).toContain('الفيديوهات');
+    expect(element(render()).textContent).not.toContain('القصص النشطة');
   });
 
   it('writes an unlimited allowance as words, not as a number', () => {

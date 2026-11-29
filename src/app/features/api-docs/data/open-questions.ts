@@ -15,7 +15,7 @@ export const OPEN_QUESTIONS: readonly string[] = [
   'Place owners send plan change requests (subscription_requests), but no admin screen lists or handles them yet. Which screen should, and does approving one also record the payment?',
   'Owner notifications mention an admin approving or rejecting an offer, but no admin endpoint approves an offer a place owner made. Do owner offers go live at once, or add POST /offers/{id}/approve and /reject?',
   'Do changes a place owner saves (PUT /owner/place, products, media) go live at once, or wait for an admin to check them?',
-  'Stories need a plan limit (plans.limit_active_stories), but the admin plan form has no field for it and GET /owner/subscription does not list it. Add it to both, and what is the limit of each tier? The stories screen shows 5 on the free plan.',
+  'Stories need a plan limit (plans.limit_active_stories), but the new admin design drops it from the plan card and the plan form, so the dashboard only sends back the saved value. Who sets the limit of each tier now? The merchant stories screen shows 5 on the free plan.',
   'How long are expired stories kept? GET /owner/stories returns all of them, unpaged. If they are kept for good, cap the answer (for example the last 30 days) or page the expired list.',
   'The roles matrix has no "stories" module, so this reference guards /stories with the places permissions. Add its own module instead?',
   'When an admin hides a story, what does its owner see? This reference still returns it from GET /owner/stories as active, and still counts it toward activeStoryLimit. Should the owner get status hidden and a notification, and should a hidden story free its room in the plan?',

@@ -42,7 +42,7 @@ describe('NotificationAlertsStore', () => {
 
     void store.setAlertEnabled('new-payment', true);
 
-    expect(enabledFlags(store.alerts())).toEqual([true, true, true, true, true]);
+    expect(enabledFlags(store.alerts())).toEqual([true, true, true, true]);
   });
 
   it('puts the switch back and keeps the error when the save fails', async () => {
@@ -52,7 +52,7 @@ describe('NotificationAlertsStore', () => {
 
     expect(await store.setAlertEnabled('new-complaint', false)).toBe(false);
 
-    expect(enabledFlags(store.alerts())).toEqual([true, true, true, true, false]);
+    expect(enabledFlags(store.alerts())).toEqual([true, true, true, false]);
     expect(store.saveError()).toBe('تعذر حفظ التنبيه');
   });
 });

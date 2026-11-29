@@ -33,7 +33,6 @@ export function buildPlatformSettings(overrides: Partial<PlatformSettings> = {})
 export function buildNotificationAlerts(): readonly NotificationAlert[] {
   return [
     { kind: 'new-complaint', isEnabled: true },
-    { kind: 'place-awaiting-approval', isEnabled: true },
     { kind: 'review-reported', isEnabled: true },
     { kind: 'subscription-expiring', isEnabled: true },
     { kind: 'new-payment', isEnabled: false },

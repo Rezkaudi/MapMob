@@ -8,7 +8,6 @@ const DRAFT: GameDraft = {
   startsAt: '2026-11-01T18:00:00+03:00',
   timeZone: 'Asia/Damascus',
   voteSeconds: 10,
-  maxPlayerCount: 20,
   questions: [
     {
       text: 'سؤال؟',
@@ -84,7 +83,6 @@ describe('live game mapping', () => {
       1,
     );
     expect(detail.voteSeconds).toBe(10);
-    expect(detail.maxPlayerCount).toBeNull();
     expect(detail.winnerCount).toBe(2);
     expect(detail.deliveredPrizeCount).toBe(1);
     expect(detail.description).toBe('صوت مع الأغلبية');
@@ -107,12 +105,8 @@ describe('live game mapping', () => {
     expect(toGameEntry(withoutCap).prize.maxWinnerCount).toBeNull();
   });
 
-  it('reads the player cap, which comes back as a string right after a save', () => {
-    expect(toGameDetail(buildLiveGame({ max_players: '50' }), 0).maxPlayerCount).toBe(50);
-  });
-
-  it('sends no cap as null, so a cleared field clears the saved cap', () => {
-    expect(toLiveGameBody({ ...DRAFT, maxPlayerCount: null }).max_players).toBeNull();
+  it('always sends no player cap, so a cap saved before the design dropped the field does not stay hidden', () => {
+    expect(toLiveGameBody(DRAFT).max_players).toBeNull();
   });
 
   it('builds the body the server saves, always scheduled, with the start as the wall time of its own zone', () => {
@@ -127,7 +121,7 @@ describe('live game mapping', () => {
       prize_value: 1000,
       currency_code: 'SYP',
       max_winners: 3,
-      max_players: 20,
+      max_players: null,
       questions: [
         {
           question: 'سؤال؟',

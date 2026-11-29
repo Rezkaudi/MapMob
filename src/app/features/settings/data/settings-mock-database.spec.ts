@@ -8,7 +8,7 @@ describe('SettingsMockDatabase', () => {
 
     expect(database.account.profile()).toEqual(buildAccountProfile());
     expect(database.platform.settings().general.appName).toBe('MapMob');
-    expect(database.notificationAlerts.list()).toHaveLength(5);
+    expect(database.notificationAlerts.list()).toHaveLength(4);
     expect(database.paymentMethods.list()).toHaveLength(1);
     expect(database.team.admins()).toHaveLength(3);
   });

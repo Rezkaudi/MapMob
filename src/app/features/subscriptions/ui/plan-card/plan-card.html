@@ -2,7 +2,10 @@
   The blocks sit at fixed offsets so the three cards line up row for row, whatever
   their content: the tagline keeps two lines of height even when it fills one.
 -->
-<article class="relative flex h-full flex-col justify-between rounded-2xl p-6" [class]="skin().card">
+<article
+  class="relative flex h-full flex-col justify-between rounded-2xl p-6"
+  [class]="skin().card"
+>
   <div class="absolute top-[25px] end-[22px]">
     <app-row-actions-menu
       [triggerTone]="skin().menuTone"
@@ -52,12 +55,9 @@
           {{ view().price.amount }}
         </span>
         @if (view().price.currency; as currency) {
-          <span
-            data-role="currency"
-            class="text-[12px]/[16px] font-bold"
-            [class]="skin().unit"
-            >{{ currency }}</span
-          >
+          <span data-role="currency" class="text-[12px]/[16px] font-bold" [class]="skin().unit">{{
+            currency
+          }}</span>
         }
         <span data-role="period" class="text-[12px]/[16px] font-medium" [class]="skin().unit">{{
           view().price.period

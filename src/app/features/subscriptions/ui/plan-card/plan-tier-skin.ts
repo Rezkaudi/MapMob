@@ -89,8 +89,7 @@ export const PLAN_TIER_SKINS: Record<PlanTier, PlanTierSkin> = {
     limitLabel: 'text-text-secondary',
     limitValue: 'text-text-primary',
     feature: 'text-text-primary',
-    callToAction:
-      'outline-1 -outline-offset-1 outline-text-secondary font-bold text-text-primary',
+    callToAction: 'outline-1 -outline-offset-1 outline-text-secondary font-bold text-text-primary',
     menuTone: 'default',
   },
 };

@@ -82,6 +82,12 @@ describe('GameForm', () => {
     ]);
   });
 
+  it('has no player cap field, as the new design drops it', () => {
+    const { element } = render();
+    expect(element.querySelector('#game-max-players')).toBeNull();
+    expect(element.textContent).not.toContain('العدد الأقصى للاعبين');
+  });
+
   it('adds and removes questions, keeping at least one', () => {
     const { fixture, element } = render();
     const questions = () => element.querySelectorAll('app-game-question-fields');

@@ -8,7 +8,7 @@ import {
 import { ACTIVATION_STATUS, field, optionalField } from '../shared-fields';
 
 const ALERT_KINDS =
-  'new-complaint | place-awaiting-approval | review-reported | subscription-expiring | new-payment';
+  'new-complaint | review-reported | subscription-expiring | new-payment';
 
 const PAYMENT_METHOD_FIELDS = [
   field('name', 'string', 'Max 60.'),

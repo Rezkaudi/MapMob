@@ -25,6 +25,7 @@ function buildLimitsGroup(limits: PackagePlanLimits) {
     activeOffers: limitControl(limits.activeOffers),
     galleryImages: limitControl(limits.galleryImages),
     videos: limitControl(limits.videos),
+    // Not shown since the new design, but kept so a save sends the stories cap back unchanged.
     activeStories: limitControl(limits.activeStories),
   });
 }

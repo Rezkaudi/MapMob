@@ -7,9 +7,7 @@ describe('toGameSummary', () => {
   it('takes every count from the server summary and the next game from the server', () => {
     const next = buildGame({ id: '2', startsAt: '2026-12-01T15:00:00Z' });
 
-    expect(
-      toGameSummary({ ...COUNTS, winnerCount: 2, deliveredPrizeCount: 1 }, next),
-    ).toEqual({
+    expect(toGameSummary({ ...COUNTS, winnerCount: 2, deliveredPrizeCount: 1 }, next)).toEqual({
       gameCount: 4,
       scheduledCount: 2,
       finishedCount: 1,

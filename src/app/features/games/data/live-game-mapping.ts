@@ -58,7 +58,6 @@ export function toGameDetail(game: LiveGame, deliveredPrizeCount: number): GameD
     ...toGameEntry(game),
     description: game.description,
     voteSeconds: Number(game.answer_time_seconds),
-    maxPlayerCount: game.max_players === null ? null : Number(game.max_players),
     questions: (game.questions ?? []).map(toGameQuestion),
     winnerCount: game.winners_count ?? 0,
     deliveredPrizeCount,
@@ -98,7 +97,8 @@ export function toLiveGameBody(draft: GameDraft) {
     prize_value: draft.prize.value.amount,
     currency_code: draft.prize.value.currency,
     max_winners: draft.prize.maxWinnerCount,
-    max_players: draft.maxPlayerCount,
+    // The design dropped the cap, so a cap saved before must not stay on the game unseen.
+    max_players: null,
     questions: draft.questions.map(toLiveQuestionBody),
   };
 }

@@ -61,16 +61,9 @@ describe('buildPlanCardView', () => {
     expect(view.subscriberLine).toBe('210 شركات مميزة مشتركة');
   });
 
-  it('lists the three shared limit rows, then the stories cap', () => {
+  it('lists the three shared limit rows only, as the new design drops the stories cap', () => {
     const rows = buildPlanCardView(plan()).limitRows;
 
-    expect(rows).toHaveLength(4);
-    expect(rows[3]).toEqual({ label: 'القصص النشطة:', value: '3 قصص' });
-  });
-
-  it('shows an unlimited stories cap as unlimited', () => {
-    const limits = { ...plan().limits, activeStories: null };
-
-    expect(buildPlanCardView(plan({ limits })).limitRows[3].value).toBe('غير محدود ⚡');
+    expect(rows.map((row) => row.label)).toEqual(['عدد الإعلانات:', 'عدد العروض:', 'معرض الصور:']);
   });
 });

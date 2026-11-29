@@ -62,7 +62,9 @@ describe('WinnerTable', () => {
     const { fixture, element } = render();
     let opened = '';
     fixture.componentInstance.view.subscribe((winner) => (opened = winner.id));
-    const name = element.querySelectorAll('tbody tr')[1].querySelector('td button') as HTMLButtonElement;
+    const name = element
+      .querySelectorAll('tbody tr')[1]
+      .querySelector('td button') as HTMLButtonElement;
 
     expect(name.getAttribute('aria-label')).toBe('عرض تفاصيل الفائز أحمد جمال');
     name.click();

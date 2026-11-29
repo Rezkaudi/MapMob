@@ -21,7 +21,6 @@ const DRAFT: GameDraft = {
   startsAt: '2026-11-01T18:00:00+03:00',
   timeZone: 'Asia/Damascus',
   voteSeconds: 10,
-  maxPlayerCount: null,
   questions: [
     {
       text: 'سؤال؟',

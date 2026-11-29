@@ -6,7 +6,10 @@ import { LiveGameSummary } from './live-game-summary';
 const UNKNOWN_PARTICIPANT_COUNT = 0;
 const NOT_COUNTED = 0;
 
-export function toGameSummary(counts: LiveGameSummary, upcomingGame: GameEntry | null): GameSummary {
+export function toGameSummary(
+  counts: LiveGameSummary,
+  upcomingGame: GameEntry | null,
+): GameSummary {
   return {
     gameCount: counts.total,
     scheduledCount: counts.scheduled,

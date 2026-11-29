@@ -33,10 +33,4 @@ export const PLAN_LIMIT_FIELDS: readonly PlanLimitField[] = [
     tag: 'فيديو',
     tagClasses: 'bg-[#ce2253]/16 text-[#ce2253]',
   },
-  {
-    key: 'activeStories',
-    label: 'القصص النشطة',
-    tag: 'قصة',
-    tagClasses: 'bg-[#0e7490]/16 text-[#0e7490]',
-  },
 ];

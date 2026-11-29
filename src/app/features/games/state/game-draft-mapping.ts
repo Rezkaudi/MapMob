@@ -34,7 +34,6 @@ export function toGameDraft(value: GameFormValue): GameDraft {
     startsAt: toGameStartsAt(value.startsOn, value.startTime, offsetOf(value.timeZone)),
     timeZone: value.timeZone,
     voteSeconds: Number(value.voteSeconds),
-    maxPlayerCount: value.maxPlayerCount === null ? null : Number(value.maxPlayerCount),
     questions: value.questions.map(toQuestionDraft),
     prize: {
       kind: value.prizeKind,
@@ -54,7 +53,6 @@ export function toGameFormValue(detail: GameDetail): GameFormValue {
     startTime: time,
     timeZone: detail.timeZone,
     voteSeconds: detail.voteSeconds,
-    maxPlayerCount: detail.maxPlayerCount,
     questions: detail.questions.map((question) => ({
       id: question.id,
       text: question.text,

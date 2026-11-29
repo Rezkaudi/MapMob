@@ -69,7 +69,9 @@ describe('GameTable', () => {
     const { fixture, element } = render();
     let opened = '';
     fixture.componentInstance.view.subscribe((game) => (opened = game.id));
-    const name = element.querySelectorAll('tbody tr')[1].querySelector('td button') as HTMLButtonElement;
+    const name = element
+      .querySelectorAll('tbody tr')[1]
+      .querySelector('td button') as HTMLButtonElement;
 
     expect(name.getAttribute('aria-label')).toBe('عرض تفاصيل الأكثرية والأقلية — الجولة #99');
     name.click();

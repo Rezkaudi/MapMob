@@ -91,15 +91,7 @@ describe('game form group', () => {
     ]);
   });
 
-  it('leaves the player cap empty and optional, but wants at least two players when set', () => {
-    const form = createGameFormGroup();
-    expect(form.controls.maxPlayerCount.value).toBeNull();
-    expect(form.controls.maxPlayerCount.valid).toBe(true);
-
-    form.controls.maxPlayerCount.setValue(1);
-    expect(form.controls.maxPlayerCount.valid).toBe(false);
-
-    form.controls.maxPlayerCount.setValue(2);
-    expect(form.controls.maxPlayerCount.valid).toBe(true);
+  it('has no player cap, as the new design drops it', () => {
+    expect(Object.keys(createGameFormGroup().controls)).not.toContain('maxPlayerCount');
   });
 });

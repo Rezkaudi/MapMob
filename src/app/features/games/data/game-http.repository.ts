@@ -24,7 +24,12 @@ import { LiveWinner } from './live-winner';
 import { toGameWinner } from './live-winner-mapping';
 
 const NO_DELIVERED_PRIZES = 0;
-const NEXT_GAME_QUERY: GameQuery = { pageIndex: 0, pageSize: 1, status: 'scheduled', sort: 'oldest' };
+const NEXT_GAME_QUERY: GameQuery = {
+  pageIndex: 0,
+  pageSize: 1,
+  status: 'scheduled',
+  sort: 'oldest',
+};
 
 function gameIdOf(winner: LiveWinner): string {
   return String(winner.game?.id ?? winner.game_id ?? '');
@@ -48,17 +53,13 @@ export class GameHttpRepository implements GameRepository {
     return forkJoin({
       counts: this.httpClient.get<LiveEnvelope<LiveGameSummary>>(`${this.gamesUrl}/summary`),
       nextGames: this.getGames(NEXT_GAME_QUERY),
-    }).pipe(
-      map(({ counts, nextGames }) => toGameSummary(counts.data, nextGames.items[0] ?? null)),
-    );
+    }).pipe(map(({ counts, nextGames }) => toGameSummary(counts.data, nextGames.items[0] ?? null)));
   }
 
   getGameDetail(id: string): Observable<GameDetail> {
     return this.httpClient
       .get<LiveEnvelope<LiveGame>>(`${this.gamesUrl}/${id}`)
-      .pipe(
-        map(({ data }) => toGameDetail(data, data.deliveredPrizeCount ?? NO_DELIVERED_PRIZES)),
-      );
+      .pipe(map(({ data }) => toGameDetail(data, data.deliveredPrizeCount ?? NO_DELIVERED_PRIZES)));
   }
 
   createGame(draft: GameDraft): Observable<GameEntry> {

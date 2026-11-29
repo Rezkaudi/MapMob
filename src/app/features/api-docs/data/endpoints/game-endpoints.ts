@@ -46,7 +46,6 @@ const DRAFT_FIELDS = [
   ),
   field('timeZone', 'string', 'IANA name. Asia/Damascus is the only choice today.'),
   field('voteSeconds', 'integer', '"مهلة التصويت لكل سؤال", 1 or more.'),
-  field('maxPlayerCount', 'integer | null', '"العدد الأقصى للاعبين", 2 or more. null = no cap.'),
   field('questions', 'object[]', 'At least one, in order.'),
   field('questions[].text', 'string', '"نص السؤال بالعربي".'),
   field('questions[].englishText', 'string', '"نص السؤال بالانكليزي". Required.'),
@@ -152,7 +151,6 @@ export const GAMES_FEATURE: ApiFeature = {
           ...GAME_FIELDS,
           field('description', 'string | null'),
           field('voteSeconds', 'integer'),
-          field('maxPlayerCount', 'integer | null', 'null = no cap.'),
           field('questions[].id', 'string'),
           field('questions[].text / questions[].englishText', 'string'),
           field(

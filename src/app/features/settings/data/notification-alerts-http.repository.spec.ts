@@ -22,6 +22,21 @@ describe('NotificationAlertsHttpRepository', () => {
     expect(await response).toEqual(alerts);
   });
 
+  it('drops the "awaiting approval" alert the server still sends, as the new design has four', async () => {
+    const response = firstValueFrom(repository.getAlerts());
+
+    http.expectOne(`${SETTINGS_URL}/notifications`).flush([
+      { kind: 'new-complaint', isEnabled: true },
+      { kind: 'place-awaiting-approval', isEnabled: true },
+      { kind: 'review-reported', isEnabled: false },
+    ]);
+
+    expect((await response).map((alert) => alert.kind)).toEqual([
+      'new-complaint',
+      'review-reported',
+    ]);
+  });
+
   it('switches one alert and answers with its new state, as the server answers only true', async () => {
     const response = firstValueFrom(repository.setAlertEnabled('review-reported', true));
 

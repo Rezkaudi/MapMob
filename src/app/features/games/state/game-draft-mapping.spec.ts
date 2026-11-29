@@ -21,7 +21,6 @@ const VALUE: GameFormValue = {
   startTime: '18:00',
   timeZone: 'Asia/Damascus',
   voteSeconds: 10,
-  maxPlayerCount: 50,
   questions: [QUESTION],
   prizeKind: 'cash',
   currency: 'SYP',
@@ -38,7 +37,6 @@ describe('game draft mapping', () => {
       startsAt: '2026-10-15T18:00:00+03:00',
       timeZone: 'Asia/Damascus',
       voteSeconds: 10,
-      maxPlayerCount: 50,
       questions: [
         {
           text: 'ما المشروب؟',
@@ -59,14 +57,6 @@ describe('game draft mapping', () => {
   it('keeps the sponsor of a voucher', () => {
     const draft = toGameDraft({ ...VALUE, prizeKind: 'voucher' });
     expect(draft.prize.sponsorName).toBe('كافية النور');
-  });
-
-  it('sends an empty player cap as no cap', () => {
-    expect(toGameDraft({ ...VALUE, maxPlayerCount: null }).maxPlayerCount).toBeNull();
-  });
-
-  it('fills the player cap from a saved game', () => {
-    expect(toGameFormValue(buildGameDetail({ maxPlayerCount: 40 })).maxPlayerCount).toBe(40);
   });
 
   it('fills the form from a saved game, in its own time zone', () => {

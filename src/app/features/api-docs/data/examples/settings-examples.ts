@@ -52,7 +52,6 @@ export const ROLE_DRAFT = {
 
 export const NOTIFICATION_ALERTS = [
   { kind: 'new-complaint', isEnabled: true },
-  { kind: 'place-awaiting-approval', isEnabled: true },
   { kind: 'review-reported', isEnabled: false },
   { kind: 'subscription-expiring', isEnabled: true },
   { kind: 'new-payment', isEnabled: true },

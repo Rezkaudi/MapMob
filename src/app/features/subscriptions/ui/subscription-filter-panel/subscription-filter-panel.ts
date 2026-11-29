@@ -1,18 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+} from '@angular/core';
 import { isDateRangeValid } from '../../../../shared/formatting/date-range-summary';
 import { DateRange } from '../../../../shared/models/date-range';
 import { ChoiceChips } from '../../../../shared/ui/choice-chips/choice-chips';
 import { DateRangeFields } from '../../../../shared/ui/date-range-fields/date-range-fields';
 import { FilterPopover } from '../../../../shared/ui/filter-popover/filter-popover';
 import { PlanTier } from '../../../../shared/models/plan-tier';
-import {
-  PLAN_TIER_CHOICES,
-  SUBSCRIPTION_STATUS_CHOICES,
-} from '../../models/subscription-choices';
-import {
-  NO_SUBSCRIPTION_FILTERS,
-  SubscriptionFilters,
-} from '../../models/subscription-filters';
+import { PLAN_TIER_CHOICES, SUBSCRIPTION_STATUS_CHOICES } from '../../models/subscription-choices';
+import { NO_SUBSCRIPTION_FILTERS, SubscriptionFilters } from '../../models/subscription-filters';
 import { SubscriptionStatus } from '../../../../shared/models/subscription-status';
 
 /** The popover under "الفلاتر". Picks stay a draft until "تطبيق الفلاتر". */

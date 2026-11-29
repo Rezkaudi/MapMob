@@ -21,6 +21,6 @@ describe('NotificationAlertMockRecords', () => {
     });
     records.setEnabled('new-complaint', false);
 
-    expect(records.list().map((alert) => alert.isEnabled)).toEqual([false, true, true, true, true]);
+    expect(records.list().map((alert) => alert.isEnabled)).toEqual([false, true, true, true]);
   });
 });

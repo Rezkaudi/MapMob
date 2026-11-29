@@ -23,7 +23,6 @@ export const SETTINGS_MOCK_SEED: SettingsMockSeed = {
   },
   notificationAlerts: [
     { kind: 'new-complaint', isEnabled: true },
-    { kind: 'place-awaiting-approval', isEnabled: true },
     { kind: 'review-reported', isEnabled: true },
     { kind: 'subscription-expiring', isEnabled: true },
     { kind: 'new-payment', isEnabled: false },

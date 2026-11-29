@@ -42,6 +42,12 @@ describe('buildPlanFormGroup', () => {
 });
 
 describe('toPlanDraft', () => {
+  it('sends the stories cap back as it was, since the dialog no longer shows it', () => {
+    expect(toPlanDraft(buildPlanFormGroup(basic)).limits.activeStories).toBe(
+      basic.limits.activeStories,
+    );
+  });
+
   it('reads the form back as a draft, trimming the text', () => {
     const form = buildPlanFormGroup(basic);
     form.controls.name.setValue('  الباقة الأساسية  ');

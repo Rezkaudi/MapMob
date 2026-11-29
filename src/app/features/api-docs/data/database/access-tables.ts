@@ -81,7 +81,7 @@ export const ACCESS_DOMAIN: DbDomain = {
         { ...foreignKey('admin_id', 'admins.id'), key: 'pk' },
         {
           name: 'kind',
-          type: "enum('new-complaint','place-awaiting-approval','review-reported','subscription-expiring','new-payment')",
+          type: "enum('new-complaint','review-reported','subscription-expiring','new-payment')",
           key: 'pk',
         },
         { name: 'is_enabled', type: 'boolean' },
