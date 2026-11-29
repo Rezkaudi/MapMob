@@ -45,7 +45,7 @@ describe('PlaceList', () => {
     fixture.detectChanges();
 
     const search: HTMLInputElement = fixture.nativeElement.querySelector('input[type="search"]');
-    expect(search.placeholder).toBe('ابحث عن مكان...');
+    expect(search.placeholder).toBe('ابحث عن مكان أو مدينة...');
   });
 
   it('renders the place code and package next to each row', () => {
@@ -188,7 +188,7 @@ describe('PlaceList', () => {
     fixture.detectChanges();
 
     const text = fixture.nativeElement.textContent;
-    expect(text).toContain('إرسال إشعار جماعي');
+    expect(text).toContain('إرسال إشعار للمتاجر');
     expect(text).toContain('نوع وأهمية الإشعار');
   });
 

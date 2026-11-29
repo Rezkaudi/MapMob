@@ -99,7 +99,7 @@ describe('NotificationForm', () => {
       Array.from(element.querySelectorAll('app-form-card h2'), (h) => h.textContent?.trim()),
     ).toEqual(['محتوى الإشعار و الرسالة', 'الفئة المستهدفة', 'موعد الإرسال وخطة الجدولة']);
     expect(element.textContent).toContain('صورة الإشعار (اختياري)');
-    expect(element.querySelector('app-form-action-bar')?.textContent).toContain('حفظ الإشعار');
+    expect(element.querySelector('app-form-action-bar')?.textContent).toContain('إرسال الإشعار');
   });
 
   it('counts the characters of the title and the body as they are typed', async () => {
@@ -135,7 +135,7 @@ describe('NotificationForm', () => {
   it('shows what is missing instead of saving an empty form', async () => {
     const page = await createPage();
 
-    buttonNamed(page, 'حفظ الإشعار').click();
+    buttonNamed(page, 'إرسال الإشعار').click();
     await settle(page);
 
     expect(page.saved).toEqual([]);
@@ -165,7 +165,7 @@ describe('NotificationForm', () => {
     type(page, '#notification-body', 'اكتشف أحدث العروض.');
     type(page, '#notification-english-body', 'Discover the latest offers.');
 
-    buttonNamed(page, 'حفظ الإشعار').click();
+    buttonNamed(page, 'إرسال الإشعار').click();
     await settle(page);
 
     expect(page.saved).toHaveLength(1);
@@ -188,7 +188,7 @@ describe('NotificationForm', () => {
     );
     expect(page.element.querySelector('app-notification-location-criteria')).toBeTruthy();
 
-    buttonNamed(page, 'حفظ الإشعار').click();
+    buttonNamed(page, 'حفظ التعديلات').click();
     await settle(page);
 
     expect(page.saved[0].id).toBe('n9');

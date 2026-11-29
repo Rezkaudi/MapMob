@@ -161,7 +161,7 @@
 
     <app-form-action-bar
       class="mt-[17px]"
-      saveLabel="حفظ الإشعار"
+      [saveLabel]="copy().saveLabel"
       [cancelLink]="notificationsUrl"
       [isBusy]="store.isSaving()"
     />

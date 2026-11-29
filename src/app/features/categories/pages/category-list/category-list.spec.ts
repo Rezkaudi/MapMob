@@ -46,8 +46,8 @@ describe('CategoryList', () => {
     const element = render({ getCategories: pageOf([RESTAURANTS]) }).nativeElement as HTMLElement;
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('التصنيفات');
-    expect(element.textContent).toContain('إدارة  و تنظيم  التصنيفات الرئيسية و الفرعية .');
-    expect(buttonNamed(element, 'إضافة تصنيف جديد')).toBeTruthy();
+    expect(element.textContent).toContain('إدارة و تنظيم التصنيفات الرئيسية و الفرعية.');
+    expect(buttonNamed(element, 'إنشاء تصنيف جديد')).toBeTruthy();
     expect(element.querySelector('app-filter-chips')?.textContent?.replace(/\s+/g, '')).toContain(
       'الكل(1)',
     );
@@ -82,7 +82,7 @@ describe('CategoryList', () => {
     const fixture = render({ getCategories: pageOf([RESTAURANTS]), createCategory });
     const element = fixture.nativeElement as HTMLElement;
 
-    buttonNamed(element, 'إضافة تصنيف جديد')?.click();
+    buttonNamed(element, 'إنشاء تصنيف جديد')?.click();
     fixture.detectChanges();
     const name = element.querySelector('[data-testid="category-name"]') as HTMLInputElement;
     name.value = 'فنادق';

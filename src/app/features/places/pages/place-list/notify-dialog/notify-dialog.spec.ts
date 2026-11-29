@@ -18,12 +18,12 @@ function typeInto(fixture: ReturnType<typeof build>, selector: string, value: st
 describe('NotifyDialog', () => {
   it('shows the header, the recipients banner and the three fields', () => {
     const text = build().nativeElement.textContent;
-    expect(text).toContain('إرسال إشعار جماعي');
+    expect(text).toContain('إرسال إشعار للمتاجر');
     expect(text).toContain(
       'سيتم إرسال هذا التنبيه مباشرة لتطبيقات ولوحات تحكم جميع المتاجر المحددة.',
     );
     expect(text).toContain('المستلمون المستهدفون:');
-    expect(text).toContain('5 متاجر');
+    expect(text).toContain('5 متجر محدد');
     expect(text).toContain('عنوان الإشعار');
     expect(text).toContain('نوع وأهمية الإشعار');
     expect(text).toContain('نص الإشعار');

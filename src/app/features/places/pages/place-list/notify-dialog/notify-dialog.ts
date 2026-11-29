@@ -24,7 +24,7 @@ export class NotifyDialog {
   protected readonly message = signal('');
   protected readonly shouldEmailStore = signal(true);
 
-  protected readonly recipientsLabel = computed(() => `${this.selectedCount()} متاجر`);
+  protected readonly recipientsLabel = computed(() => `${this.selectedCount()} متجر محدد`);
   protected readonly messageCounter = computed(() => `${this.message().length}/${MESSAGE_LIMIT}`);
   protected readonly canSend = computed(
     () => this.title().trim().length > 0 && this.message().trim().length > 0,

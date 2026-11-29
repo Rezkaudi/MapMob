@@ -60,6 +60,7 @@ describe('CategoryFormDialog', () => {
     expect(query<HTMLInputElement>(fixture, 'category-name')?.placeholder).toBe('اسم التصنيف');
     expect(element.querySelector('app-category-kind-picker')).toBeTruthy();
     expect(element.querySelector('app-category-icon-picker')).toBeTruthy();
+    expect(element.textContent).toContain('لون أيقونة التصنيف');
     expect(query(fixture, 'category-parent')).toBeNull();
     expect(query(fixture, 'category-submit')?.textContent?.trim()).toBe('إضافة التصنيف');
   });

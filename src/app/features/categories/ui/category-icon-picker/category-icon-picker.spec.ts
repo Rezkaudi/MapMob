@@ -32,6 +32,13 @@ describe('CategoryIconPicker', () => {
     expect(buttons[1].getAttribute('aria-label')).toBe('مقاهي');
   });
 
+  it('asks to search for an icon with the design copy', () => {
+    const box = render().nativeElement.querySelector('input') as HTMLInputElement;
+
+    expect(box.placeholder).toBe('ابحث عن أيقونة للتصنيف....');
+    expect(box.getAttribute('aria-label')).toBe('ابحث عن أيقونة للتصنيف');
+  });
+
   it('draws each icon with Lucide, not a bitmap', () => {
     expect(render().nativeElement.querySelectorAll('button svg').length).toBe(
       CATEGORY_ICONS.length,
