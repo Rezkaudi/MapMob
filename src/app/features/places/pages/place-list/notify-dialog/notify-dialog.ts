@@ -22,7 +22,7 @@ export class NotifyDialog {
   protected readonly title = signal('');
   protected readonly priority = signal<NotificationPriority>('general');
   protected readonly message = signal('');
-  protected readonly shouldSendToDashboard = signal(true);
+  protected readonly shouldEmailStore = signal(true);
 
   protected readonly recipientsLabel = computed(() => `${this.selectedCount()} متاجر`);
   protected readonly messageCounter = computed(() => `${this.message().length}/${MESSAGE_LIMIT}`);
@@ -38,8 +38,8 @@ export class NotifyDialog {
     this.message.set((event.target as HTMLTextAreaElement).value);
   }
 
-  protected setDashboardDelivery(event: Event): void {
-    this.shouldSendToDashboard.set((event.target as HTMLInputElement).checked);
+  protected setEmailCopy(event: Event): void {
+    this.shouldEmailStore.set((event.target as HTMLInputElement).checked);
   }
 
   protected send(): void {
@@ -50,7 +50,7 @@ export class NotifyDialog {
       title: this.title().trim(),
       priority: this.priority(),
       message: this.message().trim(),
-      shouldSendToDashboard: this.shouldSendToDashboard(),
+      shouldEmailStore: this.shouldEmailStore(),
     });
   }
 }

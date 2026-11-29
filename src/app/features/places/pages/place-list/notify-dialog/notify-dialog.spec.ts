@@ -72,9 +72,28 @@ describe('NotifyDialog', () => {
         title: 'تحديث',
         priority: 'general',
         message: 'نص الإشعار',
-        shouldSendToDashboard: true,
+        shouldEmailStore: true,
       },
     ]);
+  });
+
+  it('offers an email copy to the store, ticked as the design draws it, and sends it unticked', () => {
+    const fixture = build();
+    const element = fixture.nativeElement as HTMLElement;
+    const box = element.querySelector<HTMLInputElement>('[data-testid="notify-email-copy"]')!;
+    expect(box.closest('label')!.textContent!.trim()).toBe(
+      'إرسال نسخة عبر البريد الإلكتروني الرسمي للمتجر أيضاً',
+    );
+    expect(box.checked).toBe(true);
+
+    box.click();
+    typeInto(fixture, '#notification-title', 'تحديث');
+    typeInto(fixture, '#notification-message', 'نص الإشعار');
+    const sent: { shouldEmailStore: boolean }[] = [];
+    fixture.componentInstance.sent.subscribe((draft) => sent.push(draft));
+    element.querySelector<HTMLButtonElement>('[data-testid="notify-submit"]')!.click();
+
+    expect(sent.map((draft) => draft.shouldEmailStore)).toEqual([false]);
   });
 
   it('raises cancelled from both the close button and the cancel button', () => {
