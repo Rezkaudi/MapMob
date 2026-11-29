@@ -11,6 +11,8 @@ describe('buildStoryConfirmCopy', () => {
     expect(buildStoryConfirmCopy('hide', buildStoryEntry(), STORY_NOW)).toEqual({
       title: 'إخفاء القصة',
       question: 'لن تظهر هذه القصة للمستخدمين على MapMob بعد إخفائها.',
+      detail: 'تنبيه: إجراء نهائي لا يمكن التراجع عنه',
+      detailAppearance: 'callout',
       confirmLabel: 'إخفاء القصة',
       tone: 'warning',
       icon: { name: 'eye-hide', size: 24 },
@@ -20,10 +22,6 @@ describe('buildStoryConfirmCopy', () => {
         tag: 'الحالة: نشطة',
       },
     });
-  });
-
-  it('does not call hiding final: a hidden story can be shown again', () => {
-    expect(buildStoryConfirmCopy('hide', buildStoryEntry(), STORY_NOW).detail).toBeUndefined();
   });
 
   it('asks before showing a hidden story again, in green', () => {

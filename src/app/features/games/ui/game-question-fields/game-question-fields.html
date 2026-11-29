@@ -12,17 +12,18 @@
       >
       <span class="text-[12px]/[16px] font-bold text-text-primary">السؤال {{ index() + 1 }}</span>
     </span>
-    @if (canRemove()) {
-      <button
-        type="button"
-        data-role="remove-question"
-        class="flex items-center gap-1 text-[12px]/[16px] font-medium text-[#ef4444] hover:underline"
-        (click)="remove.emit()"
-      >
-        <app-icon name="trash-outline" [size]="16" aria-hidden="true" />
-        حذف السؤال
-      </button>
-    }
+    <!-- Shown on every question as the design draws it; the last one left cannot go. -->
+    <button
+      type="button"
+      data-role="remove-question"
+      class="flex items-center gap-1 text-[12px]/[16px] font-medium text-[#ef4444] enabled:hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+      [disabled]="!canRemove()"
+      [attr.title]="canRemove() ? null : lastQuestionHint"
+      (click)="remove.emit()"
+    >
+      <app-icon name="trash-outline" [size]="16" aria-hidden="true" />
+      حذف السؤال
+    </button>
   </div>
 
   <!-- Arabic first, then English, each a question and its two choices; RTL puts the first choice on the right. -->

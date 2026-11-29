@@ -25,6 +25,8 @@ export class GameQuestionFields {
   readonly canRemove = input<boolean>(false);
   readonly remove = output<void>();
 
+  protected readonly lastQuestionHint = 'يجب أن تحتوي اللعبة على سؤال واحد على الأقل';
+
   protected readonly controlClasses = CONTROL_CLASSES;
   protected readonly languages = GAME_QUESTION_LANGUAGES;
 

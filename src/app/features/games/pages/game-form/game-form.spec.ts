@@ -88,19 +88,24 @@ describe('GameForm', () => {
     expect(element.textContent).not.toContain('العدد الأقصى للاعبين');
   });
 
-  it('adds and removes questions, keeping at least one', () => {
+  it('shows "حذف السؤال" on every question as the design does, but keeps at least one', () => {
     const { fixture, element } = render();
     const questions = () => element.querySelectorAll('app-game-question-fields');
-    expect(element.querySelector('[data-role="remove-question"]')).toBeNull();
+    const firstRemove = () =>
+      element.querySelector<HTMLButtonElement>('[data-role="remove-question"]')!;
+    expect(firstRemove().disabled).toBe(true);
+    expect(firstRemove().title).toBe('يجب أن تحتوي اللعبة على سؤال واحد على الأقل');
 
     element.querySelector<HTMLButtonElement>('[data-role="add-question"]')?.click();
     fixture.detectChanges();
     expect(questions()).toHaveLength(2);
     expect(questions()[1].textContent).toContain('السؤال 2');
 
-    element.querySelector<HTMLButtonElement>('[data-role="remove-question"]')?.click();
+    expect(firstRemove().disabled).toBe(false);
+    firstRemove().click();
     fixture.detectChanges();
     expect(questions()).toHaveLength(1);
+    expect(firstRemove().disabled).toBe(true);
   });
 
   it('asks who gives the prize only for a voucher', () => {

@@ -12,11 +12,15 @@ const HALO_GLYPH_SIZE = 24;
 type ConfirmKind = StoryVisibilityAction | 'delete';
 type CopyWithoutContext = Omit<ConfirmActionCopy, 'context'>;
 
-/** The hide frame also warns "لا يمكن التراجع عنه", copied from delete; a hidden story can be shown again, so it is left out. */
+const FINAL_ACTION_WARNING = 'تنبيه: إجراء نهائي لا يمكن التراجع عنه';
+
+/** The hide frame carries the same red warning as delete, as the user chose to follow it. */
 const VISIBILITY_COPY: Record<StoryVisibilityAction, CopyWithoutContext> = {
   hide: {
     title: 'إخفاء القصة',
     question: 'لن تظهر هذه القصة للمستخدمين على MapMob بعد إخفائها.',
+    detail: FINAL_ACTION_WARNING,
+    detailAppearance: 'callout',
     confirmLabel: 'إخفاء القصة',
     tone: 'warning',
     icon: { name: 'eye-hide', size: HALO_GLYPH_SIZE },
@@ -33,7 +37,7 @@ const VISIBILITY_COPY: Record<StoryVisibilityAction, CopyWithoutContext> = {
 const DELETE_COPY: CopyWithoutContext = {
   title: 'حذف القصة',
   question: 'هل أنت متأكد من حذف هذه القصة؟',
-  detail: 'تنبيه: إجراء نهائي لا يمكن التراجع عنه',
+  detail: FINAL_ACTION_WARNING,
   detailAppearance: 'callout',
   confirmLabel: 'حذف القصة',
   tone: 'critical',
