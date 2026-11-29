@@ -53,6 +53,19 @@ describe('MerchantAuthHttpRepository', () => {
     await expect(response).rejects.toThrow(WRONG_CREDENTIALS_MESSAGE);
   });
 
+  it('signs the place owner in by phone, as the login route already accepts', async () => {
+    const { repository, http } = setUp();
+    const response = firstValueFrom(repository.signIn({ phone: '0931234567', password: 'secret' }));
+
+    const request = http.expectOne('https://api.test/owner/auth/login');
+    expect(request.request.body).toEqual({ phone: '0931234567', password: 'secret' });
+    request.flush(
+      { message: 'The phone or password is incorrect.' },
+      { status: 401, statusText: 'x' },
+    );
+    await expect(response).rejects.toThrow('رقم الهاتف أو كلمة المرور غير صحيحة');
+  });
+
   it('asks for a reset code by email', async () => {
     const { repository, http } = setUp();
     const response = firstValueFrom(repository.sendResetCode('a@b.com'));

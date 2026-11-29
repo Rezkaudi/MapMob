@@ -7,7 +7,8 @@ import { LiveEnvelope } from '../../../core/http/live-envelope';
 import { WRONG_CREDENTIALS_MESSAGE } from '../../auth/data/auth-messages';
 import { LiveLoginResponse } from '../../auth/data/live-login-response';
 import { AuthenticatedUser } from '../../auth/models/authenticated-user';
-import { Credentials } from '../../auth/models/credentials';
+import { WRONG_PHONE_CREDENTIALS_MESSAGE } from '../forms/merchant-auth-messages';
+import { MerchantCredentials, isPhoneCredentials } from '../models/merchant-credentials';
 import { MERCHANT_ROLE } from '../../auth/models/merchant-role';
 import { NewPassword } from '../models/new-password';
 import { PasswordResetGrant } from '../models/password-reset-grant';
@@ -20,7 +21,7 @@ export class MerchantAuthHttpRepository implements MerchantAuthRepository {
   private readonly httpClient = inject(HttpClient);
   private readonly authUrl = `${inject(API_BASE_URL)}/owner/auth`;
 
-  signIn(credentials: Credentials): Observable<AuthenticatedUser> {
+  signIn(credentials: MerchantCredentials): Observable<AuthenticatedUser> {
     return this.httpClient
       .post<LiveEnvelope<LiveLoginResponse>>(`${this.authUrl}/login`, credentials)
       .pipe(
@@ -28,7 +29,11 @@ export class MerchantAuthHttpRepository implements MerchantAuthRepository {
         catchError((error: unknown) =>
           throwError(() =>
             httpStatusOf(error) === HttpStatusCode.Unauthorized
-              ? new Error(WRONG_CREDENTIALS_MESSAGE)
+              ? new Error(
+                  isPhoneCredentials(credentials)
+                    ? WRONG_PHONE_CREDENTIALS_MESSAGE
+                    : WRONG_CREDENTIALS_MESSAGE,
+                )
               : error,
           ),
         ),

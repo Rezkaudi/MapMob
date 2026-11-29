@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, from, switchMap } from 'rxjs';
 import { mockRequest } from '../../../../mock/mock-delay';
 import { AuthenticatedUser } from '../../auth/models/authenticated-user';
-import { Credentials } from '../../auth/models/credentials';
+import { MerchantCredentials } from '../models/merchant-credentials';
 import { NewPassword } from '../models/new-password';
 import { PasswordResetGrant } from '../models/password-reset-grant';
 import { ResetCodeCheck } from '../models/reset-code-check';
@@ -13,7 +13,7 @@ import { MerchantAuthRepository } from './merchant-auth.repository';
 export class MerchantAuthMockRepository implements MerchantAuthRepository {
   private accounts: Promise<MerchantAuthMockAccounts> | null = null;
 
-  signIn(credentials: Credentials): Observable<AuthenticatedUser> {
+  signIn(credentials: MerchantCredentials): Observable<AuthenticatedUser> {
     return this.withAccounts((accounts) => accounts.signIn(credentials));
   }
 

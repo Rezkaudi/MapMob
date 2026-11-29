@@ -6,25 +6,31 @@
       [hasSpacedDescription]="true"
     />
 
+    <app-sign-in-method-tabs [method]="method()" (methodChange)="pickMethod($event)" />
+
     <!-- The frames reserve 283px for every form, so the blocks centre at the same height. -->
     <form
-      [formGroup]="form"
+      [formGroup]="activeForm()"
       (ngSubmit)="submit()"
       novalidate
       class="flex min-h-[283px] w-full flex-col gap-6 pb-4"
     >
-      <app-auth-text-field
-        label="البريد الالكتروني"
-        inputId="email"
-        placeholder="name@gmail.com"
-        [control]="form.controls.email"
-      />
+      @if (method() === 'phone') {
+        <app-auth-phone-field [control]="phoneForm.controls.phone" />
+      } @else {
+        <app-auth-text-field
+          label="البريد الالكتروني"
+          inputId="email"
+          placeholder="name@gmail.com"
+          [control]="emailForm.controls.email"
+        />
+      }
 
       <div class="flex w-full flex-col gap-2">
         <app-auth-password-field
           label="كلمة المرور"
           inputId="password"
-          [control]="form.controls.password"
+          [control]="activeForm().controls.password"
         />
         <a
           [routerLink]="routes.forgotPassword"

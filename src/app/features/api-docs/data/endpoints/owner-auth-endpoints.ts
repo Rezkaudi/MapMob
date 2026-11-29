@@ -40,7 +40,16 @@ export const OWNER_AUTH_FEATURE: ApiFeature = {
       body: {
         contentType: 'application/json',
         fields: [
-          field('email', 'string (email)'),
+          field(
+            'email',
+            'string (email)',
+            'Send email or phone, not both: the login has an email tab and a phone tab.',
+          ),
+          field(
+            'phone',
+            'string',
+            'Local Syrian form, "0" + 9 digits, e.g. "0931234567". Match the account whatever form it was saved in (0…, 963…, +963…).',
+          ),
           field('password', 'string', 'Plain text, over HTTPS only.'),
         ],
         example: OWNER_SIGN_IN_REQUEST,
@@ -57,7 +66,7 @@ export const OWNER_AUTH_FEATURE: ApiFeature = {
       errors: [
         {
           status: 401,
-          when: 'Wrong email or password, or the account or its place is suspended. Do not say which.',
+          when: 'Wrong email, phone or password, or the account or its place is suspended. Do not say which.',
           example: { message: 'These credentials do not match our records.' },
         },
         TOO_MANY_TRIES,

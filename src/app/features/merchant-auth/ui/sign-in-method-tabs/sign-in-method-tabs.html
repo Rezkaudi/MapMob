@@ -1,0 +1,16 @@
+@for (tab of tabs; track tab.method) {
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="tab.method === method()"
+    class="flex h-[31px] min-w-0 flex-col items-center border-b-2 text-[16px]/[22px] font-bold focus-visible:outline-2 focus-visible:outline-primary"
+    [class]="tab.width"
+    [class.border-primary]="tab.method === method()"
+    [class.text-text-primary]="tab.method === method()"
+    [class.border-transparent]="tab.method !== method()"
+    [class.text-text-secondary]="tab.method !== method()"
+    (click)="methodChange.emit(tab.method)"
+  >
+    {{ tab.label }}
+  </button>
+}

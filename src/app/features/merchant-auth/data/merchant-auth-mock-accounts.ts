@@ -1,11 +1,13 @@
 import { AuthenticatedUser } from '../../auth/models/authenticated-user';
-import { Credentials } from '../../auth/models/credentials';
+import { WRONG_PHONE_CREDENTIALS_MESSAGE } from '../forms/merchant-auth-messages';
+import { MerchantCredentials, isPhoneCredentials } from '../models/merchant-credentials';
 import { MERCHANT_ROLE } from '../../auth/models/merchant-role';
 import { NewPassword } from '../models/new-password';
 import { PasswordResetGrant } from '../models/password-reset-grant';
 import { ResetCodeCheck } from '../models/reset-code-check';
 
 const MERCHANT_EMAIL = 'merchant@merchant.com';
+const MERCHANT_PHONE = '0931234567';
 const FIRST_PASSWORD = 'merchant';
 const RESET_CODE = '123456';
 const RESET_TOKEN = 'mock-reset-token';
@@ -26,10 +28,13 @@ const SIGNED_IN_MERCHANT: AuthenticatedUser = {
 export class MerchantAuthMockAccounts {
   private password = FIRST_PASSWORD;
 
-  signIn(credentials: Credentials): AuthenticatedUser {
-    const isKnownMerchant = credentials.email.trim().toLowerCase() === MERCHANT_EMAIL;
+  signIn(credentials: MerchantCredentials): AuthenticatedUser {
+    const isPhone = isPhoneCredentials(credentials);
+    const isKnownMerchant = isPhone
+      ? credentials.phone === MERCHANT_PHONE
+      : credentials.email.trim().toLowerCase() === MERCHANT_EMAIL;
     if (!isKnownMerchant || credentials.password !== this.password) {
-      throw new Error(WRONG_CREDENTIALS_MESSAGE);
+      throw new Error(isPhone ? WRONG_PHONE_CREDENTIALS_MESSAGE : WRONG_CREDENTIALS_MESSAGE);
     }
     return SIGNED_IN_MERCHANT;
   }

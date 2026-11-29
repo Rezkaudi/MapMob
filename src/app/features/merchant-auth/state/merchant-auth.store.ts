@@ -3,9 +3,9 @@ import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { Observable, catchError, of, pipe, switchMap, tap } from 'rxjs';
 import { withRequestStatus } from '../../../shared/state/with-request-status';
-import { Credentials } from '../../auth/models/credentials';
 import { AuthStore } from '../../auth/state/auth.store';
 import { MerchantAuthRepository } from '../data/merchant-auth.repository';
+import { MerchantCredentials } from '../models/merchant-credentials';
 import { PasswordResetStep } from '../models/password-reset-step';
 
 interface MerchantAuthState {
@@ -43,7 +43,7 @@ export const MerchantAuthStore = signalStore(
   })),
   withMethods(
     (store, repository = inject(MerchantAuthRepository), authStore = inject(AuthStore)) => ({
-      signIn: rxMethod<Credentials>(
+      signIn: rxMethod<MerchantCredentials>(
         pipe(
           switchMap((credentials) =>
             store.runRequest(repository.signIn(credentials), (user) =>

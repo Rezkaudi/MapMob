@@ -25,6 +25,18 @@ describe('MerchantAuthMockRepository', () => {
     ).rejects.toThrow('البريد الإلكتروني أو كلمة المرور غير صحيحة');
   });
 
+  it('signs the demo merchant in by phone too, and names the phone when it is wrong', async () => {
+    const repository = new MerchantAuthMockRepository();
+
+    const user = await firstValueFrom(
+      repository.signIn({ phone: '0931234567', password: MERCHANT_PASSWORD }),
+    );
+    expect(user.name).toBe('أحمد');
+    await expect(
+      firstValueFrom(repository.signIn({ phone: '0931234500', password: MERCHANT_PASSWORD })),
+    ).rejects.toThrow('رقم الهاتف أو كلمة المرور غير صحيحة');
+  });
+
   it('accepts a reset code request for any email, so it never leaks which accounts exist', async () => {
     const repository = new MerchantAuthMockRepository();
 

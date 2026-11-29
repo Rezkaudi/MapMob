@@ -32,7 +32,13 @@ function render(repository: Partial<MerchantAuthRepository> = {}) {
     element.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     fixture.detectChanges();
   };
-  return { element, type, submit };
+  const pickTab = (label: string) => {
+    [...element.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+      .find((tab) => tab.textContent!.trim() === label)!
+      .click();
+    fixture.detectChanges();
+  };
+  return { element, type, submit, pickTab };
 }
 
 describe('MerchantSignInForm', () => {
@@ -106,5 +112,63 @@ describe('MerchantSignInForm', () => {
     expect(element.querySelector('[role="alert"]')!.textContent!.trim()).toBe(
       'البريد الإلكتروني أو كلمة المرور غير صحيحة',
     );
+  });
+
+  it('opens on the email tab, and the phone tab swaps the email box for the phone box', () => {
+    const { element, pickTab } = render();
+
+    expect(element.querySelector('#email')).not.toBeNull();
+    expect(element.querySelector('#phone')).toBeNull();
+
+    pickTab('رقم الهاتف');
+
+    expect(element.querySelector('#email')).toBeNull();
+    expect(element.querySelector('#phone')).not.toBeNull();
+    expect(element.querySelector('#password')).not.toBeNull();
+  });
+
+  it('signs in with the phone, sent as 0 and the 9 digits', () => {
+    const sent: unknown[] = [];
+    const { type, submit, pickTab } = render({
+      signIn: (credentials) => {
+        sent.push(credentials);
+        return of(MERCHANT);
+      },
+    });
+
+    pickTab('رقم الهاتف');
+    type('#phone', '931234567');
+    type('#password', 'merchant');
+    submit();
+
+    expect(sent).toEqual([{ phone: '0931234567', password: 'merchant' }]);
+  });
+
+  it('checks the phone tab with its own words, and clears them on a tab switch', () => {
+    const { element, type, submit, pickTab } = render({ signIn: () => NEVER });
+
+    pickTab('رقم الهاتف');
+    type('#phone', '123');
+    type('#password', 'merchant');
+    submit();
+    expect(element.querySelector('[role="alert"]')!.textContent!.trim()).toBe(
+      'أدخل رقم هاتف صحيحاً من 9 أرقام يبدأ بـ 9',
+    );
+
+    pickTab('البريد الالكتروني');
+    expect(element.querySelector('[role="alert"]')?.textContent?.trim() ?? '').toBe('');
+  });
+
+  it('drops the server error of one tab when the other tab is picked', () => {
+    const { element, type, submit, pickTab } = render({
+      signIn: () => throwError(() => new Error('البريد الإلكتروني أو كلمة المرور غير صحيحة')),
+    });
+
+    type('#email', 'merchant@merchant.com');
+    type('#password', 'wrong');
+    submit();
+    pickTab('رقم الهاتف');
+
+    expect(element.querySelector('[role="alert"]')?.textContent?.trim() ?? '').toBe('');
   });
 });
