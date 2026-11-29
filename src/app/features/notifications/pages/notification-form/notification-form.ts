@@ -39,6 +39,7 @@ import {
   NOTIFICATION_BODY_MAX_LENGTH,
   NOTIFICATION_TITLE_MAX_LENGTH,
   buildNotificationFormGroup,
+  toCopiedNotificationFormValue,
   toNotificationFormValue,
 } from '../../state/notification-form-group';
 import { NotificationFormStore } from '../../state/notification-form.store';
@@ -75,6 +76,8 @@ const NOTIFICATIONS_URL = '/admin/notifications';
 export class NotificationForm {
   /** Set on the edit route; the create route leaves it undefined. */
   readonly id = input<string | undefined>();
+  /** `?copyOf=` on the create route: the notification whose content starts the new one. */
+  readonly copyOf = input<string | undefined>();
 
   private readonly router = inject(Router);
   private readonly clock = inject(CLOCK);
@@ -95,7 +98,7 @@ export class NotificationForm {
   protected readonly recipientSearch = signal('');
 
   constructor() {
-    this.store.load(computed(() => this.id() ?? null));
+    this.store.load(computed(() => this.id() ?? this.copyOf() ?? null));
     this.store.estimateAudience(computed(() => toAudienceEstimateQuery(this.trackedValue())));
     this.store.searchRecipients(
       computed(() => ({ audience: this.trackedValue().audience, search: this.recipientSearch() })),
@@ -176,14 +179,20 @@ export class NotificationForm {
     }
     const draft = toNotificationDraft(this.form.getRawValue(), {
       image: this.image(),
-      hadSavedImage: Boolean(this.store.editedDetail()?.imageUrl),
+      hadSavedImage: Boolean(this.id() && this.store.editedDetail()?.imageUrl),
     });
     if (await this.store.save(this.id() ?? null, draft)) {
       this.router.navigateByUrl(NOTIFICATIONS_URL);
     }
   }
 
+  /** A copy starts without the picture: a new notification cannot reuse a saved file. */
   private fillFrom(detail: NotificationDetail): void {
+    if (!this.id()) {
+      this.form.reset(toCopiedNotificationFormValue(detail));
+      this.image.set(null);
+      return;
+    }
     this.form.reset(toNotificationFormValue(detail));
     this.image.set(toUploadedImage(detail.imageUrl));
   }

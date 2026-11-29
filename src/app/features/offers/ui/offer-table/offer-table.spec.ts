@@ -64,10 +64,12 @@ describe('OfferTable', () => {
     expect((second.querySelector('input[type="checkbox"]') as HTMLInputElement).checked).toBe(true);
   });
 
-  it('opens an offer from its title and from "عرض التفاصيل", and asks to delete from "حذف"', () => {
+  it('opens an offer from its title and from "عرض التفاصيل", edits from "تعديل", and asks to delete from "حذف"', () => {
     const fixture = render();
     const view = vi.fn();
     const remove = vi.fn();
+    const edit = vi.fn();
+    fixture.componentInstance.edit.subscribe(edit);
     fixture.componentInstance.view.subscribe(view);
     fixture.componentInstance.remove.subscribe(remove);
     const element = fixture.nativeElement as HTMLElement;
@@ -81,12 +83,15 @@ describe('OfferTable', () => {
 
     (element.querySelector('tbody tr button[data-role="open-offer"]') as HTMLButtonElement).click();
     const items = openMenuItems();
-    expect(items.map((item) => item.textContent?.trim())).toEqual(['عرض التفاصيل', 'حذف']);
+    expect(items.map((item) => item.textContent?.trim())).toEqual(['عرض التفاصيل', 'تعديل', 'حذف']);
     items[0].click();
     fixture.detectChanges();
     openMenuItems()[1].click();
+    fixture.detectChanges();
+    openMenuItems()[2].click();
 
     expect(view.mock.calls).toEqual([[WINTER], [WINTER]]);
+    expect(edit).toHaveBeenCalledWith(WINTER);
     expect(remove).toHaveBeenCalledWith(WINTER);
   });
 

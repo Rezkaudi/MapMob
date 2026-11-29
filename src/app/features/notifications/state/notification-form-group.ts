@@ -76,3 +76,8 @@ export function toNotificationFormValue(detail: NotificationDetail): Notificatio
     sendTime: moment?.time ?? null,
   };
 }
+
+/** A copy keeps what was said and to whom, and goes out now: the original's time may have passed. */
+export function toCopiedNotificationFormValue(detail: NotificationDetail): NotificationFormValue {
+  return { ...toNotificationFormValue(detail), timing: 'now', sendDay: null, sendTime: null };
+}

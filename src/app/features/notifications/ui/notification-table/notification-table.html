@@ -81,7 +81,9 @@
                 [isEditVisible]="true"
                 [isStatusChangeVisible]="false"
                 (view)="view.emit(row.notification)"
+                duplicateLabel="نسخ الإشعار"
                 (edit)="edit.emit(row.notification)"
+                (duplicate)="duplicate.emit(row.notification)"
                 (remove)="remove.emit(row.notification)"
               />
             </td>

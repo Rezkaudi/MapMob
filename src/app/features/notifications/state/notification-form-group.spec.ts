@@ -3,6 +3,7 @@ import {
   NOTIFICATION_BODY_MAX_LENGTH,
   NOTIFICATION_TITLE_MAX_LENGTH,
   buildNotificationFormGroup,
+  toCopiedNotificationFormValue,
   toNotificationFormValue,
 } from './notification-form-group';
 
@@ -121,5 +122,22 @@ describe('toNotificationFormValue', () => {
     );
 
     expect(value).toMatchObject({ timing: 'now', sendDay: null, sendTime: null });
+  });
+});
+
+describe('toCopiedNotificationFormValue', () => {
+  it('keeps the content and the audience, but sends the copy straight away', () => {
+    const detail = buildNotificationDetail({
+      recipientMode: 'location',
+      governorateId: 'governorate-1',
+      sendAt: '2026-09-10T10:00',
+    });
+
+    expect(toCopiedNotificationFormValue(detail)).toEqual({
+      ...toNotificationFormValue(detail),
+      timing: 'now',
+      sendDay: null,
+      sendTime: null,
+    });
   });
 });

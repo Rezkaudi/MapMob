@@ -122,11 +122,7 @@ describe('NotificationsStore', () => {
     expect(await store.rescheduleNotification('n1', '2026-09-18T16:30')).toBe(true);
     expect(await store.resendNotification('n1', null)).toBe(true);
 
-    expect(writes).toEqual([
-      'delete n1',
-      'reschedule n1 2026-09-18T16:30',
-      'resend n1 null',
-    ]);
+    expect(writes).toEqual(['delete n1', 'reschedule n1 2026-09-18T16:30', 'resend n1 null']);
     expect(requestedQueries).toHaveLength(3);
   });
 

@@ -144,7 +144,7 @@
         [disabled]="!canSend()"
         (click)="send()"
       >
-        <span>إرسال الإشعار</span>
+        <span>إرسال الإشعار ({{ selectedCount() }})</span>
         <app-icon name="send" [size]="12" />
       </button>
       <button

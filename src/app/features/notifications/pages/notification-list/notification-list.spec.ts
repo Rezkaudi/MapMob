@@ -108,9 +108,11 @@ describe('NotificationList', () => {
 
     buttonNamed(page.element.querySelector('app-page-header')!, 'إنشاء إشعار جديد').click();
     pickRowMenuItem(page, 0, 'تعديل');
+    pickRowMenuItem(page, 0, 'نسخ الإشعار');
 
     expect(page.navigateByUrl).toHaveBeenCalledWith('/admin/notifications/new');
     expect(page.navigateByUrl).toHaveBeenCalledWith('/admin/notifications/n1/edit');
+    expect(page.navigateByUrl).toHaveBeenCalledWith('/admin/notifications/new?copyOf=n1');
   });
 
   it('asks before deleting a notification, then deletes it', async () => {

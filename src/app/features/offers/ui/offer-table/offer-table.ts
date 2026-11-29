@@ -41,6 +41,7 @@ export class OfferTable {
   readonly rowToggle = output<string>();
   readonly allToggle = output<void>();
   readonly view = output<Offer>();
+  readonly edit = output<Offer>();
   readonly remove = output<Offer>();
 
   protected readonly columnWidths = COLUMN_WIDTHS;

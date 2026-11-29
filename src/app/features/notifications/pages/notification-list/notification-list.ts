@@ -62,6 +62,11 @@ export class NotificationList {
     this.router.navigateByUrl(`${NOTIFICATIONS_URL}/new`);
   }
 
+  /** The copy opens as a new notification in the form; the server's own copy would be a draft. */
+  protected copyNotification(notification: AppNotification): void {
+    this.router.navigateByUrl(`${NOTIFICATIONS_URL}/new?copyOf=${notification.id}`);
+  }
+
   protected editNotification(notification: AppNotification): void {
     this.router.navigateByUrl(`${NOTIFICATIONS_URL}/${notification.id}/edit`);
   }

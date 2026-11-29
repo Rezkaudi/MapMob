@@ -155,6 +155,19 @@ describe('OfferList', () => {
     expect(element.querySelector('app-offer-detail-drawer')).toBeNull();
   });
 
+  it('goes to the edit page from "تعديل" in the row menu', () => {
+    const { fixture, element, navigateByUrl } = createPage();
+
+    (element.querySelector('tbody tr app-row-actions-menu button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    buttonNamed(
+      document.querySelector('[data-testid="action-menu-panel"]') as HTMLElement,
+      'تعديل',
+    ).click();
+
+    expect(navigateByUrl).toHaveBeenCalledWith('/admin/offers/offer-1/edit');
+  });
+
   it('goes to the edit page of the open offer', () => {
     const { fixture, element, navigateByUrl } = createPage();
 

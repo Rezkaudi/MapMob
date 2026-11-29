@@ -75,8 +75,10 @@
             <td class="text-center">
               <app-row-actions-menu
                 primaryAction="view"
+                [isEditVisible]="true"
                 [isStatusChangeVisible]="false"
                 (view)="view.emit(offer)"
+                (edit)="edit.emit(offer)"
                 (remove)="remove.emit(offer)"
               />
             </td>

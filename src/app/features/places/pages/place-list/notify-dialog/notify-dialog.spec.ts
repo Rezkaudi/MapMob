@@ -58,6 +58,12 @@ describe('NotifyDialog', () => {
     expect(submit.disabled).toBe(false);
   });
 
+  it('writes how many stores it goes to on the send button, as "إرسال الإشعار (12)"', () => {
+    const submit = build(12).nativeElement.querySelector('[data-testid="notify-submit"]');
+
+    expect(submit.textContent.trim()).toBe('إرسال الإشعار (12)');
+  });
+
   it('sends the written notification', () => {
     const fixture = build();
     typeInto(fixture, '#notification-title', 'تحديث');

@@ -54,6 +54,7 @@
       (allToggle)="store.toggleAllVisible()"
       (view)="detailStore.open($event.id)"
       (edit)="editNotification($event)"
+      (duplicate)="copyNotification($event)"
       (remove)="pendingDeletion.set($event)"
     />
 

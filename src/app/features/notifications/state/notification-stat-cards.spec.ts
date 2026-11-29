@@ -16,10 +16,6 @@ describe('buildNotificationStatCards', () => {
   });
 
   it('shows zeros before the summary has loaded', () => {
-    expect(buildNotificationStatCards(null).map((card) => card.value)).toEqual([
-      '0',
-      '0',
-      '0',
-    ]);
+    expect(buildNotificationStatCards(null).map((card) => card.value)).toEqual(['0', '0', '0']);
   });
 });

@@ -54,6 +54,7 @@
       (rowToggle)="store.toggleSelected($event)"
       (allToggle)="store.toggleAllVisible()"
       (view)="detailStore.open($event.id)"
+      (edit)="editOffer($event)"
       (remove)="pendingDeletion.set($event)"
     />
 

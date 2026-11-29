@@ -100,24 +100,30 @@ describe('NotificationTable', () => {
     const picks: string[] = [];
     fixture.componentInstance.view.subscribe((row) => picks.push(`view ${row.id}`));
     fixture.componentInstance.edit.subscribe((row) => picks.push(`edit ${row.id}`));
+    fixture.componentInstance.duplicate.subscribe((row) => picks.push(`copy ${row.id}`));
     fixture.componentInstance.remove.subscribe((row) => picks.push(`delete ${row.id}`));
 
     (fixture.nativeElement.querySelector('[data-role="open-notification"]') as HTMLElement).click();
     openMenuItem(fixture, 0, 'عرض التفاصيل');
     openMenuItem(fixture, 0, 'تعديل');
+    openMenuItem(fixture, 0, 'نسخ الإشعار');
     openMenuItem(fixture, 1, 'حذف');
 
-    expect(picks).toEqual(['view n1', 'view n1', 'edit n1', 'delete n2']);
+    expect(picks).toEqual(['view n1', 'view n1', 'edit n1', 'copy n1', 'delete n2']);
   });
 
-  it('has no "نسخ الإشعار" item, because the server saves every copy as a draft', () => {
+  it('lists the menu items in the design order', () => {
     const fixture = render();
     const row = fixture.nativeElement.querySelector('tbody tr') as HTMLElement;
     (row.querySelector('button[aria-haspopup]') as HTMLButtonElement).click();
     fixture.detectChanges();
 
-    const menu = fixture.nativeElement.querySelector('[data-testid="action-menu-panel"]') as HTMLElement;
-    expect(menu.textContent).not.toContain('نسخ');
+    const menu = fixture.nativeElement.querySelector(
+      '[data-testid="action-menu-panel"]',
+    ) as HTMLElement;
+    expect(Array.from(menu.querySelectorAll('button'), (item) => item.textContent?.trim())).toEqual(
+      ['عرض التفاصيل', 'تعديل', 'نسخ الإشعار', 'حذف'],
+    );
   });
 
   it('shows skeleton rows while loading and the message when nothing matches', () => {

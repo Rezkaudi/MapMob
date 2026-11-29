@@ -12,7 +12,7 @@ const OPTIONS = {
 };
 const RECIPIENT = { id: 'r1', name: 'سارة أحمد التميمي', phone: '0501234567', city: 'طرطوس' };
 
-async function createPage(editingId?: string) {
+async function createPage(editingId?: string, copyOf?: string) {
   const saved: { id: string | null; draft: NotificationDraft }[] = [];
   const searches: string[] = [];
   const repository: Partial<NotificationRepository> = {
@@ -52,6 +52,9 @@ async function createPage(editingId?: string) {
   const fixture = TestBed.createComponent(NotificationForm);
   if (editingId) {
     fixture.componentRef.setInput('id', editingId);
+  }
+  if (copyOf) {
+    fixture.componentRef.setInput('copyOf', copyOf);
   }
   fixture.detectChanges();
   await fixture.whenStable();
@@ -177,6 +180,21 @@ describe('NotificationForm', () => {
       sendAt: null,
     });
     expect(page.navigateByUrl).toHaveBeenCalledWith('/admin/notifications');
+  });
+
+  it('opens a copy as a new notification, filled in to send now, and creates it', async () => {
+    const page = await createPage(undefined, 'n9');
+
+    expect(page.element.querySelector('h1')?.textContent?.trim()).toBe('إنشاء إشعار جديد');
+    expect((page.element.querySelector('#notification-title') as HTMLInputElement).value).toBe(
+      'عروض الصيف',
+    );
+
+    buttonNamed(page, 'إرسال الإشعار').click();
+    await settle(page);
+
+    expect(page.saved[0].id).toBeNull();
+    expect(page.saved[0].draft).toMatchObject({ title: 'عروض الصيف', sendAt: null });
   });
 
   it('opens a notification for editing filled in, and saves it', async () => {
