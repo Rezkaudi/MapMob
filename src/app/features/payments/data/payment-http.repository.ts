@@ -31,6 +31,7 @@ import { LiveOfferStoreOptions } from './live-offer-store-options';
 import { LivePaymentStore } from './live-payment-store';
 import { LivePaymentSubscription } from './live-payment-subscription';
 import { LivePaymentSummary } from './live-payment-summary';
+import { toMoneyTotals } from './live-payment-totals';
 import { toPaymentFilterParams } from './payment-query-params';
 import { PaymentRepository } from './payment.repository';
 
@@ -64,9 +65,9 @@ export class PaymentHttpRepository implements PaymentRepository {
     }).pipe(
       map(({ allTime, thisMonth, thisDay }) => ({
         transactionCount: allTime.total_count,
-        cumulativeTotal: Number(allTime.total_amount),
-        monthTotal: Number(thisMonth.total_amount),
-        todayTotal: Number(thisDay.total_amount),
+        cumulativeTotals: toMoneyTotals(allTime.totals),
+        monthTotals: toMoneyTotals(thisMonth.totals),
+        todayTotals: toMoneyTotals(thisDay.totals),
       })),
     );
   }

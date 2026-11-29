@@ -7,7 +7,12 @@ import { buildPaymentDetail } from '../testing/payment-fixture';
 import { PAYMENTS_PAGE_SIZE, PaymentsStore } from './payments.store';
 
 const PHARMACY = buildPaymentDetail();
-const SUMMARY = { todayTotal: 20, transactionCount: 400, monthTotal: 200, cumulativeTotal: 1200 };
+const SUMMARY = {
+  transactionCount: 400,
+  todayTotals: [{ amount: 20, currency: 'USD' as const }],
+  monthTotals: [{ amount: 200, currency: 'USD' as const }],
+  cumulativeTotals: [{ amount: 1200, currency: 'USD' as const }],
+};
 
 function createStore(overrides: Partial<PaymentRepository> = {}) {
   const requestedQueries: PaymentQuery[] = [];
@@ -40,7 +45,12 @@ describe('PaymentsStore', () => {
 
     expect(store.entries()).toEqual([PHARMACY]);
     expect(store.totalCount()).toBe(1);
-    expect(store.statCards().map((card) => card.value)).toEqual(['$1200', '200$', '20$', '400']);
+    expect(store.statCards().map((card) => card.value)).toEqual([
+      '⁨1,200 $⁩',
+      '⁨200 $⁩',
+      '⁨20 $⁩',
+      '400',
+    ]);
   });
 
   it('reports a failed load without blocking the summary', () => {

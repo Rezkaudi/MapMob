@@ -105,20 +105,36 @@ describe('PaymentHttpRepository', () => {
       '2026-10-14',
     ]);
     summaries[0].flush({
-      data: { total_amount: '900.50', total_count: 7, paid_count: 5, pending_count: 2 },
+      data: {
+        totals: [
+          { currency_code: 'SYP', amount: '700.00' },
+          { currency_code: 'USD', amount: '900.50' },
+        ],
+        total_count: 7,
+        paid_count: 5,
+        pending_count: 2,
+      },
     });
     summaries[1].flush({
-      data: { total_amount: '120.00', total_count: 2, paid_count: 2, pending_count: 0 },
+      data: {
+        totals: [{ currency_code: 'USD', amount: '120.00' }],
+        total_count: 2,
+        paid_count: 2,
+        pending_count: 0,
+      },
     });
     summaries[2].flush({
-      data: { total_amount: '25.00', total_count: 1, paid_count: 1, pending_count: 0 },
+      data: { totals: [], total_count: 0, paid_count: 0, pending_count: 0 },
     });
 
     expect(await response).toEqual({
       transactionCount: 7,
-      cumulativeTotal: 900.5,
-      monthTotal: 120,
-      todayTotal: 25,
+      cumulativeTotals: [
+        { amount: 700, currency: 'SYP' },
+        { amount: 900.5, currency: 'USD' },
+      ],
+      monthTotals: [{ amount: 120, currency: 'USD' }],
+      todayTotals: [],
     });
   });
 
