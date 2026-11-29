@@ -34,7 +34,7 @@ export function withSubscriptionOverview() {
     withComputed(({ overview, cycle, today }) => ({
       hero: computed(() => {
         const loaded = overview();
-        return loaded ? buildSubscriptionHero(loaded) : null;
+        return loaded ? buildSubscriptionHero(loaded, today) : null;
       }),
       usageCards: computed(() => {
         const loaded = overview();
@@ -42,7 +42,7 @@ export function withSubscriptionOverview() {
       }),
       planCards: computed(() => {
         const loaded = overview();
-        return loaded ? buildPlanCards(loaded, cycle(), today) : [];
+        return loaded ? buildPlanCards(loaded, cycle()) : [];
       }),
       historyRows: computed(() => buildHistoryRows(overview()?.history ?? [])),
     })),

@@ -70,7 +70,6 @@ const SETTLED = 'border border-primary/20 bg-primary/10 text-primary';
 export function pickPlanActionClasses(kind: PlanActionKind, isInverse: boolean): string {
   switch (kind) {
     case 'upgrade':
-    case 'renewal':
       return isInverse ? ON_BLUE : SOLID;
     case 'downgrade':
       return 'border border-text-secondary text-text-primary hover:bg-surface-muted';

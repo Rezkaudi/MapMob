@@ -13,4 +13,8 @@ export interface SubscriptionHeroView {
   /** null on the top tier, which hides "ترقية الباقة". */
   readonly upgradeTarget: MerchantPlan | null;
   readonly canUpgrade: boolean;
+  /** "تجديد الاشتراك": a paid plan in its last week, or after it ran out. */
+  readonly isRenewalVisible: boolean;
+  /** Locked while another request waits. */
+  readonly canRenew: boolean;
 }

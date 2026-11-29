@@ -6,10 +6,8 @@ import {
 } from '../testing/merchant-subscription-fixture';
 import { buildPlanCards } from './plan-cards';
 
-const TODAY = '2026-09-10';
-
 describe('plan cards', () => {
-  const [free, basic, featured] = buildPlanCards(buildOverview(), 'monthly', TODAY);
+  const [free, basic, featured] = buildPlanCards(buildOverview(), 'monthly');
 
   it('keeps the cheapest first, so RTL puts the free plan on the right', () => {
     expect([free.plan.id, basic.plan.id, featured.plan.id]).toEqual([
@@ -41,7 +39,7 @@ describe('plan cards', () => {
   });
 
   it('switches paid plans to the yearly price and wording', () => {
-    const [, yearlyBasic] = buildPlanCards(buildOverview(), 'yearly', TODAY);
+    const [, yearlyBasic] = buildPlanCards(buildOverview(), 'yearly');
 
     expect(yearlyBasic.amountText).toBe('1,440,000');
     expect(yearlyBasic.periodText).toBe('/ سنوياً');

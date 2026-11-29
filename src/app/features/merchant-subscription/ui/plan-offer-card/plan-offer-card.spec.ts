@@ -4,7 +4,7 @@ import { buildPlanCards } from '../../state/plan-cards';
 import { buildOverview } from '../../testing/merchant-subscription-fixture';
 import { PlanOfferCard } from './plan-offer-card';
 
-const [FREE, BASIC, FEATURED] = buildPlanCards(buildOverview(), 'monthly', '2026-09-10');
+const [FREE, BASIC, FEATURED] = buildPlanCards(buildOverview(), 'monthly');
 
 function render(card: PlanCardView) {
   const fixture = TestBed.createComponent(PlanOfferCard);

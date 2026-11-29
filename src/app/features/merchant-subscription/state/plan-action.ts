@@ -2,34 +2,28 @@ import { MerchantPlan } from '../models/merchant-plan';
 import { MerchantSubscriptionOverview } from '../models/merchant-subscription-overview';
 import { PlanAction } from '../models/plan-action';
 import { PLAN_TIER_RANK } from './plan-tier-rank';
-import { isRenewalDue } from './renewal-window';
 
 function rankCurrentTier(overview: MerchantSubscriptionOverview): number {
   const current = overview.plans.find((plan) => plan.id === overview.current.plan.id);
   return PLAN_TIER_RANK[current?.tier ?? 'free'];
 }
 
-function chooseCurrentAction(
-  plan: MerchantPlan,
-  overview: MerchantSubscriptionOverview,
-  today: string,
-): PlanAction {
-  const canRenew = plan.tier !== 'free' && isRenewalDue(overview.current, today);
-  return canRenew
-    ? { kind: 'renewal', label: 'تجديد الاشتراك', isDisabled: overview.pendingRequest !== null }
-    : { kind: 'current', label: 'باقتك الحالية النشطة', isDisabled: true };
-}
+/** The current plan never renews from its card: "تجديد الاشتراك" lives on the hero. */
+const CURRENT_ACTION: PlanAction = {
+  kind: 'current',
+  label: 'باقتك الحالية النشطة',
+  isDisabled: true,
+};
 
 export function choosePlanAction(
   plan: MerchantPlan,
   overview: MerchantSubscriptionOverview,
-  today: string,
 ): PlanAction {
   if (overview.pendingRequest?.plan.id === plan.id) {
     return { kind: 'pending', label: 'طلبك قيد المراجعة', isDisabled: true };
   }
   if (plan.id === overview.current.plan.id) {
-    return chooseCurrentAction(plan, overview, today);
+    return CURRENT_ACTION;
   }
   // One request at a time: the server refuses a second one with 409 anyway.
   const isDisabled = overview.pendingRequest !== null;

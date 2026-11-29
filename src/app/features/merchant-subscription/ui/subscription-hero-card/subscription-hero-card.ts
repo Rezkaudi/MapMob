@@ -13,5 +13,6 @@ import { SubscriptionStatusBadge } from '../subscription-status-badge/subscripti
 export class SubscriptionHeroCard {
   readonly hero = input.required<SubscriptionHeroView>();
   readonly upgrade = output<void>();
+  readonly renew = output<void>();
   readonly details = output<void>();
 }

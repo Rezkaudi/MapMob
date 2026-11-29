@@ -28,7 +28,7 @@ describe('ProductDialog', () => {
     expect(text).toContain('السعر');
     expect(text).toContain('الحالة');
     expect(text).toContain('رابط الطلب');
-    expect(text).toContain('يستخدم لنقل المستخدم إلى منصة أو تطبيق الطلب الخارجي.');
+    expect(text).not.toContain('يستخدم لنقل المستخدم');
   });
 
   it('puts the Arabic name on the right and the English one beside it, written left to right', () => {
@@ -213,14 +213,6 @@ describe('ProductDialog', () => {
 
     expect(drafts[0].imageFile).toBeNull();
     expect(drafts[0].imageUrl).toBe('');
-  });
-
-  it('can leave out the order link hint, as the merchant frame does', () => {
-    const fixture = TestBed.createComponent(ProductDialog);
-    fixture.componentRef.setInput('isOrderUrlHintVisible', false);
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.textContent).not.toContain('يستخدم لنقل المستخدم');
   });
 
   it('draws the cancel button as tall as the submit button (44px)', () => {

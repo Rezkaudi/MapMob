@@ -1,6 +1,7 @@
 import { PlanChangeKind } from './plan-change-kind';
 
-export type PlanActionKind = PlanChangeKind | 'current' | 'pending';
+/** Renewal opens from the hero, so a card never offers it. */
+export type PlanActionKind = Exclude<PlanChangeKind, 'renewal'> | 'current' | 'pending';
 
 /** The button at the foot of a plan card. */
 export interface PlanAction {

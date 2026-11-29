@@ -1,4 +1,4 @@
-import { computed, inject } from '@angular/core';
+import { Signal, computed, inject } from '@angular/core';
 import {
   patchState,
   signalStoreFeature,
@@ -15,6 +15,7 @@ import { MerchantSubscriptionOverview } from '../models/merchant-subscription-ov
 import { PlanCardView } from '../models/plan-card-view';
 import { PlanChangeRequest } from '../models/plan-change-request';
 import { SubscriptionDialog } from '../models/subscription-dialog';
+import { SubscriptionHeroView } from '../models/subscription-hero-view';
 import { SubscriptionRecord } from '../models/subscription-record';
 import { findUpgradeTarget } from './plan-action';
 import { buildDowngradeView } from './plan-downgrade-view';
@@ -24,6 +25,7 @@ import { buildSubscriptionDetails } from './subscription-details';
 /** What the dialogs need from the overview feature they sit on. */
 type OverviewState = { overview: MerchantSubscriptionOverview | null; cycle: BillingCycle };
 type OverviewEditing = { markRequestPending(request: PlanChangeRequest): void };
+type OverviewViews = { hero: Signal<SubscriptionHeroView | null> };
 
 interface SubscriptionDialogState {
   readonly dialog: SubscriptionDialog | null;
@@ -34,7 +36,11 @@ interface SubscriptionDialogState {
 /** The details dialog and the three plan-change dialogs, each sent as one request. */
 export function withSubscriptionDialogs() {
   return signalStoreFeature(
-    { state: type<OverviewState>(), methods: type<OverviewEditing>() },
+    {
+      state: type<OverviewState>(),
+      props: type<OverviewViews>(),
+      methods: type<OverviewEditing>(),
+    },
     withState<SubscriptionDialogState>({ dialog: null, isRequestSent: false }),
     withSaveStatus(),
     withComputed(({ dialog, overview, cycle }) => ({
@@ -86,14 +92,17 @@ export function withSubscriptionDialogs() {
             open({ kind: 'upgrade', plan });
           }
         },
+        openHeroRenewal(): void {
+          if (store.hero()?.canRenew) {
+            open({ kind: 'renewal' });
+          }
+        },
         openPlanAction({ plan, action }: PlanCardView): void {
           if (action.isDisabled) {
             return;
           }
           if (action.kind === 'upgrade' || action.kind === 'downgrade') {
             open({ kind: action.kind, plan });
-          } else if (action.kind === 'renewal') {
-            open({ kind: 'renewal' });
           }
         },
         closeDialog(): void {

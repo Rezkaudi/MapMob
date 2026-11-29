@@ -40,15 +40,7 @@
       </div>
       <div data-role="detail-row" class="flex items-center justify-between gap-4 pt-0.5">
         <dt>الحالة</dt>
-        <dd class="flex items-center gap-1.5 py-1 pe-3 font-bold">
-          <span
-            data-role="status-dot"
-            class="size-1.5 rounded-full"
-            [class]="statusDot()"
-            aria-hidden="true"
-          ></span>
-          <span>{{ detail().card.statusLabel }}</span>
-        </dd>
+        <dd class="py-1 pe-3 font-bold">{{ detail().card.statusLabel }}</dd>
       </div>
     </dl>
   </div>

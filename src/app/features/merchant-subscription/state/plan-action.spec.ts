@@ -8,9 +8,6 @@ import {
 } from '../testing/merchant-subscription-fixture';
 import { choosePlanAction, findUpgradeTarget } from './plan-action';
 
-const EARLY_IN_PERIOD = '2026-09-10';
-const LAST_WEEK = '2026-09-29';
-
 function pending(planId: string): PlanChangeRequest {
   return {
     id: 'request-1',
@@ -25,37 +22,21 @@ function pending(planId: string): PlanChangeRequest {
 describe('plan action', () => {
   const overview = buildOverview();
 
-  it('marks the current plan as the active one, with nothing to press', () => {
-    expect(choosePlanAction(BASIC_PLAN, overview, EARLY_IN_PERIOD)).toEqual({
+  it('marks the current plan as the active one, with nothing to press, even when renewal is due', () => {
+    expect(choosePlanAction(BASIC_PLAN, overview)).toEqual({
       kind: 'current',
       label: 'باقتك الحالية النشطة',
       isDisabled: true,
     });
   });
 
-  it('offers to renew the current paid plan in its last week', () => {
-    expect(choosePlanAction(BASIC_PLAN, overview, LAST_WEEK)).toEqual({
-      kind: 'renewal',
-      label: 'تجديد الاشتراك',
-      isDisabled: false,
-    });
-  });
-
-  it('never offers to renew the free plan', () => {
-    const onFree = buildOverview({
-      current: { ...CURRENT_RECORD, plan: { id: FREE_PLAN.id, name: FREE_PLAN.name } },
-    });
-
-    expect(choosePlanAction(FREE_PLAN, onFree, LAST_WEEK).kind).toBe('current');
-  });
-
   it('offers an upgrade on a dearer tier and a move on a cheaper one', () => {
-    expect(choosePlanAction(FEATURED_PLAN, overview, EARLY_IN_PERIOD)).toEqual({
+    expect(choosePlanAction(FEATURED_PLAN, overview)).toEqual({
       kind: 'upgrade',
       label: 'ترقية الباقة الآن',
       isDisabled: false,
     });
-    expect(choosePlanAction(FREE_PLAN, overview, EARLY_IN_PERIOD)).toEqual({
+    expect(choosePlanAction(FREE_PLAN, overview)).toEqual({
       kind: 'downgrade',
       label: 'اختيار الباقة المجانية',
       isDisabled: false,
@@ -65,12 +46,12 @@ describe('plan action', () => {
   it('shows the requested plan as under review and locks the others', () => {
     const waiting = buildOverview({ pendingRequest: pending(FEATURED_PLAN.id) });
 
-    expect(choosePlanAction(FEATURED_PLAN, waiting, EARLY_IN_PERIOD)).toEqual({
+    expect(choosePlanAction(FEATURED_PLAN, waiting)).toEqual({
       kind: 'pending',
       label: 'طلبك قيد المراجعة',
       isDisabled: true,
     });
-    expect(choosePlanAction(FREE_PLAN, waiting, EARLY_IN_PERIOD).isDisabled).toBe(true);
+    expect(choosePlanAction(FREE_PLAN, waiting).isDisabled).toBe(true);
   });
 
   it('upgrades the hero to the next tier up, and to nothing from the top', () => {

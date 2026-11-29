@@ -100,6 +100,22 @@ describe('MerchantSubscriptionStore', () => {
     expect(store.requestView()?.rows[1].value).toBe('الباقة المميزة');
   });
 
+  it('opens the renewal request from the hero once renewal is due', () => {
+    const { store } = setUp(LAST_WEEK);
+
+    store.openHeroRenewal();
+
+    expect(store.requestView()?.title).toBe('طلب تجديد الاشتراك');
+  });
+
+  it('opens no renewal from the hero before the last week', () => {
+    const { store } = setUp();
+
+    store.openHeroRenewal();
+
+    expect(store.requestView()).toBeNull();
+  });
+
   it("opens the dialog each plan card's button asks for", () => {
     const { store } = setUp(LAST_WEEK);
     const [free, basic, featured] = store.planCards();
@@ -108,7 +124,7 @@ describe('MerchantSubscriptionStore', () => {
     expect(store.downgradeView()?.title).toBe('الانتقال إلى الباقة المجانية');
 
     store.openPlanAction(basic);
-    expect(store.requestView()?.title).toBe('طلب تجديد الاشتراك');
+    expect(store.requestView()).toBeNull();
 
     store.openPlanAction(featured);
     expect(store.requestView()?.title).toBe('طلب ترقية الباقة');

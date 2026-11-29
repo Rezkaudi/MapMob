@@ -81,6 +81,17 @@
           ترقية الباقة
         </button>
       }
+      @if (hero().isRenewalVisible) {
+        <button
+          data-role="renew"
+          type="button"
+          class="h-11 rounded-lg border border-primary bg-surface px-5 text-[16px]/[16px] font-bold tracking-[0.5px] text-primary hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-50 lg:w-[221px]"
+          [disabled]="!hero().canRenew"
+          (click)="renew.emit()"
+        >
+          تجديد الاشتراك
+        </button>
+      }
       <button
         data-role="details"
         type="button"

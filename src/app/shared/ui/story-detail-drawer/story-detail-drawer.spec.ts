@@ -66,17 +66,12 @@ describe('StoryDetailDrawer', () => {
     expect(dates.map((date) => date.getAttribute('dir'))).toEqual(['ltr', 'ltr']);
   });
 
-  it('marks an active story green, a hidden one amber and an expired one grey', () => {
-    const dot = (detail: StoryDetailView) =>
-      build(detail).element.querySelector('[data-role="status-dot"]')!.className;
+  it('writes the status as a word only, with no coloured dot, as the new design does', () => {
+    const { element } = build(buildStoryDetailView());
 
-    expect(dot(buildStoryDetailView())).toContain('bg-status-success');
-    expect(dot(buildStoryDetailView({ card: buildHiddenStoryVisualCard() }))).toContain(
-      'bg-accent',
-    );
-    expect(dot(buildStoryDetailView({ card: buildExpiredStoryVisualCard() }))).toContain(
-      'bg-text-secondary',
-    );
+    expect(element.querySelector('[data-role="status-dot"]')).toBeNull();
+    const status = [...element.querySelectorAll('[data-role="detail-row"]')].at(-1)!;
+    expect(status.querySelector('dd')!.textContent!.trim()).toBe('نشطة');
   });
 
   it('asks to delete from the red button in the footer, the bin first on the right', () => {

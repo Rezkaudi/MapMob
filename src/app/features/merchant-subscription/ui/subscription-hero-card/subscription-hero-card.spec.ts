@@ -6,7 +6,10 @@ import { SubscriptionHeroCard } from './subscription-hero-card';
 
 function render(patch: Partial<SubscriptionHeroView> = {}) {
   const fixture = TestBed.createComponent(SubscriptionHeroCard);
-  fixture.componentRef.setInput('hero', { ...buildSubscriptionHero(buildOverview()), ...patch });
+  fixture.componentRef.setInput('hero', {
+    ...buildSubscriptionHero(buildOverview(), '2026-09-10'),
+    ...patch,
+  });
   fixture.detectChanges();
   return fixture;
 }
@@ -35,6 +38,23 @@ describe('SubscriptionHeroCard', () => {
     expect(tiles[0].querySelector('dd')?.textContent?.trim()).toBe('01 / 09 / 2026');
     expect(tiles[0].querySelector('dd')?.getAttribute('dir')).toBe('ltr');
     expect(tiles[2].querySelector('dd')?.textContent?.trim()).toBe('الدفع النقدي المباشر');
+  });
+
+  it('shows "تجديد الاشتراك" only when renewal is due, locked while a request waits', () => {
+    expect(render().nativeElement.querySelector('[data-role="renew"]')).toBeNull();
+
+    const fixture = render({ isRenewalVisible: true, canRenew: true });
+    const renew = fixture.nativeElement.querySelector('[data-role="renew"]') as HTMLButtonElement;
+    expect(renew.textContent?.trim()).toBe('تجديد الاشتراك');
+    let renewals = 0;
+    fixture.componentInstance.renew.subscribe(() => renewals++);
+    renew.click();
+    expect(renewals).toBe(1);
+
+    const locked = render({ isRenewalVisible: true, canRenew: false });
+    expect(
+      (locked.nativeElement.querySelector('[data-role="renew"]') as HTMLButtonElement).disabled,
+    ).toBe(true);
   });
 
   it('asks for the upgrade and the details from its two buttons', () => {

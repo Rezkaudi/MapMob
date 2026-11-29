@@ -35,8 +35,6 @@ export class ProductDialog {
   readonly mode = input<FormMode>('create');
   /** What the fields start with. Editing passes the product being changed. */
   readonly initialDraft = input<ProductDraft>(EMPTY_PRODUCT_DRAFT);
-  /** The merchant frame drops the line under the order link. */
-  readonly isOrderUrlHintVisible = input<boolean>(true);
   readonly nameLabels = input<ProductNameLabels>(ADMIN_PRODUCT_NAME_LABELS);
   readonly isBusy = input<boolean>(false);
   readonly submitted = output<ProductDraft>();

@@ -14,7 +14,6 @@ function buildPlanCard(
   plan: MerchantPlan,
   overview: MerchantSubscriptionOverview,
   cycle: BillingCycle,
-  today: string,
 ): PlanCardView {
   const price = priceForCycle(plan, cycle);
   const pitch = PLAN_TIER_PITCH[plan.tier];
@@ -27,14 +26,13 @@ function buildPlanCard(
     priceNote: pitch.priceNote(price.term),
     limitRows: buildPlanLimitRows(plan.limits),
     isCurrent: plan.id === overview.current.plan.id,
-    action: choosePlanAction(plan, overview, today),
+    action: choosePlanAction(plan, overview),
   };
 }
 
 export function buildPlanCards(
   overview: MerchantSubscriptionOverview,
   cycle: BillingCycle,
-  today: string,
 ): readonly PlanCardView[] {
-  return overview.plans.map((plan) => buildPlanCard(plan, overview, cycle, today));
+  return overview.plans.map((plan) => buildPlanCard(plan, overview, cycle));
 }
