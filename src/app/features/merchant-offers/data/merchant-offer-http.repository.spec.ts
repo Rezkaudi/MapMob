@@ -52,7 +52,7 @@ describe('MerchantOfferHttpRepository', () => {
     const response = firstValueFrom(repository.getCatalog());
 
     http.expectOne(`${OFFERS_URL}/summary`).flush({
-      data: { plan: { id: '1', name: 'الباقة الذهبية' }, quota: { limit: 5 } },
+      data: { plan: { id: '1', name: 'الباقة الذهبية' }, quota: { limit: 5, used: 4 } },
     });
     http
       .expectOne((one) => one.url === OFFERS_URL)
@@ -61,6 +61,7 @@ describe('MerchantOfferHttpRepository', () => {
     const catalog = await response;
     expect(catalog.plan).toEqual({ id: '1', name: 'الباقة الذهبية' });
     expect(catalog.activeOfferLimit).toBe(5);
+    expect(catalog.usedOfferCount).toBe(4);
     expect(catalog.items).toEqual([
       {
         id: '42',
@@ -113,6 +114,14 @@ describe('MerchantOfferHttpRepository', () => {
     expect(items[3].description).toBeNull();
   });
 
+  it('reads how many offers the server counts against the plan', async () => {
+    const response = firstValueFrom(repository.getUsedOfferCount());
+
+    http.expectOne(`${OFFERS_URL}/summary`).flush({ data: { quota: { limit: 5, used: 5 } } });
+
+    expect(await response).toBe(5);
+  });
+
   it('sends the search, sort and filters when it reads the matching offers', async () => {
     const response = firstValueFrom(
       repository.getOffers({
@@ -131,7 +140,7 @@ describe('MerchantOfferHttpRepository', () => {
       ['search', 'خصم'],
       ['sort_by', 'latest'],
       ['status', 'inactive'],
-      ['scope', 'allItems'],
+      ['scope', 'all'],
       ['running_from', '2026-11-01'],
       ['running_to', '2026-11-30'],
       ['page', '1'],
@@ -140,6 +149,16 @@ describe('MerchantOfferHttpRepository', () => {
     request.flush({ data: [buildLiveOffer()], meta: ONE_PAGE });
 
     expect((await response).map((offer) => offer.id)).toEqual(['42']);
+  });
+
+  it('sends the scope in the server words: selected items as selected', () => {
+    repository
+      .getOffers({ search: '', sort: null, status: null, scope: 'selectedItems', runningFrom: null, runningTo: null })
+      .subscribe();
+
+    const request = http.expectOne((one) => one.url === OFFERS_URL);
+    expect(request.request.params.get('scope')).toBe('selected');
+    request.flush({ data: [], meta: ONE_PAGE });
   });
 
   it('reads one offer for the edit page', async () => {
@@ -246,6 +265,30 @@ describe('MerchantOfferHttpRepository', () => {
     expect((request.request.body as FormData).get('_method')).toBe('PUT');
     request.flush({ data: buildLiveOffer({ id: '9' }) });
     expect((await response).id).toBe('9');
+  });
+
+  it('removes the picture with an empty image, as the server skips isImageRemoved on offers', async () => {
+    const response = firstValueFrom(
+      repository.updateOffer('9', buildOfferDraftFields({ image: null, isImageRemoved: true })),
+    );
+
+    const request = http.expectOne(`${OFFERS_URL}/9`);
+    const body = request.request.body as FormData;
+    expect(body.get('isImageRemoved')).toBe('1');
+    expect(body.get('image')).toBe('');
+    request.flush({ data: buildLiveOffer({ id: '9', imageUrl: null }) });
+    await response;
+  });
+
+  it('sends no image field when the picture stays as it is', async () => {
+    const response = firstValueFrom(
+      repository.updateOffer('9', buildOfferDraftFields({ image: null, isImageRemoved: false })),
+    );
+
+    const request = http.expectOne(`${OFFERS_URL}/9`);
+    expect((request.request.body as FormData).has('image')).toBe(false);
+    request.flush({ data: buildLiveOffer({ id: '9' }) });
+    await response;
   });
 
   it('pauses and resumes with a POST on the offer', async () => {

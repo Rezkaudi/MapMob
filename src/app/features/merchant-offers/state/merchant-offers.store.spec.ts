@@ -24,7 +24,7 @@ const SUMMER = buildMerchantOffer({
 
 function setUp(configure: (repository: FakeMerchantOfferRepository) => void = () => undefined) {
   const repository = new FakeMerchantOfferRepository();
-  repository.catalog = { ...repository.catalog, items: [AUTUMN, SUMMER] };
+  repository.catalog = { ...repository.catalog, items: [AUTUMN, SUMMER], usedOfferCount: 2 };
   configure(repository);
   TestBed.configureTestingModule({
     providers: [
@@ -49,7 +49,7 @@ describe('MerchantOffersStore', () => {
     expect(store.countTiles().map((tile) => tile.count)).toEqual([2, 1, 1]);
     expect(store.planName()).toBe('الباقة المجانية');
     expect(store.quota()?.limitText).toBe('/ 5 عروض');
-    expect(store.quota()?.usedCount).toBe(1);
+    expect(store.quota()?.usedCount).toBe(2);
   });
 
   it('keeps the load error for the page to show', () => {
@@ -178,6 +178,20 @@ describe('MerchantOffersStore', () => {
     expect(store.selectedIds()).toEqual([]);
     expect(store.deleteCopy()).toBeNull();
     expect(store.detail()).toBeNull();
+  });
+
+  it('reads the used count again from the server after a delete or a pause', async () => {
+    const { store, repository } = setUp();
+
+    repository.usedOfferCount = 1;
+    store.openDelete(AUTUMN);
+    await store.confirmDelete();
+    expect(store.quota()?.usedCount).toBe(1);
+
+    repository.usedOfferCount = 0;
+    store.openDetails(SUMMER.id);
+    await store.pauseOpenOffer();
+    expect(store.quota()?.usedCount).toBe(0);
   });
 
   it('keeps the drawer open with the error when a pause fails', async () => {

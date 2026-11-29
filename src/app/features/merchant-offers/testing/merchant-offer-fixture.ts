@@ -27,6 +27,7 @@ export function buildMerchantOfferCatalog(
   return {
     plan: { id: 'plan-free', name: 'الباقة المجانية' },
     activeOfferLimit: 5,
+    usedOfferCount: 1,
     items: [buildMerchantOffer()],
     ...overrides,
   };

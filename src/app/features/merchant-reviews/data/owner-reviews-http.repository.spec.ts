@@ -12,7 +12,7 @@ const LIVE_REVIEW = {
   id: 9,
   rating: 5,
   comment: 'ممتاز',
-  user: { id: 3, name: 'سارة' },
+  reviewer: { id: 3, name: 'سارة' },
   createdAt: '2026-10-26T10:00:00Z',
 };
 

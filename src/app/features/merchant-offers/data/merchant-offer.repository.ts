@@ -7,6 +7,8 @@ import { MerchantOfferQuery } from '../models/merchant-offer-query';
 
 export abstract class MerchantOfferRepository {
   abstract getCatalog(): Observable<MerchantOfferCatalog>;
+  /** How many offers the server counts against the plan right now. */
+  abstract getUsedOfferCount(): Observable<number>;
   /** The offers that match the page's search, sort and filters. */
   abstract getOffers(query: MerchantOfferQuery): Observable<readonly MerchantOffer[]>;
   abstract getOffer(id: string): Observable<MerchantOffer>;

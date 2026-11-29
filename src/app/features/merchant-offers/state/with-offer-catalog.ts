@@ -72,7 +72,7 @@ export function withOfferCatalog() {
           planName: computed(() => catalog()?.plan.name ?? ''),
           quota: computed(() => {
             const loaded = catalog();
-            return loaded ? describeOfferQuota(loaded.items, loaded.activeOfferLimit) : null;
+            return loaded ? describeOfferQuota(loaded.usedOfferCount, loaded.activeOfferLimit) : null;
           }),
           activeFilterCount: computed(() => countMerchantOfferFilters(filters())),
           hasNoRows: computed(() => catalog() !== null && visibleOffers().length === 0),
@@ -99,6 +99,18 @@ export function withOfferCatalog() {
           tap((matchingOffers) => patchState(store, { matchingOffers })),
         ),
       );
+      // The server's count can change with any edit, so it is read again after each one.
+      const refreshUsedOfferCount = rxMethod<void>(
+        pipe(
+          switchMap(() => repository.getUsedOfferCount().pipe(catchError(() => of(null)))),
+          tap((usedOfferCount) => {
+            const catalog = store.catalog();
+            if (catalog && usedOfferCount !== null) {
+              patchState(store, { catalog: { ...catalog, usedOfferCount } });
+            }
+          }),
+        ),
+      );
       const replaceItems = (
         change: (items: readonly MerchantOffer[]) => readonly MerchantOffer[],
       ) => {
@@ -110,6 +122,7 @@ export function withOfferCatalog() {
         if (matchingOffers) {
           patchState(store, { matchingOffers: change(matchingOffers) });
         }
+        refreshUsedOfferCount();
       };
       return {
         setSearch(search: string): void {

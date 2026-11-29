@@ -3,6 +3,7 @@ import { LIVE_ACTIVE, LIVE_INACTIVE } from '../../../shared/data/live-owner-stat
 import { OfferDraftFields } from '../../../shared/models/offer-draft-fields';
 
 const YES = '1';
+const CLEARED_IMAGE = '';
 
 /** Multipart, so the picture travels with the fields. English goes only when typed. */
 export function toOwnerOfferFormData(draft: OfferDraftFields): FormData {
@@ -23,6 +24,8 @@ export function toOwnerOfferFormData(draft: OfferDraftFields): FormData {
   }
   if (draft.isImageRemoved) {
     data.set('isImageRemoved', YES);
+    // The server skips isImageRemoved on offers; only an empty image clears the picture.
+    data.set('image', CLEARED_IMAGE);
   }
   return data;
 }

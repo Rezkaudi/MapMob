@@ -30,9 +30,7 @@ export class MerchantOfferHttpRepository implements MerchantOfferRepository {
 
   getCatalog(): Observable<MerchantOfferCatalog> {
     return forkJoin({
-      summary: this.httpClient
-        .get<LiveEnvelope<LiveOwnerQuotaSummary>>(`${this.offersUrl}/summary`)
-        .pipe(map(({ data }) => data)),
+      summary: this.readSummary(),
       offers: readAllOwnerPages<LiveOwnerOffer>(this.httpClient, this.offersUrl),
     }).pipe(
       map(({ summary, offers }) => {
@@ -40,10 +38,15 @@ export class MerchantOfferHttpRepository implements MerchantOfferRepository {
         return {
           plan: ownerPlanOf(summary),
           activeOfferLimit: summary.quota.limit,
+          usedOfferCount: summary.quota.used,
           items: offers.map((offer) => toMerchantOffer(offer, today)),
         };
       }),
     );
+  }
+
+  getUsedOfferCount(): Observable<number> {
+    return this.readSummary().pipe(map((summary) => summary.quota.used));
   }
 
   // The server ignores these filters today; the page still filters the answer itself.
@@ -103,5 +106,11 @@ export class MerchantOfferHttpRepository implements MerchantOfferRepository {
 
   private today(): string {
     return toCalendarDay(this.clock());
+  }
+
+  private readSummary(): Observable<LiveOwnerQuotaSummary> {
+    return this.httpClient
+      .get<LiveEnvelope<LiveOwnerQuotaSummary>>(`${this.offersUrl}/summary`)
+      .pipe(map(({ data }) => data));
   }
 }

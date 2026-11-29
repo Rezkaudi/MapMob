@@ -1,8 +1,9 @@
-/** A review row of the /owner routes; no row has been seen yet, so the author can come in several shapes. */
+/** A review row of the /owner routes. Today the author comes as `reviewer`; older shapes are still read. */
 export interface LiveOwnerReview {
   readonly id: string | number;
   readonly rating: number | null;
   readonly comment?: string | null;
+  readonly reviewer?: { readonly id?: string | number; readonly name: string } | null;
   readonly authorName?: string | null;
   readonly userName?: string | null;
   readonly user?: { readonly id?: string | number; readonly name: string } | null;

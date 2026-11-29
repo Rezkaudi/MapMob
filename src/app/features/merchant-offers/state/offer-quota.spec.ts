@@ -1,17 +1,8 @@
-import { buildMerchantOffer } from '../testing/merchant-offer-fixture';
 import { describeOfferQuota } from './offer-quota';
 
 describe('describeOfferQuota', () => {
-  it('counts only live offers (running or scheduled) against the plan, in offers', () => {
-    const offers = [
-      buildMerchantOffer({ id: '1', status: 'active' }),
-      buildMerchantOffer({ id: '2', status: 'scheduled' }),
-      buildMerchantOffer({ id: '3', status: 'active' }),
-      buildMerchantOffer({ id: '4', status: 'expired' }),
-      buildMerchantOffer({ id: '5', status: 'paused' }),
-    ];
-
-    expect(describeOfferQuota(offers, 5)).toEqual(
+  it('shows the count the server holds against the plan, in offers', () => {
+    expect(describeOfferQuota(3, 5)).toEqual(
       expect.objectContaining({
         usedCount: 3,
         limitText: '/ 5 عروض',
@@ -22,6 +13,6 @@ describe('describeOfferQuota', () => {
   });
 
   it('says live offers are not capped on a plan with no limit', () => {
-    expect(describeOfferQuota([], null).notice).toBe('باقتك الحالية لا تحدّ عدد العروض النشطة.');
+    expect(describeOfferQuota(0, null).notice).toBe('باقتك الحالية لا تحدّ عدد العروض النشطة.');
   });
 });

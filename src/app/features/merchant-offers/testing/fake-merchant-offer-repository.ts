@@ -12,6 +12,8 @@ export class FakeMerchantOfferRepository extends MerchantOfferRepository {
   catalog: MerchantOfferCatalog = buildMerchantOfferCatalog();
   items: readonly OfferItem[] = [{ id: 'product-1', name: 'شامبو 1', price: 200, currency: 'SYP' }];
   failure: Error | null = null;
+  /** What the summary says the plan has used. */
+  usedOfferCount = 1;
   created: OfferDraftFields[] = [];
   updated: [string, OfferDraftFields][] = [];
   paused: string[] = [];
@@ -23,6 +25,9 @@ export class FakeMerchantOfferRepository extends MerchantOfferRepository {
 
   getCatalog(): Observable<MerchantOfferCatalog> {
     return this.answer(this.catalog);
+  }
+  getUsedOfferCount(): Observable<number> {
+    return this.answer(this.usedOfferCount);
   }
   getOffers(query: MerchantOfferQuery): Observable<readonly MerchantOffer[]> {
     this.offerQueries.push(query);
