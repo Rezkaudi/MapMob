@@ -7,18 +7,15 @@ import { toMerchantReview } from './to-merchant-review';
 
 const DAY_LENGTH = 'yyyy-mm-dd'.length;
 
-// The server sends no change against the last 30 days yet, so the cards show 0%.
-const NO_CHANGE_PERCENT = 0;
-
 export function toMerchantOverview(parts: LiveOwnerOverviewParts): MerchantOverview {
   const { summary } = parts;
   return {
     placeName: summary.place.name,
     stats: {
       viewCount: summary.views.value,
-      viewChangePercent: NO_CHANGE_PERCENT,
-      searchAppearanceCount: summary.searchAppearances ?? 0,
-      searchAppearanceChangePercent: NO_CHANGE_PERCENT,
+      viewChangePercent: summary.views.changePercent,
+      searchAppearanceCount: summary.searchAppearances?.value ?? 0,
+      searchAppearanceChangePercent: summary.searchAppearances?.changePercent ?? 0,
       favoriteCount: summary.favorites,
       averageRating: summary.rating.average,
       reviewCount: summary.rating.reviewCount,

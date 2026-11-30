@@ -75,7 +75,7 @@ describe('PaymentHttpRepository', () => {
       ['search', 'PAY'],
       ['sort_by', 'latest'],
       ['store_name', 'حلب'],
-      ['payment_type', 'upgrade'],
+      ['payment_type', 'plan_upgrade'],
       ['payment_method', 'cash'],
       ['currency', 'SYP'],
       ['date_from', '2026-11-01'],

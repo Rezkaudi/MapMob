@@ -26,8 +26,8 @@ function flushOverview(http: HttpTestingController, hasPlan: boolean): void {
   http.expectOne(`${BASE}/summary`).flush({
     data: {
       place: { id: '87', name: 'مطعم الروابي', status: 'active' },
-      views: { value: 2300, periodDays: 30 },
-      searchAppearances: null,
+      views: { value: 2300, periodDays: 30, changePercent: 12 },
+      searchAppearances: { value: 40, changePercent: -5 },
       favorites: 73,
       rating: { average: 4.7, reviewCount: 12 },
     },
@@ -91,9 +91,9 @@ describe('MerchantOverviewHttpRepository', () => {
       placeName: 'مطعم الروابي',
       stats: {
         viewCount: 2300,
-        viewChangePercent: 0,
-        searchAppearanceCount: 0,
-        searchAppearanceChangePercent: 0,
+        viewChangePercent: 12,
+        searchAppearanceCount: 40,
+        searchAppearanceChangePercent: -5,
         favoriteCount: 73,
         averageRating: 4.7,
         reviewCount: 12,

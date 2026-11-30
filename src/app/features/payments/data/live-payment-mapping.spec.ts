@@ -43,7 +43,7 @@ describe('live payment mapping', () => {
   });
 
   it('reads the payment type when the server sends one, and nothing for a word it does not know', () => {
-    expect(toPayment({ ...LIVE_PAYMENT, payment_type: 'upgrade' }).kind).toBe('upgrade');
+    expect(toPayment({ ...LIVE_PAYMENT, payment_type: 'plan_upgrade' }).kind).toBe('upgrade');
     expect(toPayment({ ...LIVE_PAYMENT, payment_type: 'gift' }).kind).toBeNull();
   });
 
@@ -136,7 +136,7 @@ describe('live payment mapping', () => {
       currency_code: 'USD',
       paid_at: '2026-10-14',
       payment_method: 'cash',
-      payment_type: 'new',
+      payment_type: 'new_subscription',
       status: 'paid',
       notes: 'نقداً',
     });
