@@ -33,6 +33,8 @@ import { LivePlaceRow } from './live-place-row';
 import { toPlaceFilterParams, toPlaceQueryParams } from './place-query-params';
 import { PlaceRepository } from './place.repository';
 import { PlaceWriter } from './place-writer';
+import { readStoreProductRows } from './read-store-product-rows';
+import { withProductStatus } from './with-product-status';
 
 // Asked for, so a list that honours it answers in one page.
 
@@ -87,13 +89,17 @@ export class PlaceHttpRepository implements PlaceRepository {
             `${this.storesUrl}/${id}/delivery-links`,
           ),
           platforms: this.platforms$,
+          productRows: readStoreProductRows(this.httpClient, `${this.adminUrl}/products`, id),
         }).pipe(
-          map(({ place, links, platforms }) =>
-            toPlaceDetail(
-              place.data,
-              this.clock(),
-              plans,
-              toPlaceDeliveryLinks(platforms, links.data),
+          map(({ place, links, platforms, productRows }) =>
+            withProductStatus(
+              toPlaceDetail(
+                place.data,
+                this.clock(),
+                plans,
+                toPlaceDeliveryLinks(platforms, links.data),
+              ),
+              productRows,
             ),
           ),
         ),

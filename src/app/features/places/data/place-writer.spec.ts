@@ -179,6 +179,40 @@ describe('PlaceWriter', () => {
     expect(await saved).toBe('52');
   });
 
+  it('leaves a product nobody changed alone, so the server never sees it again', async () => {
+    const request = buildPlaceSaveRequest({
+      products: [
+        {
+          id: '3',
+          name: 'بانادول',
+          englishName: '',
+          price: 12,
+          currency: 'SYP',
+          imageUrl: '',
+          isAvailable: true,
+          orderUrl: '',
+          imageFile: null,
+        },
+      ],
+    });
+    const saved = firstValueFrom(writer.save('52', request, CHOICES, []));
+
+    next('POST', STORE_URL, { data: { id: '52' } });
+    next('GET', `${STORE_URL}/working-hours`, { data: [] });
+    answerWeek();
+    next('GET', `${STORE_URL}/media`, { data: [] });
+    http
+      .expectOne((candidate) => candidate.url === `${ADMIN_URL}/products`)
+      .flush({
+        data: [{ id: 3, store_id: 52, name: 'بانادول', price: '12.00', currency_code: 'SYP', status: 'active' }],
+        meta: { current_page: 1, last_page: 1 },
+      });
+    http.expectNone({ method: 'POST', url: `${ADMIN_URL}/products/3` });
+    next('GET', `${STORE_URL}/delivery-links`, { data: [] });
+
+    expect(await saved).toBe('52');
+  });
+
   describe('when the merchant password changes on an edit', () => {
     const request = buildPlaceSaveRequest({
       value: { ...buildPlaceSaveRequest().value, ownerPassword: 'Fresh-Pass9' },

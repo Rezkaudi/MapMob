@@ -1,5 +1,3 @@
-import { LIVE_MAX_PAGE_SIZE } from '../../../core/http/live-max-page-size';
-import { LiveMetaPage, readAllMetaPages } from '../../../core/http/read-all-meta-pages';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, concat, last, map, of, switchMap } from 'rxjs';
@@ -16,6 +14,8 @@ import {
   toLiveProductForm,
   toLiveWorkingHourBody,
 } from './live-place-parts';
+import { isUnchangedProduct } from './is-unchanged-product';
+import { readStoreProductRows } from './read-store-product-rows';
 
 interface LiveRow {
   readonly id: number | string;
@@ -26,9 +26,6 @@ interface LiveHourRow extends LiveRow {
 interface LiveMediaRow extends LiveRow {
   readonly type: string;
   readonly url: string;
-}
-interface LiveProductRow extends LiveRow {
-  readonly store_id: number | string;
 }
 interface LiveLinkRow extends LiveRow {
   readonly deliveryPlatformId: number | string;
@@ -99,23 +96,19 @@ export class PlacePartsWriter {
     isNew: boolean,
   ): Observable<void> {
     const url = `${this.adminUrl}/products`;
-    const read = isNew
-      ? of([])
-      : // Every page, since a saved product missing from the form is deleted.
-        readAllMetaPages((page) =>
-          this.httpClient.get<LiveMetaPage<LiveProductRow>>(url, {
-            params: { store_id: storeId, page, per_page: LIVE_MAX_PAGE_SIZE },
-          }),
-        )
-          // Only this place's rows are touched, even if the filter were ever ignored.
-          .pipe(map((rows) => rows.filter((row) => String(row.store_id) === storeId)));
+    const read = isNew ? of([]) : readStoreProductRows(this.httpClient, url, storeId);
     return read.pipe(
       switchMap((rows) => {
-        const savedIds = new Set(rows.map((row) => String(row.id)));
+        const savedRows = new Map(rows.map((row) => [String(row.id), row]));
         const keptIds = new Set(products.map((product) => product.id));
+        // An untouched product is not sent again: the server refuses its edit without an English name it never returns.
+        const changed = products.filter((product) => {
+          const row = savedRows.get(product.id);
+          return !row || !isUnchangedProduct(product, row);
+        });
         return inTurn([
-          ...products.map((product) =>
-            savedIds.has(product.id)
+          ...changed.map((product) =>
+            savedRows.has(product.id)
               ? this.httpClient.post(
                   `${url}/${product.id}`,
                   toLiveProductForm(product, storeId, categoryId, 'update'),
@@ -125,7 +118,7 @@ export class PlacePartsWriter {
                   toLiveProductForm(product, storeId, categoryId, 'create'),
                 ),
           ),
-          ...[...savedIds]
+          ...[...savedRows.keys()]
             .filter((id) => !keptIds.has(id))
             .map((id) => this.httpClient.delete(`${url}/${id}`)),
         ]);

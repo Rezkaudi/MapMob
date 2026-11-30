@@ -16,6 +16,7 @@ const BASE_URL = 'https://api.test';
 const STORES_URL = `${BASE_URL}/admin/stores`;
 const PLANS_URL = `${BASE_URL}/admin/plans`;
 const PLATFORMS_URL = `${BASE_URL}/admin/deliveryplatforms`;
+const PRODUCTS_URL = `${BASE_URL}/admin/products`;
 const TAWSEEL = buildLiveDeliveryPlatform({ id: 1, name: 'tawseel' });
 
 const LIVE_ROW = {
@@ -142,10 +143,7 @@ describe('PlaceHttpRepository', () => {
     expect(await response).toEqual(counts);
   });
 
-  it('reads one place', async () => {
-    const response = firstValueFrom(repository.getPlace('1'));
-    answerPlans();
-
+  function flushPlace(products: readonly object[]): void {
     http.expectOne(`${STORES_URL}/1`).flush({
       data: {
         id: '1',
@@ -162,21 +160,58 @@ describe('PlaceHttpRepository', () => {
         subscription: null,
         images: [],
         videos: [],
-        products: [],
+        products,
         offers: [],
         createdAt: '2026-10-03T19:59:36+00:00',
         updatedAt: '2026-10-11T09:00:00+00:00',
       },
     });
+  }
+
+  function flushProductRows(rows: readonly object[]): void {
+    http
+      .expectOne((request) => request.url === PRODUCTS_URL && request.params.get('store_id') === '1')
+      .flush({ data: rows, meta: { current_page: 1, last_page: 1 } });
+  }
+
+  it('reads one place', async () => {
+    const response = firstValueFrom(repository.getPlace('1'));
+    answerPlans();
+
+    flushPlace([]);
     http
       .expectOne(`${STORES_URL}/1/delivery-links`)
       .flush({ data: [buildLiveStoreDeliveryLink({ url: 'https://tawseel.com/1' })] });
     answerPlatforms();
+    flushProductRows([]);
 
     const place = await response;
     expect(place.name).toBe('متجر');
     expect(place.deliveryLinks.map((link) => [link.platform.name, link.storeUrl])).toEqual([
       ['tawseel', 'https://tawseel.com/1'],
+    ]);
+  });
+
+  it('takes each product availability from the product list, since the place page always says unavailable', async () => {
+    const response = firstValueFrom(repository.getPlace('1'));
+    answerPlans();
+
+    const product = { name: 'منتج', price: 100, currency: 'SYP', imageUrl: null, isAvailable: false };
+    flushPlace([
+      { ...product, id: '77' },
+      { ...product, id: '78' },
+    ]);
+    http.expectOne(`${STORES_URL}/1/delivery-links`).flush({ data: [] });
+    answerPlatforms();
+    flushProductRows([
+      { id: 77, store_id: 1, status: 'active' },
+      { id: 78, store_id: 1, status: 'inactive' },
+    ]);
+
+    const place = await response;
+    expect(place.products.map((one) => [one.id, one.isAvailable])).toEqual([
+      ['77', true],
+      ['78', false],
     ]);
   });
 
