@@ -27,7 +27,7 @@ export function buildRevenueTooltip(label: string, amount: number): string {
   return (
     `<div class="revenue-tooltip flex flex-col px-[23.6px] py-[7px] text-start">` +
     `<span class="text-[14px]/[21px] text-text-secondary" dir="ltr">${escapeHtml(label)}</span>` +
-    `<span class="text-[14px]/[21px] font-bold text-text-primary" dir="ltr">$${formatGroupedNumber(amount)}</span>` +
+    `<span class="text-[14px]/[21px] font-bold text-text-primary" dir="ltr">${formatGroupedNumber(amount)}</span>` +
     `</div>`
   );
 }

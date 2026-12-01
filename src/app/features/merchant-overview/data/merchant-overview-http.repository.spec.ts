@@ -129,7 +129,7 @@ describe('MerchantOverviewHttpRepository', () => {
     expect((await response).subscription).toBeNull();
   });
 
-  it('turns the weekly points into dated labels and the top week into the peak day', async () => {
+  it('labels the weekly points by the day each week starts and finds the peak', async () => {
     const { repository, http } = setUp();
     const response = firstValueFrom(repository.getPerformance('weekly'));
 
@@ -139,21 +139,42 @@ describe('MerchantOverviewHttpRepository', () => {
       data: {
         period: 'weekly',
         points: [
-          { periodStart: '2026-1', views: 3, websiteClicks: 0 },
-          { periodStart: '2026-44', views: 9, websiteClicks: 1 },
+          { periodStart: '2026-09-14', views: 3, websiteClicks: 0 },
+          { periodStart: '2026-11-30', views: 9, websiteClicks: 1 },
         ],
         averageViews: 6,
-        topDay: { periodStart: '2026-44', views: 9, websiteClicks: 1 },
+        topDay: '2026-11-30',
       },
     });
 
     expect(await response).toEqual({
       points: [
-        { label: '29/12', value: 3 },
-        { label: '26/10', value: 9 },
+        { label: '14/09', value: 3 },
+        { label: '30/11', value: 9 },
       ],
       dailyAverageViewCount: 6,
-      peakDay: { on: '2026-10-26', viewCount: 9 },
+      peakDay: { on: '2026-11-30', viewCount: 9 },
+    });
+  });
+
+  it('labels the monthly points by month name', async () => {
+    const { repository, http } = setUp();
+    const response = firstValueFrom(repository.getPerformance('monthly'));
+
+    http
+      .expectOne((one) => one.url === `${BASE}/performance`)
+      .flush({
+        data: {
+          points: [{ periodStart: '2026-09-01', views: 2, websiteClicks: 0 }],
+          averageViews: 1,
+          topDay: '2026-09-01',
+        },
+      });
+
+    expect(await response).toEqual({
+      points: [{ label: 'سبتمبر', value: 2 }],
+      dailyAverageViewCount: 1,
+      peakDay: { on: '2026-09-01', viewCount: 2 },
     });
   });
 
@@ -165,9 +186,9 @@ describe('MerchantOverviewHttpRepository', () => {
       .expectOne((one) => one.url === `${BASE}/performance`)
       .flush({
         data: {
-          points: [{ periodStart: '2026', views: 0, websiteClicks: 0 }],
+          points: [{ periodStart: '2026-01-01', views: 0, websiteClicks: 0 }],
           averageViews: 0,
-          topDay: { periodStart: '2026', views: 0, websiteClicks: 0 },
+          topDay: '2026-01-01',
         },
       });
 

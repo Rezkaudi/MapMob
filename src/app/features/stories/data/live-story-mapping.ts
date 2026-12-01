@@ -5,7 +5,7 @@ import { LiveStory } from './live-story';
 
 const STORY_LIFE_MS = 24 * 60 * 60 * 1000;
 const VIDEO_TYPE = 'video';
-// The server keeps no view count for stories.
+// The story rows carry no view count; only the summary has the total.
 const NO_VIEWS = 0;
 
 export interface LiveStorySummary {
@@ -13,6 +13,7 @@ export interface LiveStorySummary {
   readonly active: number;
   readonly hidden: number;
   readonly expired: number;
+  readonly totalViews: number;
 }
 
 function toStoryStatus(liveStatus: string): StoryStatus {
@@ -41,6 +42,6 @@ export function toStorySummary(summary: LiveStorySummary): StorySummary {
     activeCount: summary.active,
     hiddenCount: summary.hidden,
     expiredCount: summary.expired,
-    viewCount: NO_VIEWS,
+    viewCount: summary.totalViews,
   };
 }

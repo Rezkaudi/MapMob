@@ -42,11 +42,12 @@ describe('buildRevenueChartOptions', () => {
 });
 
 describe('buildRevenueTooltip', () => {
-  it('shows the point label over the amount in dollars', () => {
+  it('shows the point label over the amount, with no dollar sign as the server sums Syrian pounds', () => {
     const html = buildRevenueTooltip('Jul', 48200);
 
     expect(html).toContain('Jul');
-    expect(html).toContain('$48,200');
+    expect(html).toContain('>48,200<');
+    expect(html).not.toContain('$');
   });
 
   it('never lets a label inject markup', () => {

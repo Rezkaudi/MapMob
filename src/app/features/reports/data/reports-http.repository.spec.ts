@@ -46,7 +46,7 @@ describe('ReportsHttpRepository', () => {
     expect(await response).toEqual([{ governorateName: 'دمشق', visitCount: 12, share: 60 }]);
   });
 
-  it('puts the active users first and labels the points for the period', async () => {
+  it('puts the active users first and labels the yearly points by month', async () => {
     const response = firstValueFrom(repository.getGrowthSeries('yearly'));
 
     const request = http.expectOne((candidate) => candidate.url === `${REPORTS_URL}/user-growth`);
@@ -61,8 +61,8 @@ describe('ReportsHttpRepository', () => {
     ]);
 
     expect(await response).toEqual([
-      { name: 'مستخدمون نشطون', points: [{ label: '2026', value: 20 }] },
-      { name: 'مستخدمون جدد', points: [{ label: '2026', value: 9 }] },
+      { name: 'مستخدمون نشطون', points: [{ label: 'سبتمبر', value: 20 }] },
+      { name: 'مستخدمون جدد', points: [{ label: 'سبتمبر', value: 9 }] },
     ]);
   });
 
@@ -76,6 +76,28 @@ describe('ReportsHttpRepository', () => {
     expect(await response).toEqual([{ label: 'عمليات البحث', count: 18, share: 63 }]);
   });
 
+  it('labels the monthly points by day, since the month tab holds one point per day', async () => {
+    const response = firstValueFrom(repository.getRevenueSeries('monthly'));
+
+    const request = http.expectOne((candidate) => candidate.url === `${REPORTS_URL}/revenue`);
+    request.flush({
+      name: 'الإيرادات',
+      currency: 'SYP',
+      points: [
+        { periodStart: '2026-11-02', value: 0 },
+        { periodStart: '2026-11-03', value: 300 },
+      ],
+    });
+
+    expect(await response).toEqual({
+      name: 'الإيرادات',
+      points: [
+        { label: '02/11', value: 0 },
+        { label: '03/11', value: 300 },
+      ],
+    });
+  });
+
   it('reads the revenue of a period', async () => {
     const response = firstValueFrom(repository.getRevenueSeries('yearly'));
 
@@ -87,7 +109,10 @@ describe('ReportsHttpRepository', () => {
       points: [{ periodStart: '2026-09-01', value: 1000 }],
     });
 
-    expect(await response).toEqual({ name: 'الإيرادات', points: [{ label: '2026', value: 1000 }] });
+    expect(await response).toEqual({
+      name: 'الإيرادات',
+      points: [{ label: 'سبتمبر', value: 1000 }],
+    });
   });
 
   it('downloads the statistics file from the server with the period of each card', async () => {

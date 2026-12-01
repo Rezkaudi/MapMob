@@ -58,7 +58,7 @@ describe('StoryHttpRepository', () => {
 
     http
       .expectOne(`${STORIES_URL}/summary`)
-      .flush({ data: { total: 2, active: 0, hidden: 1, expired: 1 } });
+      .flush({ data: { total: 2, active: 0, hidden: 1, expired: 1, totalViews: 6 } });
 
     expect((await response).hiddenCount).toBe(1);
   });

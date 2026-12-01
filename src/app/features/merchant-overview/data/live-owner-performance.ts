@@ -1,5 +1,5 @@
 export interface LiveOwnerPerformancePoint {
-  /** `yyyy` (yearly), `yyyy-mm` (monthly) or `yyyy-ww`, an ISO week number (weekly). */
+  /** yyyy-mm-dd: the day the week, month or year starts. */
   readonly periodStart: string;
   readonly views: number;
 }
@@ -8,5 +8,6 @@ export interface LiveOwnerPerformancePoint {
 export interface LiveOwnerPerformance {
   readonly points: readonly LiveOwnerPerformancePoint[];
   readonly averageViews: number;
-  readonly topDay: LiveOwnerPerformancePoint | null;
+  /** The `periodStart` of the point with the most views. */
+  readonly topDay: string | null;
 }

@@ -24,13 +24,13 @@ describe('live story mapping', () => {
     expect(story.status).toBe('active');
   });
 
-  it('reads the summary, with no view count on the server', () => {
-    expect(toStorySummary({ total: 2, active: 0, hidden: 1, expired: 1 })).toEqual({
+  it('reads the summary with the total views of all stories', () => {
+    expect(toStorySummary({ total: 2, active: 0, hidden: 1, expired: 1, totalViews: 6 })).toEqual({
       storyCount: 2,
       activeCount: 0,
       hiddenCount: 1,
       expiredCount: 1,
-      viewCount: 0,
+      viewCount: 6,
     });
   });
 });
