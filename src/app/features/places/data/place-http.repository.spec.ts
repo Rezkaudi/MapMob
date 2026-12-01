@@ -274,7 +274,7 @@ describe('PlaceHttpRepository', () => {
     answerPlatforms();
     answerList('categories', [{ id: 8, parent_id: null, name: 'صيدلية' }]);
     answerList('regions', [{ id: 6, name: { ar: 'طرطوس', en: 'Tartous' } }]);
-    answerList('cities', [{ id: 7, region_id: 6, name: 'tartus city' }]);
+    answerList('cities', [{ id: 7, region_id: 6, name: { ar: 'مدينة طرطوس', en: 'tartus city' } }]);
 
     const choices = await response;
     expect(choices.mainCategories.map((category) => category.name)).toEqual(['صيدلية']);

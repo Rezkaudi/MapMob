@@ -25,7 +25,7 @@ export function toLivePlaceFormOptions(
       name: region.name.en || region.name.ar,
       areas: cities
         .filter((city) => city.region_id === region.id)
-        .map((city) => ({ id: String(city.id), name: city.name })),
+        .map((city) => ({ id: String(city.id), name: city.name.en || city.name.ar })),
     })),
   };
 }

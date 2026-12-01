@@ -27,7 +27,7 @@ const REGION: LiveRegion = {
 const CITY: LiveCity = {
   id: 7,
   region_id: 6,
-  name: 'tartus city',
+  name: { ar: 'مدينة طرطوس', en: 'tartus city' },
   is_active: true,
   updated_at: '2026-10-01T00:00:00Z',
 };
@@ -58,5 +58,15 @@ describe('toLivePlaceFormOptions', () => {
     );
 
     expect(options.governorates?.[0].name).toBe('محافظة طرطوس');
+  });
+
+  it('falls back to the Arabic area name when there is no English one', () => {
+    const options = toLivePlaceFormOptions(
+      [],
+      [REGION],
+      [{ ...CITY, name: { ar: 'مدينة طرطوس', en: '' } }],
+    );
+
+    expect(options.governorates?.[0].areas).toEqual([{ id: '7', name: 'مدينة طرطوس' }]);
   });
 });

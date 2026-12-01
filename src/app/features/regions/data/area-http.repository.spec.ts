@@ -11,7 +11,7 @@ const DRAFT = { name: 'الصالحية', englishName: '', status: 'active' as c
 const LIVE_CITY = {
   id: 7,
   region_id: 6,
-  name: 'الصالحية',
+  name: { ar: 'الصالحية', en: 'Al Salihiya' },
   is_active: true,
   stores_count: 3,
   updated_at: '2026-10-08T09:38:58.000000Z',
@@ -54,7 +54,7 @@ describe('AreaHttpRepository', () => {
           id: '7',
           governorateId: '6',
           name: 'الصالحية',
-          englishName: '',
+          englishName: 'Al Salihiya',
           subAreaCount: 0,
           placeCount: 3,
           status: 'active',

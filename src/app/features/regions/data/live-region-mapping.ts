@@ -24,8 +24,8 @@ export function toArea(city: LiveCity): Area {
   return {
     id: String(city.id),
     governorateId: String(city.region_id),
-    name: city.name,
-    englishName: englishTextOf(city.translations?.['name']),
+    name: city.name.ar || city.name.en,
+    englishName: englishTextOf(city.name),
     subAreaCount: 0,
     placeCount: city.stores_count ?? 0,
     status: toActivationStatus(city.is_active),

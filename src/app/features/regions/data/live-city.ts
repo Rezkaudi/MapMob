@@ -1,11 +1,9 @@
-import { LiveTranslations } from '../../../shared/data/live-translations';
+import { LiveTranslatedText } from '../../../shared/data/in-both-languages';
 
 export interface LiveCity {
   readonly id: number;
   readonly region_id: number;
-  readonly name: string;
-  /** Not sent yet: the name in both languages. */
-  readonly translations?: LiveTranslations | null;
+  readonly name: LiveTranslatedText;
   readonly is_active: boolean;
   readonly stores_count?: number;
   readonly updated_at: string;
