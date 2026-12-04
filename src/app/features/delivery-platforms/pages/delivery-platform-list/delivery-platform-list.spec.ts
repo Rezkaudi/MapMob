@@ -17,6 +17,8 @@ function render(overrides: Partial<DeliveryPlatformRepository> = {}) {
     getSummary: () => of(buildDeliveryPlatformSummary()),
     getLinkedStores: () => of([buildLinkedStore()]),
     createPlatform: vi.fn(() => of(TALABAT)),
+    getDeliveryCompanies: () =>
+      of({ isCategoryMissing: false, companies: [{ id: '12', name: 'شركة مكوك', logoUrl: null }] }),
     setPlatformStatus: vi.fn(() => of(TALABAT)),
     deletePlatform: vi.fn((): Observable<void> => of(undefined)),
     ...overrides,
@@ -82,6 +84,25 @@ describe('DeliveryPlatformList', () => {
       (element.querySelector('[data-testid="platform-sort-order"]') as HTMLInputElement)
         .placeholder,
     ).toBe('8');
+  });
+
+  it('adds a platform from a picked delivery company', async () => {
+    const { fixture, element, repository } = render();
+
+    buttonNamed(element, 'إضافة منصة توصيل')?.click();
+    fixture.detectChanges();
+    const company = element.querySelector('[data-testid="platform-company"]') as HTMLSelectElement;
+    company.value = '12';
+    company.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    (element.querySelector('[data-testid="submit-platform"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(repository.createPlatform).toHaveBeenCalledWith({
+      companyId: '12',
+      status: 'active',
+      sortOrder: 8,
+    });
   });
 
   it('opens the linked stores of a row from its menu and closes them again', () => {

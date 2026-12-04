@@ -10,17 +10,17 @@ export interface DeliveryPlatformFormCopy {
   readonly submitIcon: string;
 }
 
-/** The frame's subtitle was pasted from the product dialog, so it is reworded for platforms. */
+/** The frame's subtitle was pasted from the product dialog, so it says what this dialog asks. */
 export const DELIVERY_PLATFORM_FORM_COPY: Record<FormMode, DeliveryPlatformFormCopy> = {
   create: {
     heading: 'إضافة منصة طلبات جديدة',
-    subheading: 'أضف بيانات منصة الطلبات لتظهر ضمن صفحات المتاجر.',
+    subheading: 'اختر شركة التوصيل لتظهر كمنصة طلبات ضمن صفحات المتاجر.',
     submitLabel: 'إضافة منصة',
     submitIcon: 'add',
   },
   edit: {
     heading: 'تعديل منصة الطلبات',
-    subheading: 'عدّل بيانات منصة الطلبات كما تظهر ضمن صفحات المتاجر.',
+    subheading: 'عدّل ترتيب المنصة وحالتها كما تظهر ضمن صفحات المتاجر.',
     submitLabel: 'حفظ التعديلات',
     submitIcon: 'check',
   },

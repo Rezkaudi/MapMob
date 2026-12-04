@@ -29,16 +29,9 @@ export class DeliveryPlatformDialogs {
     return {
       mode: request.mode,
       draft: entry
-        ? {
-            name: entry.name,
-            latinName: entry.latinName,
-            websiteUrl: entry.websiteUrl,
-            status: entry.status,
-            sortOrder: entry.sortOrder,
-            logoFile: null,
-            logoUrl: entry.logoUrl,
-          }
+        ? { companyId: entry.companyId, status: entry.status, sortOrder: entry.sortOrder }
         : null,
+      companyName: entry?.name ?? null,
     };
   });
 

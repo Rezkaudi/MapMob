@@ -1,12 +1,29 @@
 import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+import { DeliveryPlatformRepository } from '../../data/delivery-platform.repository';
 import { CrudDialogRequest } from '../../../../shared/state/crud-dialog-request';
 import { DeliveryPlatformEntry } from '../../models/delivery-platform-entry';
 import { buildDeliveryPlatform } from '../../testing/delivery-platform-fixture';
 import { DeliveryPlatformDialogs } from './delivery-platform-dialogs';
 
-const TALABAT = buildDeliveryPlatform({ logoUrl: 'https://cdn.test/t.png', sortOrder: 3 });
+const MAKKOUK = buildDeliveryPlatform({ name: 'شركة مكوك', companyId: '12', sortOrder: 3 });
+const TALABAT = buildDeliveryPlatform();
 
 function render(request: CrudDialogRequest<DeliveryPlatformEntry> | null) {
+  TestBed.configureTestingModule({
+    providers: [
+      {
+        provide: DeliveryPlatformRepository,
+        useValue: {
+          getDeliveryCompanies: () =>
+            of({
+              isCategoryMissing: false,
+              companies: [{ id: '12', name: 'شركة مكوك', logoUrl: null }],
+            }),
+        },
+      },
+    ],
+  });
   const fixture = TestBed.createComponent(DeliveryPlatformDialogs);
   fixture.componentRef.setInput('request', request);
   fixture.componentRef.setInput('suggestedSortOrder', 8);
@@ -19,26 +36,25 @@ describe('DeliveryPlatformDialogs', () => {
     expect((render(null).nativeElement as HTMLElement).children).toHaveLength(0);
   });
 
-  it('opens an empty add dialog', () => {
+  it('opens an add dialog with no company picked', () => {
     const element = render({ type: 'form', mode: 'create', entry: null })
       .nativeElement as HTMLElement;
 
     expect(element.textContent).toContain('إضافة منصة طلبات جديدة');
-    expect((element.querySelector('[data-testid="platform-name"]') as HTMLInputElement).value).toBe(
-      '',
-    );
+    expect(
+      (element.querySelector('[data-testid="platform-company"]') as HTMLSelectElement).value,
+    ).toBe('');
   });
 
-  it('opens the edit dialog on the saved platform', () => {
-    const element = render({ type: 'form', mode: 'edit', entry: TALABAT })
+  it('opens the edit dialog on the saved platform, its company named', () => {
+    const element = render({ type: 'form', mode: 'edit', entry: MAKKOUK })
       .nativeElement as HTMLElement;
+    const company = element.querySelector('[data-testid="platform-company"]') as HTMLSelectElement;
 
+    expect(company.selectedOptions[0].textContent?.trim()).toBe('شركة مكوك');
     expect(
-      (element.querySelector('[data-testid="platform-latin-name"]') as HTMLInputElement).value,
-    ).toBe('talabat');
-    expect(element.querySelector('app-platform-logo-field img')?.getAttribute('src')).toBe(
-      'https://cdn.test/t.png',
-    );
+      (element.querySelector('[data-testid="platform-sort-order"]') as HTMLInputElement).value,
+    ).toBe('3');
   });
 
   it('asks before switching a platform off', () => {
@@ -46,15 +62,5 @@ describe('DeliveryPlatformDialogs', () => {
       .nativeElement as HTMLElement;
 
     expect(element.textContent).toContain('هل أنت متأكد من تعطيل منصة طلبات؟');
-  });
-
-  it('always shows the web address field', () => {
-    const fixture = TestBed.createComponent(DeliveryPlatformDialogs);
-    fixture.componentRef.setInput('request', { type: 'form', mode: 'create', entry: null });
-    fixture.componentRef.setInput('suggestedSortOrder', 8);
-    fixture.detectChanges();
-
-    const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('[data-testid="platform-website"]')).not.toBeNull();
   });
 });

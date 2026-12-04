@@ -2,6 +2,7 @@
   <app-delivery-platform-form-dialog
     [mode]="form.mode"
     [initialDraft]="form.draft"
+    [companyName]="form.companyName"
     [suggestedSortOrder]="suggestedSortOrder()"
     [isBusy]="isBusy()"
     (submitted)="draftSubmitted.emit($event)"

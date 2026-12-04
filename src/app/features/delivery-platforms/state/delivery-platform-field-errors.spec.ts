@@ -1,40 +1,21 @@
-import { createDeliveryPlatformFormGroup } from './delivery-platform-form-group';
 import { findDeliveryPlatformFieldErrors } from './delivery-platform-field-errors';
+import { createDeliveryPlatformFormGroup } from './delivery-platform-form-group';
 
 describe('findDeliveryPlatformFieldErrors', () => {
-  it('stays quiet until the admin has been through the fields', () => {
-    const form = createDeliveryPlatformFormGroup(null);
-
-    expect(Object.values(findDeliveryPlatformFieldErrors(form))).toEqual([null, null, null, null]);
-  });
-
-  it('asks for each missing field once they are touched', () => {
-    const form = createDeliveryPlatformFormGroup(null);
-    form.markAllAsTouched();
-
-    expect(findDeliveryPlatformFieldErrors(form)).toEqual({
-      name: 'أدخل اسم المنصة بالعربي',
-      latinName: 'أدخل اسم المنصة بالانجليزية',
-      websiteUrl: 'أدخل رابط المنصة الرئيسي',
+  it('says nothing before the admin has been in a field', () => {
+    expect(findDeliveryPlatformFieldErrors(createDeliveryPlatformFormGroup(null))).toEqual({
+      companyId: null,
       sortOrder: null,
     });
   });
 
-  it('explains a value of the wrong shape', () => {
+  it('asks for the company and a whole position once touched', () => {
     const form = createDeliveryPlatformFormGroup(null);
-    form.setValue({
-      name: 'طلبات',
-      latinName: 'طلبات',
-      websiteUrl: 'talabat',
-      status: 'active',
-      sortOrder: '0',
-    });
+    form.controls.sortOrder.setValue('x');
     form.markAllAsTouched();
 
     expect(findDeliveryPlatformFieldErrors(form)).toEqual({
-      name: null,
-      latinName: 'اكتب الاسم بأحرف لاتينية',
-      websiteUrl: 'أدخل رابطاً كاملاً يبدأ بـ https://\u200E',
+      companyId: 'اختر شركة التوصيل',
       sortOrder: 'أدخل رقماً صحيحاً من 1 فأكثر',
     });
   });

@@ -8,4 +8,11 @@ export interface LiveDeliveryPlatform {
   /** Not kept by the server yet; the panel sends it so it is saved once the backend adds it. */
   readonly website_url?: string | null;
   readonly created_at: string;
+  /** The delivery company place, once the server links platforms to places. */
+  readonly store_id?: number | string | null;
+  readonly store?: {
+    readonly id: number | string;
+    readonly name: string;
+    readonly logo: string | null;
+  } | null;
 }

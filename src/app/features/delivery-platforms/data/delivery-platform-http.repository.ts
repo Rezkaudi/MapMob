@@ -1,16 +1,19 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, forkJoin, map, of, switchMap } from 'rxjs';
+import { EMPTY, Observable, catchError, expand, forkJoin, map, of, reduce, switchMap } from 'rxjs';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { toLiveFilterParams } from '../../../core/http/live-filter-params';
 import { toLiveSort } from '../../../core/http/live-list-sort';
 import { LiveEnvelope } from '../../../core/http/live-envelope';
+import { LIVE_MAX_PAGE_SIZE } from '../../../core/http/live-max-page-size';
 import { LivePage, toPagedResult } from '../../../core/http/live-page';
 import { withPageNumber } from '../../../core/http/live-page-number-params';
 import { LiveMetaPage, readAllMetaPages } from '../../../core/http/read-all-meta-pages';
 import { LiveDeliveryPlatform } from '../../../shared/data/live-delivery-platform';
 import { LiveStoreDeliveryLink } from '../../../shared/data/live-store-delivery-link';
 import { ListQuery } from '../../../shared/models/list-query';
+import { DeliveryCompany } from '../models/delivery-company';
+import { DeliveryCompanyChoices } from '../models/delivery-company-choices';
 import { DeliveryPlatformDraft } from '../models/delivery-platform-draft';
 import { DeliveryPlatformEntry } from '../models/delivery-platform-entry';
 import { DeliveryPlatformPage } from '../models/delivery-platform-page';
@@ -21,9 +24,16 @@ import { LinkedStoreFilter } from '../models/linked-store-filter';
 import {
   toDeliveryPlatformEntry,
   toDeliveryPlatformSummary,
+  toEditedDeliveryPlatformForm,
   toLinkedStore,
-  toLiveDeliveryPlatformForm,
+  toNewDeliveryPlatformForm,
 } from './live-delivery-platform-mapping';
+import { isDeliveryCompanyCategory } from './delivery-company-category';
+import { LiveDeliveryCategory } from './live-delivery-category';
+import { LiveDeliveryCompanyRow } from './live-delivery-company';
+import { LiveDeliveryCompanyDetail } from './live-delivery-company-detail';
+import { toDeliveryCompany, toDeliveryCompanyDetail } from './live-delivery-company-mapping';
+import { usedCompanyIds } from './used-company-ids';
 import { LiveDeliveryPlatformSummary } from './live-delivery-platform-summary';
 import { LiveLinkedStore } from './live-linked-store';
 import { DeliveryPlatformRepository } from './delivery-platform.repository';
@@ -31,6 +41,16 @@ import { DeliveryPlatformRepository } from './delivery-platform.repository';
 interface LiveLinkedStoreRow {
   readonly id: number | string;
 }
+
+interface LiveStoreRowsPage {
+  readonly items: readonly LiveDeliveryCompanyRow[];
+  readonly totalCount: number;
+}
+
+const FIRST_PAGE = 1;
+/** The server reads an empty parent id as "main categories only". */
+const MAIN_CATEGORY_PARENT_ID = '';
+const LOGO_FILE_NAME = 'logo';
 
 @Injectable()
 export class DeliveryPlatformHttpRepository implements DeliveryPlatformRepository {
@@ -53,13 +73,45 @@ export class DeliveryPlatformHttpRepository implements DeliveryPlatformRepositor
       .pipe(map(({ data }) => toDeliveryPlatformSummary(data)));
   }
 
+  /** The places of every category about delivery, less the companies a platform already uses. */
+  getDeliveryCompanies(): Observable<DeliveryCompanyChoices> {
+    return forkJoin({
+      categories: this.readMainCategories(),
+      platforms: this.readEveryPlatform(),
+    }).pipe(
+      switchMap(({ categories, platforms }) => {
+        const deliveryCategories = categories.filter(isDeliveryCompanyCategory);
+        if (deliveryCategories.length === 0) {
+          return of<DeliveryCompanyChoices>({ isCategoryMissing: true, companies: [] });
+        }
+        const used = usedCompanyIds(platforms);
+        return forkJoin(deliveryCategories.map((category) => this.readCompanies(category.id))).pipe(
+          map((lists) => ({
+            isCategoryMissing: false,
+            companies: lists.flat().filter((company) => !used.has(company.id)),
+          })),
+        );
+      }),
+    );
+  }
+
   createPlatform(draft: DeliveryPlatformDraft): Observable<DeliveryPlatformEntry> {
     return this.httpClient
-      .post<LiveEnvelope<LiveDeliveryPlatform>>(
-        this.platformsUrl,
-        toLiveDeliveryPlatformForm(draft, null),
-      )
-      .pipe(map(({ data }) => toDeliveryPlatformEntry(data)));
+      .get<LiveEnvelope<LiveDeliveryCompanyDetail>>(`${this.adminUrl}/stores/${draft.companyId}`)
+      .pipe(
+        map(({ data }) => toDeliveryCompanyDetail(data)),
+        switchMap((company) =>
+          this.readLogoFile(company.logoUrl).pipe(
+            switchMap((logo) =>
+              this.httpClient.post<LiveEnvelope<LiveDeliveryPlatform>>(
+                this.platformsUrl,
+                toNewDeliveryPlatformForm(draft, company, logo),
+              ),
+            ),
+          ),
+        ),
+        map(({ data }) => toDeliveryPlatformEntry(data)),
+      );
   }
 
   updatePlatform(id: string, draft: DeliveryPlatformDraft): Observable<DeliveryPlatformEntry> {
@@ -67,7 +119,7 @@ export class DeliveryPlatformHttpRepository implements DeliveryPlatformRepositor
       switchMap((saved) =>
         this.httpClient.post<LiveEnvelope<LiveDeliveryPlatform>>(
           `${this.platformsUrl}/${id}`,
-          toLiveDeliveryPlatformForm(draft, saved),
+          toEditedDeliveryPlatformForm(draft, saved),
         ),
       ),
       map(({ data }) => toDeliveryPlatformEntry(data)),
@@ -108,6 +160,58 @@ export class DeliveryPlatformHttpRepository implements DeliveryPlatformRepositor
           : of([]),
       ),
       map((stores) => stores.filter((store) => store !== null)),
+    );
+  }
+
+  private readMainCategories(): Observable<readonly LiveDeliveryCategory[]> {
+    return readAllMetaPages((page) =>
+      this.httpClient.get<LiveMetaPage<LiveDeliveryCategory>>(`${this.adminUrl}/categories`, {
+        params: new HttpParams()
+          .set('parent_id', MAIN_CATEGORY_PARENT_ID)
+          .set('page', page)
+          .set('per_page', LIVE_MAX_PAGE_SIZE),
+      }),
+    );
+  }
+
+  private readEveryPlatform(): Observable<readonly LiveDeliveryPlatform[]> {
+    return readAllMetaPages((page) =>
+      this.httpClient.get<LiveMetaPage<LiveDeliveryPlatform>>(this.platformsUrl, {
+        params: new HttpParams().set('page', page).set('per_page', LIVE_MAX_PAGE_SIZE),
+      }),
+    );
+  }
+
+  /** The stores list pages by `totalCount`, so pages are read until every row is in. */
+  private readCompanies(categoryId: number | string): Observable<readonly DeliveryCompany[]> {
+    const readPage = (page: number) =>
+      this.httpClient
+        .get<LiveStoreRowsPage>(`${this.adminUrl}/stores`, {
+          params: new HttpParams()
+            .set('category_id', categoryId)
+            .set('page', page)
+            .set('per_page', LIVE_MAX_PAGE_SIZE),
+        })
+        .pipe(map((rows) => ({ page, rows })));
+    return readPage(FIRST_PAGE).pipe(
+      expand(({ page, rows }) =>
+        page * LIVE_MAX_PAGE_SIZE < rows.totalCount ? readPage(page + 1) : EMPTY,
+      ),
+      reduce<{ rows: LiveStoreRowsPage }, readonly DeliveryCompany[]>(
+        (all, { rows }) => [...all, ...rows.items.map(toDeliveryCompany)],
+        [],
+      ),
+    );
+  }
+
+  /** Today's server saves a logo only as an uploaded file; without one the platform is still added. */
+  private readLogoFile(logoUrl: string | null): Observable<File | null> {
+    if (!logoUrl) {
+      return of(null);
+    }
+    return this.httpClient.get(logoUrl, { responseType: 'blob' }).pipe(
+      map((blob) => new File([blob], LOGO_FILE_NAME, { type: blob.type })),
+      catchError(() => of(null)),
     );
   }
 

@@ -119,5 +119,4 @@ describe('DeliveryPlatformsStore', () => {
     expect(await store.createPlatform(buildDeliveryPlatformDraft())).toBe(false);
     expect(store.saveError()).toBe('توجد منصة بهذا الاسم مسبقاً');
   });
-
 });

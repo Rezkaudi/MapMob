@@ -11,6 +11,7 @@ import { DeliveryPlatformHttpRepository } from './delivery-platform-http.reposit
 
 const PLATFORMS_URL = 'https://api.test/admin/deliveryplatforms';
 const STORES_URL = 'https://api.test/admin/stores';
+const CATEGORIES_URL = 'https://api.test/admin/categories';
 
 function livePage(rows: readonly unknown[], currentPage = 1, lastPage = 1) {
   return {
@@ -79,27 +80,104 @@ describe('DeliveryPlatformHttpRepository', () => {
     expect([summary.activeCount, summary.platformCount]).toEqual([3, 4]);
   });
 
-  it('adds a platform with a multipart POST', async () => {
-    const response = firstValueFrom(repository.createPlatform(buildDeliveryPlatformDraft()));
+  it('lists the places of the delivery category, without companies already used', async () => {
+    const response = firstValueFrom(repository.getDeliveryCompanies());
 
+    http
+      .expectOne((request) => request.url === CATEGORIES_URL)
+      .flush(
+        livePage([
+          { id: 3, name: 'restaurants', translations: { name: { ar: 'مطاعم' } } },
+          { id: 7, name: 'delivery', translations: { name: { ar: 'شركات توصيل' } } },
+        ]),
+      );
+    http
+      .expectOne((request) => request.url === PLATFORMS_URL)
+      .flush(livePage([{ ...buildLiveDeliveryPlatform({ id: 1 }), store_id: 13 }]));
+    const stores = http.expectOne(
+      (request) => request.url === STORES_URL && request.params.get('category_id') === '7',
+    );
+    expect(stores.request.params.get('per_page')).toBe('100');
+    stores.flush({
+      items: [
+        { id: '12', name: 'شركة مكوك', logoUrl: null },
+        { id: '13', name: 'شركة طلباتي', logoUrl: null },
+      ],
+      totalCount: 2,
+    });
+
+    expect(await response).toEqual({
+      isCategoryMissing: false,
+      companies: [{ id: '12', name: 'شركة مكوك', logoUrl: null }],
+    });
+  });
+
+  it('says when there is no delivery category yet, and asks for no places', async () => {
+    const response = firstValueFrom(repository.getDeliveryCompanies());
+
+    http
+      .expectOne((request) => request.url === CATEGORIES_URL)
+      .flush(livePage([{ id: 3, name: 'restaurants' }]));
+    http.expectOne((request) => request.url === PLATFORMS_URL).flush(livePage([]));
+
+    expect(await response).toEqual({ isCategoryMissing: true, companies: [] });
+  });
+
+  it('adds a platform from the company page, with its logo file', async () => {
+    const response = firstValueFrom(
+      repository.createPlatform(buildDeliveryPlatformDraft({ companyId: '12' })),
+    );
+
+    http.expectOne(`${STORES_URL}/12`).flush({
+      data: {
+        id: '12',
+        name: 'شركة مكوك',
+        logoUrl: 'https://api.test/storage/makkouk.png',
+        contact: { website: 'https://makkouk.com' },
+      },
+    });
+    http
+      .expectOne('https://api.test/storage/makkouk.png')
+      .flush(new Blob(['png'], { type: 'image/png' }));
     const request = http.expectOne(PLATFORMS_URL);
     expect(request.request.method).toBe('POST');
-    expect((request.request.body as FormData).get('name[ar]')).toBe('طلبات');
+    const form = request.request.body as FormData;
+    expect(form.get('store_id')).toBe('12');
+    expect(form.get('name[ar]')).toBe('شركة مكوك');
+    expect(form.get('logo')).toBeInstanceOf(File);
     request.flush({ data: buildLiveDeliveryPlatform({ id: 9 }) });
     expect((await response).id).toBe('9');
   });
 
-  it('reads the saved platform first, so an untouched Arabic name is not replaced', async () => {
+  it('still adds the platform when the logo file cannot be read', async () => {
     const response = firstValueFrom(
-      repository.updatePlatform('9', buildDeliveryPlatformDraft({ name: 'tawseel' })),
+      repository.createPlatform(buildDeliveryPlatformDraft({ companyId: '12' })),
     );
 
-    answerPlatform('9', buildLiveDeliveryPlatform({ id: 9, name: 'tawseel' }));
+    http.expectOne(`${STORES_URL}/12`).flush({
+      data: { id: '12', name: 'شركة مكوك', logoUrl: 'https://api.test/storage/makkouk.png' },
+    });
+    http
+      .expectOne('https://api.test/storage/makkouk.png')
+      .error(new ProgressEvent('error'));
+    const request = http.expectOne(PLATFORMS_URL);
+    expect((request.request.body as FormData).has('logo')).toBe(false);
+    request.flush({ data: buildLiveDeliveryPlatform({ id: 9 }) });
+    expect((await response).id).toBe('9');
+  });
+
+  it('reads the saved platform first, so its name and link stay as they are', async () => {
+    const response = firstValueFrom(
+      repository.updatePlatform('9', buildDeliveryPlatformDraft({ sortOrder: 2 })),
+    );
+
+    answerPlatform('9', buildLiveDeliveryPlatform({ id: 9, name: 'makkouk' }));
     const request = http.expectOne(`${PLATFORMS_URL}/9`);
     expect(request.request.method).toBe('POST');
     const form = request.request.body as FormData;
     expect(form.get('_method')).toBe('PUT');
-    expect(form.has('name[ar]')).toBe(false);
+    expect(form.get('name[en]')).toBe('makkouk');
+    expect(form.get('sort_order')).toBe('2');
     request.flush({ data: buildLiveDeliveryPlatform({ id: 9 }) });
     expect((await response).id).toBe('9');
   });

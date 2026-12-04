@@ -5,13 +5,19 @@ import {
 } from './delivery-platform-dialog-copy';
 
 describe('delivery platform dialog copy', () => {
-  it('words the add dialog as the frame does, with the platform noun in the subtitle', () => {
+  it('words the add dialog as the frame does, with a subtitle about picking the company', () => {
     expect(DELIVERY_PLATFORM_FORM_COPY.create).toEqual({
       heading: 'إضافة منصة طلبات جديدة',
-      subheading: 'أضف بيانات منصة الطلبات لتظهر ضمن صفحات المتاجر.',
+      subheading: 'اختر شركة التوصيل لتظهر كمنصة طلبات ضمن صفحات المتاجر.',
       submitLabel: 'إضافة منصة',
       submitIcon: 'add',
     });
+  });
+
+  it('words the edit dialog for the switch and the position only', () => {
+    expect(DELIVERY_PLATFORM_FORM_COPY.edit.subheading).toBe(
+      'عدّل ترتيب المنصة وحالتها كما تظهر ضمن صفحات المتاجر.',
+    );
   });
 
   it('names the platform in each confirmation', () => {

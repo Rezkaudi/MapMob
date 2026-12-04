@@ -1,13 +1,9 @@
 import { DeliveryPlatformStatus } from './delivery-platform-status';
 
+/** A platform is a delivery company picked from the places, with its switch and position. */
 export interface DeliveryPlatformDraft {
-  readonly name: string;
-  readonly latinName: string;
-  readonly websiteUrl: string;
+  /** `null` only for a platform added before platforms came from companies. */
+  readonly companyId: string | null;
   readonly status: DeliveryPlatformStatus;
   readonly sortOrder: number;
-  /** A newly picked logo; `null` keeps the saved one. */
-  readonly logoFile: File | null;
-  /** `null` with no new file removes the saved logo. */
-  readonly logoUrl: string | null;
 }

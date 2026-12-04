@@ -37,8 +37,7 @@ export const DeliveryPlatformsStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withListTable<DeliveryPlatformEntry>({ pageSize: PLATFORM_PAGE_SIZE }),
-  withProps(() => ({
-  })),
+  withProps(() => ({})),
   withComputed(({ search, summary }) => ({
     statCards: computed(() => buildDeliveryPlatformStatCards(summary())),
     emptyMessage: computed(() => (search().trim() ? NO_MATCHES_MESSAGE : NO_PLATFORMS_MESSAGE)),

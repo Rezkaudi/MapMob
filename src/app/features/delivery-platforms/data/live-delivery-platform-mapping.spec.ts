@@ -1,14 +1,16 @@
 import { buildLiveDeliveryPlatform } from '../../../shared/testing/live-delivery-platform-fixture';
 import { buildLiveStoreDeliveryLink } from '../../../shared/testing/live-store-delivery-link-fixture';
 import {
+  buildDeliveryCompanyDetail,
   buildDeliveryPlatform,
   buildDeliveryPlatformDraft,
 } from '../testing/delivery-platform-fixture';
 import {
   toDeliveryPlatformEntry,
   toDeliveryPlatformSummary,
+  toEditedDeliveryPlatformForm,
   toLinkedStore,
-  toLiveDeliveryPlatformForm,
+  toNewDeliveryPlatformForm,
 } from './live-delivery-platform-mapping';
 
 describe('toDeliveryPlatformEntry', () => {
@@ -19,6 +21,7 @@ describe('toDeliveryPlatformEntry', () => {
       latinName: 'tawseel',
       logoUrl: 'https://api.test/storage/delivery-platforms/tawseel.jpg',
       websiteUrl: '',
+      companyId: null,
       linkedStoreCount: null,
       referralCount: null,
       status: 'suspended',
@@ -31,6 +34,20 @@ describe('toDeliveryPlatformEntry', () => {
     const platform = { ...buildLiveDeliveryPlatform(), website_url: 'https://talabat.com' };
 
     expect(toDeliveryPlatformEntry(platform).websiteUrl).toBe('https://talabat.com');
+  });
+
+  it('names the platform after its delivery company once the server links them', () => {
+    const entry = toDeliveryPlatformEntry({
+      ...buildLiveDeliveryPlatform({ name: 'old', logo: null }),
+      store_id: 12,
+      store: { id: 12, name: 'شركة مكوك', logo: 'https://api.test/makkouk.png' },
+    });
+
+    expect([entry.companyId, entry.name, entry.logoUrl]).toEqual([
+      '12',
+      'شركة مكوك',
+      'https://api.test/makkouk.png',
+    ]);
   });
 
   it('puts a platform with no position at zero', () => {
@@ -52,43 +69,62 @@ describe('toDeliveryPlatformSummary', () => {
   });
 });
 
-describe('toLiveDeliveryPlatformForm', () => {
-  it('sends both names, the switch, the position and the logo for a new platform', () => {
+describe('toNewDeliveryPlatformForm', () => {
+  it("links the picked company, and copies its names, website and logo for today's server", () => {
     const logo = new File(['x'], 'logo.png', { type: 'image/png' });
 
-    const form = toLiveDeliveryPlatformForm(
-      buildDeliveryPlatformDraft({ status: 'suspended', logoFile: logo }),
-      null,
+    const form = toNewDeliveryPlatformForm(
+      buildDeliveryPlatformDraft({ status: 'suspended', sortOrder: 5 }),
+      buildDeliveryCompanyDetail(),
+      logo,
     );
 
-    expect(form.get('name[ar]')).toBe('طلبات');
-    expect(form.get('name[en]')).toBe('talabat');
+    expect(form.get('store_id')).toBe('12');
+    expect(form.get('name[ar]')).toBe('شركة مكوك');
+    expect(form.get('name[en]')).toBe('Makkouk');
+    expect(form.get('website_url')).toBe('https://makkouk.com');
     expect(form.get('is_active')).toBe('0');
     expect(form.get('sort_order')).toBe('5');
     expect(form.get('logo')).toBeInstanceOf(File);
-    expect(form.get('website_url')).toBe('https://www.talabat.com');
     expect(form.has('_method')).toBe(false);
   });
 
-  it('keeps the saved Arabic name when the admin left the name box as it came', () => {
-    const saved = buildDeliveryPlatform({ name: 'tawseel', latinName: 'tawseel' });
+  it('leaves out a website and a logo the company does not have', () => {
+    const form = toNewDeliveryPlatformForm(
+      buildDeliveryPlatformDraft(),
+      buildDeliveryCompanyDetail({ websiteUrl: null }),
+      null,
+    );
 
-    const form = toLiveDeliveryPlatformForm(
-      buildDeliveryPlatformDraft({ name: 'tawseel', latinName: 'Tawseel' }),
+    expect(form.has('website_url')).toBe(false);
+    expect(form.has('logo')).toBe(false);
+  });
+});
+
+describe('toEditedDeliveryPlatformForm', () => {
+  it('changes only the switch and the position, and keeps the saved name and link', () => {
+    const saved = buildDeliveryPlatform({ latinName: 'Makkouk', companyId: '12' });
+
+    const form = toEditedDeliveryPlatformForm(
+      buildDeliveryPlatformDraft({ status: 'active', sortOrder: 3 }),
       saved,
     );
 
     expect(form.get('_method')).toBe('PUT');
+    expect(form.get('store_id')).toBe('12');
     expect(form.has('name[ar]')).toBe(false);
-    expect(form.get('name[en]')).toBe('Tawseel');
+    expect(form.get('name[en]')).toBe('Makkouk');
+    expect(form.get('is_active')).toBe('1');
+    expect(form.get('sort_order')).toBe('3');
   });
 
-  it('sends the Arabic name when the admin typed a new one', () => {
-    const saved = buildDeliveryPlatform({ name: 'tawseel' });
+  it('sends no company for a platform added before companies', () => {
+    const form = toEditedDeliveryPlatformForm(
+      buildDeliveryPlatformDraft({ companyId: null }),
+      buildDeliveryPlatform({ companyId: null }),
+    );
 
-    const form = toLiveDeliveryPlatformForm(buildDeliveryPlatformDraft({ name: 'توصيل' }), saved);
-
-    expect(form.get('name[ar]')).toBe('توصيل');
+    expect(form.has('store_id')).toBe(false);
   });
 });
 

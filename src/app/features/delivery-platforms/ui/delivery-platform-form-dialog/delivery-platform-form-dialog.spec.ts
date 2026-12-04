@@ -1,10 +1,28 @@
 import { TestBed } from '@angular/core/testing';
-import { DeliveryPlatformDraft } from '../../models/delivery-platform-draft';
-import { buildDeliveryPlatformDraft } from '../../testing/delivery-platform-fixture';
-import { DeliveryPlatformFormDialog } from './delivery-platform-form-dialog';
+import { Observable, of } from 'rxjs';
 import { tryEveryWayOut } from '../../../../shared/testing/try-every-way-out';
+import { DeliveryPlatformRepository } from '../../data/delivery-platform.repository';
+import { DeliveryCompanyChoices } from '../../models/delivery-company-choices';
+import { DeliveryPlatformDraft } from '../../models/delivery-platform-draft';
+import { DeliveryPlatformFormDialog } from './delivery-platform-form-dialog';
 
-function render(inputs: Record<string, unknown> = {}) {
+const COMPANIES: DeliveryCompanyChoices = {
+  isCategoryMissing: false,
+  companies: [
+    { id: '12', name: 'شركة مكوك', logoUrl: null },
+    { id: '14', name: 'شركة السريع', logoUrl: null },
+  ],
+};
+
+function render(
+  inputs: Record<string, unknown> = {},
+  companies: () => Observable<DeliveryCompanyChoices> = () => of(COMPANIES),
+) {
+  TestBed.configureTestingModule({
+    providers: [
+      { provide: DeliveryPlatformRepository, useValue: { getDeliveryCompanies: companies } },
+    ],
+  });
   const fixture = TestBed.createComponent(DeliveryPlatformFormDialog);
   fixture.componentRef.setInput('mode', 'create');
   fixture.componentRef.setInput('initialDraft', null);
@@ -21,7 +39,7 @@ function field(fixture: ReturnType<typeof render>, testId: string) {
     HTMLInputElement | HTMLSelectElement;
 }
 
-function typeInto(fixture: ReturnType<typeof render>, testId: string, value: string): void {
+function choose(fixture: ReturnType<typeof render>, testId: string, value: string): void {
   const input = field(fixture, testId);
   input.value = value;
   input.dispatchEvent(new Event(input.tagName === 'SELECT' ? 'change' : 'input'));
@@ -40,105 +58,80 @@ function submit(fixture: ReturnType<typeof render>): void {
   fixture.detectChanges();
 }
 
+function sent(fixture: ReturnType<typeof render>): DeliveryPlatformDraft[] {
+  const drafts: DeliveryPlatformDraft[] = [];
+  fixture.componentInstance.submitted.subscribe((draft) => drafts.push(draft));
+  return drafts;
+}
+
 describe('DeliveryPlatformFormDialog', () => {
-  it('lays the fields out right to left in the frame order', () => {
+  it('asks for the company, then the position and the status, as the design does', () => {
     const element = render().nativeElement as HTMLElement;
 
     expect(element.textContent).toContain('إضافة منصة طلبات جديدة');
     expect(labelsOf(element)).toEqual([
-      'اسم المنصة بالعربي',
-      'اسم المنصة بالانجليزية',
-      'شعار المنصة(logo)',
-      'رابط المنصة الرئيسي',
+      'اختيار الشركة',
       'ترتيب الظهور في القوائم',
       'حالة المنصة الفورية',
     ]);
+    expect(element.querySelector('[data-testid="platform-name"]')).toBeNull();
+    expect(element.querySelector('app-platform-logo-field')).toBeNull();
   });
 
-  it('marks every field but the logo and the position as required', () => {
-    const element = render().nativeElement as HTMLElement;
-
-    const stars = Array.from(element.querySelectorAll('app-field-label'), (label) =>
-      label.textContent?.includes('*'),
-    );
-    expect(stars).toEqual([true, true, false, true, false, true]);
-    expect(element.textContent).toContain('(اختياري)');
-  });
-
-  it('shows the frame placeholders and suggests the next position', () => {
+  it('offers the delivery companies under a prompt, and suggests the next position', () => {
     const fixture = render();
+    const options = Array.from(
+      (field(fixture, 'platform-company') as HTMLSelectElement).options,
+      (option) => option.textContent?.trim(),
+    );
 
-    expect((field(fixture, 'platform-name') as HTMLInputElement).placeholder).toBe('مثال:طلبات');
-    expect((field(fixture, 'platform-latin-name') as HTMLInputElement).placeholder).toBe(
-      'مثال: talabat',
-    );
-    expect((field(fixture, 'platform-website') as HTMLInputElement).placeholder).toBe(
-      'https://www.website.com',
-    );
+    expect(options).toEqual(['اختر الشركة', 'شركة مكوك', 'شركة السريع']);
     expect((field(fixture, 'platform-sort-order') as HTMLInputElement).placeholder).toBe('8');
-    expect(field(fixture, 'platform-status').value).toBe('active');
   });
 
-  it('keeps the Latin web address left to right', () => {
-    const website = field(render(), 'platform-website');
-
-    expect(website.getAttribute('dir')).toBe('ltr');
-  });
-
-  it('explains what is missing instead of saving an empty form', () => {
+  it('asks for a company instead of saving without one', () => {
     const fixture = render();
-    const submitted: DeliveryPlatformDraft[] = [];
-    fixture.componentInstance.submitted.subscribe((draft) => submitted.push(draft));
+    const drafts = sent(fixture);
 
     submit(fixture);
 
-    const alerts = Array.from(
-      (fixture.nativeElement as HTMLElement).querySelectorAll('[role="alert"]'),
-      (alert) => alert.textContent?.trim(),
-    );
-    expect(alerts).toEqual([
-      'أدخل اسم المنصة بالعربي',
-      'أدخل اسم المنصة بالانجليزية',
-      'أدخل رابط المنصة الرئيسي',
-    ]);
-    expect(submitted).toEqual([]);
+    expect(drafts).toEqual([]);
+    expect(fixture.nativeElement.textContent).toContain('اختر شركة التوصيل');
   });
 
-  it('sends the draft with the suggested position when none is typed', () => {
+  it('sends the picked company with the switch and the suggested position', () => {
     const fixture = render();
-    const submitted: DeliveryPlatformDraft[] = [];
-    fixture.componentInstance.submitted.subscribe((draft) => submitted.push(draft));
+    const drafts = sent(fixture);
 
-    typeInto(fixture, 'platform-name', 'طلبات');
-    typeInto(fixture, 'platform-latin-name', 'talabat');
-    typeInto(fixture, 'platform-website', 'https://www.talabat.com');
-    typeInto(fixture, 'platform-status', 'suspended');
+    choose(fixture, 'platform-company', '14');
+    choose(fixture, 'platform-status', 'suspended');
     submit(fixture);
 
-    expect(submitted).toEqual([
-      {
-        name: 'طلبات',
-        latinName: 'talabat',
-        websiteUrl: 'https://www.talabat.com',
-        status: 'suspended',
-        sortOrder: 8,
-        logoFile: null,
-        logoUrl: null,
-      },
-    ]);
+    expect(drafts).toEqual([{ companyId: '14', status: 'suspended', sortOrder: 8 }]);
   });
 
-  it('opens an edit on the saved values and keeps the saved logo', () => {
-    const saved = buildDeliveryPlatformDraft({ sortOrder: 3, logoUrl: 'https://cdn.test/t.png' });
-    const fixture = render({ mode: 'edit', initialDraft: saved });
-    const submitted: DeliveryPlatformDraft[] = [];
-    fixture.componentInstance.submitted.subscribe((draft) => submitted.push(draft));
+  it('explains how to get a company when none can be picked', () => {
+    const fixture = render({}, () => of({ isCategoryMissing: true, companies: [] }));
 
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('تعديل منصة الطلبات');
-    expect(field(fixture, 'platform-sort-order').value).toBe('3');
+    expect(fixture.nativeElement.textContent).toContain('أنشئ تصنيفاً باسم «شركات توصيل»');
+    expect((field(fixture, 'platform-company') as HTMLSelectElement).disabled).toBe(true);
+  });
+
+  it('opens an edit with the company shown but locked, and saves the rest', () => {
+    const fixture = render({
+      mode: 'edit',
+      initialDraft: { companyId: '12', status: 'active', sortOrder: 3 },
+      companyName: 'شركة مكوك',
+    });
+    const drafts = sent(fixture);
+    const company = field(fixture, 'platform-company') as HTMLSelectElement;
+
+    expect(company.disabled).toBe(true);
+    expect(company.selectedOptions[0].textContent?.trim()).toBe('شركة مكوك');
+    choose(fixture, 'platform-sort-order', '2');
     submit(fixture);
 
-    expect(submitted).toEqual([saved]);
+    expect(drafts).toEqual([{ companyId: '12', status: 'active', sortOrder: 2 }]);
   });
 
   it('puts cancel on the right of the blue button and reports it', () => {
@@ -161,7 +154,6 @@ describe('DeliveryPlatformFormDialog', () => {
 
     expect((field(fixture, 'submit-platform') as unknown as HTMLButtonElement).disabled).toBe(true);
   });
-
 });
 
 describe('DeliveryPlatformFormDialog while saving', () => {

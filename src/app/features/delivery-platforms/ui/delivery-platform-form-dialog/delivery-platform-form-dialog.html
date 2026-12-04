@@ -4,80 +4,46 @@
   [subheading]="copy().subheading"
   (closed)="cancelled.emit()"
 >
-  <!-- RTL: the Arabic name keeps the right column, the English one sits to its left. -->
-  <div class="grid grid-cols-2 gap-5">
-    <div class="flex flex-col gap-1.5">
-      <app-field-label
-        size="compact"
-        text="اسم المنصة بالعربي"
-        forId="platform-name"
-        [isRequired]="true"
-      />
-      <input
-        id="platform-name"
-        data-testid="platform-name"
-        type="text"
-        autocomplete="off"
-        class="h-10 w-full rounded border border-text-secondary bg-white px-4 text-right text-[14px]/[20px] font-medium text-text-primary outline-none placeholder:text-placeholder focus-visible:border-primary"
-        placeholder="مثال:طلبات"
-        [formControl]="form().controls.name"
-      />
-      @if (errors().name; as message) {
-        <p role="alert" class="text-start text-[12px]/[16px] text-closed">{{ message }}</p>
-      }
-    </div>
-
-    <div class="flex flex-col gap-1.5">
-      <app-field-label
-        size="compact"
-        text="اسم المنصة بالانجليزية"
-        forId="platform-latin-name"
-        [isRequired]="true"
-      />
-      <input
-        id="platform-latin-name"
-        data-testid="platform-latin-name"
-        type="text"
-        autocomplete="off"
-        class="h-10 w-full rounded border border-text-secondary bg-white px-4 text-right text-[14px]/[20px] font-medium text-text-primary outline-none placeholder:text-placeholder focus-visible:border-primary"
-        placeholder="مثال: talabat"
-        [formControl]="form().controls.latinName"
-      />
-      @if (errors().latinName; as message) {
-        <p role="alert" class="text-start text-[12px]/[16px] text-closed">{{ message }}</p>
-      }
-    </div>
-  </div>
-
-  <div class="flex flex-col gap-2">
-    <app-field-label size="compact" text="شعار المنصة(logo)" [isOptional]="true" />
-    <app-platform-logo-field
-      [savedUrl]="logoUrl()"
-      (picked)="onLogoPicked($event)"
-      (removed)="onLogoRemoved()"
-    />
-  </div>
-
+  <!-- The platform is a place of the delivery companies category; an edit keeps its company. -->
   <div class="flex flex-col gap-1.5">
     <app-field-label
       size="compact"
-      text="رابط المنصة الرئيسي"
-      forId="platform-website"
+      text="اختيار الشركة"
+      forId="platform-company"
       [isRequired]="true"
     />
-    <!-- The frame left-aligns the Latin address. -->
-    <input
-      id="platform-website"
-      data-testid="platform-website"
-      type="url"
-      dir="ltr"
-      autocomplete="off"
-      class="h-10 w-full rounded border border-text-secondary bg-white px-4 text-left text-[14px]/[20px] font-medium text-text-primary outline-none placeholder:text-placeholder focus-visible:border-primary"
-      placeholder="https://www.website.com"
-      [formControl]="form().controls.websiteUrl"
-    />
-    @if (errors().websiteUrl; as message) {
+    <div class="relative">
+      <select
+        id="platform-company"
+        data-testid="platform-company"
+        class="h-[46px] w-full appearance-none rounded border border-text-secondary bg-white pr-4 pl-10 text-right text-[14px]/[20px] font-medium text-[#1e293b] outline-none focus-visible:border-primary disabled:cursor-not-allowed disabled:bg-surface-muted"
+        [formControl]="form().controls.companyId"
+        [attr.aria-invalid]="errors().companyId !== null"
+      >
+        @if (isEditing()) {
+          <option [value]="form().controls.companyId.value">{{ companyName() }}</option>
+        } @else {
+          <option value="" disabled>{{ companyPrompt() }}</option>
+          @for (option of companies.options(); track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        }
+      </select>
+      <app-icon
+        name="chevron-down"
+        [size]="16"
+        class="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-text-secondary"
+      />
+    </div>
+    @if (errors().companyId; as message) {
       <p role="alert" class="text-start text-[12px]/[16px] text-closed">{{ message }}</p>
+    }
+    @if (!isEditing()) {
+      @if (companies.error(); as error) {
+        <p role="alert" class="text-start text-[12px]/[16px] text-closed">{{ error }}</p>
+      } @else if (companies.emptyMessage(); as message) {
+        <p class="text-start text-[12px]/[16px] text-text-secondary">{{ message }}</p>
+      }
     }
   </div>
 

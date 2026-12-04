@@ -1,3 +1,4 @@
+import { DeliveryCompanyDetail } from '../models/delivery-company-detail';
 import { DeliveryPlatformDraft } from '../models/delivery-platform-draft';
 import { DeliveryPlatformEntry } from '../models/delivery-platform-entry';
 import { DeliveryPlatformSummary } from '../models/delivery-platform-summary';
@@ -12,6 +13,7 @@ export function buildDeliveryPlatform(
     latinName: 'talabat',
     logoUrl: null,
     websiteUrl: 'https://www.talabat.com',
+    companyId: null,
     linkedStoreCount: 124,
     referralCount: 1200,
     status: 'active',
@@ -24,14 +26,18 @@ export function buildDeliveryPlatform(
 export function buildDeliveryPlatformDraft(
   overrides: Partial<DeliveryPlatformDraft> = {},
 ): DeliveryPlatformDraft {
+  return { companyId: '12', status: 'active', sortOrder: 5, ...overrides };
+}
+
+export function buildDeliveryCompanyDetail(
+  overrides: Partial<DeliveryCompanyDetail> = {},
+): DeliveryCompanyDetail {
   return {
-    name: 'طلبات',
-    latinName: 'talabat',
-    websiteUrl: 'https://www.talabat.com',
-    status: 'active',
-    sortOrder: 5,
-    logoFile: null,
-    logoUrl: null,
+    id: '12',
+    name: 'شركة مكوك',
+    englishName: 'Makkouk',
+    logoUrl: 'https://api.test/makkouk.png',
+    websiteUrl: 'https://makkouk.com',
     ...overrides,
   };
 }

@@ -1,97 +1,72 @@
-import { buildDeliveryPlatformDraft } from '../testing/delivery-platform-fixture';
 import {
   createDeliveryPlatformFormGroup,
-  readDeliveryPlatformFields,
+  readDeliveryPlatformDraft,
 } from './delivery-platform-form-group';
 
-const SUGGESTED_SORT_ORDER = 8;
-
 describe('createDeliveryPlatformFormGroup', () => {
-  it('starts a new platform empty and switched on', () => {
+  it('opens the add form with no company, the platform on and no position', () => {
     const form = createDeliveryPlatformFormGroup(null);
 
-    expect(form.getRawValue()).toEqual({
-      name: '',
-      latinName: '',
-      websiteUrl: '',
-      status: 'active',
-      sortOrder: '',
-    });
-    expect(form.valid).toBe(false);
+    expect(form.getRawValue()).toEqual({ companyId: '', status: 'active', sortOrder: '' });
+    expect(form.controls.companyId.hasError('required')).toBe(true);
   });
 
-  it('fills the fields from a saved platform', () => {
-    const form = createDeliveryPlatformFormGroup(buildDeliveryPlatformDraft({ sortOrder: 3 }));
-
-    expect(form.getRawValue()).toEqual({
-      name: 'طلبات',
-      latinName: 'talabat',
-      websiteUrl: 'https://www.talabat.com',
-      status: 'active',
-      sortOrder: '3',
+  it('opens the edit form on the saved values, with the company locked', () => {
+    const form = createDeliveryPlatformFormGroup({
+      companyId: '12',
+      status: 'suspended',
+      sortOrder: 3,
     });
+
+    expect(form.getRawValue()).toEqual({ companyId: '12', status: 'suspended', sortOrder: '3' });
+    expect(form.controls.companyId.disabled).toBe(true);
     expect(form.valid).toBe(true);
   });
 
-  it('wants Latin letters in the English name', () => {
-    const form = createDeliveryPlatformFormGroup(buildDeliveryPlatformDraft());
+  it('keeps an edit valid for a platform added before companies', () => {
+    const form = createDeliveryPlatformFormGroup({
+      companyId: null,
+      status: 'active',
+      sortOrder: 1,
+    });
 
-    form.controls.latinName.setValue('طلبات');
-
-    expect(form.controls.latinName.hasError('pattern')).toBe(true);
+    expect(form.valid).toBe(true);
   });
 
-  it('wants a full web address', () => {
-    const form = createDeliveryPlatformFormGroup(buildDeliveryPlatformDraft());
-
-    form.controls.websiteUrl.setValue('talabat.com');
-
-    expect(form.controls.websiteUrl.hasError('pattern')).toBe(true);
-  });
-
-  it('takes a whole display position from 1', () => {
-    const form = createDeliveryPlatformFormGroup(buildDeliveryPlatformDraft());
+  it('wants a whole position from 1 when one is typed', () => {
+    const form = createDeliveryPlatformFormGroup(null);
 
     form.controls.sortOrder.setValue('0');
     expect(form.controls.sortOrder.valid).toBe(false);
-    form.controls.sortOrder.setValue('2.5');
-    expect(form.controls.sortOrder.valid).toBe(false);
-    form.controls.sortOrder.setValue('');
+    form.controls.sortOrder.setValue('12');
     expect(form.controls.sortOrder.valid).toBe(true);
   });
 });
 
-describe('readDeliveryPlatformFields', () => {
-  it('trims the text and reads the position as a number', () => {
+describe('readDeliveryPlatformDraft', () => {
+  it('reads the picked company, the switch and the typed position', () => {
     const form = createDeliveryPlatformFormGroup(null);
-    form.setValue({
-      name: ' طلبات ',
-      latinName: ' talabat ',
-      websiteUrl: ' https://www.talabat.com ',
-      status: 'suspended',
-      sortOrder: '4',
-    });
+    form.setValue({ companyId: '12', status: 'suspended', sortOrder: ' 4 ' });
 
-    expect(readDeliveryPlatformFields(form, SUGGESTED_SORT_ORDER)).toEqual({
-      name: 'طلبات',
-      latinName: 'talabat',
-      websiteUrl: 'https://www.talabat.com',
+    expect(readDeliveryPlatformDraft(form, 8)).toEqual({
+      companyId: '12',
       status: 'suspended',
       sortOrder: 4,
     });
   });
 
-  it('places a platform with no position at the suggested one', () => {
-    const form = createDeliveryPlatformFormGroup(buildDeliveryPlatformDraft());
+  it('uses the suggested position when none is typed, and no company for an old platform', () => {
+    const form = createDeliveryPlatformFormGroup({
+      companyId: null,
+      status: 'active',
+      sortOrder: 1,
+    });
     form.controls.sortOrder.setValue('');
 
-    expect(readDeliveryPlatformFields(form, SUGGESTED_SORT_ORDER).sortOrder).toBe(8);
-  });
-
-  it('always asks for the web address', () => {
-    const form = createDeliveryPlatformFormGroup(buildDeliveryPlatformDraft({ websiteUrl: '' }));
-
-    expect(form.controls.websiteUrl.enabled).toBe(true);
-    expect(form.valid).toBe(false);
+    expect(readDeliveryPlatformDraft(form, 8)).toEqual({
+      companyId: null,
+      status: 'active',
+      sortOrder: 8,
+    });
   });
 });

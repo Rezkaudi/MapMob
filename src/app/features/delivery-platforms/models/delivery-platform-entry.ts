@@ -9,6 +9,8 @@ export interface DeliveryPlatformEntry {
   readonly logoUrl: string | null;
   /** Empty when the server does not keep one. */
   readonly websiteUrl: string;
+  /** The place in the delivery companies category; `null` for a platform added before that. */
+  readonly companyId: string | null;
   /** `null` when the server does not count them. */
   readonly linkedStoreCount: number | null;
   /** Times app users were sent from a place page to this app. */
