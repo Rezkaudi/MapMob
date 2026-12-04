@@ -12,6 +12,7 @@ export function isUnchangedProduct(product: EditedPlaceProduct, row: LiveProduct
     product.name === row.name &&
     product.price === Number(row.price) &&
     product.currency === row.currency_code &&
-    product.isAvailable === (row.status === LIVE_ACTIVE_PRODUCT_STATUS)
+    product.isAvailable === (row.status === LIVE_ACTIVE_PRODUCT_STATUS) &&
+    product.orderUrl === (row.orderUrl ?? '')
   );
 }

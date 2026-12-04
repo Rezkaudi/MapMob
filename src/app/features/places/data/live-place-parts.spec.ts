@@ -49,6 +49,15 @@ describe('live place parts', () => {
     expect(unnamed.get('name[en]')).toBe('بانادول');
   });
 
+  it('sends the order link, and an empty one on update so a removed link is cleared', () => {
+    const linked = { ...PRODUCT, orderUrl: 'https://example.com/order' };
+
+    expect(toLiveProductForm(linked, '52', '8', 'create').get('orderUrl')).toBe(
+      'https://example.com/order',
+    );
+    expect(toLiveProductForm(PRODUCT, '52', '8', 'update').get('orderUrl')).toBe('');
+  });
+
   it('leaves English out of a product update when it is empty, so the saved English stays', () => {
     expect(toLiveProductForm(PRODUCT, '52', '8', 'update').has('name[en]')).toBe(false);
   });

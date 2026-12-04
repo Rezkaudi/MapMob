@@ -8,5 +8,6 @@ export interface LiveProductRow {
   readonly price?: string | number;
   readonly currency_code?: string;
   readonly status?: string;
+  readonly orderUrl?: string | null;
   readonly translations?: LiveTranslations | null;
 }

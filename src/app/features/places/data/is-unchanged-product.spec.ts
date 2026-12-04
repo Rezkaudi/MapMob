@@ -41,6 +41,19 @@ describe('isUnchangedProduct', () => {
     expect(isUnchangedProduct({ ...PRODUCT, englishName: 'Mezze' }, named)).toBe(false);
   });
 
+  it('is changed when the order link differs from the saved one', () => {
+    const linked = { ...ROW, orderUrl: 'https://example.com/order' };
+
+    expect(isUnchangedProduct({ ...PRODUCT, orderUrl: 'https://example.com/order' }, linked)).toBe(
+      true,
+    );
+    expect(isUnchangedProduct({ ...PRODUCT, orderUrl: 'https://example.com/new' }, linked)).toBe(
+      false,
+    );
+    expect(isUnchangedProduct(PRODUCT, linked)).toBe(false);
+    expect(isUnchangedProduct(PRODUCT, { ...ROW, orderUrl: null })).toBe(true);
+  });
+
   it('is changed when an English name was typed or a new picture picked', () => {
     expect(isUnchangedProduct({ ...PRODUCT, englishName: 'Maza' }, ROW)).toBe(false);
     const picture = new File(['x'], 'a.png', { type: 'image/png' });

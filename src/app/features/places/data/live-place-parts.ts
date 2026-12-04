@@ -57,6 +57,7 @@ export function toLiveProductForm(
   form.set('price', String(product.price));
   form.set('currency_code', product.currency);
   form.set('status', product.isAvailable ? 'active' : 'inactive');
+  form.set('orderUrl', product.orderUrl);
   if (product.imageFile) {
     form.set('image', product.imageFile);
   }
