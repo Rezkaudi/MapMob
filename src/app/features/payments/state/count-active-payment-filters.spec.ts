@@ -7,12 +7,8 @@ describe('countActivePaymentFilters', () => {
   });
 
   it('counts the company name, the method, the currency and the date range', () => {
-    expect(
-      countActivePaymentFilters({ ...NO_PAYMENT_FILTERS, companyName: 'الحياة' }),
-    ).toBe(1);
-    expect(
-      countActivePaymentFilters({ ...NO_PAYMENT_FILTERS, paymentMethod: 'cash' }),
-    ).toBe(1);
+    expect(countActivePaymentFilters({ ...NO_PAYMENT_FILTERS, companyName: 'الحياة' })).toBe(1);
+    expect(countActivePaymentFilters({ ...NO_PAYMENT_FILTERS, paymentMethod: 'cash' })).toBe(1);
     expect(countActivePaymentFilters({ ...NO_PAYMENT_FILTERS, currency: 'USD' })).toBe(1);
     expect(
       countActivePaymentFilters({

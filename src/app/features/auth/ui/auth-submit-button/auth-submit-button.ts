@@ -16,5 +16,5 @@ export class AuthSubmitButton {
   /** `false` when another button on the form started the wait; it spins there instead. */
   readonly isSpinning = input<boolean | null>(null);
 
-  protected readonly showsSpinner = computed(() => this.isSpinning() ?? this.isBusy());
+  protected readonly showsSpinner = computed(() => this.isBusy() && (this.isSpinning() ?? true));
 }

@@ -5,7 +5,6 @@ import { LiveStory } from './live-story';
 
 const STORY_LIFE_MS = 24 * 60 * 60 * 1000;
 const VIDEO_TYPE = 'video';
-// The story rows carry no view count; only the summary has the total.
 const NO_VIEWS = 0;
 
 export interface LiveStorySummary {
@@ -32,7 +31,7 @@ export function toStoryEntry(story: LiveStory): StoryEntry {
     status: toStoryStatus(story.status),
     publishedAt: publishedAt.toISOString(),
     expiresAt: new Date(publishedAt.getTime() + STORY_LIFE_MS).toISOString(),
-    viewCount: NO_VIEWS,
+    viewCount: story.viewCount ?? NO_VIEWS,
   };
 }
 

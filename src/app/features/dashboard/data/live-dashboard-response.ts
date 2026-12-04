@@ -3,7 +3,7 @@ import { ActionItem } from '../models/action-item';
 import { PlaceStatus } from '../models/recent-place';
 
 export interface LiveDashboardSummary {
-  readonly revenue: { readonly amount: number; readonly currency: string };
+  readonly revenue: readonly { readonly amount: number; readonly currency: string }[];
   readonly pendingPlaceCount: number;
   readonly placeCount: number;
   readonly newPlaceCount: number;

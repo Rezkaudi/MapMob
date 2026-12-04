@@ -12,6 +12,6 @@ export abstract class ReportsRepository {
   /** Active users first, new users second. */
   abstract getGrowthSeries(period: ChartPeriod): Observable<readonly ChartSeries[]>;
   abstract getUsageMetrics(period: ChartPeriod): Observable<readonly UsageMetric[]>;
-  abstract getRevenueSeries(period: ChartPeriod): Observable<ChartSeries>;
+  abstract getRevenueSeries(period: ChartPeriod): Observable<readonly ChartSeries[]>;
   abstract exportReports(request: ReportExportRequest): Observable<Blob>;
 }

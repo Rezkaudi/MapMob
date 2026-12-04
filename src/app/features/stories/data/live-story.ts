@@ -6,4 +6,6 @@ export interface LiveStory {
   readonly status: string;
   readonly hidden_at: string | null;
   readonly created_at: string;
+  /** Missing on replies from before the server counted views per story. */
+  readonly viewCount?: number;
 }

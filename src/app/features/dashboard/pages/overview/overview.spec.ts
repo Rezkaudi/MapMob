@@ -5,7 +5,10 @@ import { DashboardRepository } from '../../data/dashboard.repository';
 import { Overview } from './overview';
 
 const SUMMARY = {
-  revenue: 23000,
+  revenue: [
+    { amount: 23000, currency: 'SYP' },
+    { amount: 7, currency: 'USD' },
+  ],
   pendingPlaceCount: 73,
   placeCount: 3000,
   newPlaceCount: 20,
@@ -25,7 +28,10 @@ describe('Overview', () => {
             getActionItems: () => of([{ id: 'a', label: 'مراجعة', count: 12, tone: 'error' }]),
             getRecentPlaces: () => of([]),
             getRevenueSeries: () =>
-              of({ name: 'الإيرادات', points: [{ label: 'Jan', value: 10 }] }),
+              of([
+                { name: 'ليرة سورية', points: [{ label: 'Jan', value: 300 }] },
+                { name: 'دولار', points: [{ label: 'Jan', value: 7 }] },
+              ]),
             getGrowthSeries: () => of([{ name: 'الشركات', points: [{ label: 'Mon', value: 5 }] }]),
           },
         },
@@ -39,8 +45,28 @@ describe('Overview', () => {
 
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('نظرة عامة');
-    expect(text).toContain('23000');
+    expect(text).toContain('23,000 ل.س');
+    expect(text).toContain('7 $');
     expect(text).toContain('مراجعة');
+  });
+
+  it('draws one revenue line per currency', () => {
+    const fixture = TestBed.createComponent(Overview);
+    fixture.detectChanges();
+
+    const component = fixture.componentInstance as unknown as {
+      revenueChart: () => {
+        series: { name: string; data: number[] }[];
+        xaxis: { categories: string[] };
+      };
+    };
+    const chart = component.revenueChart();
+
+    expect(chart.series).toEqual([
+      { name: 'ليرة سورية', data: [300] },
+      { name: 'دولار', data: [7] },
+    ]);
+    expect(chart.xaxis.categories).toEqual(['Jan']);
   });
 
   it('draws the growth chart the way the design does', () => {

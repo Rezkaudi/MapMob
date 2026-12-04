@@ -20,7 +20,7 @@ interface ReportsState {
   readonly governorateActivities: readonly GovernorateActivity[];
   readonly growth: PeriodChartState<readonly ChartSeries[]>;
   readonly usage: PeriodChartState<readonly UsageMetric[]>;
-  readonly revenue: PeriodChartState<ChartSeries | null>;
+  readonly revenue: PeriodChartState<readonly ChartSeries[]>;
   readonly isExporting: boolean;
   readonly exportError: string | null;
 }
@@ -31,7 +31,7 @@ const initialState: ReportsState = {
   governorateActivities: [],
   growth: { period: 'weekly', data: [], isLoading: false },
   usage: { period: 'weekly', data: [], isLoading: false },
-  revenue: { period: 'monthly', data: null, isLoading: false },
+  revenue: { period: 'monthly', data: [], isLoading: false },
   isExporting: false,
   exportError: null,
 };
@@ -97,7 +97,7 @@ export const ReportsStore = signalStore(
       reportError: store.setError,
     }),
 
-    setRevenuePeriod: reloadPeriodChart<ChartSeries | null>({
+    setRevenuePeriod: reloadPeriodChart<readonly ChartSeries[]>({
       readChart: store.revenue,
       writeChart: (revenue) => patchState(store, { revenue }),
       load: (period) => repository.getRevenueSeries(period),

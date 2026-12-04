@@ -9,6 +9,6 @@ export abstract class DashboardRepository {
   abstract getSummary(): Observable<DashboardSummary>;
   abstract getActionItems(): Observable<readonly ActionItem[]>;
   abstract getRecentPlaces(): Observable<readonly RecentPlace[]>;
-  abstract getRevenueSeries(period: ChartPeriod): Observable<ChartSeries>;
+  abstract getRevenueSeries(period: ChartPeriod): Observable<readonly ChartSeries[]>;
   abstract getGrowthSeries(period: ChartPeriod): Observable<readonly ChartSeries[]>;
 }

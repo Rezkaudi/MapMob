@@ -28,7 +28,8 @@ export function buildStorePerformanceChartOptions(
   const points = performance?.points ?? [];
   const labels = points.map((point) => point.label);
   return {
-    ...buildRevenueChartOptions({ name: SERIES_NAME, points }),
+    ...buildRevenueChartOptions([{ name: SERIES_NAME, points }]),
+    legend: { show: false },
     tooltip: {
       custom: ({ dataPointIndex, seriesIndex, series }: TooltipContext) =>
         buildStorePerformanceTooltip(

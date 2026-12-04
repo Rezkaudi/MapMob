@@ -5,14 +5,17 @@ import { DashboardRepository } from '../data/dashboard.repository';
 import { DashboardStore } from './dashboard.store';
 
 const SUMMARY = {
-  revenue: 23000,
+  revenue: [
+    { amount: 23000, currency: 'SYP' as const },
+    { amount: 7, currency: 'USD' as const },
+  ],
   pendingPlaceCount: 73,
   placeCount: 3000,
   newPlaceCount: 20,
   userCount: 173000,
   newUserCount: 320,
 };
-const REVENUE_SERIES = { name: 'الإيرادات', points: [{ label: 'Jan', value: 10 }] };
+const REVENUE_SERIES = [{ name: 'ليرة سورية', points: [{ label: 'Jan', value: 10 }] }];
 const GROWTH_SERIES = [{ name: 'الشركات', points: [{ label: 'Mon', value: 5 }] }];
 
 function createStore(repository: Partial<DashboardRepository>) {
@@ -39,6 +42,22 @@ describe('DashboardStore', () => {
     expect(store.revenueSeries()).toEqual(REVENUE_SERIES);
     expect(store.growthSeries()).toEqual(GROWTH_SERIES);
     expect(store.isLoading()).toBe(false);
+  });
+
+  it('writes the revenue card with each currency apart', () => {
+    const store = createStore({
+      getSummary: () => of(SUMMARY),
+      getActionItems: () => of([]),
+      getRecentPlaces: () => of([]),
+      getRevenueSeries: () => of(REVENUE_SERIES),
+      getGrowthSeries: () => of(GROWTH_SERIES),
+    });
+
+    expect(store.revenueLabel()).toBe('0');
+
+    store.loadDashboard();
+
+    expect(store.revenueLabel()).toBe('\u206823,000 ل.س\u2069 · \u20687 $\u2069');
   });
 
   it('starts the two charts on the periods the design marks active', () => {

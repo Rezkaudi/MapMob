@@ -27,12 +27,15 @@ describe('DashboardHttpRepository', () => {
 
   afterEach(() => http.verify());
 
-  it('reads the summary and keeps the revenue amount', async () => {
+  it('reads the summary with one revenue amount per currency', async () => {
     const response = firstValueFrom(repository.getSummary());
 
     http.expectOne(`${DASHBOARD_URL}/summary`).flush({
       data: {
-        revenue: { amount: 1500, currency: 'SYP' },
+        revenue: [
+          { amount: 300, currency: 'SYP' },
+          { amount: 7, currency: 'USD' },
+        ],
         pendingPlaceCount: 2,
         placeCount: 4,
         newPlaceCount: 3,
@@ -42,7 +45,10 @@ describe('DashboardHttpRepository', () => {
     });
 
     expect(await response).toEqual({
-      revenue: 1500,
+      revenue: [
+        { amount: 300, currency: 'SYP' },
+        { amount: 7, currency: 'USD' },
+      ],
       pendingPlaceCount: 2,
       placeCount: 4,
       newPlaceCount: 3,
@@ -92,7 +98,7 @@ describe('DashboardHttpRepository', () => {
     ]);
   });
 
-  it('reads the revenue series for a period with readable labels', async () => {
+  it('reads the revenue as one line per currency for a period', async () => {
     const response = firstValueFrom(repository.getRevenueSeries('monthly'));
 
     const request = http.expectOne((candidate) => candidate.url === `${DASHBOARD_URL}/revenue`);
@@ -100,12 +106,22 @@ describe('DashboardHttpRepository', () => {
     request.flush({
       data: {
         name: 'الإيرادات',
-        currency: 'SYP',
-        points: [{ periodStart: '2026-09-01', value: 7 }],
+        points: [
+          {
+            periodStart: '2026-09-01',
+            values: [
+              { currency: 'SYP', value: 300 },
+              { currency: 'USD', value: 7 },
+            ],
+          },
+        ],
       },
     });
 
-    expect(await response).toEqual({ name: 'الإيرادات', points: [{ label: 'سبتمبر', value: 7 }] });
+    expect(await response).toEqual([
+      { name: 'ليرة سورية', points: [{ label: 'سبتمبر', value: 300 }] },
+      { name: 'دولار', points: [{ label: 'سبتمبر', value: 7 }] },
+    ]);
   });
 
   it('reads the growth series with places first, as the chart draws them', async () => {

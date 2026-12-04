@@ -12,7 +12,9 @@ const GROWTH: readonly ChartSeries[] = [
   { name: 'المستخدمون النشطون', points: [{ label: 'Mon', value: 34 }] },
   { name: 'المستخدمون الجدد', points: [{ label: 'Mon', value: 12 }] },
 ];
-const REVENUE: ChartSeries = { name: 'الإيرادات', points: [{ label: 'Jul', value: 48200 }] };
+const REVENUE: readonly ChartSeries[] = [
+  { name: 'ليرة سورية', points: [{ label: 'Jul', value: 48200 }] },
+];
 
 function fullRepository(overrides: Partial<ReportsRepository> = {}): ReportsRepository {
   return {
@@ -110,7 +112,7 @@ describe('ReportsStore', () => {
   });
 
   it('marks a card busy while its new period loads', () => {
-    const pending = new Observable<ChartSeries>(() => undefined);
+    const pending = new Observable<readonly ChartSeries[]>(() => undefined);
     const store = createStore(fullRepository({ getRevenueSeries: () => pending }));
 
     store.setRevenuePeriod('daily');

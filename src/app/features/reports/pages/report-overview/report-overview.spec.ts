@@ -12,7 +12,7 @@ function fullRepository(overrides: Partial<ReportsRepository> = {}): FakeReports
     getGovernorateActivities: () => of([{ governorateName: 'دمشق', visitCount: 16750, share: 32 }]),
     getUsageMetrics: () => of([{ label: 'عمليات البحث والاستكشاف', count: 24150, share: 42 }]),
     getGrowthSeries: () => of([]),
-    getRevenueSeries: () => of({ name: 'الإيرادات', points: [{ label: 'Jul', value: 48200 }] }),
+    getRevenueSeries: () => of([{ name: 'ليرة سورية', points: [{ label: 'Jul', value: 48200 }] }]),
     exportReports: () => of(new Blob(['csv'])),
     ...overrides,
   };

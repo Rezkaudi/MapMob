@@ -203,6 +203,28 @@ describe('NotificationHttpRepository', () => {
     expect(await response).toEqual({ governorates: [] });
   });
 
+  it('shows the Arabic name of each governorate and area', async () => {
+    const response = firstValueFrom(repository.getFormOptions());
+
+    http.expectOne(`${NOTIFICATIONS_URL}/formoptions`).flush({
+      governorates: [
+        {
+          id: '6',
+          name: { ar: 'طرطوس', en: 'Tartus' },
+          areas: [{ id: '7', name: { ar: 'مدينة طرطوس', en: 'tartus city' } }],
+        },
+        { id: '18', name: 'حمص', areas: [] },
+      ],
+    });
+
+    expect(await response).toEqual({
+      governorates: [
+        { id: '6', name: 'طرطوس', areas: [{ id: '7', name: 'مدينة طرطوس' }] },
+        { id: '18', name: 'حمص', areas: [] },
+      ],
+    });
+  });
+
   it('lets the server search the users and shows what it finds', async () => {
     const response = firstValueFrom(repository.searchRecipients('users', 'moh'));
 

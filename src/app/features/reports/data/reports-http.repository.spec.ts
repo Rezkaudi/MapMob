@@ -82,37 +82,45 @@ describe('ReportsHttpRepository', () => {
     const request = http.expectOne((candidate) => candidate.url === `${REPORTS_URL}/revenue`);
     request.flush({
       name: 'الإيرادات',
-      currency: 'SYP',
       points: [
-        { periodStart: '2026-11-02', value: 0 },
-        { periodStart: '2026-11-03', value: 300 },
+        { periodStart: '2026-11-02', values: [{ currency: 'SYP', value: 0 }] },
+        { periodStart: '2026-11-03', values: [{ currency: 'SYP', value: 300 }] },
       ],
     });
 
-    expect(await response).toEqual({
-      name: 'الإيرادات',
-      points: [
-        { label: '02/11', value: 0 },
-        { label: '03/11', value: 300 },
-      ],
-    });
+    expect(await response).toEqual([
+      {
+        name: 'ليرة سورية',
+        points: [
+          { label: '02/11', value: 0 },
+          { label: '03/11', value: 300 },
+        ],
+      },
+    ]);
   });
 
-  it('reads the revenue of a period', async () => {
+  it('reads the revenue of a period as one line per currency', async () => {
     const response = firstValueFrom(repository.getRevenueSeries('yearly'));
 
     const request = http.expectOne((candidate) => candidate.url === `${REPORTS_URL}/revenue`);
     expect(request.request.params.get('period')).toBe('yearly');
     request.flush({
       name: 'الإيرادات',
-      currency: 'SYP',
-      points: [{ periodStart: '2026-09-01', value: 1000 }],
+      points: [
+        {
+          periodStart: '2026-09-01',
+          values: [
+            { currency: 'SYP', value: 1000 },
+            { currency: 'USD', value: 7 },
+          ],
+        },
+      ],
     });
 
-    expect(await response).toEqual({
-      name: 'الإيرادات',
-      points: [{ label: 'سبتمبر', value: 1000 }],
-    });
+    expect(await response).toEqual([
+      { name: 'ليرة سورية', points: [{ label: 'سبتمبر', value: 1000 }] },
+      { name: 'دولار', points: [{ label: 'سبتمبر', value: 7 }] },
+    ]);
   });
 
   it('downloads the statistics file from the server with the period of each card', async () => {

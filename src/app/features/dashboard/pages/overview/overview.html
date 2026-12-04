@@ -33,7 +33,7 @@
         [isLoading]="store.isLoading()"
         icon="payments"
         label="الإيرادات"
-        [value]="(store.summary()?.revenue ?? 0) + ' ل س'"
+        [value]="store.revenueLabel()"
       />
     </div>
 

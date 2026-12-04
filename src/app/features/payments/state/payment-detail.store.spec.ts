@@ -8,10 +8,7 @@ const DETAIL = buildPaymentDetail();
 
 function createStore(getPaymentDetail: PaymentRepository['getPaymentDetail']) {
   TestBed.configureTestingModule({
-    providers: [
-      PaymentDetailStore,
-      { provide: PaymentRepository, useValue: { getPaymentDetail } },
-    ],
+    providers: [PaymentDetailStore, { provide: PaymentRepository, useValue: { getPaymentDetail } }],
   });
   return TestBed.inject(PaymentDetailStore);
 }

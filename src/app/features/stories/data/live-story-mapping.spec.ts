@@ -17,6 +17,10 @@ describe('live story mapping', () => {
     });
   });
 
+  it('reads the view count of each row', () => {
+    expect(toStoryEntry({ ...LIVE_STORY, viewCount: 2 }).viewCount).toBe(2);
+  });
+
   it('reads a video and an unknown status as active', () => {
     const story = toStoryEntry({ ...LIVE_STORY, type: 'video', status: 'live' });
 

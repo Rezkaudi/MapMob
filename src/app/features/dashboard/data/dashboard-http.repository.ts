@@ -10,6 +10,10 @@ import { DashboardSummary } from '../models/dashboard-summary';
 import { RecentPlace } from '../models/recent-place';
 import { LiveChartSeries } from '../../../shared/data/live-chart-series';
 import { toChartSeries } from '../../../shared/data/to-chart-series';
+import { LiveCurrencyChartSeries } from '../../../shared/data/live-currency-chart-series';
+import { toCurrencyChartSeries } from '../../../shared/data/to-currency-chart-series';
+import { Money } from '../../../shared/money/money';
+import { toCurrencyCode } from '../../../shared/money/to-currency-code';
 import { DashboardRepository } from './dashboard.repository';
 import { LiveActionItem, LiveDashboardSummary, LiveRecentPlace } from './live-dashboard-response';
 
@@ -23,7 +27,7 @@ export class DashboardHttpRepository implements DashboardRepository {
   getSummary(): Observable<DashboardSummary> {
     return this.httpClient
       .get<LiveEnvelope<LiveDashboardSummary>>(`${this.dashboardUrl}/summary`)
-      .pipe(map(({ data }) => ({ ...data, revenue: data.revenue.amount })));
+      .pipe(map(({ data }) => ({ ...data, revenue: data.revenue.map(toMoney) })));
   }
 
   getActionItems(): Observable<readonly ActionItem[]> {
@@ -38,10 +42,12 @@ export class DashboardHttpRepository implements DashboardRepository {
       .pipe(map(({ data }) => data.map(toRecentPlace)));
   }
 
-  getRevenueSeries(period: ChartPeriod): Observable<ChartSeries> {
+  getRevenueSeries(period: ChartPeriod): Observable<readonly ChartSeries[]> {
     return this.httpClient
-      .get<LiveEnvelope<LiveChartSeries>>(`${this.dashboardUrl}/revenue`, { params: { period } })
-      .pipe(map(({ data }) => toChartSeries(data, period)));
+      .get<LiveEnvelope<LiveCurrencyChartSeries>>(`${this.dashboardUrl}/revenue`, {
+        params: { period },
+      })
+      .pipe(map(({ data }) => toCurrencyChartSeries(data, period)));
   }
 
   getGrowthSeries(period: ChartPeriod): Observable<readonly ChartSeries[]> {
@@ -51,6 +57,10 @@ export class DashboardHttpRepository implements DashboardRepository {
       })
       .pipe(map(({ data }) => placesFirst(data).map((series) => toChartSeries(series, period))));
   }
+}
+
+function toMoney(revenue: LiveDashboardSummary['revenue'][number]): Money {
+  return { amount: revenue.amount, currency: toCurrencyCode(revenue.currency) };
 }
 
 function toRecentPlace(place: LiveRecentPlace): RecentPlace {

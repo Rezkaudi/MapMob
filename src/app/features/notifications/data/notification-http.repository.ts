@@ -14,6 +14,10 @@ import { NotificationAudience } from '../models/notification-audience';
 import { NotificationDetail } from '../models/notification-detail';
 import { NotificationDraft } from '../models/notification-draft';
 import { NotificationFormOptions } from '../models/notification-form-options';
+import {
+  LiveNotificationFormOptions,
+  toNotificationFormOptions,
+} from './live-notification-form-options';
 import { NotificationRecipient } from '../models/notification-recipient';
 import { NotificationQuery } from '../models/notification-query';
 import { NotificationSummary } from '../models/notification-summary';
@@ -126,7 +130,9 @@ export class NotificationHttpRepository implements NotificationRepository {
   }
 
   getFormOptions(): Observable<NotificationFormOptions> {
-    return this.httpClient.get<NotificationFormOptions>(`${this.notificationsUrl}/formoptions`);
+    return this.httpClient
+      .get<LiveNotificationFormOptions>(`${this.notificationsUrl}/formoptions`)
+      .pipe(map(toNotificationFormOptions));
   }
 
   searchRecipients(

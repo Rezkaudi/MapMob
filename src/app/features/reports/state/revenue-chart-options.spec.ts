@@ -1,21 +1,35 @@
 import { ChartSeries } from '../../../shared/models/chart-series';
 import { buildRevenueChartOptions, buildRevenueTooltip } from './revenue-chart-options';
 
-const REVENUE: ChartSeries = {
-  name: 'الإيرادات',
-  points: [
-    { label: 'Jun', value: 10900 },
-    { label: 'Jul', value: 48200 },
-  ],
-};
+const REVENUE: readonly ChartSeries[] = [
+  {
+    name: 'ليرة سورية',
+    points: [
+      { label: 'Jun', value: 10900 },
+      { label: 'Jul', value: 48200 },
+    ],
+  },
+  {
+    name: 'دولار',
+    points: [
+      { label: 'Jun', value: 5 },
+      { label: 'Jul', value: 7 },
+    ],
+  },
+];
 
 describe('buildRevenueChartOptions', () => {
   const options = buildRevenueChartOptions(REVENUE);
 
-  it('draws one smooth blue wave', () => {
-    expect(options.series).toEqual([{ name: 'الإيرادات', data: [10900, 48200] }]);
+  it('draws one smooth wave per currency, the first one blue, with a legend', () => {
+    expect(options.series).toEqual([
+      { name: 'ليرة سورية', data: [10900, 48200] },
+      { name: 'دولار', data: [5, 7] },
+    ]);
     expect(options.stroke.curve).toBe('smooth');
-    expect(options.colors).toEqual(['#0583ec']);
+    expect(options.colors[0]).toBe('#0583ec');
+    expect(options.colors.length).toBe(2);
+    expect(options.legend).toMatchObject({ show: true });
   });
 
   it('shows no value axis, only dashed month rules', () => {
@@ -37,20 +51,21 @@ describe('buildRevenueChartOptions', () => {
   });
 
   it('draws nothing before the data arrives', () => {
-    expect(buildRevenueChartOptions(null).series).toEqual([{ name: '', data: [] }]);
+    expect(buildRevenueChartOptions([]).series).toEqual([]);
   });
 });
 
 describe('buildRevenueTooltip', () => {
-  it('shows the point label over the amount, with no dollar sign as the server sums Syrian pounds', () => {
-    const html = buildRevenueTooltip('Jul', 48200);
+  it('shows the point label over the amount and its currency', () => {
+    const html = buildRevenueTooltip('Jul', 48200, 'ليرة سورية');
 
     expect(html).toContain('Jul');
-    expect(html).toContain('>48,200<');
-    expect(html).not.toContain('$');
+    expect(html).toContain('48,200');
+    expect(html).toContain('ليرة سورية');
   });
 
   it('never lets a label inject markup', () => {
-    expect(buildRevenueTooltip('<img src=x>', 1)).not.toContain('<img');
+    expect(buildRevenueTooltip('<img src=x>', 1, '<b>')).not.toContain('<img');
+    expect(buildRevenueTooltip('Jul', 1, '<b>')).not.toContain('<b>');
   });
 });

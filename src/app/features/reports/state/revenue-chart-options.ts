@@ -2,7 +2,7 @@ import { escapeHtml } from '../../../shared/formatting/escaped-html';
 import { formatGroupedNumber } from '../../../shared/formatting/grouped-number';
 import { ChartSeries } from '../../../shared/models/chart-series';
 import { AreaChartOptions } from '../models/area-chart-options';
-import { PRIMARY_BLUE } from './chart-colors';
+import { ACCENT_ORANGE, PRIMARY_BLUE } from './chart-colors';
 
 const CHART_HEIGHT = 248;
 const RULE_COLOR = '#eeeeee';
@@ -22,20 +22,25 @@ interface TooltipContext {
   readonly series: number[][];
 }
 
-/** The white card from the design: the point label over the bold amount. */
-export function buildRevenueTooltip(label: string, amount: number): string {
+const LINE_COLORS = [PRIMARY_BLUE, ACCENT_ORANGE];
+
+/** The white card from the design: the point label over the bold amount and its currency. */
+export function buildRevenueTooltip(label: string, amount: number, currencyName: string): string {
   return (
     `<div class="revenue-tooltip flex flex-col px-[23.6px] py-[7px] text-start">` +
     `<span class="text-[14px]/[21px] text-text-secondary" dir="ltr">${escapeHtml(label)}</span>` +
-    `<span class="text-[14px]/[21px] font-bold text-text-primary" dir="ltr">${formatGroupedNumber(amount)}</span>` +
+    `<span class="text-[14px]/[21px] font-bold text-text-primary">` +
+    `<span dir="ltr">${formatGroupedNumber(amount)}</span> ${escapeHtml(currencyName)}</span>` +
     `</div>`
   );
 }
 
-export function buildRevenueChartOptions(series: ChartSeries | null): AreaChartOptions {
-  const points = series?.points ?? [];
-  const labels = points.map((point) => point.label);
-  const highestValue = Math.max(0, ...points.map((point) => point.value));
+export function buildRevenueChartOptions(lines: readonly ChartSeries[]): AreaChartOptions {
+  const labels = (lines[0]?.points ?? []).map((point) => point.label);
+  const highestValue = Math.max(
+    0,
+    ...lines.flatMap((line) => line.points.map((point) => point.value)),
+  );
 
   return {
     chart: {
@@ -46,7 +51,10 @@ export function buildRevenueChartOptions(series: ChartSeries | null): AreaChartO
       parentHeightOffset: 0,
       fontFamily: 'inherit',
     },
-    series: [{ name: series?.name ?? '', data: points.map((point) => point.value) }],
+    series: lines.map((line) => ({
+      name: line.name,
+      data: line.points.map((point) => point.value),
+    })),
     xaxis: {
       categories: labels,
       axisBorder: { show: true, color: RULE_COLOR },
@@ -66,7 +74,7 @@ export function buildRevenueChartOptions(series: ChartSeries | null): AreaChartO
       xaxis: { lines: { show: true } },
       yaxis: { lines: { show: false } },
     },
-    legend: { show: false },
+    legend: { show: true, position: 'bottom', horizontalAlign: 'center' },
     stroke: { curve: 'smooth', width: WAVE_WIDTH },
     fill: {
       type: 'gradient',
@@ -85,11 +93,15 @@ export function buildRevenueChartOptions(series: ChartSeries | null): AreaChartO
       strokeWidth: HOVER_HALO_WIDTH,
       hover: { size: HOVER_DOT_SIZE },
     },
-    colors: [PRIMARY_BLUE],
+    colors: LINE_COLORS,
     dataLabels: { enabled: false },
     tooltip: {
       custom: ({ dataPointIndex, seriesIndex, series: values }: TooltipContext) =>
-        buildRevenueTooltip(labels[dataPointIndex] ?? '', values[seriesIndex][dataPointIndex]),
+        buildRevenueTooltip(
+          labels[dataPointIndex] ?? '',
+          values[seriesIndex][dataPointIndex],
+          lines[seriesIndex]?.name ?? '',
+        ),
     },
   };
 }

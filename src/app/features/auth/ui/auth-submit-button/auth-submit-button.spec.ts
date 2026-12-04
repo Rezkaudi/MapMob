@@ -42,3 +42,19 @@ describe('AuthSubmitButton while another button on the form waits', () => {
     expect(button.querySelector('app-spinner')).toBeNull();
   });
 });
+
+describe('AuthSubmitButton that would spin here, before anything is sent', () => {
+  it('shows no spinner and lets the form be sent', () => {
+    const fixture = TestBed.createComponent(AuthSubmitButton);
+    fixture.componentRef.setInput('label', 'تأكيد الرمز');
+    fixture.componentRef.setInput('busyLabel', 'جاري التحقق من الرمز');
+    fixture.componentRef.setInput('isBusy', false);
+    fixture.componentRef.setInput('isSpinning', true);
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    expect(button.disabled).toBe(false);
+    expect(button.getAttribute('aria-busy')).toBeNull();
+    expect(button.querySelector('app-spinner')).toBeNull();
+  });
+});

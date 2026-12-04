@@ -1,5 +1,7 @@
+import { Money } from '../../../shared/money/money';
+
 export interface DashboardSummary {
-  readonly revenue: number;
+  readonly revenue: readonly Money[];
   readonly pendingPlaceCount: number;
   readonly placeCount: number;
   readonly newPlaceCount: number;

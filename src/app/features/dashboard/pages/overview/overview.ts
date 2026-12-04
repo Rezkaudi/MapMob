@@ -43,7 +43,7 @@ export class Overview {
   protected readonly chartPlaceholderHeight = `${CHART_HEIGHT + CHART_BOTTOM_SPACE}px`;
 
   protected readonly revenueChart = computed(() => {
-    const series = this.store.revenueSeries();
+    const lines = this.store.revenueSeries();
     return {
       chart: {
         type: 'area' as const,
@@ -51,9 +51,9 @@ export class Overview {
         height: CHART_HEIGHT,
         parentHeightOffset: CHART_BOTTOM_SPACE,
       },
-      series: [{ name: series?.name ?? '', data: (series?.points ?? []).map((p) => p.value) }],
+      series: lines.map((line) => ({ name: line.name, data: line.points.map((p) => p.value) })),
       xaxis: {
-        categories: (series?.points ?? []).map((p) => p.label),
+        categories: (lines[0]?.points ?? []).map((p) => p.label),
         axisBorder: { show: false },
         axisTicks: { show: false },
       },
@@ -64,9 +64,9 @@ export class Overview {
         xaxis: { lines: { show: true } },
         yaxis: { lines: { show: false } },
       },
-      legend: { show: false },
+      legend: { show: true, position: 'bottom' as const, horizontalAlign: 'center' as const },
       stroke: { curve: 'smooth' as const, width: 3 },
-      colors: [COMPANY_COLOR],
+      colors: [COMPANY_COLOR, USER_COLOR],
       dataLabels: { enabled: false },
     };
   });

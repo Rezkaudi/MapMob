@@ -4,6 +4,8 @@ import { Observable, map } from 'rxjs';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { LiveChartSeries } from '../../../shared/data/live-chart-series';
 import { toChartSeries } from '../../../shared/data/to-chart-series';
+import { LiveCurrencyChartSeries } from '../../../shared/data/live-currency-chart-series';
+import { toCurrencyChartSeries } from '../../../shared/data/to-currency-chart-series';
 import { toReportsPointPeriod } from './reports-point-period';
 import { ChartPeriod } from '../../../shared/models/chart-period';
 import { ChartSeries } from '../../../shared/models/chart-series';
@@ -72,10 +74,10 @@ export class ReportsHttpRepository implements ReportsRepository {
       );
   }
 
-  getRevenueSeries(period: ChartPeriod): Observable<ChartSeries> {
+  getRevenueSeries(period: ChartPeriod): Observable<readonly ChartSeries[]> {
     return this.httpClient
-      .get<LiveChartSeries>(`${this.reportsUrl}/revenue`, { params: { period } })
-      .pipe(map((series) => toChartSeries(series, toReportsPointPeriod(period))));
+      .get<LiveCurrencyChartSeries>(`${this.reportsUrl}/revenue`, { params: { period } })
+      .pipe(map((series) => toCurrencyChartSeries(series, toReportsPointPeriod(period))));
   }
 
   exportReports(request: ReportExportRequest): Observable<Blob> {

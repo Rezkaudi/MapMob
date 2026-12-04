@@ -9,12 +9,13 @@ import { DashboardSummary } from '../models/dashboard-summary';
 import { RecentPlace } from '../models/recent-place';
 import { ChartPeriod } from '../../../shared/models/chart-period';
 import { DashboardRepository } from '../data/dashboard.repository';
+import { formatMoneyTotals } from '../../../shared/money/format-money-totals';
 
 interface DashboardState {
   readonly summary: DashboardSummary | null;
   readonly actionItems: readonly ActionItem[];
   readonly recentPlaces: readonly RecentPlace[];
-  readonly revenueSeries: ChartSeries | null;
+  readonly revenueSeries: readonly ChartSeries[];
   readonly growthSeries: readonly ChartSeries[];
   readonly revenuePeriod: ChartPeriod;
   readonly growthPeriod: ChartPeriod;
@@ -27,7 +28,7 @@ const initialState: DashboardState = {
   summary: null,
   actionItems: [],
   recentPlaces: [],
-  revenueSeries: null,
+  revenueSeries: [],
   growthSeries: [],
   revenuePeriod: 'monthly',
   growthPeriod: 'weekly',
@@ -39,7 +40,8 @@ export const DashboardStore = signalStore(
   { providedIn: 'root' },
   withState(initialState),
   withRequestStatus(),
-  withComputed(({ isLoading, isRevenueLoading, isGrowthLoading }) => ({
+  withComputed(({ summary, isLoading, isRevenueLoading, isGrowthLoading }) => ({
+    revenueLabel: computed(() => formatMoneyTotals(summary()?.revenue)),
     isRevenueChartLoading: computed(() => isLoading() || isRevenueLoading()),
     isGrowthChartLoading: computed(() => isLoading() || isGrowthLoading()),
   })),
