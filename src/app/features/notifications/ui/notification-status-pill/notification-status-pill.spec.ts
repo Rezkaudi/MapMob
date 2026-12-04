@@ -16,4 +16,9 @@ describe('NotificationStatusPill', () => {
     expect(render('scheduled').textContent?.trim()).toBe('مجدول');
     expect(render('scheduled').className).toContain('bg-accent');
   });
+
+  it('shows a notification the server is still sending', () => {
+    expect(render('processing').textContent?.trim()).toBe('قيد الإرسال');
+    expect(render('processing').className).toContain('bg-status-warning');
+  });
 });

@@ -9,5 +9,6 @@ export interface LiveOwnerProduct {
   readonly currencyCode: string;
   readonly imageUrl: string | null;
   readonly status: string;
+  readonly orderUrl?: string | null;
   readonly updatedAt: string;
 }

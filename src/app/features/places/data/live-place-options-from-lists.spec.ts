@@ -33,7 +33,7 @@ const CITY: LiveCity = {
 };
 
 describe('toLivePlaceFormOptions', () => {
-  it('nests sub categories under their parent and areas under their governorate, named as the place pages name them', () => {
+  it('nests sub categories under their parent and areas under their governorate, keeping both languages of each name', () => {
     const options = toLivePlaceFormOptions(
       [category(8, 'صيدلية'), category(20, 'صيدلية ليلية', 8)],
       [REGION],
@@ -45,28 +45,12 @@ describe('toLivePlaceFormOptions', () => {
         { id: '8', name: 'صيدلية', subCategories: [{ id: '20', name: 'صيدلية ليلية' }] },
       ],
       governorates: [
-        { id: '6', name: 'tartous Governorate', areas: [{ id: '7', name: 'tartus city' }] },
+        {
+          id: '6',
+          name: { ar: 'محافظة طرطوس', en: 'tartous Governorate' },
+          areas: [{ id: '7', name: { ar: 'مدينة طرطوس', en: 'tartus city' } }],
+        },
       ],
     });
-  });
-
-  it('falls back to the Arabic governorate name when there is no English one', () => {
-    const options = toLivePlaceFormOptions(
-      [],
-      [{ ...REGION, name: { ar: 'محافظة طرطوس', en: '' } }],
-      [],
-    );
-
-    expect(options.governorates?.[0].name).toBe('محافظة طرطوس');
-  });
-
-  it('falls back to the Arabic area name when there is no English one', () => {
-    const options = toLivePlaceFormOptions(
-      [],
-      [REGION],
-      [{ ...CITY, name: { ar: 'مدينة طرطوس', en: '' } }],
-    );
-
-    expect(options.governorates?.[0].areas).toEqual([{ id: '7', name: 'مدينة طرطوس' }]);
   });
 });

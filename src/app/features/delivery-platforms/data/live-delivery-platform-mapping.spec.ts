@@ -1,7 +1,6 @@
 import { buildLiveDeliveryPlatform } from '../../../shared/testing/live-delivery-platform-fixture';
 import { buildLiveStoreDeliveryLink } from '../../../shared/testing/live-store-delivery-link-fixture';
 import {
-  buildDeliveryCompanyDetail,
   buildDeliveryPlatform,
   buildDeliveryPlatformDraft,
 } from '../testing/delivery-platform-fixture';
@@ -70,39 +69,22 @@ describe('toDeliveryPlatformSummary', () => {
 });
 
 describe('toNewDeliveryPlatformForm', () => {
-  it("links the picked company, and copies its names, website and logo for today's server", () => {
-    const logo = new File(['x'], 'logo.png', { type: 'image/png' });
-
+  it('links the picked company and sends only the switch and the position, as the server reads the rest from the place', () => {
     const form = toNewDeliveryPlatformForm(
-      buildDeliveryPlatformDraft({ status: 'suspended', sortOrder: 5 }),
-      buildDeliveryCompanyDetail(),
-      logo,
+      buildDeliveryPlatformDraft({ companyId: '12', status: 'suspended', sortOrder: 5 }),
     );
 
     expect(form.get('store_id')).toBe('12');
-    expect(form.get('name[ar]')).toBe('شركة مكوك');
-    expect(form.get('name[en]')).toBe('Makkouk');
-    expect(form.get('website_url')).toBe('https://makkouk.com');
     expect(form.get('is_active')).toBe('0');
     expect(form.get('sort_order')).toBe('5');
-    expect(form.get('logo')).toBeInstanceOf(File);
-    expect(form.has('_method')).toBe(false);
-  });
-
-  it('leaves out a website and a logo the company does not have', () => {
-    const form = toNewDeliveryPlatformForm(
-      buildDeliveryPlatformDraft(),
-      buildDeliveryCompanyDetail({ websiteUrl: null }),
-      null,
-    );
-
-    expect(form.has('website_url')).toBe(false);
-    expect(form.has('logo')).toBe(false);
+    for (const copied of ['name[ar]', 'name[en]', 'website_url', 'logo', '_method']) {
+      expect(form.has(copied)).toBe(false);
+    }
   });
 });
 
 describe('toEditedDeliveryPlatformForm', () => {
-  it('changes only the switch and the position, and keeps the saved name and link', () => {
+  it('changes only the switch and the position of a platform linked to a company', () => {
     const saved = buildDeliveryPlatform({ latinName: 'Makkouk', companyId: '12' });
 
     const form = toEditedDeliveryPlatformForm(
@@ -113,18 +95,20 @@ describe('toEditedDeliveryPlatformForm', () => {
     expect(form.get('_method')).toBe('PUT');
     expect(form.get('store_id')).toBe('12');
     expect(form.has('name[ar]')).toBe(false);
-    expect(form.get('name[en]')).toBe('Makkouk');
+    expect(form.has('name[en]')).toBe(false);
+    expect(form.has('website_url')).toBe(false);
     expect(form.get('is_active')).toBe('1');
     expect(form.get('sort_order')).toBe('3');
   });
 
-  it('sends no company for a platform added before companies', () => {
+  it('sends back the saved name of a platform added before companies', () => {
     const form = toEditedDeliveryPlatformForm(
       buildDeliveryPlatformDraft({ companyId: null }),
-      buildDeliveryPlatform({ companyId: null }),
+      buildDeliveryPlatform({ companyId: null, latinName: 'x delivery' }),
     );
 
     expect(form.has('store_id')).toBe(false);
+    expect(form.get('name[en]')).toBe('x delivery');
   });
 });
 

@@ -30,7 +30,7 @@ describe('live content page bodies', () => {
       '<p>دليلك</p>',
       '<p>Your guide</p>',
     ]);
-    expect([form.get('address'), form.get('addressEn')]).toEqual(['طرطوس', 'Tartus']);
+    expect([form.get('address[ar]'), form.get('address[en]')]).toEqual(['طرطوس', 'Tartus']);
     expect(form.get('banner')).toBeInstanceOf(File);
     expect(form.get('isBannerRemoved')).toBe('0');
     expect(form.get('status')).toBe('published');
@@ -54,7 +54,7 @@ describe('live content page bodies', () => {
     expect(form.has('banner')).toBe(false);
     expect(form.has('title[en]')).toBe(false);
     expect(form.has('summary[en]')).toBe(false);
-    expect(form.has('addressEn')).toBe(false);
+    expect(form.has('address[en]')).toBe(false);
   });
 
   it('sends a legal page as JSON with both languages, always published', () => {

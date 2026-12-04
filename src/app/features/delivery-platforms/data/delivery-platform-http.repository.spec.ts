@@ -123,45 +123,17 @@ describe('DeliveryPlatformHttpRepository', () => {
     expect(await response).toEqual({ isCategoryMissing: true, companies: [] });
   });
 
-  it('adds a platform from the company page, with its logo file', async () => {
+  it('adds a platform with only its company, without reading the company page', async () => {
     const response = firstValueFrom(
       repository.createPlatform(buildDeliveryPlatformDraft({ companyId: '12' })),
     );
 
-    http.expectOne(`${STORES_URL}/12`).flush({
-      data: {
-        id: '12',
-        name: 'شركة مكوك',
-        logoUrl: 'https://api.test/storage/makkouk.png',
-        contact: { website: 'https://makkouk.com' },
-      },
-    });
-    http
-      .expectOne('https://api.test/storage/makkouk.png')
-      .flush(new Blob(['png'], { type: 'image/png' }));
     const request = http.expectOne(PLATFORMS_URL);
     expect(request.request.method).toBe('POST');
     const form = request.request.body as FormData;
     expect(form.get('store_id')).toBe('12');
-    expect(form.get('name[ar]')).toBe('شركة مكوك');
-    expect(form.get('logo')).toBeInstanceOf(File);
-    request.flush({ data: buildLiveDeliveryPlatform({ id: 9 }) });
-    expect((await response).id).toBe('9');
-  });
-
-  it('still adds the platform when the logo file cannot be read', async () => {
-    const response = firstValueFrom(
-      repository.createPlatform(buildDeliveryPlatformDraft({ companyId: '12' })),
-    );
-
-    http.expectOne(`${STORES_URL}/12`).flush({
-      data: { id: '12', name: 'شركة مكوك', logoUrl: 'https://api.test/storage/makkouk.png' },
-    });
-    http
-      .expectOne('https://api.test/storage/makkouk.png')
-      .error(new ProgressEvent('error'));
-    const request = http.expectOne(PLATFORMS_URL);
-    expect((request.request.body as FormData).has('logo')).toBe(false);
+    expect(form.has('name[ar]')).toBe(false);
+    expect(form.has('logo')).toBe(false);
     request.flush({ data: buildLiveDeliveryPlatform({ id: 9 }) });
     expect((await response).id).toBe('9');
   });

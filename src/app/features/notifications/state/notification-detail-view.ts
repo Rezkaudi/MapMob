@@ -25,10 +25,11 @@ export interface NotificationDetailView {
 
 const NO_SEND_TIME_LABEL = 'لم يحدد بعد';
 
-/** A scheduled one can move, and a sent one can go again. */
+/** A scheduled one can move; one that went out (or is going out) can go again. */
 const PRIMARY_ACTIONS: Record<NotificationStatus, NotificationPrimaryAction> = {
   scheduled: { kind: 'reschedule', label: 'إعادة جدولة' },
   sent: { kind: 'resend', label: 'إعادة إرسال الإشعار' },
+  processing: { kind: 'resend', label: 'إعادة إرسال الإشعار' },
 };
 
 export function buildNotificationDetailView(

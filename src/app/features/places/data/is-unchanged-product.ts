@@ -1,3 +1,4 @@
+import { englishTextOf } from '../../../shared/data/english-text-of';
 import { EditedPlaceProduct } from '../models/edited-place-product';
 import { LiveProductRow } from './live-product-row';
 
@@ -7,7 +8,7 @@ export const LIVE_ACTIVE_PRODUCT_STATUS = 'active';
 export function isUnchangedProduct(product: EditedPlaceProduct, row: LiveProductRow): boolean {
   return (
     !product.imageFile &&
-    !product.englishName.trim() &&
+    product.englishName.trim() === englishTextOf(row.translations?.['name']) &&
     product.name === row.name &&
     product.price === Number(row.price) &&
     product.currency === row.currency_code &&

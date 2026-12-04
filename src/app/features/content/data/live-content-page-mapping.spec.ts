@@ -116,6 +116,22 @@ describe('live content page mapping', () => {
     });
   });
 
+  it('reads the English address from the translations', () => {
+    const page = toAboutPage({
+      title: 'عن التطبيق',
+      status: 'published',
+      updatedAt: SAVED_AT,
+      bannerUrl: null,
+      summary: null,
+      phone: null,
+      email: null,
+      address: 'طرطوس',
+      translations: { address: { ar: 'طرطوس', en: 'Tartus' } },
+    });
+
+    expect([page.address, page.englishAddress]).toEqual(['طرطوس', 'Tartus']);
+  });
+
   it('reads a legal page that has no text yet', () => {
     expect(
       toLegalPage('privacy', {

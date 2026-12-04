@@ -25,6 +25,8 @@ export function toNewProductFormData(draft: ProductDraft): FormData {
 export function toProductUpdateFormData(draft: ProductDraft): FormData {
   const data = toNewProductFormData(draft);
   data.set('_method', 'PUT');
+  // An empty link clears the saved one.
+  data.set('orderUrl', draft.orderUrl);
   data.set('isImageRemoved', draft.imageUrl === '' ? YES : NO);
   return data;
 }

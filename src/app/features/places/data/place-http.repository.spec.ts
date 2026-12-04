@@ -215,6 +215,20 @@ describe('PlaceHttpRepository', () => {
     ]);
   });
 
+  it('takes each product English name from the product list, since the place page sends one language', async () => {
+    const response = firstValueFrom(repository.getPlace('1'));
+    answerPlans();
+
+    flushPlace([{ id: '77', name: 'منتج', price: 100, currency: 'SYP', imageUrl: null }]);
+    http.expectOne(`${STORES_URL}/1/delivery-links`).flush({ data: [] });
+    answerPlatforms();
+    flushProductRows([
+      { id: 77, store_id: 1, status: 'active', translations: { name: { ar: 'منتج', en: 'Product' } } },
+    ]);
+
+    expect((await response).products[0].englishName).toBe('Product');
+  });
+
   it('suspends places with the word the server keeps for it', async () => {
     const response = firstValueFrom(repository.setPlacesStatus(['1', '2'], 'suspended'));
 
@@ -278,7 +292,7 @@ describe('PlaceHttpRepository', () => {
 
     const choices = await response;
     expect(choices.mainCategories.map((category) => category.name)).toEqual(['صيدلية']);
-    expect(choices.governorates[0].areas).toEqual([{ id: '7', name: 'tartus city' }]);
+    expect(choices.governorates[0].areas).toEqual([{ id: '7', name: 'مدينة طرطوس' }]);
   });
 
   it('saves a place through the writer with the form choices and the plans', async () => {

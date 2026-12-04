@@ -34,6 +34,7 @@ import { toPlaceFilterParams, toPlaceQueryParams } from './place-query-params';
 import { PlaceRepository } from './place.repository';
 import { PlaceWriter } from './place-writer';
 import { readStoreProductRows } from './read-store-product-rows';
+import { withProductEnglishNames } from './with-product-english-names';
 import { withProductStatus } from './with-product-status';
 
 // Asked for, so a list that honours it answers in one page.
@@ -91,17 +92,15 @@ export class PlaceHttpRepository implements PlaceRepository {
           platforms: this.platforms$,
           productRows: readStoreProductRows(this.httpClient, `${this.adminUrl}/products`, id),
         }).pipe(
-          map(({ place, links, platforms, productRows }) =>
-            withProductStatus(
-              toPlaceDetail(
-                place.data,
-                this.clock(),
-                plans,
-                toPlaceDeliveryLinks(platforms, links.data),
-              ),
-              productRows,
-            ),
-          ),
+          map(({ place, links, platforms, productRows }) => {
+            const detail = toPlaceDetail(
+              place.data,
+              this.clock(),
+              plans,
+              toPlaceDeliveryLinks(platforms, links.data),
+            );
+            return withProductEnglishNames(withProductStatus(detail, productRows), productRows);
+          }),
         ),
       ),
     );

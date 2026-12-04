@@ -14,8 +14,7 @@ export function toMerchantProduct(product: LiveOwnerProduct): MerchantProduct {
     currency: toCurrencyCode(product.currencyCode),
     imageUrl: product.imageUrl,
     isAvailable: product.status === LIVE_ACTIVE,
-    // The server does not keep an order link for a product.
-    orderUrl: null,
+    orderUrl: product.orderUrl || null,
     updatedAt: product.updatedAt,
   };
 }

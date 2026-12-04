@@ -101,7 +101,7 @@ export class PlacePartsWriter {
       switchMap((rows) => {
         const savedRows = new Map(rows.map((row) => [String(row.id), row]));
         const keptIds = new Set(products.map((product) => product.id));
-        // An untouched product is not sent again: the server refuses its edit without an English name it never returns.
+        // An untouched product is not sent again, so a place save stays one call when nothing else changed.
         const changed = products.filter((product) => {
           const row = savedRows.get(product.id);
           return !row || !isUnchangedProduct(product, row);

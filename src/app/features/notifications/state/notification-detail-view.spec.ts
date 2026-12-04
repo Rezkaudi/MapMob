@@ -32,4 +32,13 @@ describe('buildNotificationDetailView', () => {
     expect(sentAtOnce.kindLabel).toBe('إشعار خاص');
     expect(sentAtOnce.recipientCountLabel).toBe('1,250 متجر');
   });
+
+  it('offers to resend a notification the server is still sending, as it already reached the inbox', () => {
+    const sending = buildNotificationDetailView(
+      buildNotification({ status: 'processing', sendAt: null }),
+      NOW,
+    );
+
+    expect(sending.primaryAction).toEqual({ kind: 'resend', label: 'إعادة إرسال الإشعار' });
+  });
 });

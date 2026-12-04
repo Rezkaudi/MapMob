@@ -26,4 +26,11 @@ describe('toMerchantProduct', () => {
 
     expect(currencies).toEqual(['SYP', 'SYP', 'USD']);
   });
+
+  it('reads the order link the server keeps, and null when there is none', () => {
+    expect(toMerchantProduct({ ...LIVE_PRODUCT, orderUrl: 'https://shop.example.com/1' }).orderUrl).toBe(
+      'https://shop.example.com/1',
+    );
+    expect(toMerchantProduct({ ...LIVE_PRODUCT, orderUrl: null }).orderUrl).toBeNull();
+  });
 });

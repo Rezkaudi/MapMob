@@ -21,11 +21,10 @@ export function toLivePlaceFormOptions(
       })),
     governorates: regions.map((region) => ({
       id: String(region.id),
-      // The place page and list name a governorate in English, and the form matches by name.
-      name: region.name.en || region.name.ar,
+      name: region.name,
       areas: cities
         .filter((city) => city.region_id === region.id)
-        .map((city) => ({ id: String(city.id), name: city.name.en || city.name.ar })),
+        .map((city) => ({ id: String(city.id), name: city.name })),
     })),
   };
 }

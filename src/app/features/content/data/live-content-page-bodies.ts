@@ -12,7 +12,6 @@ import { ProviderJoinPageDraft } from '../models/provider-join-page-draft';
 const PUT_OVER_POST = 'PUT';
 // The panel has no drafts: every save publishes the page.
 const PUBLISHED_STATUS = 'published';
-const ENGLISH_ADDRESS_FIELD = 'addressEn';
 
 /** Multipart, so the banner travels with the fields. The server wants 1 or 0 for the flag; English goes only when typed. */
 export function toLiveAboutForm(draft: AboutPageDraft): FormData {
@@ -22,11 +21,7 @@ export function toLiveAboutForm(draft: AboutPageDraft): FormData {
   setTranslatedField(form, 'summary', draft.summary, draft.englishSummary);
   form.set('phone', draft.phone);
   form.set('email', draft.email);
-  form.set('address', draft.address);
-  // The server keeps one plain address, so the English one goes beside it.
-  if (draft.englishAddress.trim()) {
-    form.set(ENGLISH_ADDRESS_FIELD, draft.englishAddress.trim());
-  }
+  setTranslatedField(form, 'address', draft.address, draft.englishAddress);
   form.set('status', PUBLISHED_STATUS);
   form.set('isBannerRemoved', draft.isBannerRemoved ? '1' : '0');
   if (draft.banner) {

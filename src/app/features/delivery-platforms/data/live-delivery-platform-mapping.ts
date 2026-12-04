@@ -2,7 +2,6 @@ import { LiveDeliveryPlatform } from '../../../shared/data/live-delivery-platfor
 import { LiveStoreDeliveryLink } from '../../../shared/data/live-store-delivery-link';
 import { isActiveStatus, toActivationStatus } from '../../../shared/data/live-activation';
 import { NamedReference } from '../../../shared/models/named-reference';
-import { DeliveryCompanyDetail } from '../models/delivery-company-detail';
 import { DeliveryPlatformDraft } from '../models/delivery-platform-draft';
 import { DeliveryPlatformEntry } from '../models/delivery-platform-entry';
 import { DeliveryPlatformSummary } from '../models/delivery-platform-summary';
@@ -52,27 +51,17 @@ function setSwitchAndPosition(form: FormData, draft: DeliveryPlatformDraft): voi
   form.set('sort_order', String(draft.sortOrder));
 }
 
-/** `store_id` links the company; its names, website and logo are copied until the server reads them from it. */
-export function toNewDeliveryPlatformForm(
-  draft: DeliveryPlatformDraft,
-  company: DeliveryCompanyDetail,
-  logo: File | null,
-): FormData {
+/** The server reads the name, website and logo from the linked place. */
+export function toNewDeliveryPlatformForm(draft: DeliveryPlatformDraft): FormData {
   const form = new FormData();
-  form.set('store_id', company.id);
-  form.set('name[ar]', company.name);
-  form.set('name[en]', company.englishName);
-  if (company.websiteUrl) {
-    form.set('website_url', company.websiteUrl);
+  if (draft.companyId) {
+    form.set('store_id', draft.companyId);
   }
   setSwitchAndPosition(form, draft);
-  if (logo) {
-    form.set('logo', logo);
-  }
   return form;
 }
 
-/** Editing changes the switch and the position; the saved English name goes back as the server needs it. */
+/** Editing changes the switch and the position; a platform added before companies sends its saved name back. */
 export function toEditedDeliveryPlatformForm(
   draft: DeliveryPlatformDraft,
   saved: DeliveryPlatformEntry,
@@ -81,10 +70,11 @@ export function toEditedDeliveryPlatformForm(
   form.set('_method', 'PUT');
   if (saved.companyId) {
     form.set('store_id', saved.companyId);
-  }
-  form.set('name[en]', saved.latinName);
-  if (saved.websiteUrl) {
-    form.set('website_url', saved.websiteUrl);
+  } else {
+    form.set('name[en]', saved.latinName);
+    if (saved.websiteUrl) {
+      form.set('website_url', saved.websiteUrl);
+    }
   }
   setSwitchAndPosition(form, draft);
   return form;

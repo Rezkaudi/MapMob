@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { EMPTY, Observable, catchError, expand, forkJoin, map, of, reduce, switchMap } from 'rxjs';
+import { EMPTY, Observable, expand, forkJoin, map, of, reduce, switchMap } from 'rxjs';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { toLiveFilterParams } from '../../../core/http/live-filter-params';
 import { toLiveSort } from '../../../core/http/live-list-sort';
@@ -31,8 +31,7 @@ import {
 import { isDeliveryCompanyCategory } from './delivery-company-category';
 import { LiveDeliveryCategory } from './live-delivery-category';
 import { LiveDeliveryCompanyRow } from './live-delivery-company';
-import { LiveDeliveryCompanyDetail } from './live-delivery-company-detail';
-import { toDeliveryCompany, toDeliveryCompanyDetail } from './live-delivery-company-mapping';
+import { toDeliveryCompany } from './live-delivery-company-mapping';
 import { usedCompanyIds } from './used-company-ids';
 import { LiveDeliveryPlatformSummary } from './live-delivery-platform-summary';
 import { LiveLinkedStore } from './live-linked-store';
@@ -50,7 +49,6 @@ interface LiveStoreRowsPage {
 const FIRST_PAGE = 1;
 /** The server reads an empty parent id as "main categories only". */
 const MAIN_CATEGORY_PARENT_ID = '';
-const LOGO_FILE_NAME = 'logo';
 
 @Injectable()
 export class DeliveryPlatformHttpRepository implements DeliveryPlatformRepository {
@@ -97,21 +95,8 @@ export class DeliveryPlatformHttpRepository implements DeliveryPlatformRepositor
 
   createPlatform(draft: DeliveryPlatformDraft): Observable<DeliveryPlatformEntry> {
     return this.httpClient
-      .get<LiveEnvelope<LiveDeliveryCompanyDetail>>(`${this.adminUrl}/stores/${draft.companyId}`)
-      .pipe(
-        map(({ data }) => toDeliveryCompanyDetail(data)),
-        switchMap((company) =>
-          this.readLogoFile(company.logoUrl).pipe(
-            switchMap((logo) =>
-              this.httpClient.post<LiveEnvelope<LiveDeliveryPlatform>>(
-                this.platformsUrl,
-                toNewDeliveryPlatformForm(draft, company, logo),
-              ),
-            ),
-          ),
-        ),
-        map(({ data }) => toDeliveryPlatformEntry(data)),
-      );
+      .post<LiveEnvelope<LiveDeliveryPlatform>>(this.platformsUrl, toNewDeliveryPlatformForm(draft))
+      .pipe(map(({ data }) => toDeliveryPlatformEntry(data)));
   }
 
   updatePlatform(id: string, draft: DeliveryPlatformDraft): Observable<DeliveryPlatformEntry> {
@@ -201,17 +186,6 @@ export class DeliveryPlatformHttpRepository implements DeliveryPlatformRepositor
         (all, { rows }) => [...all, ...rows.items.map(toDeliveryCompany)],
         [],
       ),
-    );
-  }
-
-  /** Today's server saves a logo only as an uploaded file; without one the platform is still added. */
-  private readLogoFile(logoUrl: string | null): Observable<File | null> {
-    if (!logoUrl) {
-      return of(null);
-    }
-    return this.httpClient.get(logoUrl, { responseType: 'blob' }).pipe(
-      map((blob) => new File([blob], LOGO_FILE_NAME, { type: blob.type })),
-      catchError(() => of(null)),
     );
   }
 

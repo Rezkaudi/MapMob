@@ -10,6 +10,35 @@ describe('live place choices', () => {
     expect(choices.governorates[0].areas).toEqual([{ id: '7', name: 'tartus city' }]);
   });
 
+  it('names governorates and areas in Arabic when the server sends both languages', () => {
+    const choices = toPlaceFormChoices(
+      {
+        mainCategories: [],
+        governorates: [
+          {
+            id: '6',
+            name: { ar: 'طرطوس', en: 'Tartus' },
+            areas: [{ id: '7', name: { ar: 'مدينة طرطوس', en: 'tartus city' } }],
+          },
+        ],
+      },
+      [],
+    );
+
+    expect(choices.governorates).toEqual([
+      { id: '6', name: 'طرطوس', areas: [{ id: '7', name: 'مدينة طرطوس' }] },
+    ]);
+  });
+
+  it('falls back to the English name when the Arabic one is empty', () => {
+    const choices = toPlaceFormChoices(
+      { mainCategories: [], governorates: [{ id: '6', name: { ar: '', en: 'Tartus' } }] },
+      [],
+    );
+
+    expect(choices.governorates[0].name).toBe('Tartus');
+  });
+
   it('offers the switched-on platforms of the admin list, in their display order', () => {
     const choices = toPlaceFormChoices(LIVE_PLACE_FORM_OPTIONS, [
       buildLiveDeliveryPlatform({ id: 1, name: 'tawseel', sort_order: 2 }),

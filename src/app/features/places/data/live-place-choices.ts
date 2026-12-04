@@ -3,6 +3,7 @@ import { toDeliveryPlatform } from '../../../shared/data/to-delivery-platform';
 import { listOfferedPlatforms } from './offered-delivery-platforms';
 import { PlaceChoice, PlaceFormChoices } from '../models/place-form-choices';
 import { LivePlaceFormOptions } from './live-place-form-options';
+import { readChoiceName } from './live-choice-name';
 
 export interface PlaceIds {
   readonly mainCategoryId: string | null;
@@ -30,8 +31,11 @@ export function toPlaceFormChoices(
     })),
     governorates: (options.governorates ?? []).map((governorate) => ({
       id: governorate.id,
-      name: governorate.name,
-      areas: governorate.areas ?? [],
+      name: readChoiceName(governorate.name),
+      areas: (governorate.areas ?? []).map((area) => ({
+        id: area.id,
+        name: readChoiceName(area.name),
+      })),
     })),
     deliveryPlatforms: listOfferedPlatforms(platforms).map(toDeliveryPlatform),
   };

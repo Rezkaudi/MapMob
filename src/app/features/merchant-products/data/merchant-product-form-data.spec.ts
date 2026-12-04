@@ -56,4 +56,10 @@ describe('toProductUpdateFormData', () => {
     expect(data.get('isImageRemoved')).toBe('0');
     expect(data.has('image')).toBe(false);
   });
+
+  it('sends an empty order link, so the server clears a link the merchant deleted', () => {
+    const data = toProductUpdateFormData({ ...DRAFT, orderUrl: '' });
+
+    expect(data.get('orderUrl')).toBe('');
+  });
 });

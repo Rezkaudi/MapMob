@@ -44,7 +44,7 @@ export function toAboutPage(live: LiveAboutPage): AboutPage {
     phone: live.phone ?? '',
     email: live.email ?? '',
     address: live.address ?? '',
-    englishAddress: live.addressEn ?? '',
+    englishAddress: englishOf(live, 'address'),
   };
 }
 

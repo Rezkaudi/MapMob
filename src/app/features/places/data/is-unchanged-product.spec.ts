@@ -34,6 +34,13 @@ describe('isUnchangedProduct', () => {
     expect(isUnchangedProduct({ ...PRODUCT, isAvailable: false }, ROW)).toBe(false);
   });
 
+  it('is unchanged when the English name is the one the server keeps', () => {
+    const named = { ...ROW, translations: { name: { ar: 'maza', en: 'Maza' } } };
+
+    expect(isUnchangedProduct({ ...PRODUCT, englishName: 'Maza' }, named)).toBe(true);
+    expect(isUnchangedProduct({ ...PRODUCT, englishName: 'Mezze' }, named)).toBe(false);
+  });
+
   it('is changed when an English name was typed or a new picture picked', () => {
     expect(isUnchangedProduct({ ...PRODUCT, englishName: 'Maza' }, ROW)).toBe(false);
     const picture = new File(['x'], 'a.png', { type: 'image/png' });

@@ -1,4 +1,6 @@
-/** A row of GET /admin/products: the one admin read that tells a product's real status. */
+import { LiveTranslations } from '../../../shared/data/live-translations';
+
+/** A row of GET /admin/products: the admin read that tells a product's real status and both names. */
 export interface LiveProductRow {
   readonly id: number | string;
   readonly store_id: number | string;
@@ -6,4 +8,5 @@ export interface LiveProductRow {
   readonly price?: string | number;
   readonly currency_code?: string;
   readonly status?: string;
+  readonly translations?: LiveTranslations | null;
 }
