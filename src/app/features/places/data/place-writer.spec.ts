@@ -10,6 +10,7 @@ import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { CLOCK } from '../../../core/config/clock';
 import { LIVE_GOLD_PLAN } from '../../../shared/testing/live-plan-fixture';
 import { LIVE_PLACE_FORM_OPTIONS } from '../testing/live-place-choices-fixture';
+import { PlaceSaveRequest } from '../models/place-save-request';
 import { buildPlaceSaveRequest } from '../testing/place-save-request-fixture';
 import { toPlaceFormChoices } from './live-place-choices';
 import { OWNER_LOGIN_NOT_SAVED_MESSAGE, PlaceWriter } from './place-writer';
@@ -211,6 +212,78 @@ describe('PlaceWriter', () => {
     next('GET', `${STORE_URL}/delivery-links`, { data: [] });
 
     expect(await saved).toBe('52');
+  });
+
+  describe('on an edit that knows what the form opened with', () => {
+    const product = {
+      id: '3',
+      name: 'بانادول',
+      englishName: '',
+      price: 12,
+      currency: 'SYP' as const,
+      imageUrl: '',
+      isAvailable: true,
+      orderUrl: '',
+    };
+    const otherProduct = { ...product, id: '4', name: 'سيتامول' };
+
+    function unchangedEdit(): PlaceSaveRequest {
+      const base = buildPlaceSaveRequest({
+        value: { ...buildPlaceSaveRequest().value, ownerPassword: '' },
+        products: [product, otherProduct].map((one) => ({ ...one, imageFile: null })),
+        previousPackage: 'free',
+      });
+      return {
+        ...base,
+        saved: {
+          value: base.value,
+          week: base.week,
+          images: base.images,
+          videos: base.videos,
+          products: [product, otherProduct],
+        },
+      };
+    }
+
+    it('calls the server not once when nothing changed', async () => {
+      const saved = firstValueFrom(writer.save('52', unchangedEdit(), CHOICES, []));
+
+      http.expectNone(() => true);
+      expect(await saved).toBe('52');
+    });
+
+    it('sends only the week when only a day changed', async () => {
+      const request = unchangedEdit();
+      const week = request.week.map((day, index) => (index === 0 ? { ...day, isOpen: true } : day));
+      const saved = firstValueFrom(writer.save('52', { ...request, week }, CHOICES, []));
+
+      next('GET', `${STORE_URL}/working-hours`, { data: [] });
+      answerWeek();
+
+      expect(await saved).toBe('52');
+    });
+
+    it('sends only the product that changed', async () => {
+      const request = unchangedEdit();
+      const products = request.products.map((one) =>
+        one.id === '3' ? { ...one, price: 15 } : one,
+      );
+      const saved = firstValueFrom(writer.save('52', { ...request, products }, CHOICES, []));
+
+      // The saved row still differs from the form, so only the snapshot can tell it is untouched.
+      http
+        .expectOne((candidate) => candidate.url === `${ADMIN_URL}/products`)
+        .flush({
+          data: [
+            { id: 3, store_id: 52 },
+            { id: 4, store_id: 52 },
+          ],
+          meta: { current_page: 1, last_page: 1 },
+        });
+      next('POST', `${ADMIN_URL}/products/3`);
+
+      expect(await saved).toBe('52');
+    });
   });
 
   describe('when the merchant password changes on an edit', () => {

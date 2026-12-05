@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, catchError, concat, last, map, of, switchMap, throwError } from 'rxjs';
+import { EMPTY, Observable, catchError, concat, last, map, of, switchMap, throwError } from 'rxjs';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { CLOCK } from '../../../core/config/clock';
 import { LiveEnvelope } from '../../../core/http/live-envelope';
@@ -9,7 +9,8 @@ import { addCalendarDays, toCalendarDay } from '../../../shared/formatting/calen
 import { PlaceFormChoices } from '../models/place-form-choices';
 import { PlacePackage } from '../models/place-package';
 import { PlaceSaveRequest } from '../models/place-save-request';
-import { resolvePlaceIds } from './live-place-choices';
+import { findPlaceChanges } from '../state/find-place-changes';
+import { PlaceIds, resolvePlaceIds } from './live-place-choices';
 import { toLivePackageSlug } from './live-place-mapping';
 import { toLiveStoreForm } from './live-store-form';
 import { findOwnerLoginChanges } from './owner-login-changes';
@@ -18,12 +19,19 @@ import { PlacePartsWriter } from './place-parts-writer';
 const MISSING_CATEGORY_MESSAGE = 'اختر تصنيفاً من القائمة قبل الحفظ.';
 const UNPROCESSABLE_STATUS = 422;
 
+function toPictures(request: PlaceSaveRequest) {
+  return [
+    ...request.images.map((file) => ({ file, type: 'image' as const })),
+    ...request.videos.map((file) => ({ file, type: 'video' as const })),
+  ];
+}
+
 export const OWNER_LOGIN_NOT_SAVED_MESSAGE =
   'لم يقبل السيرفر تغيير كلمة مرور التاجر، فلم تُحفظ التعديلات. امسح حقل كلمة المرور لحفظ باقي التعديلات.';
 
 /**
  * Sending everything in one store call makes the server fail, so the store is saved with its
- * own fields first and every list goes to its own route after it.
+ * own fields first and every list goes to its own route after it. An edit sends only the parts it changed.
  */
 @Injectable({ providedIn: 'root' })
 export class PlaceWriter {
@@ -44,6 +52,45 @@ export class PlaceWriter {
       return throwError(() => new Error(MISSING_CATEGORY_MESSAGE));
     }
     const isNew = id === null;
+    const changes = findPlaceChanges(request);
+    return this.saveStore(id, request, ids, changes.store).pipe(
+      switchMap((storeId) =>
+        concat(
+          of(null),
+          changes.week ? this.parts.saveWeek(storeId, request.week, isNew) : EMPTY,
+          changes.media ? this.parts.saveMedia(storeId, toPictures(request), isNew) : EMPTY,
+          changes.products
+            ? this.parts.saveProducts(
+                storeId,
+                categoryId,
+                request.products,
+                isNew,
+                request.saved?.products ?? [],
+              )
+            : EMPTY,
+          changes.deliveryLinks
+            ? this.parts.saveDeliveryLinks(storeId, request.value.deliveryLinks, isNew)
+            : EMPTY,
+          this.savePlan(storeId, request.value.package, request.previousPackage, plans),
+        ).pipe(
+          last(),
+          map(() => storeId),
+        ),
+      ),
+    );
+  }
+
+  /** An edit that leaves the store's own fields alone skips its call and keeps the id. */
+  private saveStore(
+    id: string | null,
+    request: PlaceSaveRequest,
+    ids: PlaceIds,
+    hasStoreChanges: boolean,
+  ): Observable<string> {
+    if (id !== null && !hasStoreChanges) {
+      return of(id);
+    }
+    const isNew = id === null;
     const storeUrl = isNew ? `${this.adminUrl}/stores` : `${this.adminUrl}/stores/${id}`;
     const storeForm = toLiveStoreForm(request.value, ids, isNew ? 'create' : 'update');
     const changesLogin = !isNew && findOwnerLoginChanges(request.value).length > 0;
@@ -56,25 +103,6 @@ export class PlaceWriter {
         ),
       ),
       map(({ data }) => String(data.id)),
-      switchMap((storeId) =>
-        concat(
-          this.parts.saveWeek(storeId, request.week, isNew),
-          this.parts.saveMedia(
-            storeId,
-            [
-              ...request.images.map((file) => ({ file, type: 'image' as const })),
-              ...request.videos.map((file) => ({ file, type: 'video' as const })),
-            ],
-            isNew,
-          ),
-          this.parts.saveProducts(storeId, categoryId, request.products, isNew),
-          this.parts.saveDeliveryLinks(storeId, request.value.deliveryLinks, isNew),
-          this.savePlan(storeId, request.value.package, request.previousPackage, plans),
-        ).pipe(
-          last(),
-          map(() => storeId),
-        ),
-      ),
     );
   }
 

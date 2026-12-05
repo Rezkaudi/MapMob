@@ -29,10 +29,12 @@ import { EMPTY_PRODUCT_DRAFT } from '../../../../shared/models/empty-product-dra
 import { EditedPlaceProduct } from '../../models/edited-place-product';
 import { PlaceProduct } from '../../models/place-product';
 import { PlaceSaveRequest } from '../../models/place-save-request';
+import { PlaceSavedParts } from '../../models/place-saved-parts';
 import { ProductDraft } from '../../../../shared/models/product-draft';
 import { WorkingDay, createDefaultWeek } from '../../models/working-day';
 import { createPlaceFormGroup } from '../../state/place-form-group';
 import { fillPlaceForm } from '../../state/place-form-mapping';
+import { findPlaceChanges, hasAnyPlaceChange } from '../../state/find-place-changes';
 import { lockOwnerSignInWhenEditing } from '../../state/owner-sign-in-lock';
 import { toSavedVideoFiles } from '../../state/place-video-files';
 import { PlaceFormStore } from '../../state/place-form.store';
@@ -163,6 +165,8 @@ export class PlaceForm {
   protected readonly editedProduct = signal<PlaceProduct | null>(null);
   protected readonly productToRemove = signal<PlaceProduct | null>(null);
   protected readonly videos = signal<readonly MediaFile[]>([]);
+  /** The place as the edit opened it; a save compares against it to skip untouched parts. */
+  private readonly openedParts = signal<PlaceSavedParts | null>(null);
 
   /** The control's value only reaches a computed through its value stream. */
   private readonly selectedPackage = toSignal(this.form.controls.package.valueChanges, {
@@ -293,13 +297,18 @@ export class PlaceForm {
       return;
     }
     const id = this.id() || null;
-    const savedId = await this.store.save(id, this.buildSaveRequest());
+    const request = this.buildSaveRequest();
+    if (id && !hasAnyPlaceChange(findPlaceChanges(request))) {
+      this.hasSaved.set(true);
+      return;
+    }
+    const savedId = await this.store.save(id, request);
     if (!savedId) {
       return;
     }
     this.hasSaved.set(true);
     if (id) {
-      this.store.load(id);
+      this.store.reloadPlace(id);
     } else {
       this.startOver();
     }
@@ -313,6 +322,7 @@ export class PlaceForm {
       videos: this.videos(),
       products: this.products(),
       previousPackage: this.store.editedPlace()?.subscription.package ?? null,
+      saved: this.openedParts(),
     };
   }
 
@@ -339,5 +349,12 @@ export class PlaceForm {
     this.images.set(toSavedMediaFiles(place.images));
     this.videos.set(toSavedVideoFiles(place.videos));
     this.products.set(place.products.map((product) => ({ ...product, imageFile: null })));
+    this.openedParts.set({
+      value: this.form.getRawValue(),
+      week: place.hasSavedHours ? this.week() : null,
+      images: this.images(),
+      videos: this.videos(),
+      products: place.products,
+    });
   }
 }

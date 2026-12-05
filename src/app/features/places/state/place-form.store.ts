@@ -8,6 +8,8 @@ import { PlaceDetail } from '../models/place-detail';
 import { PlaceFormChoices } from '../models/place-form-choices';
 import { PlaceSaveRequest } from '../models/place-save-request';
 
+const CHOICES_NOT_LOADED_MESSAGE = 'لم تُحمَّل خيارات النموذج بعد، أعد المحاولة.';
+
 interface PlaceFormState {
   readonly editingId: string | null;
   readonly editedPlace: PlaceDetail | null;
@@ -61,11 +63,32 @@ export const PlaceFormStore = signalStore(
         ),
       ),
     ),
+    reloadPlace: rxMethod<string>(
+      pipe(
+        tap(() => store.setLoading()),
+        switchMap((editingId) =>
+          repository.getPlace(editingId).pipe(
+            tap((editedPlace) => {
+              patchState(store, { editedPlace });
+              store.setLoaded();
+            }),
+            catchError((error: Error) => {
+              store.setError(error.message);
+              return of(null);
+            }),
+          ),
+        ),
+      ),
+    ),
     /** Resolves the saved place's id, or `null` when the save failed and `saveError` says why. */
     async save(id: string | null, request: PlaceSaveRequest): Promise<string | null> {
       patchState(store, { isSaving: true, saveError: null });
       try {
-        return await lastValueFrom(repository.savePlace(id, request));
+        const choices = store.choices();
+        if (!choices) {
+          throw new Error(CHOICES_NOT_LOADED_MESSAGE);
+        }
+        return await lastValueFrom(repository.savePlace(id, request, choices));
       } catch (error) {
         patchState(store, { saveError: (error as Error).message });
         return null;

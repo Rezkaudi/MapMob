@@ -61,6 +61,24 @@ describe('PlaceFormStore', () => {
     expect(store.editedPlace()?.id).toBe('place-7');
   });
 
+  it('reads only the place again after a save, keeping the choices it has', () => {
+    let choiceReads = 0;
+    const { store, asked } = createStore({
+      getPlaceFormChoices: () => {
+        choiceReads += 1;
+        return of(PLACE_FORM_CHOICES_FIXTURE);
+      },
+    });
+    store.load('place-7');
+
+    store.reloadPlace('place-7');
+
+    expect(asked).toEqual(['place-7', 'place-7']);
+    expect(choiceReads).toBe(1);
+    expect(store.choices()).toEqual(PLACE_FORM_CHOICES_FIXTURE);
+    expect(store.isReady()).toBe(true);
+  });
+
   it('loads the form choices with the place', () => {
     const { store } = createStore();
 
@@ -69,19 +87,21 @@ describe('PlaceFormStore', () => {
     expect(store.choices()).toEqual(PLACE_FORM_CHOICES_FIXTURE);
   });
 
-  it('saves the form and answers with the saved id', async () => {
-    const saved: (string | null)[] = [];
+  it('saves the form with the choices it loaded and answers with the saved id', async () => {
+    const saved: unknown[][] = [];
     const { store } = createStore({
-      savePlace: (id) => {
-        saved.push(id);
+      savePlace: (...args) => {
+        saved.push(args);
         return of('52');
       },
     });
+    store.load(null);
+    const request = buildPlaceSaveRequest();
 
-    const savedId = await store.save('52', buildPlaceSaveRequest());
+    const savedId = await store.save('52', request);
 
     expect(savedId).toBe('52');
-    expect(saved).toEqual(['52']);
+    expect(saved).toEqual([['52', request, PLACE_FORM_CHOICES_FIXTURE]]);
     expect(store.isSaving()).toBe(false);
   });
 
@@ -89,6 +109,7 @@ describe('PlaceFormStore', () => {
     const { store } = createStore({
       savePlace: () => throwError(() => new Error('تعذر الحفظ')),
     });
+    store.load(null);
 
     expect(await store.save(null, buildPlaceSaveRequest())).toBeNull();
     expect(store.saveError()).toBe('تعذر الحفظ');

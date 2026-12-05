@@ -5,6 +5,7 @@ import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { LiveEnvelope } from '../../../core/http/live-envelope';
 import { MediaFile } from '../../../shared/ui/media-picker/media-file';
 import { EditedPlaceProduct } from '../models/edited-place-product';
+import { PlaceProduct } from '../models/place-product';
 import { WorkingDay } from '../models/working-day';
 import { PlaceFormValue } from '../state/place-form-group';
 import {
@@ -14,6 +15,7 @@ import {
   toLiveProductForm,
   toLiveWorkingHourBody,
 } from './live-place-parts';
+import { isAsOpened } from './is-as-opened';
 import { isUnchangedProduct } from './is-unchanged-product';
 import { readStoreProductRows } from './read-store-product-rows';
 
@@ -94,6 +96,7 @@ export class PlacePartsWriter {
     categoryId: string,
     products: readonly EditedPlaceProduct[],
     isNew: boolean,
+    openedProducts: readonly PlaceProduct[] = [],
   ): Observable<void> {
     const url = `${this.adminUrl}/products`;
     const read = isNew ? of([]) : readStoreProductRows(this.httpClient, url, storeId);
@@ -104,7 +107,7 @@ export class PlacePartsWriter {
         // An untouched product is not sent again, so a place save stays one call when nothing else changed.
         const changed = products.filter((product) => {
           const row = savedRows.get(product.id);
-          return !row || !isUnchangedProduct(product, row);
+          return !row || !(isUnchangedProduct(product, row) || isAsOpened(product, openedProducts));
         });
         return inTurn([
           ...changed.map((product) =>

@@ -211,6 +211,51 @@ describe('PlaceForm', () => {
     expect(request.previousPackage).toBeNull();
   });
 
+  it('sends nothing on an edit that changed nothing, yet confirms the save', async () => {
+    savedRequests.length = 0;
+    const fixture = render('place-1');
+    submit(fixture);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(savedRequests).toHaveLength(0);
+    expect(fixture.nativeElement.textContent).toContain('تم حفظ المكان بنجاح');
+  });
+
+  it('sends what the edit opened with, so the save can skip the parts nobody touched', async () => {
+    savedRequests.length = 0;
+    const fixture = render('place-1');
+    fixture.componentInstance['form'].controls.name.setValue('اسم جديد');
+    submit(fixture);
+    await fixture.whenStable();
+
+    expect(savedRequests).toHaveLength(1);
+    const { saved } = savedRequests[0].request;
+    expect(saved?.value.name).toBe('صيدلية الحياة');
+    expect(saved?.products).toEqual(createPlaceDetail().products);
+  });
+
+  it('reads the place again after an edit is saved, but not the form choices', async () => {
+    let placeReads = 0;
+    let choiceReads = 0;
+    const fixture = render('place-1', (placeId) => {
+      placeReads += 1;
+      return of(createPlaceDetail({ id: placeId }));
+    });
+    const repository = TestBed.inject(PlaceRepository);
+    const readChoices = repository.getPlaceFormChoices.bind(repository);
+    repository.getPlaceFormChoices = () => {
+      choiceReads += 1;
+      return readChoices();
+    };
+    fixture.componentInstance['form'].controls.name.setValue('اسم جديد');
+    submit(fixture);
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(placeReads).toBe(2);
+    expect(choiceReads).toBe(0);
+  });
+
   it('offers only the regions of the picked city', () => {
     const fixture = render();
     fixture.componentInstance['form'].controls.city.setValue('طرطوس');

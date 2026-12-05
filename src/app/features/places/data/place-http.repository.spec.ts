@@ -10,6 +10,7 @@ import { buildLiveStoreDeliveryLink } from '../../../shared/testing/live-store-d
 import { LIVE_PLACE_FORM_OPTIONS } from '../testing/live-place-choices-fixture';
 import { buildPlaceSaveRequest } from '../testing/place-save-request-fixture';
 import { PlaceHttpRepository } from './place-http.repository';
+import { toPlaceFormChoices } from './live-place-choices';
 import { PlaceWriter } from './place-writer';
 
 const BASE_URL = 'https://api.test';
@@ -295,21 +296,21 @@ describe('PlaceHttpRepository', () => {
     expect(choices.governorates[0].areas).toEqual([{ id: '7', name: 'مدينة طرطوس' }]);
   });
 
-  it('saves a place through the writer with the form choices and the plans', async () => {
-    const saves: unknown[] = [];
+  it('saves a place through the writer with the choices the form has, reading only the plans', async () => {
+    const saves: unknown[][] = [];
     TestBed.inject(PlaceWriter).save = (...args: unknown[]) => {
       saves.push(args);
       return of('52');
     };
-    const request = buildPlaceSaveRequest();
-    const response = firstValueFrom(repository.savePlace(null, request));
+    const choices = toPlaceFormChoices(LIVE_PLACE_FORM_OPTIONS, []);
+    const response = firstValueFrom(repository.savePlace(null, buildPlaceSaveRequest(), choices));
 
-    http.expectOne(`${STORES_URL}/formoptions`).flush({ data: LIVE_PLACE_FORM_OPTIONS });
-    answerPlatforms();
+    http.expectNone(`${STORES_URL}/formoptions`);
     answerPlans();
 
     expect(await response).toBe('52');
     expect(saves).toHaveLength(1);
+    expect(saves[0][2]).toBe(choices);
   });
 
   it('reads the category filter choices from the form options', async () => {

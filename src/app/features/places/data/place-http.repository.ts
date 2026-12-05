@@ -134,10 +134,12 @@ export class PlaceHttpRepository implements PlaceRepository {
     );
   }
 
-  savePlace(id: string | null, request: PlaceSaveRequest): Observable<string> {
-    return forkJoin({ choices: this.getPlaceFormChoices(), plans: this.plans$ }).pipe(
-      switchMap(({ choices, plans }) => this.writer.save(id, request, choices, plans)),
-    );
+  savePlace(
+    id: string | null,
+    request: PlaceSaveRequest,
+    choices: PlaceFormChoices,
+  ): Observable<string> {
+    return this.plans$.pipe(switchMap((plans) => this.writer.save(id, request, choices, plans)));
   }
 
   getCategoryOptions(): Observable<readonly SelectOption[]> {
