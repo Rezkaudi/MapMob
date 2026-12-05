@@ -81,15 +81,19 @@
           [isOpenNow]="place.isOpenNow"
           (edit)="goToEdit('working-hours')"
         />
-        <app-place-contact-card [contact]="place.contact" (edit)="goToEdit('details')" />
+        <app-place-contact-card
+          [contact]="place.contact"
+          [socialAccounts]="place.socialAccounts"
+          (edit)="goToEdit('details')"
+        />
       </div>
 
       <app-place-products-card
         [products]="place.products"
-        (addProduct)="composeProduct()"
-        (editProduct)="editProduct($event)"
-        (changeStatus)="changeProductAvailability($event)"
-        (removeProduct)="askToRemoveProduct($event)"
+        (addProduct)="goToEdit('products')"
+        (editProduct)="goToEdit('products')"
+        (changeStatus)="goToEdit('products')"
+        (removeProduct)="goToEdit('products')"
       />
 
       <app-place-offers-card
@@ -103,7 +107,7 @@
 
     <div class="flex w-[353px] shrink-0 flex-col gap-4">
       <app-store-qr-card [url]="place.publicUrl" [storeName]="place.name" />
-      <app-place-owner-card [owner]="place.owner" (edit)="goToEdit('basic-info')" />
+      <app-place-owner-card [owner]="place.owner" (edit)="goToEdit('merchant-account')" />
       <app-place-subscription-card
         [subscription]="place.subscription"
         (edit)="goToEdit('subscription')"
@@ -121,23 +125,6 @@
     [isBusy]="store.isSaving()"
     (confirmed)="confirmAction()"
     (cancelled)="cancelAction()"
-  />
-}
-
-@if (isProductDialogOpen()) {
-  <app-product-dialog
-    [mode]="productDialogMode()"
-    [initialDraft]="editedProductDraft()"
-    (submitted)="saveProduct($event)"
-    (cancelled)="closeProductDialog()"
-  />
-}
-
-@if (removeProductCopy(); as copy) {
-  <app-confirm-action-dialog
-    [copy]="copy"
-    (confirmed)="confirmRemoveProduct()"
-    (cancelled)="cancelRemoveProduct()"
   />
 }
 

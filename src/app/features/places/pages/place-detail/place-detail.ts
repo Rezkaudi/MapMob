@@ -8,13 +8,7 @@ import { FormPageHeading } from '../../../../shared/ui/form-page-heading/form-pa
 import { InfoCard } from '../../../../shared/ui/info-card/info-card';
 import { StoreQrCard } from '../../../../shared/ui/store-qr-card/store-qr-card';
 import { Toast } from '../../../../shared/ui/toast/toast';
-import { FormMode } from '../../../../shared/models/form-mode';
 import { PlaceEditSection } from '../../models/place-edit-section';
-import { PlaceProduct } from '../../models/place-product';
-import { ProductDraft } from '../../../../shared/models/product-draft';
-import { ProductDialog } from '../../../../shared/ui/product-dialog/product-dialog';
-import { buildRemoveProductCopy } from '../../../../shared/ui/product-dialog/product-confirm-copy';
-import { EMPTY_PRODUCT_DRAFT } from '../../../../shared/models/empty-product-draft';
 import { PlaceDetailStore } from '../../state/place-detail.store';
 import { PlaceActivityCard } from './place-activity-card/place-activity-card';
 import { PlaceDeliveryCard } from './place-delivery-card/place-delivery-card';
@@ -52,7 +46,6 @@ import { PlaceVideosCard } from './place-videos-card/place-videos-card';
     PlaceStatusBadge,
     PlaceSubscriptionCard,
     PlaceVideosCard,
-    ProductDialog,
     StoreQrCard,
     Toast,
     RouterLink,
@@ -71,22 +64,6 @@ export class PlaceDetail {
   protected readonly place = this.store.place;
   protected readonly isSuspended = computed(() => this.place()?.status === 'suspended');
   protected readonly pendingAction = signal<ConfirmAction | null>(null);
-  /** The product the dialog is changing, and the one waiting on a delete answer. */
-  protected readonly editedProduct = signal<PlaceProduct | null>(null);
-  protected readonly isProductDialogOpen = signal(false);
-  protected readonly productToRemove = signal<PlaceProduct | null>(null);
-  protected readonly productDialogMode = computed<FormMode>(() =>
-    this.editedProduct() ? 'edit' : 'create',
-  );
-  protected readonly editedProductDraft = computed<ProductDraft>(() => {
-    const product = this.editedProduct() ?? EMPTY_PRODUCT_DRAFT;
-    const { name, englishName, price, currency, isAvailable, imageUrl, orderUrl } = product;
-    return { name, englishName, price, currency, isAvailable, imageUrl, imageFile: null, orderUrl };
-  });
-  protected readonly removeProductCopy = computed(() => {
-    const product = this.productToRemove();
-    return product ? buildRemoveProductCopy(product.name) : null;
-  });
   protected readonly confirmCopy = computed(() => {
     const action = this.pendingAction();
     const place = this.place();
@@ -108,52 +85,6 @@ export class PlaceDetail {
 
   protected goToNewOffer(): void {
     this.router.navigate(['/admin/offers', 'new']);
-  }
-
-  protected composeProduct(): void {
-    this.editedProduct.set(null);
-    this.isProductDialogOpen.set(true);
-  }
-
-  protected editProduct(product: PlaceProduct): void {
-    this.editedProduct.set(product);
-    this.isProductDialogOpen.set(true);
-  }
-
-  protected closeProductDialog(): void {
-    this.isProductDialogOpen.set(false);
-    this.editedProduct.set(null);
-  }
-
-  protected saveProduct(draft: ProductDraft): void {
-    const product = this.editedProduct();
-    if (product) {
-      this.store.saveProduct(product.id, draft);
-    } else {
-      this.store.addProduct(draft);
-    }
-    this.closeProductDialog();
-  }
-
-  protected changeProductAvailability(product: PlaceProduct): void {
-    this.store.toggleProductAvailability(product.id);
-  }
-
-  protected askToRemoveProduct(product: PlaceProduct): void {
-    this.productToRemove.set(product);
-  }
-
-  protected cancelRemoveProduct(): void {
-    this.productToRemove.set(null);
-  }
-
-  protected confirmRemoveProduct(): void {
-    const product = this.productToRemove();
-    if (!product) {
-      return;
-    }
-    this.store.removeProduct(product.id);
-    this.productToRemove.set(null);
   }
 
   protected askForStatusChange(): void {

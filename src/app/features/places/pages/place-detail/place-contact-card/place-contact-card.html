@@ -1,6 +1,6 @@
 <app-info-card heading="معلومات التواصل" [canEdit]="true" (edit)="edit.emit()">
   <ul class="mt-2 flex flex-col gap-3">
-    @for (link of links(); track link.icon) {
+    @for (link of links(); track $index) {
       <!-- RTL: the blue circle leads, so it sits on the right with the value to its left. -->
       <li class="flex h-8 items-center gap-3">
         <span
@@ -19,6 +19,8 @@
           {{ link.label }}
         </a>
       </li>
+    } @empty {
+      <li class="text-[14px]/[18px] text-text-secondary">لا توجد وسائل تواصل</li>
     }
   </ul>
 </app-info-card>

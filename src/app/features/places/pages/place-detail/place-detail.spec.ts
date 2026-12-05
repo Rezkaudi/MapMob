@@ -19,85 +19,6 @@ describe('PlaceDetail', () => {
     return fixture;
   }
 
-  function openProductMenu(fixture: ReturnType<typeof render>, row = 0): HTMLElement {
-    const cards = fixture.nativeElement.querySelectorAll('app-place-products-card app-action-menu');
-    (cards[row].querySelector('button') as HTMLElement).click();
-    fixture.detectChanges();
-    return cards[row].querySelector('[data-testid="action-menu-panel"]') as HTMLElement;
-  }
-
-  function pickFromMenu(fixture: ReturnType<typeof render>, label: string, row = 0): void {
-    const panel = openProductMenu(fixture, row);
-    Array.from(panel.querySelectorAll('button'))
-      .find((button) => button.textContent?.includes(label))!
-      .click();
-    fixture.detectChanges();
-  }
-
-  it('edits a product from its menu, filling the dialog and keeping the change', () => {
-    const fixture = render();
-
-    pickFromMenu(fixture, 'تعديل');
-    const name: HTMLInputElement = fixture.nativeElement.querySelector(
-      '[data-testid="product-name"]',
-    );
-    expect(name.value).toBe('سيروم تحت العين');
-
-    name.value = 'سيروم بعد التعديل';
-    name.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
-    (fixture.nativeElement.querySelector('[data-testid="submit-product"]') as HTMLElement).click();
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.querySelector('app-product-dialog')).toBeNull();
-    expect(productRows(fixture)[0].textContent).toContain('سيروم بعد التعديل');
-  });
-
-  it('flips a product between متاح and غير متاح from its menu', () => {
-    const fixture = render();
-    expect(productRows(fixture)[0].textContent).toContain('متاح');
-
-    pickFromMenu(fixture, 'تغيير الحالة');
-
-    expect(productRows(fixture)[0].textContent).toContain('غير متاح');
-  });
-
-  it('asks before deleting a product, and keeps it when the admin backs out', () => {
-    const fixture = render();
-    const before = productRows(fixture).length;
-
-    pickFromMenu(fixture, 'حذف');
-    expect(fixture.nativeElement.textContent).toContain('حذف المنتج أو الخدمة');
-    expect(productRows(fixture)).toHaveLength(before);
-
-    clickByText(fixture, 'إلغاء');
-
-    expect(productRows(fixture)).toHaveLength(before);
-  });
-
-  it('deletes the product once the admin confirms', () => {
-    const fixture = render();
-    const before = productRows(fixture).length;
-
-    pickFromMenu(fixture, 'حذف');
-    clickByText(fixture, 'حذف', 'app-confirm-action-dialog');
-
-    expect(productRows(fixture)).toHaveLength(before - 1);
-    expect(fixture.nativeElement.querySelector('app-confirm-action-dialog')).toBeNull();
-  });
-
-  function clickByText(
-    fixture: ReturnType<typeof render>,
-    label: string,
-    within = 'app-confirm-action-dialog',
-  ): void {
-    const host = fixture.nativeElement.querySelector(within) as HTMLElement;
-    Array.from(host.querySelectorAll('button'))
-      .find((button) => button.textContent?.trim() === label)!
-      .click();
-    fixture.detectChanges();
-  }
-
   it('shows the name, status and address in the header', () => {
     const text = render().nativeElement.textContent;
 
@@ -307,7 +228,7 @@ describe('PlaceDetail edit links', () => {
 
   const CARD_SECTIONS: readonly [string, string][] = [
     ['المعلومات الأساسية', 'basic-info'],
-    ['معلومات المالك', 'basic-info'],
+    ['معلومات المالك', 'merchant-account'],
     ['الاشتراك', 'subscription'],
     ['أوقات العمل', 'working-hours'],
     ['معلومات التواصل', 'details'],
@@ -344,33 +265,34 @@ describe('PlaceDetail edit links', () => {
     expect(TestBed.inject(Router).url).toBe('/admin/places/place-1/edit#media');
   });
 
-  it('adds a product through the dialog, without leaving the page', async () => {
+  it('opens the edit page at the products section from the add product button', async () => {
     const fixture = render();
-    const before = productRows(fixture).length;
 
     buttonNamedIn(fixture.nativeElement, 'إضافة منتج أو خدمة').click();
     await fixture.whenStable();
-    fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('إضافة منتج أو خدمة');
-    expect(TestBed.inject(Router).url).toBe('/');
-
-    typeIntoDialog(fixture, 'product-name', 'كريم مرطب');
-    typeIntoDialog(fixture, 'product-price', '350');
-    (fixture.nativeElement.querySelector('[data-testid="submit-product"]') as HTMLElement).click();
-    fixture.detectChanges();
-
-    const rows = productRows(fixture);
-    expect(rows).toHaveLength(before + 1);
-    expect(rows.at(-1)?.textContent).toContain('كريم مرطب');
+    expect(TestBed.inject(Router).url).toBe('/admin/places/place-1/edit#products');
+    expect(fixture.nativeElement.querySelector('app-product-dialog')).toBeNull();
   });
 
-  function typeIntoDialog(fixture: ReturnType<typeof render>, testId: string, value: string): void {
-    const field: HTMLInputElement = fixture.nativeElement.querySelector(
-      `[data-testid="${testId}"]`,
-    );
-    field.value = value;
-    field.dispatchEvent(new Event('input'));
+  for (const label of ['تعديل', 'تغيير الحالة', 'حذف']) {
+    it(`opens the edit page at the products section from the ${label} item of a product menu`, async () => {
+      const fixture = render();
+
+      pickFromProductMenu(fixture, label);
+      await fixture.whenStable();
+
+      expect(TestBed.inject(Router).url).toBe('/admin/places/place-1/edit#products');
+    });
+  }
+
+  function pickFromProductMenu(fixture: ReturnType<typeof render>, label: string): void {
+    const menu = fixture.nativeElement.querySelector('app-place-products-card app-action-menu');
+    (menu.querySelector('button') as HTMLElement).click();
+    fixture.detectChanges();
+    Array.from(menu.querySelectorAll('[data-testid="action-menu-panel"] button') as NodeListOf<HTMLElement>)
+      .find((button) => button.textContent?.includes(label))!
+      .click();
     fixture.detectChanges();
   }
 
@@ -383,18 +305,13 @@ describe('PlaceDetail edit links', () => {
     expect(TestBed.inject(Router).url).toBe('/admin/offers/new');
   });
 
-  it('opens the product dialog when a product name is clicked', async () => {
+  it('opens the edit page at the products section when a product name is clicked', async () => {
     const fixture = render();
 
     (fixture.nativeElement.querySelector('[data-role="open-product"]') as HTMLElement).click();
     await fixture.whenStable();
-    fixture.detectChanges();
 
-    const name: HTMLInputElement = fixture.nativeElement.querySelector(
-      '[data-testid="product-name"]',
-    );
-    expect(name.value).toBe('سيروم تحت العين');
-    expect(TestBed.inject(Router).url).toBe('/');
+    expect(TestBed.inject(Router).url).toBe('/admin/places/place-1/edit#products');
   });
 });
 

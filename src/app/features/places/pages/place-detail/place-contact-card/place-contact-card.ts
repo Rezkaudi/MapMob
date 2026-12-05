@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { AppIcon } from '../../../../../shared/ui/app-icon/app-icon';
 import { InfoCard } from '../../../../../shared/ui/info-card/info-card';
 import { PlaceContact } from '../../../models/place-contact';
-import { ContactLink } from './contact-link';
+import { PlaceSocialAccount } from '../../../models/place-social-account';
+import { buildContactLinks } from './build-contact-links';
 
 @Component({
   selector: 'app-place-contact-card',
@@ -13,31 +14,8 @@ import { ContactLink } from './contact-link';
 })
 export class PlaceContactCard {
   readonly contact = input.required<PlaceContact>();
+  readonly socialAccounts = input.required<readonly PlaceSocialAccount[]>();
   readonly edit = output<void>();
 
-  protected readonly links = computed<ContactLink[]>(() => {
-    const contact = this.contact();
-    return [
-      {
-        icon: 'phone-feather',
-        label: contact.phone,
-        href: `tel:${contact.phone}`,
-      },
-      {
-        icon: 'whatsapp-fill',
-        label: contact.whatsapp,
-        href: `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`,
-      },
-      {
-        icon: 'facebook-feather',
-        label: contact.facebook,
-        href: contact.facebook,
-      },
-      {
-        icon: 'instagram-fill',
-        label: contact.instagram,
-        href: contact.instagram,
-      },
-    ];
-  });
+  protected readonly links = computed(() => buildContactLinks(this.contact(), this.socialAccounts()));
 }
