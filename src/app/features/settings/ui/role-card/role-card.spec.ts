@@ -48,8 +48,8 @@ describe('RoleCard', () => {
     ).toContain('text-status-success');
   });
 
-  it('offers editing and deleting on a custom role', () => {
-    const role = buildAdminRole();
+  it('offers editing and deleting on a custom role with no admins', () => {
+    const role = buildAdminRole({ adminCount: 0 });
     const { element, opened, deleted } = render(role);
     const buttons = Array.from(element.querySelectorAll('button'));
 
@@ -66,8 +66,26 @@ describe('RoleCard', () => {
 
     expect(
       Array.from(element.querySelectorAll('button')).map((button) => button.textContent?.trim()),
-    ).toEqual(['عرض الصلاحيات', 'حذف']);
+    ).toEqual(['عرض الصلاحيات']);
     expect(text(element, 'admin-count')).toBe('مشرف واحد فقط');
     expect(text(element, 'permission-count')).toBe('45 صلاحية (كامل الصلاحيات)');
+  });
+
+  it('blocks deleting a role that still has admins and says why', () => {
+    const { element, deleted } = render(buildAdminRole({ adminCount: 2 }));
+    const deleteButton = Array.from(element.querySelectorAll('button')).find(
+      (button) => button.textContent?.trim() === 'حذف',
+    ) as HTMLButtonElement;
+
+    expect(deleteButton.disabled).toBe(true);
+    expect(text(element, 'delete-blocked')).toBe('انقل المشرفين إلى دور آخر قبل الحذف');
+    deleteButton.click();
+    expect(deleted).toEqual([]);
+  });
+
+  it('says nothing about moving admins when the role can be deleted', () => {
+    const { element } = render(buildAdminRole({ adminCount: 0 }));
+
+    expect(element.querySelector('[data-role="delete-blocked"]')).toBeNull();
   });
 });

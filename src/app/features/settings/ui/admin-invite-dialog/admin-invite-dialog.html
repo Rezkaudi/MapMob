@@ -53,7 +53,9 @@
         [attr.aria-invalid]="fieldError('roleId') !== null"
       >
         @for (role of roles(); track role.id) {
-          <option [value]="role.id">{{ role.name }} ({{ role.englishName }})</option>
+          <option [value]="role.id">
+            {{ role.name }} @if (role.englishName) {({{ role.englishName }})}
+          </option>
         }
       </select>
     </app-settings-dialog-field>

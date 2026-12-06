@@ -65,7 +65,8 @@ describe('OfferFormFields', () => {
       'قيمة الخصم',
       'حالة العرض',
       'مدة العرض',
-      'وصف العرض',
+      'وصف العرض بالعربي',
+      'وصف العرض بالانكليزي',
       'نطاق العرض',
       'صورة العرض',
     ]);
@@ -73,6 +74,34 @@ describe('OfferFormFields', () => {
       [...grid.children].slice(0, 6).map((child) => child.getAttribute('data-testid') ?? child.id),
     ).toEqual(['', '', 'place-field', '', 'category-field', '']);
     expect(element.querySelector('#offer-english-title')?.getAttribute('dir')).toBe('ltr');
+  });
+
+  it('puts the admin frame placeholders in the English boxes', () => {
+    const { element } = render();
+    const englishTitle = element.querySelector('#offer-english-title') as HTMLInputElement;
+    const englishDescription = element.querySelector(
+      '#offer-english-description',
+    ) as HTMLTextAreaElement;
+
+    expect(englishTitle.placeholder).toBe('New offer');
+    expect(englishDescription.placeholder).toBe('اكتب وصفاً موجزاً عن العرض بالانكليزي ...');
+    expect(englishDescription.getAttribute('dir')).toBe('ltr');
+    expect(englishDescription.classList).toContain('placeholder-shown:[direction:rtl]');
+  });
+
+  it('keeps the merchant English placeholders in English, read left to right', () => {
+    const fixture = TestBed.createComponent(MerchantHostComponent);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    const englishDescription = element.querySelector(
+      '#offer-english-description',
+    ) as HTMLTextAreaElement;
+
+    expect((element.querySelector('#offer-english-title') as HTMLInputElement).placeholder).toBe(
+      '30% off all products',
+    );
+    expect(englishDescription.placeholder).toBe('Write a short description of the offer...');
+    expect(englishDescription.classList).not.toContain('placeholder-shown:[direction:rtl]');
   });
 
   it('gives the merchant both names required, discount and status, then both descriptions', () => {

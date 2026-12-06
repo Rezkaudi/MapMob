@@ -43,4 +43,14 @@ describe('PaymentMethodsHttpRepository', () => {
 
     expect(await response).toEqual(CASH);
   });
+
+  it('deletes a method by its id', async () => {
+    const response = firstValueFrom(repository.deleteMethod('1'));
+
+    const request = http.expectOne(`${METHODS_URL}/1`);
+    expect(request.request.method).toBe('DELETE');
+    request.flush(null, { status: 204, statusText: 'No Content' });
+
+    expect(await response).toBeUndefined();
+  });
 });

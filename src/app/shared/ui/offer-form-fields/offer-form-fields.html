@@ -26,7 +26,7 @@
       id="offer-english-title"
       type="text"
       dir="ltr"
-      placeholder="30% off all products"
+      [placeholder]="languageCopy().englishTitlePlaceholder"
       [formControl]="form().controls.englishTitle"
       [class]="controlClasses.text"
       [attr.aria-invalid]="errors().englishTitle !== null"
@@ -107,10 +107,10 @@
       <textarea
         id="offer-english-description"
         dir="ltr"
-        placeholder="Write a short description of the offer..."
         class="h-[100px] py-3"
+        [placeholder]="languageCopy().englishDescriptionPlaceholder"
         [formControl]="form().controls.englishDescription"
-        [class]="controlClasses.textarea"
+        [class]="englishDescriptionClasses()"
       ></textarea>
     </app-form-field>
   }

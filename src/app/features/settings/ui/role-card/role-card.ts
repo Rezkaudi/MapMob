@@ -29,6 +29,12 @@ export class RoleCard {
   readonly remove = output<AdminRole>();
 
   protected readonly skin = computed(() => ROLE_ICON_SKINS[this.role().icon]);
+  /** The full access role is never deleted. */
+  protected readonly canBeDeleted = computed(() => !this.role().isFullAccess);
+  /** The server refuses to delete a role that admins still hold. */
+  protected readonly isDeleteBlocked = computed(
+    () => this.canBeDeleted() && this.role().adminCount > 0,
+  );
   protected readonly adminCountLabel = computed(() => describeAdminCount(this.role().adminCount));
   protected readonly permissionCountLabel = computed(() => {
     const role = this.role();

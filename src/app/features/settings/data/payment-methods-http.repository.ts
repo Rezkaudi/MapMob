@@ -27,4 +27,8 @@ export class PaymentMethodsHttpRepository implements PaymentMethodsRepository {
       .put<LiveEnvelope<PaymentMethod>>(`${this.methodsUrl}/${id}`, draft)
       .pipe(map(({ data }) => data));
   }
+
+  deleteMethod(id: string): Observable<void> {
+    return this.httpClient.delete(`${this.methodsUrl}/${id}`).pipe(map(() => undefined));
+  }
 }

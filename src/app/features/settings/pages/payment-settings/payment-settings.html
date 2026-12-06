@@ -17,6 +17,7 @@
     [methods]="store.methods()"
     [isLoading]="store.isLoading()"
     (edit)="store.openEditDialog($event)"
+    (remove)="store.askToDelete($event)"
   />
 }
 
@@ -30,10 +31,22 @@
   />
 }
 
-@if (savedTitle(); as title) {
-  <app-toast
-    [title]="title"
-    message="تظهر وسيلة الدفع بحالتها الجديدة للتجار عند الدفع."
-    (dismissed)="store.dismissSavedNotice()"
+@if (store.pendingDeletion()) {
+  <app-confirm-action-dialog
+    [copy]="deleteCopy"
+    [isBusy]="store.isSaving()"
+    (confirmed)="store.confirmDeletion()"
+    (cancelled)="store.cancelDeletion()"
   />
+}
+
+@if (store.deleteError(); as error) {
+  <app-toast
+    tone="error"
+    title="تعذر حذف بوابة الدفع"
+    [message]="error"
+    (dismissed)="store.clearSaveError()"
+  />
+} @else if (savedTitle(); as title) {
+  <app-toast [title]="title" [message]="savedMessage" (dismissed)="store.dismissSavedNotice()" />
 }

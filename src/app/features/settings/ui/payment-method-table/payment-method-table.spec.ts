@@ -8,9 +8,11 @@ function render(methods: readonly PaymentMethod[], isLoading = false) {
   fixture.componentRef.setInput('methods', methods);
   fixture.componentRef.setInput('isLoading', isLoading);
   const edited: PaymentMethod[] = [];
+  const removed: PaymentMethod[] = [];
   fixture.componentInstance.edit.subscribe((method) => edited.push(method));
+  fixture.componentInstance.remove.subscribe((method) => removed.push(method));
   fixture.detectChanges();
-  return { element: fixture.nativeElement as HTMLElement, edited };
+  return { element: fixture.nativeElement as HTMLElement, edited, removed };
 }
 
 const cellTexts = (row: Element) =>
@@ -51,6 +53,15 @@ describe('PaymentMethodTable', () => {
     (element.querySelector('button[aria-label="تعديل دفع نقدي"]') as HTMLButtonElement).click();
 
     expect(edited).toEqual([method]);
+  });
+
+  it('asks to delete a method from its trash can', () => {
+    const method = buildPaymentMethod();
+    const { element, removed } = render([method]);
+
+    (element.querySelector('button[aria-label="حذف دفع نقدي"]') as HTMLButtonElement).click();
+
+    expect(removed).toEqual([method]);
   });
 
   it('says when there are no methods', () => {

@@ -125,4 +125,15 @@ describe('RoleDialog while saving', () => {
 
     expect(closeCount()).toBe(0);
   });
+
+  it('shows a failed save above the buttons, outside the scrolling part', () => {
+    const { fixture, element } = render({ mode: 'add' });
+    fixture.componentRef.setInput('saveError', 'تعذر حفظ الدور');
+    fixture.detectChanges();
+
+    const error = element.querySelector('[data-role="save-error"]') as HTMLElement;
+    expect(error.textContent?.trim()).toBe('تعذر حفظ الدور');
+    expect(error.closest('.overflow-y-auto')).toBeNull();
+    expect(error.nextElementSibling?.tagName).toBe('FOOTER');
+  });
 });

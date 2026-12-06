@@ -23,6 +23,9 @@ import { OfferPeriodFields } from '../offer-period-fields/offer-period-fields';
 import { OfferScopePicker } from '../offer-scope-picker/offer-scope-picker';
 import { ADMIN_OFFER_LANGUAGE_COPY, OfferLanguageCopy } from './offer-language-copy';
 
+// Typed text stays left to right; only the empty box shows its Arabic hint right to left.
+const ARABIC_PLACEHOLDER_CLASS = 'placeholder-shown:[direction:rtl]';
+
 /**
  * The fields every offer form shares, in the frame's two-column grid. The admin page projects
  * its place beside the discount and its category beside the status.
@@ -51,6 +54,11 @@ export class OfferFormFields {
 
   protected readonly controlClasses = FORM_CONTROL_CLASSES;
   protected readonly pictureRules = PICTURE_RULES;
+  protected readonly englishDescriptionClasses = computed(() =>
+    this.languageCopy().isEnglishDescriptionPlaceholderArabic
+      ? `${FORM_CONTROL_CLASSES.textarea} ${ARABIC_PLACEHOLDER_CLASS}`
+      : FORM_CONTROL_CLASSES.textarea,
+  );
 
   /** Goes up on every change of the form, even one the page makes, so OnPush follows it. */
   private readonly formChanges = signal(0);

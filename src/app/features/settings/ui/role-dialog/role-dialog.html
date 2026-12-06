@@ -126,10 +126,18 @@
           />
         </section>
 
-        @if (saveError(); as error) {
-          <p role="alert" class="text-start text-[12px]/[16px] text-closed">{{ error }}</p>
-        }
       </div>
+
+      <!-- Outside the scrolling part, so a failed save is seen right above the buttons. -->
+      @if (saveError(); as error) {
+        <p
+          data-role="save-error"
+          role="alert"
+          class="shrink-0 border-t border-[#eceef0] bg-closed/5 px-6 py-3 text-start text-[12px]/[16px] text-closed"
+        >
+          {{ error }}
+        </p>
+      }
 
       <!-- The design frame is cut off before its footer; this follows the other settings dialogs. -->
       <footer

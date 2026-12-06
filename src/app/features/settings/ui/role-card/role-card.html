@@ -58,13 +58,26 @@
         تعديل
       }
     </button>
-    <button
-      type="button"
-      class="flex h-8 items-center gap-1 rounded px-4 text-[12px]/[16px] text-closed opacity-80 hover:bg-closed/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-closed"
-      (click)="remove.emit(role())"
-    >
-      <app-icon name="trash-small" [size]="12" aria-hidden="true" />
-      حذف
-    </button>
+    @if (canBeDeleted()) {
+      <button
+        type="button"
+        class="flex h-8 items-center gap-1 rounded px-4 text-[12px]/[16px] text-closed opacity-80 hover:bg-closed/10 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-closed disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+        [disabled]="isDeleteBlocked()"
+        [attr.aria-describedby]="isDeleteBlocked() ? 'delete-blocked-' + role().id : null"
+        (click)="remove.emit(role())"
+      >
+        <app-icon name="trash-small" [size]="12" aria-hidden="true" />
+        حذف
+      </button>
+    }
   </div>
+  @if (isDeleteBlocked()) {
+    <p
+      data-role="delete-blocked"
+      [id]="'delete-blocked-' + role().id"
+      class="pt-1 text-center text-[11px]/[14px] text-text-secondary"
+    >
+      انقل المشرفين إلى دور آخر قبل الحذف
+    </p>
+  }
 </article>

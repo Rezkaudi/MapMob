@@ -12,6 +12,7 @@ function createStore(overrides: Partial<PaymentMethodsRepository> = {}) {
     getMethods: () => of([CASH]),
     addMethod: (draft) => of({ id: 'payment-method-2', ...draft }),
     updateMethod: (id, draft) => of({ id, ...draft }),
+    deleteMethod: () => of(undefined),
     ...overrides,
   };
   TestBed.configureTestingModule({
@@ -68,5 +69,38 @@ describe('PaymentMethodsStore', () => {
 
     store.closeDialog();
     expect(store.saveError()).toBeNull();
+  });
+
+  it('deletes a method after the confirmation and confirms it', async () => {
+    const store = createStore();
+    store.askToDelete(CASH);
+    expect(store.pendingDeletion()).toEqual(CASH);
+
+    expect(await store.confirmDeletion()).toBe(true);
+
+    expect(store.methods()).toEqual([]);
+    expect(store.pendingDeletion()).toBeNull();
+    expect(store.savedMode()).toBe('delete');
+  });
+
+  it('keeps the method when the delete is cancelled', () => {
+    const store = createStore();
+    store.askToDelete(CASH);
+
+    store.cancelDeletion();
+
+    expect(store.pendingDeletion()).toBeNull();
+    expect(store.methods()).toEqual([CASH]);
+  });
+
+  it('keeps the method and gives the reason when the server refuses the delete', async () => {
+    const store = createStore({ deleteMethod: () => throwError(() => new Error('الوسيلة مستخدمة')) });
+    store.askToDelete(CASH);
+
+    expect(await store.confirmDeletion()).toBe(false);
+
+    expect(store.methods()).toEqual([CASH]);
+    expect(store.pendingDeletion()).toBeNull();
+    expect(store.deleteError()).toBe('الوسيلة مستخدمة');
   });
 });

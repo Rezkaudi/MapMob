@@ -6,7 +6,7 @@ import { RoleSettings } from './role-settings';
 
 const ROLES = [
   buildAdminRole({ id: 'role-1', name: 'مدير النظام', isFullAccess: true }),
-  buildAdminRole(),
+  buildAdminRole({ adminCount: 0 }),
 ];
 
 function render(overrides: Partial<RolesRepository> = {}) {

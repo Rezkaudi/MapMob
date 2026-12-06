@@ -12,11 +12,11 @@ const LIVE_ROLE: LiveRole = {
 };
 
 describe('toAdminRole', () => {
-  it('reads a server role, its permissions written with a dot, and its admin count', () => {
+  it('reads a server role, its permissions written with a dot, and its admin count, with no English name', () => {
     expect(toAdminRole(LIVE_ROLE)).toEqual({
       id: '7',
       name: 'مشرف المحتوى',
-      englishName: 'مشرف المحتوى',
+      englishName: '',
       description: '',
       icon: 'shield',
       isFullAccess: false,

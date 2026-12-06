@@ -23,6 +23,7 @@ export class PaymentMethodTable {
   readonly methods = input.required<readonly PaymentMethod[]>();
   readonly isLoading = input<boolean>(false);
   readonly edit = output<PaymentMethod>();
+  readonly remove = output<PaymentMethod>();
 
   protected readonly columnWidths = COLUMN_WIDTHS;
   protected readonly placeholderRowCount = PLACEHOLDER_ROW_COUNT;

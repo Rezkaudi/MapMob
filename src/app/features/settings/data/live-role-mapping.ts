@@ -11,6 +11,8 @@ const INACTIVE_STATUS = 'inactive';
 const ROLE_ICON: AdminRoleIcon = 'shield';
 const PANEL_SEPARATOR = ':';
 const SERVER_SEPARATOR = '.';
+// The server keeps one name per role, so there is no second name to show beside it.
+const NO_ENGLISH_NAME = '';
 
 function toLiveGrant(grant: PermissionGrant): string {
   return grant.replace(PANEL_SEPARATOR, SERVER_SEPARATOR);
@@ -26,7 +28,7 @@ export function toAdminRole(live: LiveRole): AdminRole {
   return {
     id: String(live.id),
     name: live.name,
-    englishName: live.name,
+    englishName: NO_ENGLISH_NAME,
     description: live.description ?? '',
     icon: ROLE_ICON,
     isFullAccess: live.isFullAccess,

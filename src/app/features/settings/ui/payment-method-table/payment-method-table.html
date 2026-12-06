@@ -43,14 +43,24 @@
               <app-status-pill [status]="method.status" [label]="statusLabels[method.status]" />
             </td>
             <td class="pe-2 text-center">
-              <button
-                type="button"
-                class="inline-flex rounded align-middle text-black hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
-                [attr.aria-label]="'تعديل ' + method.name"
-                (click)="edit.emit(method)"
-              >
-                <app-icon name="edit-outline" [size]="20" aria-hidden="true" />
-              </button>
+              <div class="inline-flex items-center gap-3 align-middle">
+                <button
+                  type="button"
+                  class="inline-flex rounded text-black hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                  [attr.aria-label]="'تعديل ' + method.name"
+                  (click)="edit.emit(method)"
+                >
+                  <app-icon name="edit-outline" [size]="20" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex rounded text-closed hover:opacity-80 focus-visible:outline-2 focus-visible:outline-closed"
+                  [attr.aria-label]="'حذف ' + method.name"
+                  (click)="remove.emit(method)"
+                >
+                  <app-icon name="trash-outline" [size]="20" aria-hidden="true" />
+                </button>
+              </div>
             </td>
           </tr>
         } @empty {

@@ -47,6 +47,16 @@ describe('AdminInviteDialog', () => {
     );
   });
 
+  it('offers a role without an English name by its name alone', () => {
+    const fixture = TestBed.createComponent(AdminInviteDialog);
+    fixture.componentRef.setInput('roles', [buildAdminRole({ name: 'super_admin', englishName: '' })]);
+    fixture.componentRef.setInput('suggestedRoleId', 'role-2');
+    fixture.detectChanges();
+
+    const option = (fixture.nativeElement as HTMLElement).querySelector('#admin-role option');
+    expect(option?.textContent?.trim()).toBe('super_admin');
+  });
+
   it('sends the invitation with the trimmed name and email', () => {
     const { element, invited } = render();
 
