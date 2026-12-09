@@ -5,6 +5,8 @@ import { hasText } from '../../../../shared/forms/has-text';
 import { touchedError } from '../../../../shared/forms/touched-error';
 import { AdminInvitation } from '../../models/admin-invitation';
 import { AdminRole } from '../../models/admin-role';
+import { PASSWORD_MIN_LENGTH } from '../../state/password-change-form-group';
+import { AdminPasswordField } from '../admin-password-field/admin-password-field';
 import {
   SETTINGS_DIALOG_INPUT_CLASSES,
   SETTINGS_DIALOG_SELECT_CLASSES,
@@ -16,13 +18,14 @@ const MESSAGES = {
   fullName: 'اكتب اسم المشرف بالكامل',
   email: 'اكتب بريداً إلكترونياً صحيحاً',
   roleId: 'اختر دور المشرف',
+  password: `اكتب كلمة مرور من ${PASSWORD_MIN_LENGTH} أحرف على الأقل`,
 };
 
 type InvitationField = keyof typeof MESSAGES;
 
 @Component({
   selector: 'app-admin-invite-dialog',
-  imports: [ReactiveFormsModule, SettingsDialogField, SettingsDialogFrame],
+  imports: [AdminPasswordField, ReactiveFormsModule, SettingsDialogField, SettingsDialogFrame],
   templateUrl: './admin-invite-dialog.html',
   // Field errors read the form's touched state, which signals do not track.
   changeDetection: ChangeDetectionStrategy.Default,
@@ -45,6 +48,10 @@ export class AdminInviteDialog implements OnInit {
       validators: [Validators.required, contactEmail],
     }),
     roleId: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    password: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(PASSWORD_MIN_LENGTH)],
+    }),
   });
   protected readonly inputClasses = SETTINGS_DIALOG_INPUT_CLASSES;
   protected readonly selectClasses = SETTINGS_DIALOG_SELECT_CLASSES;
@@ -62,7 +69,7 @@ export class AdminInviteDialog implements OnInit {
     if (this.form.invalid) {
       return;
     }
-    const { fullName, email, roleId } = this.form.getRawValue();
-    this.invited.emit({ fullName: fullName.trim(), email: email.trim(), roleId });
+    const { fullName, email, roleId, password } = this.form.getRawValue();
+    this.invited.emit({ fullName: fullName.trim(), email: email.trim(), roleId, password });
   }
 }

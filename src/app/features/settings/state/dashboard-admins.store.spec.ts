@@ -10,7 +10,12 @@ const SUPER_ROLE = buildAdminRole({ id: 'role-1', name: 'مدير النظام',
 const ADMIN_ROLE = buildAdminRole();
 const INACTIVE_ROLE = buildAdminRole({ id: 'role-9', name: 'قديم', isActive: false });
 const ADMIN = buildDashboardAdmin();
-const INVITATION = { fullName: 'يوسف محمد', email: 'yousef@mapmob.com', roleId: 'role-2' };
+const INVITATION = {
+  fullName: 'يوسف محمد',
+  email: 'yousef@mapmob.com',
+  roleId: 'role-2',
+  password: 'Admin#2026x',
+};
 
 function createStore(admins: Partial<AdminsRepository> = {}, roles: Partial<RolesRepository> = {}) {
   TestBed.configureTestingModule({

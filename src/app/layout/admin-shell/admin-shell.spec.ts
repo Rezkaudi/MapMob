@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
+import { AdminAccessRepository } from '../../features/auth/data/admin-access.repository';
 import { AuthRepository } from '../../features/auth/data/auth.repository';
 import { InboxRepository } from '../../features/inbox/data/inbox.repository';
 import { AuthStorage } from '../../features/auth/data/auth-storage';
@@ -8,6 +9,7 @@ import { AuthStore } from '../../features/auth/state/auth.store';
 import { AdminShell } from './admin-shell';
 
 const USER = { id: 'user-admin', name: 'أحمد', role: 'Admin', avatarUrl: null, token: 'token' };
+let adminAccess = of({ isFullAccess: true, permissions: [] as readonly string[] });
 
 describe('AdminShell', () => {
   beforeEach(() => {
@@ -17,6 +19,7 @@ describe('AdminShell', () => {
         provideRouter([]),
         { provide: AuthRepository, useValue: { signIn: () => of(USER) } },
         { provide: InboxRepository, useValue: { getNotifications: () => of([]) } },
+        { provide: AdminAccessRepository, useValue: { getAdminAccess: () => adminAccess } },
       ],
     });
   });
@@ -66,5 +69,18 @@ describe('AdminShell', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('app-route-progress')).toBeTruthy();
+  });
+
+  it('shows in the side menu only the pages the role may open, and the settings', () => {
+    adminAccess = of({ isFullAccess: false, permissions: ['admin.access', 'places.view'] });
+
+    const fixture = TestBed.createComponent(AdminShell);
+    fixture.detectChanges();
+
+    const labels = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('app-sidebar nav a'),
+    ).map((link) => link.textContent?.trim());
+    expect(labels).toEqual(['الشركات والمتاجر', 'منصات الطلبات و التوصيل', 'الإعدادات']);
+    adminAccess = of({ isFullAccess: true, permissions: [] });
   });
 });

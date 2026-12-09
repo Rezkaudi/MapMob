@@ -51,6 +51,7 @@ describe('AdminSettings', () => {
     fixture.detectChanges();
     type(element, 'admin-full-name', 'يوسف محمد');
     type(element, 'admin-email', 'yousef@mapmob.com');
+    type(element, 'admin-password', 'Admin#2026x');
     (
       element.querySelector('app-admin-invite-dialog button[type="submit"]') as HTMLButtonElement
     ).click();
@@ -60,6 +61,9 @@ describe('AdminSettings', () => {
     expect(element.querySelector('app-admin-invite-dialog')).toBeNull();
     expect(element.querySelectorAll('tbody tr')).toHaveLength(2);
     expect(element.querySelector('app-toast')?.textContent).toContain('تمت إضافة المشرف');
+    expect(element.querySelector('app-toast')?.textContent).toContain(
+      'يدخل المشرف ببريده وكلمة المرور التي كتبتها.',
+    );
   });
 
   async function pickFromRowMenu(fixture: ReturnType<typeof render>['fixture'], label: string) {

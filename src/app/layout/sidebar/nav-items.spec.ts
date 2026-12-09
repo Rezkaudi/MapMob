@@ -26,6 +26,7 @@ describe('nav items', () => {
       label: 'إدارة المحتوى',
       route: '/admin/content',
       icon: 'content',
+      requiredGrant: 'content.view',
     });
   });
 
@@ -36,6 +37,7 @@ describe('nav items', () => {
       label: 'القصص',
       route: '/admin/stories',
       icon: 'play-circle',
+      requiredGrant: 'content.view',
     });
   });
 
@@ -44,6 +46,7 @@ describe('nav items', () => {
       label: 'منصات الطلبات و التوصيل',
       route: '/admin/delivery-platforms',
       icon: 'delivery',
+      requiredGrant: 'places.view',
     });
   });
 
@@ -62,6 +65,33 @@ describe('nav items', () => {
       label: 'الألعاب',
       route: '/admin/games',
       icon: 'games',
+      requiredGrant: 'content.view',
     });
+  });
+
+  // Found on the live server on 9 Dec 2026: each route opens with the grant named here.
+  it('names the server permission that opens each page', () => {
+    expect(
+      [...NAV_ITEMS, ...SECONDARY_NAV_ITEMS].map((item) => [item.route, item.requiredGrant]),
+    ).toEqual([
+      ['/admin/dashboard', 'home.view'],
+      ['/admin/places', 'places.view'],
+      ['/admin/categories', 'categories.view'],
+      ['/admin/regions', 'regions.view'],
+      ['/admin/users', 'users.view'],
+      ['/admin/reviews', 'reviews.view'],
+      ['/admin/offers', 'offers.view'],
+      ['/admin/ads', 'content.view'],
+      ['/admin/stories', 'content.view'],
+      ['/admin/subscriptions', 'subscriptions.view'],
+      ['/admin/payments', 'payments.view'],
+      ['/admin/games', 'content.view'],
+      ['/admin/delivery-platforms', 'places.view'],
+      ['/admin/reports', 'reports.view'],
+      ['/admin/content', 'content.view'],
+      ['/admin/notifications', 'notifications.view'],
+      ['/admin/complaints', 'reports.view'],
+      ['/admin/settings', undefined],
+    ]);
   });
 });

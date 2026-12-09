@@ -25,5 +25,8 @@ const OUTLINED_CONTROL_BASE =
 /** The white outlined 38px box the settings dialogs draw. */
 export const SETTINGS_DIALOG_INPUT_CLASSES = `${OUTLINED_CONTROL_BASE} pe-4`;
 
+/** A left-to-right dialog password box, with room on the left for the eye toggle. */
+export const SETTINGS_DIALOG_PASSWORD_CLASSES = `${OUTLINED_CONTROL_BASE} pl-10 pr-4 text-left font-inter`;
+
 /** A dialog select, with room on the left for its chevron. */
 export const SETTINGS_DIALOG_SELECT_CLASSES = `${OUTLINED_CONTROL_BASE} cursor-pointer appearance-none pe-10`;

@@ -13,6 +13,8 @@ const PANEL_SEPARATOR = ':';
 const SERVER_SEPARATOR = '.';
 // The server keeps one name per role, so there is no second name to show beside it.
 const NO_ENGLISH_NAME = '';
+// The server needs this one on every role before its admins can open their own account.
+const ADMIN_ACCESS_GRANT = 'admin.access';
 
 function toLiveGrant(grant: PermissionGrant): string {
   return grant.replace(PANEL_SEPARATOR, SERVER_SEPARATOR);
@@ -43,6 +45,6 @@ export function toLiveRoleBody(draft: RoleDraft): LiveRoleBody {
     name: draft.name,
     description: draft.description || null,
     status: draft.isActive ? ACTIVE_STATUS : INACTIVE_STATUS,
-    grants: draft.grants.map(toLiveGrant),
+    grants: [ADMIN_ACCESS_GRANT, ...draft.grants.map(toLiveGrant)],
   };
 }

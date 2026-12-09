@@ -27,7 +27,11 @@ export class AdminsHttpRepository implements AdminsRepository {
 
   inviteAdmin(invitation: AdminInvitation): Observable<DashboardAdmin> {
     return this.httpClient
-      .post<LiveEnvelope<LiveTeamMember>>(this.adminsUrl, invitation)
+      .post<LiveEnvelope<LiveTeamMember>>(this.adminsUrl, {
+        ...invitation,
+        // The server refuses the password without a matching confirmation.
+        password_confirmation: invitation.password,
+      })
       .pipe(map(({ data }) => toDashboardAdmin(data)));
   }
 

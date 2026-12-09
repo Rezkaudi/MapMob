@@ -41,14 +41,23 @@ describe('AdminsHttpRepository', () => {
     ]);
   });
 
-  it('invites an admin', async () => {
-    const invitation = { fullName: 'مشرف', email: 'admin@example.com', roleId: '3' };
+  it('invites an admin with the password they will sign in with', async () => {
+    const invitation = {
+      fullName: 'مشرف',
+      email: 'admin@example.com',
+      roleId: '3',
+      password: 'Admin#2026x',
+    };
     const response = firstValueFrom(repository.inviteAdmin(invitation));
 
     const request = http.expectOne(`${SETTINGS_URL}/admins`);
     expect(request.request.method).toBe('POST');
-    expect(request.request.body).toEqual(invitation);
-    request.flush({ data: { ...ADMIN, id: '30', ...invitation, lastSignInAt: null } });
+    // The server refuses the password without a matching confirmation.
+    expect(request.request.body).toEqual({
+      ...invitation,
+      password_confirmation: 'Admin#2026x',
+    });
+    request.flush({ data: { ...ADMIN, id: '30', fullName: 'مشرف', lastSignInAt: null } });
 
     const admin = await response;
     expect([admin.id, admin.lastSignInOn]).toEqual(['30', null]);

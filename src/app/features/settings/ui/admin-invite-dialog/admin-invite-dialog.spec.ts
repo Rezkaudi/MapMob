@@ -35,7 +35,7 @@ describe('AdminInviteDialog', () => {
 
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('إضافة مشرف جديد');
     expect(element.textContent).toContain(
-      'أدخل بيانات المشرف وسيتم إرسال رابط تفعيل الحساب وتعيين كلمة السر عبر البريد الالكتروني',
+      'أدخل بيانات المشرف وكلمة المرور التي سيدخل بها إلى لوحة التحكم',
     );
     expect(Array.from(role.options).map((option) => option.textContent?.trim())).toEqual([
       'مدير النظام (Super Admin)',
@@ -49,7 +49,9 @@ describe('AdminInviteDialog', () => {
 
   it('offers a role without an English name by its name alone', () => {
     const fixture = TestBed.createComponent(AdminInviteDialog);
-    fixture.componentRef.setInput('roles', [buildAdminRole({ name: 'super_admin', englishName: '' })]);
+    fixture.componentRef.setInput('roles', [
+      buildAdminRole({ name: 'super_admin', englishName: '' }),
+    ]);
     fixture.componentRef.setInput('suggestedRoleId', 'role-2');
     fixture.detectChanges();
 
@@ -57,16 +59,35 @@ describe('AdminInviteDialog', () => {
     expect(option?.textContent?.trim()).toBe('super_admin');
   });
 
-  it('sends the invitation with the trimmed name and email', () => {
+  it('sends the invitation with the trimmed name and email and the password', () => {
     const { element, invited } = render();
 
     type(element, 'admin-full-name', ' يوسف محمد ');
     type(element, 'admin-email', ' yousef@mapmob.com ');
+    type(element, 'admin-password', 'Admin#2026x');
     submit(element);
 
     expect(invited).toEqual([
-      { fullName: 'يوسف محمد', email: 'yousef@mapmob.com', roleId: 'role-2' },
+      {
+        fullName: 'يوسف محمد',
+        email: 'yousef@mapmob.com',
+        roleId: 'role-2',
+        password: 'Admin#2026x',
+      },
     ]);
+  });
+
+  it('needs a password of at least eight characters', () => {
+    const { fixture, element, invited } = render();
+
+    type(element, 'admin-full-name', 'يوسف محمد');
+    type(element, 'admin-email', 'yousef@mapmob.com');
+    type(element, 'admin-password', 'short');
+    submit(element);
+    fixture.detectChanges();
+
+    expect(invited).toEqual([]);
+    expect(element.textContent).toContain('اكتب كلمة مرور من 8 أحرف على الأقل');
   });
 
   it('needs a name and a valid email', () => {

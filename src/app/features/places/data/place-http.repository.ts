@@ -1,7 +1,7 @@
 import { LIVE_MAX_PAGE_SIZE } from '../../../core/http/live-max-page-size';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, catchError, forkJoin, map, shareReplay, switchMap } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, shareReplay, switchMap } from 'rxjs';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { CLOCK } from '../../../core/config/clock';
 import { LiveEnvelope } from '../../../core/http/live-envelope';
@@ -53,12 +53,16 @@ export class PlaceHttpRepository implements PlaceRepository {
       map(({ data }) => data),
       shareReplay({ bufferSize: 1, refCount: false }),
     );
+  // A places-only role may not read the plans; the rows still show, only the package names are guessed.
+  private readonly plansForReading$ = this.plans$.pipe(
+    catchError(() => of<readonly LivePlan[]>([])),
+  );
   private readonly platforms$ = this.readAll<LiveDeliveryPlatform>('deliveryplatforms').pipe(
     shareReplay({ bufferSize: 1, refCount: false }),
   );
 
   getPlaces(query: PlaceQuery): Observable<PagedResult<Place>> {
-    return this.plans$.pipe(
+    return this.plansForReading$.pipe(
       switchMap((plans) =>
         this.httpClient
           .get<PagedResult<LivePlaceRow>>(this.storesUrl, {
@@ -82,7 +86,7 @@ export class PlaceHttpRepository implements PlaceRepository {
 
   /** The place page names no platform on its links, so they are read from their own route. */
   getPlace(id: string): Observable<PlaceDetail> {
-    return this.plans$.pipe(
+    return this.plansForReading$.pipe(
       switchMap((plans) =>
         forkJoin({
           place: this.httpClient.get<LiveEnvelope<LivePlaceDetail>>(`${this.storesUrl}/${id}`),

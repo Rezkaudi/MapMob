@@ -34,7 +34,7 @@ describe('toAdminRole', () => {
 });
 
 describe('toLiveRoleBody', () => {
-  it('sends the name, the description, the status and the permissions with a dot', () => {
+  it('sends the name, the description, the status and the permissions with a dot, plus admin access', () => {
     expect(
       toLiveRoleBody({
         name: 'مشرف',
@@ -46,8 +46,14 @@ describe('toLiveRoleBody', () => {
       name: 'مشرف',
       description: 'وصف',
       status: 'inactive',
-      grants: ['places.view', 'offers.edit'],
+      grants: ['admin.access', 'places.view', 'offers.edit'],
     });
+  });
+
+  it('keeps admin access on a role with no boxes ticked, so its admins can open their own account', () => {
+    const body = toLiveRoleBody({ name: 'مشرف', description: '', isActive: true, grants: [] });
+
+    expect(body.grants).toEqual(['admin.access']);
   });
 
   it('sends an empty description as null', () => {

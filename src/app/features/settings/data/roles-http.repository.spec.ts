@@ -15,7 +15,7 @@ const SAVED_BODY = {
   name: 'مشرف',
   description: 'وصف',
   status: 'active',
-  grants: ['places.view'],
+  grants: ['admin.access', 'places.view'],
 };
 
 function liveRole(id: number, name: string) {

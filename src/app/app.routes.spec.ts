@@ -5,6 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { routes } from './app.routes';
 import { AuthRepository } from './features/auth/data/auth.repository';
+import { AdminAccessRepository } from './features/auth/data/admin-access.repository';
 import { InboxRepository } from './features/inbox/data/inbox.repository';
 import { AuthStore } from './features/auth/state/auth.store';
 import { ComplaintRepository } from './features/complaints/data/complaint.repository';
@@ -29,6 +30,10 @@ describe('app routes', () => {
         provideRouter(routes),
         { provide: AuthRepository, useValue: { signIn: () => of(USER) } },
         { provide: InboxRepository, useValue: { getNotifications: () => of([]) } },
+        {
+          provide: AdminAccessRepository,
+          useValue: { getAdminAccess: () => of({ isFullAccess: true, permissions: [] }) },
+        },
         {
           provide: DashboardRepository,
           useValue: {

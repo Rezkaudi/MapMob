@@ -113,6 +113,20 @@ describe('PlaceHttpRepository', () => {
     expect((await response).items[0].package).toBe('premium');
   });
 
+  it('still lists the places when the plans are refused, as a places-only role cannot read them', async () => {
+    const response = firstValueFrom(repository.getPlaces({ pageIndex: 0, pageSize: 8 }));
+
+    http
+      .expectOne(PLANS_URL)
+      .flush({ message: 'ليس لديك صلاحية' }, { status: 403, statusText: 'Forbidden' });
+    http
+      .expectOne((candidate) => candidate.url === STORES_URL)
+      .flush({ items: [LIVE_ROW], totalCount: 1 });
+
+    const page = await response;
+    expect([page.items.map((place) => place.id), page.totalCount]).toEqual([[LIVE_ROW.id], 1]);
+  });
+
   it('loads the plans once for many pages', () => {
     repository.getPlaces({ pageIndex: 0, pageSize: 8 }).subscribe();
     answerPlans();
@@ -171,7 +185,9 @@ describe('PlaceHttpRepository', () => {
 
   function flushProductRows(rows: readonly object[]): void {
     http
-      .expectOne((request) => request.url === PRODUCTS_URL && request.params.get('store_id') === '1')
+      .expectOne(
+        (request) => request.url === PRODUCTS_URL && request.params.get('store_id') === '1',
+      )
       .flush({ data: rows, meta: { current_page: 1, last_page: 1 } });
   }
 
@@ -197,7 +213,13 @@ describe('PlaceHttpRepository', () => {
     const response = firstValueFrom(repository.getPlace('1'));
     answerPlans();
 
-    const product = { name: 'منتج', price: 100, currency: 'SYP', imageUrl: null, isAvailable: false };
+    const product = {
+      name: 'منتج',
+      price: 100,
+      currency: 'SYP',
+      imageUrl: null,
+      isAvailable: false,
+    };
     flushPlace([
       { ...product, id: '77' },
       { ...product, id: '78' },
@@ -224,7 +246,12 @@ describe('PlaceHttpRepository', () => {
     http.expectOne(`${STORES_URL}/1/delivery-links`).flush({ data: [] });
     answerPlatforms();
     flushProductRows([
-      { id: 77, store_id: 1, status: 'active', translations: { name: { ar: 'منتج', en: 'Product' } } },
+      {
+        id: 77,
+        store_id: 1,
+        status: 'active',
+        translations: { name: { ar: 'منتج', en: 'Product' } },
+      },
     ]);
 
     expect((await response).products[0].englishName).toBe('Product');
