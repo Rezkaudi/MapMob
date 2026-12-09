@@ -38,6 +38,29 @@ describe('toStoreProfileFormData', () => {
     expect(data.get('socialLinks[2][url]')).toBe('https://t.me/alhayatpharmacy');
   });
 
+  it('sends the WhatsApp number as a wa.me link in the social list too, so the admin form shows it', () => {
+    const data = toStoreProfileFormData(buildUpdate());
+
+    expect(data.get('socialLinks[3][platform]')).toBe('whatsapp');
+    expect(data.get('socialLinks[3][url]')).toBe('https://wa.me/963944123456');
+    expect(data.get('socialLinks[3][type]')).toBe('page');
+  });
+
+  it('keeps a WhatsApp value that is already a link', () => {
+    const data = toStoreProfileFormData({
+      ...buildUpdate(),
+      whatsapp: 'https://web.whatsapp.com/',
+    });
+
+    expect(data.get('socialLinks[3][url]')).toBe('https://web.whatsapp.com/');
+  });
+
+  it('leaves WhatsApp out of the social list when the number is empty', () => {
+    const data = toStoreProfileFormData({ ...buildUpdate(), whatsapp: null });
+
+    expect(data.has('socialLinks[3][platform]')).toBe(false);
+  });
+
   it('marks every social link as a page, since the server refuses a link with no type', () => {
     const data = toStoreProfileFormData(buildUpdate());
 

@@ -10,6 +10,9 @@ const YES = '1';
 // The store page edits one link per platform: the store's own page there.
 const SOCIAL_LINK_TYPE = 'page';
 const NO = '0';
+const WHATSAPP_PLATFORM = 'whatsapp';
+const WHATSAPP_LINK_PREFIX = 'https://wa.me/';
+const LINK_START = 'http';
 
 /** POST with `_method=PUT`, as PHP reads no multipart body on a real PUT. Empty fields, English included, are left out. */
 export function toStoreProfileFormData(update: StoreProfileUpdate): FormData {
@@ -39,11 +42,28 @@ export function toStoreProfileFormData(update: StoreProfileUpdate): FormData {
 }
 
 function appendSocialLinks(data: FormData, update: StoreProfileUpdate): void {
-  SOCIAL_PLATFORMS.filter((platform) => update[platform] !== null).forEach((platform, index) => {
-    data.set(`socialLinks[${index}][platform]`, platform);
-    data.set(`socialLinks[${index}][url]`, update[platform] ?? '');
+  toSocialLinks(update).forEach((link, index) => {
+    data.set(`socialLinks[${index}][platform]`, link.platform);
+    data.set(`socialLinks[${index}][url]`, link.url);
     data.set(`socialLinks[${index}][type]`, SOCIAL_LINK_TYPE);
   });
+}
+
+/** WhatsApp goes in the list too: the admin place form reads only the list. */
+function toSocialLinks(update: StoreProfileUpdate): readonly { platform: string; url: string }[] {
+  const pages = SOCIAL_PLATFORMS.filter((platform) => update[platform] !== null).map(
+    (platform) => ({ platform, url: update[platform] ?? '' }),
+  );
+  if (!update.whatsapp) {
+    return pages;
+  }
+  return [...pages, { platform: WHATSAPP_PLATFORM, url: toWhatsappUrl(update.whatsapp) }];
+}
+
+function toWhatsappUrl(whatsapp: string): string {
+  return whatsapp.startsWith(LINK_START)
+    ? whatsapp
+    : `${WHATSAPP_LINK_PREFIX}${whatsapp.replace(/\D/g, '')}`;
 }
 
 function appendWorkingHours(data: FormData, update: StoreProfileUpdate): void {
