@@ -32,7 +32,7 @@ export class PlanRequestHttpRepository implements PlanRequestRepository {
   }
 
   rejectRequest(id: string, notes: string): Observable<void> {
-    return this.decide(id, 'reject', { notes });
+    return this.decide(id, 'reject', notes ? { notes } : {});
   }
 
   private decide(

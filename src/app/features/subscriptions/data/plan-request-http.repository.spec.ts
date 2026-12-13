@@ -71,4 +71,12 @@ describe('PlanRequestHttpRepository', () => {
 
     await expect(done).resolves.toBeUndefined();
   });
+
+  it('sends no notes when the admin gives no reason, as the API says notes is optional', () => {
+    repository.rejectRequest('41', '').subscribe();
+
+    const request = http.expectOne(`${REQUESTS_URL}/41/reject`);
+    expect(request.request.body).toEqual({});
+    request.flush({ data: { id: '41', status: 'rejected' } });
+  });
 });
