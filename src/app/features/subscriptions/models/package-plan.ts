@@ -6,6 +6,8 @@ import { PlanTier } from '../../../shared/models/plan-tier';
 export interface PackagePlan {
   readonly id: string;
   readonly name: string;
+  /** What the server filters records and places by. */
+  readonly slug: string;
   readonly tier: PlanTier;
   readonly tagline: string;
   /** The pill beside the name: "VIP", "الأكثر مبيعاً", "نشطة". */

@@ -7,11 +7,10 @@ import { LiveEnvelope } from '../../../core/http/live-envelope';
 import { LivePlan } from '../../../shared/data/live-plan';
 import { addCalendarDays, toCalendarDay } from '../../../shared/formatting/calendar-day';
 import { PlaceFormChoices } from '../models/place-form-choices';
-import { PlacePackage } from '../models/place-package';
 import { PlaceSaveRequest } from '../models/place-save-request';
 import { findPlaceChanges } from '../state/find-place-changes';
 import { PlaceIds, resolvePlaceIds } from './live-place-choices';
-import { toLivePackageSlug } from './live-place-mapping';
+import { FREE_PLAN_SLUG } from '../../../shared/data/live-plan-slug';
 import { toLiveStoreForm } from './live-store-form';
 import { findOwnerLoginChanges } from './owner-login-changes';
 import { PlacePartsWriter } from './place-parts-writer';
@@ -71,7 +70,7 @@ export class PlaceWriter {
           changes.deliveryLinks
             ? this.parts.saveDeliveryLinks(storeId, request.value.deliveryLinks, isNew)
             : EMPTY,
-          this.savePlan(storeId, request.value.package, request.previousPackage, plans),
+          this.savePlan(storeId, request.value.plan, request.previousPlan, plans),
         ).pipe(
           last(),
           map(() => storeId),
@@ -109,13 +108,12 @@ export class PlaceWriter {
   // There is no route to end a plan early, so moving back to free changes nothing here.
   private savePlan(
     storeId: string,
-    placePackage: PlacePackage,
-    previousPackage: PlacePackage | null,
+    planSlug: string,
+    previousPlanSlug: string | null,
     plans: readonly LivePlan[],
   ): Observable<void> {
-    const slug = toLivePackageSlug(placePackage, plans);
-    const plan = plans.find((candidate) => candidate.slug === slug);
-    if (placePackage === previousPackage || placePackage === 'free' || !plan) {
+    const plan = plans.find((candidate) => candidate.slug === planSlug);
+    if (planSlug === previousPlanSlug || planSlug === FREE_PLAN_SLUG || !plan) {
       return of(undefined);
     }
     const today = toCalendarDay(this.clock());

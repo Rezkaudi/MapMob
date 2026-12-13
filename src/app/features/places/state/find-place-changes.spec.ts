@@ -108,7 +108,12 @@ describe('findPlaceChanges', () => {
 
   it('sends the media when a picture is removed or a new one is picked', () => {
     const request = unchangedEdit();
-    const picked = { ...SAVED_IMAGE, id: 'n', file: new File(['x'], 'a.jpg'), previewUrl: 'blob:a' };
+    const picked = {
+      ...SAVED_IMAGE,
+      id: 'n',
+      file: new File(['x'], 'a.jpg'),
+      previewUrl: 'blob:a',
+    };
 
     expect(findPlaceChanges({ ...request, images: [] }).media).toBe(true);
     expect(findPlaceChanges({ ...request, images: [SAVED_IMAGE, picked] }).media).toBe(true);
@@ -131,8 +136,10 @@ describe('findPlaceChanges', () => {
       findPlaceChanges({ ...request, products: [product, { ...product, id: 'new' }] }).products,
     ).toBe(true);
     expect(
-      findPlaceChanges({ ...request, products: [{ ...product, imageFile: new File(['x'], 'p.jpg') }] })
-        .products,
+      findPlaceChanges({
+        ...request,
+        products: [{ ...product, imageFile: new File(['x'], 'p.jpg') }],
+      }).products,
     ).toBe(true);
   });
 });

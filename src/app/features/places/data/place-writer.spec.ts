@@ -17,7 +17,7 @@ import { OWNER_LOGIN_NOT_SAVED_MESSAGE, PlaceWriter } from './place-writer';
 
 const ADMIN_URL = 'https://api.test/admin';
 const STORE_URL = `${ADMIN_URL}/stores/52`;
-const CHOICES = toPlaceFormChoices(LIVE_PLACE_FORM_OPTIONS, []);
+const CHOICES = toPlaceFormChoices(LIVE_PLACE_FORM_OPTIONS, [], []);
 const NEW_PICTURE = new File(['x'], 'a.jpg', { type: 'image/jpeg' });
 
 describe('PlaceWriter', () => {
@@ -60,7 +60,7 @@ describe('PlaceWriter', () => {
     const request = buildPlaceSaveRequest({
       value: {
         ...buildPlaceSaveRequest().value,
-        package: 'premium',
+        plan: 'golden-plan',
         deliveryLinks: [{ platformId: '3', isEnabled: true, storeUrl: 'https://t.com/a' }],
       },
       images: [{ id: 'n', name: 'a.jpg', sizeInBytes: 1, file: NEW_PICTURE, previewUrl: 'blob:a' }],
@@ -132,7 +132,7 @@ describe('PlaceWriter', () => {
           imageFile: null,
         },
       ],
-      previousPackage: 'free',
+      previousPlan: 'free',
     });
     const saved = firstValueFrom(writer.save('52', request, CHOICES, [LIVE_GOLD_PLAN]));
 
@@ -205,7 +205,16 @@ describe('PlaceWriter', () => {
     http
       .expectOne((candidate) => candidate.url === `${ADMIN_URL}/products`)
       .flush({
-        data: [{ id: 3, store_id: 52, name: 'بانادول', price: '12.00', currency_code: 'SYP', status: 'active' }],
+        data: [
+          {
+            id: 3,
+            store_id: 52,
+            name: 'بانادول',
+            price: '12.00',
+            currency_code: 'SYP',
+            status: 'active',
+          },
+        ],
         meta: { current_page: 1, last_page: 1 },
       });
     http.expectNone({ method: 'POST', url: `${ADMIN_URL}/products/3` });
@@ -231,7 +240,7 @@ describe('PlaceWriter', () => {
       const base = buildPlaceSaveRequest({
         value: { ...buildPlaceSaveRequest().value, ownerPassword: '' },
         products: [product, otherProduct].map((one) => ({ ...one, imageFile: null })),
-        previousPackage: 'free',
+        previousPlan: 'free',
       });
       return {
         ...base,
@@ -282,6 +291,34 @@ describe('PlaceWriter', () => {
         });
       next('POST', `${ADMIN_URL}/products/3`);
 
+      expect(await saved).toBe('52');
+    });
+
+    it('subscribes the very plan picked, even beside another plan of the same price', async () => {
+      const cash = { ...LIVE_GOLD_PLAN, id: 42, name: 'كاش', slug: 'كاش', price: 100 };
+      const saver = { ...LIVE_GOLD_PLAN, id: 30, name: 'توفير', slug: 'saver', price: 100 };
+      const request = unchangedEdit();
+      const value = { ...request.value, plan: 'كاش' };
+      const edit = { ...request, value, saved: { ...request.saved!, value } };
+      const saved = firstValueFrom(writer.save('52', edit, CHOICES, [saver, cash]));
+
+      const plan = next('POST', `${ADMIN_URL}/subscriptions`, { data: { id: 97 } });
+      expect((plan.request.body as { plan_id: number }).plan_id).toBe(42);
+      expect(await saved).toBe('52');
+    });
+
+    it('subscribes nothing when the plan stays the same', async () => {
+      const request = unchangedEdit();
+      const value = { ...request.value, plan: 'golden-plan' };
+      const edit = {
+        ...request,
+        value,
+        saved: { ...request.saved!, value },
+        previousPlan: 'golden-plan',
+      };
+      const saved = firstValueFrom(writer.save('52', edit, CHOICES, [LIVE_GOLD_PLAN]));
+
+      http.expectNone(() => true);
       expect(await saved).toBe('52');
     });
   });

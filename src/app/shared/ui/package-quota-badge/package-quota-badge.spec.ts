@@ -53,4 +53,11 @@ describe('PackageQuotaBadge', () => {
 
     expect(fill.style.width).toBe('0%');
   });
+
+  it('says there is no cap when the plan allows any number', () => {
+    const element = render(4, Number.POSITIVE_INFINITY);
+
+    expect(element.textContent).toContain('4 صور (غير محدود)');
+    expect(element.textContent).not.toContain('Infinity');
+  });
 });

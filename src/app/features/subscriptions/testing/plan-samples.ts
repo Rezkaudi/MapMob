@@ -7,6 +7,7 @@ import { PackagePlan } from '../models/package-plan';
 export const SAMPLE_PLANS: readonly PackagePlan[] = [
   {
     id: 'free',
+    slug: 'free-plan',
     name: 'مجانية',
     tier: 'free',
     tagline: 'مناسبة للمتاجر الجديدة للتعرف على منصة MapMob وبدء التواجد الأولي.',
@@ -15,12 +16,20 @@ export const SAMPLE_PLANS: readonly PackagePlan[] = [
     yearlyPrice: null,
     currency: 'USD',
     subscriberCount: 450,
-    limits: { adsPerMonth: 1, activeOffers: 2, galleryImages: 5, videos: 0, activeStories: 1 },
+    limits: {
+      adsPerMonth: 1,
+      activeOffers: 2,
+      galleryImages: 5,
+      videos: 0,
+      activeStories: 1,
+      products: null,
+    },
     features: ['التواجد في محرك البحث الجغرافي', 'صفحة متجر كاملة بالبيانات وموقع GPS'],
     isActive: true,
   },
   {
     id: 'basic',
+    slug: 'basic-plan',
     name: 'أساسية',
     tier: 'basic',
     tagline: 'الباقة المثلى للمتاجر المتوسطة لزيادة الانتشار والوصول للزبائن المحليين.',
@@ -29,7 +38,14 @@ export const SAMPLE_PLANS: readonly PackagePlan[] = [
     yearlyPrice: 192,
     currency: 'USD',
     subscriberCount: 620,
-    limits: { adsPerMonth: 10, activeOffers: 20, galleryImages: 30, videos: 30, activeStories: 10 },
+    limits: {
+      adsPerMonth: 10,
+      activeOffers: 20,
+      galleryImages: 30,
+      videos: 30,
+      activeStories: 10,
+      products: null,
+    },
     features: [
       'كل مزايا الباقة المجانية',
       'أولوية متقدمة في نتائج البحث والتصفية',
@@ -40,6 +56,7 @@ export const SAMPLE_PLANS: readonly PackagePlan[] = [
   },
   {
     id: 'featured',
+    slug: 'featured-plan',
     name: 'مميزة',
     tier: 'featured',
     tagline: 'أقصى ظهور وقوة تسويقية للعلامات والشركات',
@@ -54,6 +71,7 @@ export const SAMPLE_PLANS: readonly PackagePlan[] = [
       galleryImages: 100,
       videos: 30,
       activeStories: null,
+      products: null,
     },
     features: [
       'كافة مزايا الباقة الأساسية بالكامل',

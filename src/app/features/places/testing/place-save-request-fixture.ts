@@ -27,7 +27,7 @@ export function buildPlaceSaveRequest(overrides: Partial<PlaceSaveRequest> = {})
       ],
       description: 'صيدلية مناوبة',
       englishDescription: '',
-      package: 'free',
+      plan: 'free',
       status: 'active',
       deliveryLinks: [],
     },
@@ -35,7 +35,7 @@ export function buildPlaceSaveRequest(overrides: Partial<PlaceSaveRequest> = {})
     images: [],
     videos: [],
     products: [],
-    previousPackage: null,
+    previousPlan: null,
     saved: null,
     ...overrides,
   };

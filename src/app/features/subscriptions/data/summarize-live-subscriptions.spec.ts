@@ -4,6 +4,7 @@ import { summarizeLiveSubscriptions } from './summarize-live-subscriptions';
 const PLAN: PackagePlan = {
   id: '1',
   name: 'ذهبية',
+  slug: 'golden-plan',
   tier: 'featured',
   tagline: '',
   badge: null,
@@ -11,7 +12,14 @@ const PLAN: PackagePlan = {
   yearlyPrice: null,
   currency: 'SYP',
   subscriberCount: 2,
-  limits: { adsPerMonth: 1, activeOffers: 1, galleryImages: 1, videos: null, activeStories: 2 },
+  limits: {
+    adsPerMonth: 1,
+    activeOffers: 1,
+    galleryImages: 1,
+    videos: null,
+    activeStories: 2,
+    products: null,
+  },
   features: [],
   isActive: true,
 };

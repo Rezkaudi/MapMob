@@ -12,6 +12,7 @@ export function buildNotification(overrides: Partial<AppNotification> = {}): App
     kind: 'general',
     status: 'scheduled',
     sendAt: '2026-09-10T10:00',
+    sentAt: null,
     recipientCount: 1250,
     ...overrides,
   };

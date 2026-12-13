@@ -5,6 +5,7 @@ const STATUS_BACKGROUNDS: Record<NotificationStatus, string> = {
   sent: 'bg-status-success',
   scheduled: 'bg-accent',
   processing: 'bg-status-warning',
+  failed: 'bg-status-error',
 };
 
 @Component({

@@ -21,9 +21,7 @@ import { MediaFile } from '../../../../shared/ui/media-picker/media-file';
 import { toSavedMediaFiles } from '../../../../shared/ui/media-picker/saved-media-files';
 import { Skeleton } from '../../../../shared/ui/skeleton/skeleton';
 import { Toast } from '../../../../shared/ui/toast/toast';
-import { PLACE_PACKAGE_LABEL } from '../../models/place-package';
-import { PACKAGE_MEDIA_LIMIT } from '../../models/package-media-limit';
-import { PACKAGE_PRODUCT_LIMIT } from '../../models/package-product-limit';
+import { findPlanChoice, listPlanChoices } from '../../state/place-plan-options';
 import { PlaceDetail } from '../../models/place-detail';
 import { EMPTY_PRODUCT_DRAFT } from '../../../../shared/models/empty-product-draft';
 import { EditedPlaceProduct } from '../../models/edited-place-product';
@@ -169,11 +167,19 @@ export class PlaceForm {
   private readonly openedParts = signal<PlaceSavedParts | null>(null);
 
   /** The control's value only reaches a computed through its value stream. */
-  private readonly selectedPackage = toSignal(this.form.controls.package.valueChanges, {
-    initialValue: this.form.controls.package.value,
+  private readonly selectedPlanSlug = toSignal(this.form.controls.plan.valueChanges, {
+    initialValue: this.form.controls.plan.value,
   });
-  protected readonly currentPackage = computed(() => this.selectedPackage());
-  protected readonly productLimit = computed(() => PACKAGE_PRODUCT_LIMIT[this.currentPackage()]);
+  protected readonly planChoices = computed(() =>
+    listPlanChoices(
+      this.store.choices()?.plans ?? [],
+      this.store.editedPlace()?.subscription.plan ?? null,
+    ),
+  );
+  private readonly selectedPlan = computed(() =>
+    findPlanChoice(this.planChoices(), this.selectedPlanSlug()),
+  );
+  protected readonly productLimit = computed(() => this.selectedPlan().limits.products);
   protected readonly productDialogMode = computed<FormMode>(() =>
     this.editedProduct() ? 'edit' : 'create',
   );
@@ -189,8 +195,8 @@ export class PlaceForm {
     ...REMOVE_PRODUCT_COPY,
     message: `هل تريد حذف "${this.productToRemove()?.name ?? ''}" من قائمة المنتجات والخدمات؟`,
   }));
-  protected readonly mediaLimit = computed(() => PACKAGE_MEDIA_LIMIT[this.currentPackage()]);
-  protected readonly packageLabel = computed(() => PLACE_PACKAGE_LABEL[this.currentPackage()]);
+  protected readonly mediaLimit = computed(() => this.selectedPlan().limits);
+  protected readonly packageLabel = computed(() => this.selectedPlan().name);
 
   /** The detail page links to a section of this form through the route fragment. */
   private readonly section = toSignal(inject(ActivatedRoute).fragment);
@@ -321,7 +327,7 @@ export class PlaceForm {
       images: this.images(),
       videos: this.videos(),
       products: this.products(),
-      previousPackage: this.store.editedPlace()?.subscription.package ?? null,
+      previousPlan: this.store.editedPlace()?.subscription.plan.slug ?? null,
       saved: this.openedParts(),
     };
   }

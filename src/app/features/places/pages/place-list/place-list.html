@@ -50,13 +50,13 @@
   } @else {
     <app-place-filters
       [categories]="store.categoryOptions()"
-      [packages]="packageOptions"
+      [packages]="store.planOptions()"
       [sorts]="sortOptions"
       [statusChips]="statusChips()"
       [selectedStatus]="selectedStatus()"
       (searchChange)="onSearch($event)"
       (categoryChange)="onCategoryChange($event)"
-      (packageChange)="onPackageChange($event)"
+      (packageChange)="onPlanChange($event)"
       (sortChange)="onSortChange($event)"
       (statusChange)="onStatusChange($event)"
     />
@@ -145,7 +145,7 @@
                   {{ place.rating | number: '1.1-1' }}
                 </td>
                 <td class="px-4">
-                  <app-package-badge [package]="place.package" />
+                  <app-package-badge [plan]="place.plan" />
                 </td>
                 <td class="px-4 text-sm whitespace-nowrap text-text-secondary">
                   {{ place.joinedAt | arabicDate }}

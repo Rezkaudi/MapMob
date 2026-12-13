@@ -18,7 +18,21 @@ describe('toInboxNotification', () => {
       body: 'وصل بلاغ',
       receivedAt: '2026-10-28T08:00:00+00:00',
       isRead: false,
+      isPlanRequest: false,
     });
+  });
+
+  it('marks a merchant plan request, so its card can open the requests tab', () => {
+    const card = toInboxNotification({
+      id: '53b3',
+      type: 'subscription_request',
+      title: 'طلب اشتراك جديد',
+      body: 'طلب تاجر اشتراكًا جديدًا',
+      created_at: '2026-12-13T17:39:31+03:00',
+    });
+
+    expect(card.isPlanRequest).toBe(true);
+    expect(card.category).toBe('subscriptions');
   });
 
   it('reads a Laravel notification with its text inside data', () => {

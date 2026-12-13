@@ -114,6 +114,17 @@ describe('MerchantOfferHttpRepository', () => {
     expect(items[3].description).toBeNull();
   });
 
+  it('reads the server 9999 as no offer cap', async () => {
+    const response = firstValueFrom(repository.getCatalog());
+
+    http.expectOne(`${OFFERS_URL}/summary`).flush({ data: { plan: null, quota: { limit: 9999 } } });
+    http
+      .expectOne((one) => one.url === OFFERS_URL)
+      .flush({ data: [], meta: { current_page: 1, last_page: 1 } });
+
+    expect((await response).activeOfferLimit).toBeNull();
+  });
+
   it('reads how many offers the server counts against the plan', async () => {
     const response = firstValueFrom(repository.getUsedOfferCount());
 
@@ -153,7 +164,14 @@ describe('MerchantOfferHttpRepository', () => {
 
   it('sends the scope in the server words: selected items as selected', () => {
     repository
-      .getOffers({ search: '', sort: null, status: null, scope: 'selectedItems', runningFrom: null, runningTo: null })
+      .getOffers({
+        search: '',
+        sort: null,
+        status: null,
+        scope: 'selectedItems',
+        runningFrom: null,
+        runningTo: null,
+      })
       .subscribe();
 
     const request = http.expectOne((one) => one.url === OFFERS_URL);

@@ -80,13 +80,13 @@ describe('SubscriptionsStore', () => {
     const { repository, store } = setUp();
 
     store.applyFilters({
-      tier: 'featured',
+      plan: 'golden-plan',
       status: 'paused',
       subscribedRange: { from: '2026-08-01', to: '2026-09-02' },
     });
 
     expect(repository.lastQuery).toMatchObject({
-      tier: 'featured',
+      plan: 'golden-plan',
       status: 'paused',
       subscribedFrom: '2026-08-01',
       subscribedTo: '2026-09-02',

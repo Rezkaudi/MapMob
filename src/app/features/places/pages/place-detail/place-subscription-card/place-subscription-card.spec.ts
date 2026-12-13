@@ -5,7 +5,7 @@ import { PlaceSubscriptionCard } from './place-subscription-card';
 function render(subscription: Partial<PlaceSubscription> = {}) {
   const fixture = TestBed.createComponent(PlaceSubscriptionCard);
   fixture.componentRef.setInput('subscription', {
-    package: 'premium',
+    plan: { slug: 'golden-plan', name: 'الباقة الذهبية', tone: 'premium' },
     status: 'active',
     renewsAt: '2024-10-24T00:00:00.000Z',
     ...subscription,
@@ -19,7 +19,7 @@ describe('PlaceSubscriptionCard', () => {
   it('names the plan in amber', () => {
     const plan = render().find('plan');
 
-    expect(plan.textContent?.trim()).toBe('مميزة');
+    expect(plan.textContent?.trim()).toBe('الباقة الذهبية');
     expect(plan.classList).toContain('text-accent');
   });
 

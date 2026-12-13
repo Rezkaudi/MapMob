@@ -65,8 +65,8 @@ describe('toPlaceSocialAccounts', () => {
   });
 
   it('builds them from the contact fields when the link list is empty too', () => {
-    expect(
-      toPlaceSocialAccounts([], { ...NO_CONTACT, telegram: 'https://t.me/a' }),
-    ).toEqual([{ platformKey: 'telegram', links: [{ type: 'page', url: 'https://t.me/a' }] }]);
+    expect(toPlaceSocialAccounts([], { ...NO_CONTACT, telegram: 'https://t.me/a' })).toEqual([
+      { platformKey: 'telegram', links: [{ type: 'page', url: 'https://t.me/a' }] },
+    ]);
   });
 });

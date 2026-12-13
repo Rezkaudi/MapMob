@@ -14,7 +14,11 @@ export function createPlaceDetail(overrides: Partial<PlaceDetail> = {}): PlaceDe
     subCategory: 'صيدليات',
     images: ['assets/images/place-cover.jpg', 'assets/images/place-shelf.jpg'],
     owner: { name: 'أحمد عبدالله', phone: '096077789', email: 'ahmad@example.com' },
-    subscription: { package: 'premium', status: 'active', renewsAt: '2024-10-24T00:00:00.000Z' },
+    subscription: {
+      plan: { slug: 'golden-plan', name: 'الباقة الذهبية', tone: 'premium' },
+      status: 'active',
+      renewsAt: '2024-10-24T00:00:00.000Z',
+    },
     activity: { addedAt: '2024-10-24T00:00:00.000Z', updatedLabel: 'منذ يومين' },
     contact: {
       phone: '+966 50 123 4567',
@@ -33,7 +37,10 @@ export function createPlaceDetail(overrides: Partial<PlaceDetail> = {}): PlaceDe
           { type: 'story', url: 'https://instagram.com/stories/alhayatpharmacy' },
         ],
       },
-      { platformKey: 'facebook', links: [{ type: 'page', url: 'https://facebook.com/alhayatpharmacy' }] },
+      {
+        platformKey: 'facebook',
+        links: [{ type: 'page', url: 'https://facebook.com/alhayatpharmacy' }],
+      },
     ],
     location: {
       city: 'طرطوس',

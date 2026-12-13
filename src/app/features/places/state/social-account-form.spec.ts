@@ -52,6 +52,8 @@ describe('social account form', () => {
         },
         { platformKey: 'facebook', links: [{ type: 'page', url: '' }] },
       ]),
-    ).toEqual([{ platformKey: 'instagram', links: [{ type: 'page', url: 'https://instagram.com/a' }] }]);
+    ).toEqual([
+      { platformKey: 'instagram', links: [{ type: 'page', url: 'https://instagram.com/a' }] },
+    ]);
   });
 });

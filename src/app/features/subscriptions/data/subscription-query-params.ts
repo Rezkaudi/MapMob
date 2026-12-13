@@ -1,8 +1,6 @@
 import { HttpParams } from '@angular/common/http';
 import { toLiveFilterParams } from '../../../core/http/live-filter-params';
 import { toLiveSort } from '../../../core/http/live-list-sort';
-import { LivePlan } from '../../../shared/data/live-plan';
-import { toLivePlanSlug } from '../../../shared/data/live-plan-slug';
 import { SubscriptionStatus } from '../../../shared/models/subscription-status';
 import { SubscriptionQuery } from '../models/subscription-query';
 
@@ -14,15 +12,12 @@ const LIVE_STATUS: Record<SubscriptionStatus, string> = {
 };
 
 /** Every filter the subscriptions list sends. */
-export function toSubscriptionFilterParams(
-  query: SubscriptionQuery,
-  plans: readonly LivePlan[],
-): HttpParams {
+export function toSubscriptionFilterParams(query: SubscriptionQuery): HttpParams {
   return toLiveFilterParams({
     search: query.search,
     sort_by: toLiveSort(query.sort),
     status: query.status ? LIVE_STATUS[query.status] : null,
-    plan_tier: query.tier ? toLivePlanSlug(query.tier, plans) : null,
+    plan_tier: query.plan,
     date_from: query.subscribedFrom,
     date_to: query.subscribedTo,
   });

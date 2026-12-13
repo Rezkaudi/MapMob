@@ -41,4 +41,28 @@ describe('buildNotificationDetailView', () => {
 
     expect(sending.primaryAction).toEqual({ kind: 'resend', label: 'إعادة إرسال الإشعار' });
   });
+
+  it('shows the time the server really sent it, even when it was sent at once with no time', () => {
+    const sentAtOnce = buildNotificationDetailView(
+      buildNotification({ status: 'sent', sendAt: null, sentAt: '2026-09-08T08:00' }),
+      NOW,
+    );
+    const sentLate = buildNotificationDetailView(
+      buildNotification({ status: 'sent', sendAt: '2026-09-01T10:00', sentAt: '2026-09-08T08:00' }),
+      NOW,
+    );
+
+    expect(sentAtOnce.sendTimeLabel).toBe('8 سبتمبر 2026- 08:00 صباحاً');
+    expect(sentAtOnce.sendDistanceLabel).toBe('منذ ساعتين');
+    expect(sentLate.sendTimeLabel).toBe('8 سبتمبر 2026- 08:00 صباحاً');
+  });
+
+  it('offers to send again a notification that failed', () => {
+    const failed = buildNotificationDetailView(
+      buildNotification({ status: 'failed', sendAt: null, sentAt: '2026-09-08T08:00' }),
+      NOW,
+    );
+
+    expect(failed.primaryAction).toEqual({ kind: 'resend', label: 'إعادة إرسال الإشعار' });
+  });
 });

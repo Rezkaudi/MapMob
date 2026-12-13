@@ -18,9 +18,10 @@ describe('toWorkingWeek', () => {
   });
 
   it('spreads a day range over every day it covers', () => {
-    const week = toWorkingWeek([
-      { days: 'الأحد - الخميس', hours: '09:00 AM - 11:00 PM', isToday: false },
-    ], true);
+    const week = toWorkingWeek(
+      [{ days: 'الأحد - الخميس', hours: '09:00 AM - 11:00 PM', isToday: false }],
+      true,
+    );
 
     const sunday = week.find((day) => day.day === 'الأحد');
     const thursday = week.find((day) => day.day === 'الخميس');
@@ -29,17 +30,19 @@ describe('toWorkingWeek', () => {
   });
 
   it('closes a day no row mentions', () => {
-    const week = toWorkingWeek([
-      { days: 'الأحد - الخميس', hours: '09:00 AM - 11:00 PM', isToday: false },
-    ], true);
+    const week = toWorkingWeek(
+      [{ days: 'الأحد - الخميس', hours: '09:00 AM - 11:00 PM', isToday: false }],
+      true,
+    );
 
     expect(week.find((day) => day.day === 'الجمعة')?.isOpen).toBe(false);
   });
 
   it('reads a single day written with the "today" note', () => {
-    const week = toWorkingWeek([
-      { days: 'السبت (اليوم)', hours: '10:00 AM - 10:00 PM', isToday: true },
-    ], true);
+    const week = toWorkingWeek(
+      [{ days: 'السبت (اليوم)', hours: '10:00 AM - 10:00 PM', isToday: true }],
+      true,
+    );
 
     expect(week.find((day) => day.day === 'السبت')).toEqual({
       day: 'السبت',
@@ -67,16 +70,20 @@ describe('toWorkingWeek', () => {
   });
 
   it('wraps a range that runs past the end of the week', () => {
-    const week = toWorkingWeek([
-      { days: 'الخميس - السبت', hours: '08:00 AM - 02:00 PM', isToday: false },
-    ], true);
+    const week = toWorkingWeek(
+      [{ days: 'الخميس - السبت', hours: '08:00 AM - 02:00 PM', isToday: false }],
+      true,
+    );
 
     const open = week.filter((day) => day.isOpen).map((day) => day.day);
     expect(open).toEqual(['السبت', 'الخميس', 'الجمعة']);
   });
 
   it('reads midnight and noon on the 12 hour clock', () => {
-    const week = toWorkingWeek([{ days: 'السبت', hours: '12:00 AM - 12:00 PM', isToday: false }], true);
+    const week = toWorkingWeek(
+      [{ days: 'السبت', hours: '12:00 AM - 12:00 PM', isToday: false }],
+      true,
+    );
 
     expect(week[0].opensAt).toBe('00:00');
     expect(week[0].closesAt).toBe('12:00');

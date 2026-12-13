@@ -2,16 +2,12 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FieldLabel } from '../../../../../shared/ui/field-label/field-label';
 import { FormSection } from '../../../../../shared/ui/form-section/form-section';
-import { PLACE_PACKAGE_LABEL, PlacePackage } from '../../../models/place-package';
+import { PlacePlan } from '../../../models/place-plan';
 import { PLACE_STATUS_LABEL, PlaceStatus } from '../../../models/place-status';
 import { PlaceFormGroup } from '../../../state/place-form-group';
 import { PlaceFieldControl } from '../../../ui/place-field-control';
 import { PlaceSelectFrame } from '../../../ui/place-select-frame/place-select-frame';
 
-const PACKAGE_OPTIONS = (Object.keys(PLACE_PACKAGE_LABEL) as PlacePackage[]).map((value) => ({
-  value,
-  label: PLACE_PACKAGE_LABEL[value],
-}));
 const STATUS_OPTIONS = (Object.keys(PLACE_STATUS_LABEL) as PlaceStatus[]).map((value) => ({
   value,
   label: PLACE_STATUS_LABEL[value],
@@ -26,7 +22,7 @@ const STATUS_OPTIONS = (Object.keys(PLACE_STATUS_LABEL) as PlaceStatus[]).map((v
 })
 export class PlaceSubscriptionSection {
   readonly form = input.required<PlaceFormGroup>();
+  readonly plans = input.required<readonly PlacePlan[]>();
 
-  protected readonly packages = PACKAGE_OPTIONS;
   protected readonly statuses = STATUS_OPTIONS;
 }

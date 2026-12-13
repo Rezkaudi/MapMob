@@ -7,6 +7,7 @@ function render(selected: SubscriptionTab = 'packages') {
   fixture.componentRef.setInput('selected', selected);
   fixture.componentRef.setInput('packageCount', 3);
   fixture.componentRef.setInput('recordCount', 1280);
+  fixture.componentRef.setInput('pendingRequestCount', 2);
   fixture.detectChanges();
   return fixture;
 }
@@ -21,6 +22,13 @@ describe('SubscriptionTabs', () => {
 
     expect(packages.textContent).toContain('باقات الاشتراك');
     expect(records.textContent).toContain('سجل المشتركين');
+  });
+
+  it('ends with the plan requests tab, counting the requests still waiting', () => {
+    const requests = tabs(render())[2];
+
+    expect(requests.textContent).toContain('طلبات تغيير الباقة');
+    expect(requests.textContent).toContain('2');
   });
 
   it('groups the record count in thousands', () => {

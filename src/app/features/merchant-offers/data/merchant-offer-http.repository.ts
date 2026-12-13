@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, forkJoin, map } from 'rxjs';
+import { toPlanLimit } from '../../../shared/data/live-plan-limit';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { CLOCK } from '../../../core/config/clock';
 import { LiveEnvelope } from '../../../core/http/live-envelope';
@@ -37,7 +38,7 @@ export class MerchantOfferHttpRepository implements MerchantOfferRepository {
         const today = this.today();
         return {
           plan: ownerPlanOf(summary),
-          activeOfferLimit: summary.quota.limit,
+          activeOfferLimit: toPlanLimit(summary.quota.limit),
           usedOfferCount: summary.quota.used,
           items: offers.map((offer) => toMerchantOffer(offer, today)),
         };

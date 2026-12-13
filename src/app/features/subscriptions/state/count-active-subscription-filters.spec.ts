@@ -7,10 +7,10 @@ describe('countActiveSubscriptionFilters', () => {
     expect(countActiveSubscriptionFilters(NO_SUBSCRIPTION_FILTERS)).toBe(0);
   });
 
-  it('counts the tier and the status separately', () => {
+  it('counts the plan and the status separately', () => {
     const count = countActiveSubscriptionFilters({
       ...NO_SUBSCRIPTION_FILTERS,
-      tier: 'basic',
+      plan: 'كاش',
       status: 'active',
     });
 

@@ -5,6 +5,7 @@ import { buildPlanCardView } from './plan-card-view';
 function plan(patch: Partial<PackagePlan> = {}): PackagePlan {
   return {
     id: 'basic',
+    slug: 'basic-plan',
     name: 'أساسية',
     tier: 'basic',
     tagline: 'الباقة المثلى للمتاجر المتوسطة',
@@ -13,7 +14,14 @@ function plan(patch: Partial<PackagePlan> = {}): PackagePlan {
     yearlyPrice: 192,
     currency: 'USD',
     subscriberCount: 620,
-    limits: { adsPerMonth: 10, activeOffers: 20, galleryImages: 30, videos: 5, activeStories: 3 },
+    limits: {
+      adsPerMonth: 10,
+      activeOffers: 20,
+      galleryImages: 30,
+      videos: 5,
+      activeStories: 3,
+      products: null,
+    },
     features: ['كل مزايا الباقة المجانية'],
     isActive: true,
     ...patch,

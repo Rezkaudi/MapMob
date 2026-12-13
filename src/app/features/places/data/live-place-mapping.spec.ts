@@ -1,11 +1,5 @@
 import { LIVE_GOLD_PLAN } from '../../../shared/testing/live-plan-fixture';
-import {
-  toLivePlaceStatus,
-  toLivePackageSlug,
-  toPlace,
-  toPlacePackage,
-  toPlaceStatus,
-} from './live-place-mapping';
+import { toLivePlaceStatus, toPlace, toPlaceStatus } from './live-place-mapping';
 
 const LIVE_SILVER_PLAN = { ...LIVE_GOLD_PLAN, id: 3, slug: 'silver', price: 50000 };
 const PLANS = [LIVE_GOLD_PLAN, LIVE_SILVER_PLAN];
@@ -37,7 +31,7 @@ describe('live place mapping', () => {
       city: 'دمشق',
       rating: 4.2,
       status: 'suspended',
-      package: 'free',
+      plan: { slug: 'free', name: 'مجانية', tone: 'free' },
       joinedAt: '2026-10-03T19:59:36Z',
     });
   });
@@ -48,20 +42,5 @@ describe('live place mapping', () => {
     expect(toPlaceStatus('pending')).toBe('pending');
     expect(toLivePlaceStatus('suspended')).toBe('inactive');
     expect(toLivePlaceStatus('active')).toBe('active');
-  });
-
-  it('reads the plan slug as a package by its price among the plans', () => {
-    expect(toPlacePackage('free', PLANS)).toBe('free');
-    expect(toPlacePackage(null, PLANS)).toBe('free');
-    expect(toPlacePackage('golden-plan', PLANS)).toBe('premium');
-    expect(toPlacePackage('silver', PLANS)).toBe('basic');
-    expect(toPlacePackage('gone-plan', PLANS)).toBe('basic');
-  });
-
-  it('turns a package filter into the slug of a plan of that level', () => {
-    expect(toLivePackageSlug('free', PLANS)).toBe('free');
-    expect(toLivePackageSlug('premium', PLANS)).toBe('golden-plan');
-    expect(toLivePackageSlug('basic', PLANS)).toBe('silver');
-    expect(toLivePackageSlug('basic', [LIVE_GOLD_PLAN])).toBe('basic');
   });
 });

@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, forkJoin, map } from 'rxjs';
+import { toPlanLimit } from '../../../shared/data/live-plan-limit';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { toLiveFilterParams } from '../../../core/http/live-filter-params';
 import { toLiveSort } from '../../../core/http/live-list-sort';
@@ -31,7 +32,7 @@ export class MerchantProductHttpRepository implements MerchantProductRepository 
     }).pipe(
       map(({ summary, products }) => ({
         plan: ownerPlanOf(summary),
-        productLimit: summary.quota.limit,
+        productLimit: toPlanLimit(summary.quota.limit),
         items: products.map(toMerchantProduct),
       })),
     );

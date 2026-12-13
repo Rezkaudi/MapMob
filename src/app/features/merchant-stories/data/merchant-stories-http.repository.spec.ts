@@ -85,6 +85,22 @@ describe('MerchantStoriesHttpRepository', () => {
     expect(library.items[1].kind).toBe('video');
   });
 
+  it('reads the server 9999 as no story cap', async () => {
+    const response = firstValueFrom(repository.getLibrary());
+
+    http.expectOne('https://api.test/owner/stories/summary').flush({
+      data: { plan: { id: '42', name: 'كاش' }, quota: { limit: 9999 } },
+    });
+    http.expectOne('https://api.test/owner/overview/summary').flush({
+      data: { place: { id: '250', name: 'متجر اختبار' } },
+    });
+    http
+      .expectOne((one) => one.url === STORIES_URL)
+      .flush({ data: [], meta: { current_page: 1, last_page: 1 } });
+
+    expect((await response).activeStoryLimit).toBeNull();
+  });
+
   it('publishes a story with its kind, read from the file', async () => {
     const response = firstValueFrom(repository.addStory({ file: PICTURE, caption: 'نص' }));
 

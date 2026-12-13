@@ -32,7 +32,8 @@
       [selected]="selectedTab()"
       [packageCount]="store.planCount()"
       [recordCount]="records.totalCount()"
-      (selectedChange)="selectedTab.set($event)"
+      [pendingRequestCount]="requests.pendingCount()"
+      (selectedChange)="selectTab($event)"
     />
 
     @if (selectedTab() === 'packages') {
@@ -53,6 +54,44 @@
           />
         }
       </div>
+    } @else if (selectedTab() === 'requests') {
+      <app-choice-chips
+        class="mt-6"
+        label="حالة الطلب"
+        layout="row"
+        [options]="requestStatusChoices"
+        [selected]="requests.status()"
+        (selectedChange)="pickRequestStatus($event)"
+      />
+
+      @if (requests.error(); as requestsError) {
+        <app-error-state
+          class="mt-10"
+          [message]="requestsError"
+          (retry)="requests.loadRequests()"
+        />
+      } @else {
+        <app-plan-request-table
+          class="mt-6"
+          [entries]="requests.entries()"
+          [isLoading]="requests.isLoading()"
+          [hasNoResults]="requests.hasNoResults()"
+          [isBusy]="requests.isSaving()"
+          emptyMessage="لا توجد طلبات لعرضها"
+          [rowCount]="requests.pageSize()"
+          (approve)="askToDecideRequest($event, true)"
+          (reject)="askToDecideRequest($event, false)"
+        />
+
+        <app-table-pagination
+          class="mt-2"
+          [pageIndex]="requests.pageIndex()"
+          [pageSize]="requests.pageSize()"
+          [totalCount]="requests.totalCount()"
+          itemNoun="طلب"
+          (pageIndexChange)="requests.changePage($event)"
+        />
+      }
     } @else if (records.error(); as recordsError) {
       <app-error-state
         class="mt-10"
@@ -65,6 +104,7 @@
       <app-subscription-toolbar
         class="mt-6"
         [filters]="records.filters()"
+        [planOptions]="planFilterChoices()"
         [activeFilterCount]="records.activeFilterCount()"
         (searchChange)="records.setSearch($event)"
         (sortChange)="records.setSort($event)"
@@ -113,14 +153,30 @@
     [isBusy]="isConfirmBusy()"
     (confirmed)="confirmPendingAction()"
     (cancelled)="cancelPendingAction()"
-  />
+  >
+    @if (isRejectingRequest()) {
+      <label
+        class="mt-4 flex w-full flex-col gap-2 text-start text-[14px]/[20px] text-text-primary"
+      >
+        <span>سبب الرفض (يظهر للتاجر، اختياري)</span>
+        <textarea
+          name="reject-reason"
+          rows="3"
+          maxlength="500"
+          class="w-full resize-none rounded-lg border border-border px-3 py-2 text-[14px]/[20px]"
+          [value]="rejectReason()"
+          (input)="rejectReason.set($any($event.target).value)"
+        ></textarea>
+      </label>
+    }
+  </app-confirm-action-dialog>
 }
 
-@if (store.saveError() || records.saveError(); as saveError) {
+@if (store.saveError() || records.saveError() || requests.saveError(); as saveError) {
   <app-toast
     tone="error"
     title="تعذر إتمام العملية"
     [message]="saveError"
-    (dismissed)="store.clearSaveError(); records.clearSaveError()"
+    (dismissed)="store.clearSaveError(); records.clearSaveError(); requests.clearSaveError()"
   />
 }

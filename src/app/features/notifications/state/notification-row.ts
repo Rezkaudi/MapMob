@@ -20,6 +20,6 @@ export function buildNotificationRow(notification: AppNotification): Notificatio
     audienceLabel: NOTIFICATION_AUDIENCE_LABELS[notification.audience],
     kindLabel: NOTIFICATION_KIND_LABELS[notification.kind],
     recipientLabel: RECIPIENT_MODE_LABELS[notification.audience][notification.recipientMode],
-    sendDay: toSendDay(notification.sendAt),
+    sendDay: toSendDay(notification.sentAt ?? notification.sendAt),
   };
 }

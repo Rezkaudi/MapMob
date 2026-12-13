@@ -31,7 +31,7 @@ describe('PlaceDetail', () => {
     const text = render().nativeElement.textContent;
 
     expect(text).toContain('أحمد عبدالله');
-    expect(text).toContain('مميزة');
+    expect(text).toContain('الباقة الذهبية');
     expect(text).toContain('منذ يومين');
   });
 
@@ -290,7 +290,9 @@ describe('PlaceDetail edit links', () => {
     const menu = fixture.nativeElement.querySelector('app-place-products-card app-action-menu');
     (menu.querySelector('button') as HTMLElement).click();
     fixture.detectChanges();
-    Array.from(menu.querySelectorAll('[data-testid="action-menu-panel"] button') as NodeListOf<HTMLElement>)
+    Array.from(
+      menu.querySelectorAll('[data-testid="action-menu-panel"] button') as NodeListOf<HTMLElement>,
+    )
       .find((button) => button.textContent?.includes(label))!
       .click();
     fixture.detectChanges();

@@ -21,4 +21,9 @@ describe('NotificationStatusPill', () => {
     expect(render('processing').textContent?.trim()).toBe('قيد الإرسال');
     expect(render('processing').className).toContain('bg-status-warning');
   });
+
+  it('shows a notification the server could not send', () => {
+    expect(render('failed').textContent?.trim()).toBe('فشل الإرسال');
+    expect(render('failed').className).toContain('bg-status-error');
+  });
 });

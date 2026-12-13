@@ -91,6 +91,19 @@ describe('MerchantProductHttpRepository', () => {
     expect(catalog.productLimit).toBe(0);
   });
 
+  it('reads the server 9999 as no product cap', async () => {
+    const response = firstValueFrom(repository.getCatalog());
+
+    http.expectOne(`${PRODUCTS_URL}/summary`).flush({
+      data: { plan: { id: '1', name: 'الباقة الذهبية' }, quota: { limit: 9999 } },
+    });
+    http
+      .expectOne((one) => one.url === PRODUCTS_URL)
+      .flush({ data: [], meta: { current_page: 1, last_page: 1 } });
+
+    expect((await response).productLimit).toBeNull();
+  });
+
   it('adds a product with the Arabic name, the currency code and the status', async () => {
     const response = firstValueFrom(repository.createProduct({ ...DRAFT, isAvailable: false }));
 

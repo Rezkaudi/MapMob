@@ -4,6 +4,8 @@ import { listOfferedPlatforms } from './offered-delivery-platforms';
 import { PlaceChoice, PlaceFormChoices } from '../models/place-form-choices';
 import { LivePlaceFormOptions } from './live-place-form-options';
 import { readChoiceName } from './live-choice-name';
+import { LivePlan } from '../../../shared/data/live-plan';
+import { toPlacePlanChoices } from './live-place-plan';
 
 export interface PlaceIds {
   readonly mainCategoryId: string | null;
@@ -22,6 +24,7 @@ interface PickedNames {
 export function toPlaceFormChoices(
   options: LivePlaceFormOptions,
   platforms: readonly LiveDeliveryPlatform[],
+  plans: readonly LivePlan[],
 ): PlaceFormChoices {
   return {
     mainCategories: options.mainCategories.map((category) => ({
@@ -38,6 +41,7 @@ export function toPlaceFormChoices(
       })),
     })),
     deliveryPlatforms: listOfferedPlatforms(platforms).map(toDeliveryPlatform),
+    plans: plans.length ? toPlacePlanChoices(plans) : [],
   };
 }
 

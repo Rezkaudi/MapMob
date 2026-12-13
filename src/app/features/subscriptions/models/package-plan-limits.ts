@@ -4,4 +4,6 @@ import { PlanLimits } from '../../../shared/models/plan-limits';
 export interface PackagePlanLimits extends PlanLimits {
   /** null = no cap. */
   readonly activeStories: number | null;
+  /** Products and services a place on this plan can list. null = no cap. */
+  readonly products: number | null;
 }

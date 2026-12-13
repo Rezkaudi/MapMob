@@ -80,7 +80,7 @@ describe('PlaceHttpRepository', () => {
         search: 'happy',
         status: 'suspended',
         category: '9',
-        package: 'free',
+        plan: 'free',
         sort: 'name',
       }),
     );
@@ -100,9 +100,9 @@ describe('PlaceHttpRepository', () => {
     expect(await response).toEqual({ items: [], totalCount: 0 });
   });
 
-  it('filters by the slug of the premium plan and reads it back as premium', async () => {
+  it('filters by the slug of the picked plan and reads the row back by the plan name', async () => {
     const response = firstValueFrom(
-      repository.getPlaces({ pageIndex: 0, pageSize: 8, package: 'premium' }),
+      repository.getPlaces({ pageIndex: 0, pageSize: 8, plan: 'golden-plan' }),
     );
 
     answerPlans();
@@ -110,7 +110,22 @@ describe('PlaceHttpRepository', () => {
     expect(request.request.params.get('plan_tier')).toBe('golden-plan');
     request.flush({ items: [{ ...LIVE_ROW, planTier: 'golden-plan' }], totalCount: 1 });
 
-    expect((await response).items[0].package).toBe('premium');
+    expect((await response).items[0].plan).toEqual({
+      slug: 'golden-plan',
+      name: 'الباقة الذهبية',
+      tone: 'premium',
+    });
+  });
+
+  it('offers every plan by name in the plan filter, free first', async () => {
+    const response = firstValueFrom(repository.getPlanOptions());
+
+    answerPlans();
+
+    expect(await response).toEqual([
+      { value: 'free', label: 'مجانية' },
+      { value: 'golden-plan', label: 'الباقة الذهبية' },
+    ]);
   });
 
   it('still lists the places when the plans are refused, as a places-only role cannot read them', async () => {
@@ -285,7 +300,6 @@ describe('PlaceHttpRepository', () => {
       }),
     );
 
-    answerPlans();
     const request = http.expectOne((candidate) => candidate.url === `${STORES_URL}/export`);
     expect(request.request.responseType).toBe('blob');
     expect(request.request.params.get('category_id')).toBe('9');
@@ -301,10 +315,12 @@ describe('PlaceHttpRepository', () => {
 
     http.expectOne(`${STORES_URL}/formoptions`).flush({ data: LIVE_PLACE_FORM_OPTIONS });
     answerPlatforms();
+    answerPlans();
 
     const choices = await response;
     expect(choices.governorates[0].areas[0].name).toBe('tartus city');
     expect(choices.deliveryPlatforms.map((platform) => platform.id)).toEqual(['1']);
+    expect(choices.plans.map((plan) => plan.name)).toEqual(['مجانية', 'الباقة الذهبية']);
   });
 
   it('builds the choices from the category, region and city lists when the form options fail', async () => {
@@ -314,6 +330,7 @@ describe('PlaceHttpRepository', () => {
       .expectOne(`${STORES_URL}/formoptions`)
       .flush({ message: 'Column not found' }, { status: 500, statusText: 'Server Error' });
     answerPlatforms();
+    answerPlans();
     answerList('categories', [{ id: 8, parent_id: null, name: 'صيدلية' }]);
     answerList('regions', [{ id: 6, name: { ar: 'طرطوس', en: 'Tartous' } }]);
     answerList('cities', [{ id: 7, region_id: 6, name: { ar: 'مدينة طرطوس', en: 'tartus city' } }]);
@@ -329,7 +346,7 @@ describe('PlaceHttpRepository', () => {
       saves.push(args);
       return of('52');
     };
-    const choices = toPlaceFormChoices(LIVE_PLACE_FORM_OPTIONS, []);
+    const choices = toPlaceFormChoices(LIVE_PLACE_FORM_OPTIONS, [], []);
     const response = firstValueFrom(repository.savePlace(null, buildPlaceSaveRequest(), choices));
 
     http.expectNone(`${STORES_URL}/formoptions`);

@@ -17,7 +17,6 @@ import { withSaveStatus } from '../../../shared/state/with-save-status';
 import { withSelection } from '../../../shared/state/with-selection';
 import { PlaceRepository } from '../data/place.repository';
 import { Place } from '../models/place';
-import { PlacePackage } from '../models/place-package';
 import { PlaceQuery } from '../models/place-query';
 import { PlaceSort } from '../models/place-sort';
 import { PlaceStatus } from '../models/place-status';
@@ -28,11 +27,12 @@ interface PlacesState {
   readonly search: string;
   readonly status: PlaceStatus | null;
   readonly category: string | null;
-  readonly package: PlacePackage | null;
+  readonly plan: string | null;
   readonly sort: PlaceSort | null;
   readonly statusCounts: PlaceStatusCounts;
   readonly isExporting: boolean;
   readonly categoryOptions: readonly SelectOption[];
+  readonly planOptions: readonly SelectOption[];
 }
 
 /** The design lists eight places per page. */
@@ -45,11 +45,12 @@ const initialState: PlacesState = {
   search: '',
   status: null,
   category: null,
-  package: null,
+  plan: null,
   sort: null,
   statusCounts: EMPTY_STATUS_COUNTS,
   isExporting: false,
   categoryOptions: [],
+  planOptions: [],
 };
 
 export const PlacesStore = signalStore(
@@ -71,7 +72,7 @@ export const PlacesStore = signalStore(
         store.search() !== '' ||
         store.status() !== null ||
         store.category() !== null ||
-        store.package() !== null,
+        store.plan() !== null,
     ),
     selectedCount: computed(() => store.selectedIdSet().size),
     hasSelection: computed(() => store.selectedIdSet().size > 0),
@@ -93,7 +94,7 @@ export const PlacesStore = signalStore(
       search: store.search() || undefined,
       status: store.status() ?? undefined,
       category: store.category() ?? undefined,
-      package: store.package() ?? undefined,
+      plan: store.plan() ?? undefined,
       sort: store.sort() ?? undefined,
     });
 
@@ -122,6 +123,16 @@ export const PlacesStore = signalStore(
           switchMap(() =>
             repository.getCategoryOptions().pipe(
               tap((categoryOptions) => patchState(store, { categoryOptions })),
+              catchError(() => of(null)),
+            ),
+          ),
+        ),
+      ),
+      loadPlanOptions: rxMethod<void>(
+        pipe(
+          switchMap(() =>
+            repository.getPlanOptions().pipe(
+              tap((planOptions) => patchState(store, { planOptions })),
               catchError(() => of(null)),
             ),
           ),
@@ -187,15 +198,15 @@ export const PlacesStore = signalStore(
       setCategoryFilter(category: string | null): void {
         applyFilter({ category });
       },
-      setPackageFilter(placePackage: PlacePackage | null): void {
-        applyFilter({ package: placePackage });
+      setPlanFilter(plan: string | null): void {
+        applyFilter({ plan });
       },
       setSort(sort: PlaceSort | null): void {
         applyFilter({ sort });
       },
       /** The filter boxes open blank, so the store must not keep filters they no longer show. */
       resetFilters(): void {
-        patchState(store, { search: '', status: null, category: null, package: null, sort: null });
+        patchState(store, { search: '', status: null, category: null, plan: null, sort: null });
         store.clearSelection();
         store.goToPage(0);
       },

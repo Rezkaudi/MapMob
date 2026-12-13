@@ -1,0 +1,66 @@
+<div class="overflow-x-auto rounded-xl bg-surface outline-1 -outline-offset-1 outline-border">
+  <table class="w-full min-w-[900px] table-fixed text-right">
+    <thead>
+      <tr
+        class="h-[59px] border-b border-border bg-surface-muted text-[13px]/[16px] font-bold text-text-primary"
+      >
+        <th class="ps-6 text-start">المتجر</th>
+        <th class="text-center">الباقة المطلوبة</th>
+        <th class="text-center">نوع الطلب</th>
+        <th class="text-center">تاريخ الطلب</th>
+        <th class="text-center">الحالة</th>
+        <th class="text-center">الإجراء</th>
+      </tr>
+    </thead>
+
+    @if (isLoading()) {
+      <tbody app-table-skeleton [columnCount]="columnCount" [rowCount]="rowCount()"></tbody>
+    } @else {
+      <tbody>
+        @for (entry of entries(); track entry.id) {
+          <tr class="h-[59px] border-b border-border bg-surface text-[14px]/[17px] last:border-0">
+            <td class="ps-6 text-start">
+              <span class="block truncate font-bold text-text-primary">{{ entry.storeName }}</span>
+            </td>
+            <td class="text-center font-bold text-primary">{{ entry.planName }}</td>
+            <td class="text-center text-text-secondary">{{ kindLabels[entry.kind] }}</td>
+            <td class="text-center text-text-secondary">
+              {{ entry.requestedAt | latinDigitDate }}
+            </td>
+            <td class="text-center">
+              <app-plan-request-status-pill [status]="entry.status" />
+            </td>
+            <td class="text-center">
+              @if (entry.status === 'pending') {
+                <div class="flex items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    class="h-8 rounded-lg bg-status-success px-4 text-[13px] font-bold text-white hover:bg-status-success/90 disabled:opacity-60"
+                    [disabled]="isBusy()"
+                    (click)="approve.emit(entry)"
+                  >
+                    قبول
+                  </button>
+                  <button
+                    type="button"
+                    class="h-8 rounded-lg border border-status-error px-4 text-[13px] font-bold text-status-error hover:bg-status-error/8 disabled:opacity-60"
+                    [disabled]="isBusy()"
+                    (click)="reject.emit(entry)"
+                  >
+                    رفض
+                  </button>
+                </div>
+              } @else {
+                <span class="text-text-secondary">—</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    }
+  </table>
+
+  @if (hasNoResults()) {
+    <app-table-empty [message]="emptyMessage()" />
+  }
+</div>

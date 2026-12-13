@@ -20,6 +20,8 @@ export abstract class PlaceRepository {
   abstract exportPlaces(request: PlaceExportRequest): Observable<Blob>;
   /** The choices of the category filter; the value is what `PlaceQuery.category` sends. */
   abstract getCategoryOptions(): Observable<readonly SelectOption[]>;
+  /** The choices of the plan filter; the value is what `PlaceQuery.plan` sends. */
+  abstract getPlanOptions(): Observable<readonly SelectOption[]>;
   abstract getPlaceFormChoices(): Observable<PlaceFormChoices>;
   /** Creates the place when `id` is null; resolves the saved place's id. `choices` are the ones the form shows. */
   abstract savePlace(

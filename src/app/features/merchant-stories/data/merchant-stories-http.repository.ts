@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, forkJoin, map } from 'rxjs';
+import { toPlanLimit } from '../../../shared/data/live-plan-limit';
 import { API_BASE_URL } from '../../../core/config/api-base-url';
 import { LiveEnvelope } from '../../../core/http/live-envelope';
 import { LiveOwnerQuotaSummary } from '../../../shared/data/live-owner-quota-summary';
@@ -34,7 +35,7 @@ export class MerchantStoriesHttpRepository implements MerchantStoriesRepository 
       map(({ summary, place, stories }) => ({
         plan: ownerPlanOf(summary),
         place,
-        activeStoryLimit: summary.quota.limit,
+        activeStoryLimit: toPlanLimit(summary.quota.limit),
         items: stories.map(toMerchantStory),
       })),
     );

@@ -22,6 +22,7 @@ export class SubscriptionTabs {
   readonly selected = input.required<SubscriptionTab>();
   readonly packageCount = input.required<number>();
   readonly recordCount = input.required<number>();
+  readonly pendingRequestCount = input<number>(0);
   readonly selectedChange = output<SubscriptionTab>();
 
   protected readonly tabs = computed<readonly TabView[]>(() => [
@@ -36,6 +37,12 @@ export class SubscriptionTabs {
       label: 'سجل المشتركين',
       icon: 'users-group',
       count: this.format(this.recordCount()),
+    },
+    {
+      id: 'requests',
+      label: 'طلبات تغيير الباقة',
+      icon: 'clock-feather',
+      count: this.format(this.pendingRequestCount()),
     },
   ]);
 

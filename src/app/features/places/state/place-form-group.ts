@@ -1,6 +1,6 @@
 import { FormArray, FormBuilder, Validators } from '@angular/forms';
 import { DeliveryLinkFormGroup } from '../../../shared/forms/delivery-link-form';
-import { PlacePackage } from '../models/place-package';
+import { FREE_PLACE_PLAN } from '../models/place-plan';
 import { PlaceStatus } from '../models/place-status';
 import { SocialAccountFormGroup } from './social-account-form';
 import { NEW_OWNER_PASSWORD_RULES } from './owner-password-rules';
@@ -8,7 +8,6 @@ import { NEW_OWNER_PASSWORD_RULES } from './owner-password-rules';
 /** Tartus, the city the design centres its map on. */
 const DEFAULT_LATITUDE = 34.8959;
 const DEFAULT_LONGITUDE = 35.8866;
-const DEFAULT_PACKAGE: PlacePackage = 'free';
 const DEFAULT_STATUS: PlaceStatus = 'pending';
 
 export function createPlaceFormGroup(formBuilder: FormBuilder) {
@@ -34,7 +33,8 @@ export function createPlaceFormGroup(formBuilder: FormBuilder) {
     website: builder.control(''),
     description: builder.control(''),
     englishDescription: builder.control(''),
-    package: builder.control<PlacePackage>(DEFAULT_PACKAGE, Validators.required),
+    /** A plan slug, `free` for none. */
+    plan: builder.control(FREE_PLACE_PLAN.slug, Validators.required),
     status: builder.control<PlaceStatus>(DEFAULT_STATUS, Validators.required),
     /** One row per active ordering app, in the order `deliveryPlatforms` lists them. */
     deliveryLinks: new FormArray<DeliveryLinkFormGroup>([]),

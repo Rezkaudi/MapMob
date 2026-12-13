@@ -21,6 +21,7 @@ function buildLivePlan(overrides: Partial<LiveOwnerPlan> = {}): LiveOwnerPlan {
     maxOffers: 5,
     maxProducts: 100,
     maxImages: 20,
+    maxVideos: 2,
     features: ['دعم فني'],
     ...overrides,
   };
@@ -116,7 +117,7 @@ describe('MerchantSubscriptionHttpRepository', () => {
       monthlyPrice: 150000,
       yearlyPrice: 1500000,
       currency: 'SYP',
-      limits: { products: 100, adsPerMonth: 10, activeOffers: 5, galleryImages: 20, videos: 20 },
+      limits: { products: 100, adsPerMonth: 10, activeOffers: 5, galleryImages: 20, videos: 2 },
       features: ['دعم فني'],
     });
     expect(overview.usage).toEqual({
@@ -134,6 +135,46 @@ describe('MerchantSubscriptionHttpRepository', () => {
       status: 'pending',
       createdAt: '2026-10-29T06:33:09+00:00',
     });
+  });
+
+  it('reads the server 9999 in the usage as no cap, as the stories of a plan without a limit', async () => {
+    const response = firstValueFrom(repository.getOverview());
+
+    http.expectOne(SUBSCRIPTION_URL).flush({
+      data: {
+        current: null,
+        history: [],
+        availablePlans: [],
+        usage: { ...USAGE, stories: { used: 0, limit: 9999 } },
+        requests: [],
+      },
+    });
+
+    expect((await response).usage.activeStories).toEqual({ used: 0, limit: null });
+  });
+
+  it('counts the gallery card against the picture cap only, not pictures and videos together', async () => {
+    const response = firstValueFrom(repository.getOverview());
+
+    http.expectOne(SUBSCRIPTION_URL).flush({
+      data: {
+        current: null,
+        history: [],
+        availablePlans: [],
+        usage: {
+          ...USAGE,
+          media: {
+            used: 1,
+            limit: 40,
+            imageQuota: { used: 1, limit: 20 },
+            videoQuota: { used: 0, limit: 20 },
+          },
+        },
+        requests: [],
+      },
+    });
+
+    expect((await response).usage.galleryImages).toEqual({ used: 1, limit: 20 });
   });
 
   it('stands in a "بدون باقة" record that has run out while the place has no plan', async () => {

@@ -12,9 +12,9 @@
     <app-choice-chips
       label="الباقة"
       layout="fill"
-      [options]="tierOptions"
-      [selected]="draft().tier"
-      (selectedChange)="pickTier($event)"
+      [options]="planOptions()"
+      [selected]="draft().plan"
+      (selectedChange)="pickPlan($event)"
     />
   </div>
 

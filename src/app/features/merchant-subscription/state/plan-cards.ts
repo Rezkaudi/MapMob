@@ -10,16 +10,19 @@ import { priceForCycle } from './plan-price';
 import { PLAN_TIER_PITCH } from './plan-tier-pitch';
 import { TERM_ADVERB } from './term-words';
 
+const NO_EYEBROW = '';
+
 function buildPlanCard(
   plan: MerchantPlan,
   overview: MerchantSubscriptionOverview,
   cycle: BillingCycle,
+  hasEyebrow: boolean,
 ): PlanCardView {
   const price = priceForCycle(plan, cycle);
   const pitch = PLAN_TIER_PITCH[plan.tier];
   return {
     plan,
-    eyebrow: pitch.eyebrow,
+    eyebrow: hasEyebrow ? pitch.eyebrow : NO_EYEBROW,
     amountText: formatGroupedNumber(price.amount),
     currencyText: CURRENCY_SYMBOLS[plan.currency],
     periodText: price.amount === 0 ? null : `/ ${TERM_ADVERB[price.term]}`,
@@ -34,5 +37,11 @@ export function buildPlanCards(
   overview: MerchantSubscriptionOverview,
   cycle: BillingCycle,
 ): readonly PlanCardView[] {
-  return overview.plans.map((plan) => buildPlanCard(plan, overview, cycle));
+  // Several plans can share a tier; only the first keeps the tier's line, so it stays one pick.
+  const seenTiers = new Set<MerchantPlan['tier']>();
+  return overview.plans.map((plan) => {
+    const hasEyebrow = !seenTiers.has(plan.tier);
+    seenTiers.add(plan.tier);
+    return buildPlanCard(plan, overview, cycle, hasEyebrow);
+  });
 }

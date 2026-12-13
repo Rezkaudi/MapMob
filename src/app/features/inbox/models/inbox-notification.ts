@@ -9,4 +9,6 @@ export interface InboxNotification {
   /** ISO moment the notification arrived, shown as "منذ 10 دقائق". */
   readonly receivedAt: string;
   readonly isRead: boolean;
+  /** A merchant asked to change plan; the admin decides it on the requests tab. */
+  readonly isPlanRequest: boolean;
 }

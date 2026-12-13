@@ -62,7 +62,9 @@ describe('PlaceSocialAccountCard', () => {
     expect(linkRows(element)).toHaveLength(2);
     expect(account.controls.links.at(1).getRawValue()).toEqual({ type: 'page', url: '' });
 
-    linkRows(element)[0].querySelector<HTMLButtonElement>('[data-testid="remove-social-link"]')!.click();
+    linkRows(element)[0]
+      .querySelector<HTMLButtonElement>('[data-testid="remove-social-link"]')!
+      .click();
     fixture.detectChanges();
     expect(account.controls.links.getRawValue()).toEqual([{ type: 'page', url: '' }]);
   });
@@ -71,7 +73,9 @@ describe('PlaceSocialAccountCard', () => {
     const { element } = render();
     document.body.appendChild(element);
 
-    linkRows(element)[0].querySelector<HTMLButtonElement>('[data-testid="edit-social-link"]')!.click();
+    linkRows(element)[0]
+      .querySelector<HTMLButtonElement>('[data-testid="edit-social-link"]')!
+      .click();
 
     expect(document.activeElement).toBe(linkRows(element)[0].querySelector('input[type="url"]'));
     element.remove();
@@ -79,7 +83,9 @@ describe('PlaceSocialAccountCard', () => {
 
   it('folds the links away and opens them again', () => {
     const { fixture, element } = render();
-    const toggle = element.querySelector<HTMLButtonElement>('[data-testid="toggle-social-account"]')!;
+    const toggle = element.querySelector<HTMLButtonElement>(
+      '[data-testid="toggle-social-account"]',
+    )!;
 
     toggle.click();
     fixture.detectChanges();

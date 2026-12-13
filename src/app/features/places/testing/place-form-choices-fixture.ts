@@ -1,3 +1,5 @@
+import { FREE_PLACE_PLAN } from '../models/place-plan';
+import { FREE_PLAN_LIMITS } from '../models/place-plan-choice';
 import { KNOWN_DELIVERY_PLATFORMS } from '../models/known-delivery-platforms';
 import { PlaceFormChoices } from '../models/place-form-choices';
 
@@ -14,4 +16,13 @@ export const PLACE_FORM_CHOICES_FIXTURE: PlaceFormChoices = {
     areas: REGION_OPTIONS.map((region) => ({ id: region, name: region })),
   })),
   deliveryPlatforms: KNOWN_DELIVERY_PLATFORMS,
+  plans: [
+    { ...FREE_PLACE_PLAN, limits: FREE_PLAN_LIMITS },
+    {
+      slug: 'golden-plan',
+      name: 'الباقة الذهبية',
+      tone: 'premium',
+      limits: { products: 50, images: 100, videos: 20 },
+    },
+  ],
 };

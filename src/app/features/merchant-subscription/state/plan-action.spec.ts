@@ -43,6 +43,16 @@ describe('plan action', () => {
     });
   });
 
+  it('compares prices, not tiers, so a dearer plan of the same tier is still an upgrade', () => {
+    const dearerBasic = { ...BASIC_PLAN, id: 'plan-basic-plus', name: 'كاش', monthlyPrice: 200000 };
+    const withTwoBasics = buildOverview({
+      plans: [FREE_PLAN, BASIC_PLAN, dearerBasic, FEATURED_PLAN],
+    });
+
+    expect(choosePlanAction(dearerBasic, withTwoBasics).kind).toBe('upgrade');
+    expect(findUpgradeTarget(withTwoBasics)?.id).toBe('plan-basic-plus');
+  });
+
   it('shows the requested plan as under review and locks the others', () => {
     const waiting = buildOverview({ pendingRequest: pending(FEATURED_PLAN.id) });
 

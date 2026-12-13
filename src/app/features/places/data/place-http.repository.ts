@@ -29,6 +29,7 @@ import { toPlaceFormChoices } from './live-place-choices';
 import { LivePlaceFormOptions } from './live-place-form-options';
 import { toPlaceDetail } from './live-place-detail-mapping';
 import { toLivePlaceStatus, toPlace } from './live-place-mapping';
+import { toPlacePlanChoices } from './live-place-plan';
 import { LivePlaceRow } from './live-place-row';
 import { toPlaceFilterParams, toPlaceQueryParams } from './place-query-params';
 import { PlaceRepository } from './place.repository';
@@ -66,7 +67,7 @@ export class PlaceHttpRepository implements PlaceRepository {
       switchMap((plans) =>
         this.httpClient
           .get<PagedResult<LivePlaceRow>>(this.storesUrl, {
-            params: toPlaceQueryParams(query, plans),
+            params: toPlaceQueryParams(query),
           })
           .pipe(
             map((page) => ({
@@ -121,21 +122,19 @@ export class PlaceHttpRepository implements PlaceRepository {
   }
 
   exportPlaces({ query, ids }: PlaceExportRequest): Observable<Blob> {
-    return this.plans$.pipe(
-      switchMap((plans) => {
-        let params = toPlaceFilterParams(query, plans);
-        for (const id of ids) {
-          params = params.append('ids[]', id);
-        }
-        return this.httpClient.get(`${this.storesUrl}/export`, { params, responseType: 'blob' });
-      }),
-    );
+    let params = toPlaceFilterParams(query);
+    for (const id of ids) {
+      params = params.append('ids[]', id);
+    }
+    return this.httpClient.get(`${this.storesUrl}/export`, { params, responseType: 'blob' });
   }
 
   getPlaceFormChoices(): Observable<PlaceFormChoices> {
-    return forkJoin({ options: this.readFormOptions(), platforms: this.platforms$ }).pipe(
-      map(({ options, platforms }) => toPlaceFormChoices(options, platforms)),
-    );
+    return forkJoin({
+      options: this.readFormOptions(),
+      platforms: this.platforms$,
+      plans: this.plansForReading$,
+    }).pipe(map(({ options, platforms, plans }) => toPlaceFormChoices(options, platforms, plans)));
   }
 
   savePlace(
@@ -150,6 +149,15 @@ export class PlaceHttpRepository implements PlaceRepository {
     return this.readFormOptions().pipe(
       map((options) =>
         options.mainCategories.map((category) => ({ value: category.id, label: category.name })),
+      ),
+    );
+  }
+
+  /** The plan filter: free first, then the active plans by name; the value is a plan slug. */
+  getPlanOptions(): Observable<readonly SelectOption[]> {
+    return this.plansForReading$.pipe(
+      map((plans) =>
+        toPlacePlanChoices(plans).map((plan) => ({ value: plan.slug, label: plan.name })),
       ),
     );
   }

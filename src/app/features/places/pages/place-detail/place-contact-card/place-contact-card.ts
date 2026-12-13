@@ -17,5 +17,7 @@ export class PlaceContactCard {
   readonly socialAccounts = input.required<readonly PlaceSocialAccount[]>();
   readonly edit = output<void>();
 
-  protected readonly links = computed(() => buildContactLinks(this.contact(), this.socialAccounts()));
+  protected readonly links = computed(() =>
+    buildContactLinks(this.contact(), this.socialAccounts()),
+  );
 }

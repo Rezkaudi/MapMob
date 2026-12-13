@@ -10,7 +10,7 @@ export interface LiveOwnerPlan {
   readonly maxAds: number | null;
   readonly maxOffers: number | null;
   readonly maxProducts: number | null;
-  /** Pictures and videos together. */
   readonly maxImages: number | null;
+  readonly maxVideos: number | null;
   readonly features: readonly string[] | null;
 }

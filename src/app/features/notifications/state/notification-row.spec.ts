@@ -30,4 +30,16 @@ describe('buildNotificationRow', () => {
     expect(row.recipientLabel).toBe('شركات ومتاجر محددة');
     expect(row.sendDay).toBeNull();
   });
+
+  it('shows the day the server really sent it before the day it was planned for', () => {
+    const row = buildNotificationRow(
+      buildNotification({ status: 'sent', sendAt: '2026-12-10T21:07', sentAt: '2026-12-12T15:07' }),
+    );
+    const sentAtOnce = buildNotificationRow(
+      buildNotification({ status: 'sent', sendAt: null, sentAt: '2026-12-13T10:57' }),
+    );
+
+    expect(row.sendDay).toBe('2026-12-12');
+    expect(sentAtOnce.sendDay).toBe('2026-12-13');
+  });
 });

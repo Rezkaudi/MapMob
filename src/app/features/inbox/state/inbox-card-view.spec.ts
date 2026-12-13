@@ -15,6 +15,14 @@ describe('toInboxCardView', () => {
     });
   });
 
+  it('links a plan request card to the plan requests tab', () => {
+    const card = toInboxCardView(
+      buildInboxNotification({ category: 'subscriptions', isPlanRequest: true }),
+    );
+
+    expect(card.action).toEqual({ label: 'عرض الطلبات', route: '/admin/subscriptions/requests' });
+  });
+
   it('keeps the admin frame edges: البلاغات amber, الاشتراكات green', () => {
     const toneOf = (category: 'complaints' | 'subscriptions' | 'offers' | 'system') =>
       toInboxCardView(buildInboxNotification({ category })).edgeTone;

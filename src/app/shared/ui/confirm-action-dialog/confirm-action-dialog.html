@@ -55,6 +55,8 @@
       <p data-role="confirm-detail" [class]="detailClasses()">{{ detail }}</p>
     }
 
+    <ng-content />
+
     <!-- RTL: the coloured action sits on the right, cancel on the left. -->
     <div class="flex w-full items-start gap-4" [class]="actionsClasses()">
       <button

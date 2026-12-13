@@ -1,3 +1,4 @@
+import { toPlanLimit } from '../../../shared/data/live-plan-limit';
 import { toPlanTier } from '../../../shared/data/live-plan-tier';
 import { MerchantPlan } from '../models/merchant-plan';
 import { LiveOwnerPlan } from './live-owner-plan';
@@ -12,7 +13,6 @@ export function toMerchantPlans(plans: readonly LiveOwnerPlan[]): MerchantPlan[]
     .map((plan) => toMerchantPlan(plan, plans));
 }
 
-// The server caps pictures and videos together, so both rows show the one number.
 function toMerchantPlan(plan: LiveOwnerPlan, allPlans: readonly LiveOwnerPlan[]): MerchantPlan {
   const isYearly = toBillingCycle(plan.billingCycle) === 'yearly';
   return {
@@ -24,11 +24,11 @@ function toMerchantPlan(plan: LiveOwnerPlan, allPlans: readonly LiveOwnerPlan[])
     yearlyPrice: plan.yearlyPrice ?? (isYearly ? plan.price : null),
     currency: toCurrencyCode(plan.currencyCode),
     limits: {
-      products: plan.maxProducts,
-      adsPerMonth: plan.maxAds,
-      activeOffers: plan.maxOffers,
-      galleryImages: plan.maxImages,
-      videos: plan.maxImages,
+      products: toPlanLimit(plan.maxProducts),
+      adsPerMonth: toPlanLimit(plan.maxAds),
+      activeOffers: toPlanLimit(plan.maxOffers),
+      galleryImages: toPlanLimit(plan.maxImages),
+      videos: toPlanLimit(plan.maxVideos),
     },
     features: plan.features ?? [],
   };

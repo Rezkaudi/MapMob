@@ -41,11 +41,13 @@ describe('PlanFormDialog', () => {
     expect(input?.value).toBe('أساسية');
   });
 
-  it('draws a stepper for the four allowances of the design, with no stories one', () => {
+  // The design draws four; products is added because the server caps them per plan.
+  it('draws a stepper for products and the four allowances of the design, with no stories one', () => {
     const steppers = element(render()).querySelectorAll('app-limit-stepper');
 
-    expect(steppers).toHaveLength(4);
-    expect(steppers[3].textContent).toContain('الفيديوهات');
+    expect(steppers).toHaveLength(5);
+    expect(steppers[0].textContent).toContain('المنتجات والخدمات');
+    expect(steppers[4].textContent).toContain('الفيديوهات');
     expect(element(render()).textContent).not.toContain('القصص النشطة');
   });
 

@@ -14,7 +14,10 @@ const CONTACT: PlaceContact = {
 };
 
 const SOCIAL_ACCOUNTS: readonly PlaceSocialAccount[] = [
-  { platformKey: 'facebook', links: [{ type: 'page', url: 'https://facebook.com/alhayatpharmacy' }] },
+  {
+    platformKey: 'facebook',
+    links: [{ type: 'page', url: 'https://facebook.com/alhayatpharmacy' }],
+  },
   { platformKey: 'telegram', links: [{ type: 'page', url: 'https://t.me/alhayatpharmacy' }] },
 ];
 

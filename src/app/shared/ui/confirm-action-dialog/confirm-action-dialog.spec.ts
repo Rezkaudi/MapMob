@@ -1,3 +1,4 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ConfirmActionCopy } from './confirm-action-copy';
 import { ConfirmActionDialog } from './confirm-action-dialog';
@@ -17,6 +18,16 @@ const SUSPEND_COPY: ConfirmActionCopy = {
   confirmLabel: 'تعطيل المحافظة',
   tone: 'danger',
 };
+
+@Component({
+  imports: [ConfirmActionDialog],
+  template: `<app-confirm-action-dialog [copy]="copy">
+    <textarea name="extra-field"></textarea>
+  </app-confirm-action-dialog>`,
+})
+class DialogWithField {
+  readonly copy = SUSPEND_COPY;
+}
 
 function render(action: 'activate' | 'suspend', isBusy = false) {
   const fixture = TestBed.createComponent(ConfirmActionDialog);
@@ -275,5 +286,12 @@ describe('ConfirmActionDialog while saving', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
 
     expect(cancelled).not.toHaveBeenCalled();
+  });
+
+  it('shows a field the caller puts inside it, above the buttons', () => {
+    const fixture = TestBed.createComponent(DialogWithField);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('textarea[name="extra-field"]')).toBeTruthy();
   });
 });

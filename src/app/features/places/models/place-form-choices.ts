@@ -1,4 +1,5 @@
 import { DeliveryPlatform } from '../../../shared/models/delivery-platform';
+import { PlacePlanChoice } from './place-plan-choice';
 
 export interface PlaceChoice {
   readonly id: string;
@@ -19,4 +20,6 @@ export interface PlaceFormChoices {
   readonly governorates: readonly GovernorateChoice[];
   /** The ordering apps a new place is offered. */
   readonly deliveryPlatforms: readonly DeliveryPlatform[];
+  /** Free first, then the active plans; empty when the admin's role cannot read the plans. */
+  readonly plans: readonly PlacePlanChoice[];
 }

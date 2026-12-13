@@ -65,7 +65,9 @@ describe('PlaceSocialSection', () => {
 
     click(element, 'add-social-account');
     fixture.detectChanges();
-    element.querySelectorAll<HTMLButtonElement>('[data-testid="social-platform-choice"]')[1].click();
+    element
+      .querySelectorAll<HTMLButtonElement>('[data-testid="social-platform-choice"]')[1]
+      .click();
     fixture.detectChanges();
 
     expect(accounts.getRawValue().at(-1)).toEqual({
@@ -80,7 +82,9 @@ describe('PlaceSocialSection', () => {
 
     click(element, 'add-social-account');
     fixture.detectChanges();
-    element.querySelectorAll<HTMLButtonElement>('[data-testid="social-platform-choice"]')[3].click();
+    element
+      .querySelectorAll<HTMLButtonElement>('[data-testid="social-platform-choice"]')[3]
+      .click();
     fixture.detectChanges();
     const dialog = element.querySelector('app-social-platform-dialog')!;
     const file = dialog.querySelector<HTMLInputElement>('input[type="file"]')!;

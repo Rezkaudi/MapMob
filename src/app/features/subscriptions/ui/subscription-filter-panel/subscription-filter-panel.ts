@@ -11,8 +11,8 @@ import { DateRange } from '../../../../shared/models/date-range';
 import { ChoiceChips } from '../../../../shared/ui/choice-chips/choice-chips';
 import { DateRangeFields } from '../../../../shared/ui/date-range-fields/date-range-fields';
 import { FilterPopover } from '../../../../shared/ui/filter-popover/filter-popover';
-import { PlanTier } from '../../../../shared/models/plan-tier';
-import { PLAN_TIER_CHOICES, SUBSCRIPTION_STATUS_CHOICES } from '../../models/subscription-choices';
+import { ChoiceOption } from '../../../../shared/ui/choice-chips/choice-option';
+import { SUBSCRIPTION_STATUS_CHOICES } from '../../models/subscription-choices';
 import { NO_SUBSCRIPTION_FILTERS, SubscriptionFilters } from '../../models/subscription-filters';
 import { SubscriptionStatus } from '../../../../shared/models/subscription-status';
 
@@ -26,10 +26,10 @@ import { SubscriptionStatus } from '../../../../shared/models/subscription-statu
 })
 export class SubscriptionFilterPanel {
   readonly filters = input.required<SubscriptionFilters>();
+  readonly planOptions = input.required<readonly ChoiceOption[]>();
   readonly applied = output<SubscriptionFilters>();
   readonly closed = output<void>();
 
-  protected readonly tierOptions = PLAN_TIER_CHOICES;
   protected readonly statusOptions = SUBSCRIPTION_STATUS_CHOICES;
   protected readonly draft = linkedSignal(() => this.filters());
   protected readonly canApply = computed(() => {
@@ -37,8 +37,8 @@ export class SubscriptionFilterPanel {
     return !from || !to || isDateRangeValid({ from, to });
   });
 
-  protected pickTier(tier: string | null): void {
-    this.patchDraft({ tier: tier as PlanTier | null });
+  protected pickPlan(plan: string | null): void {
+    this.patchDraft({ plan });
   }
 
   protected pickStatus(status: string | null): void {

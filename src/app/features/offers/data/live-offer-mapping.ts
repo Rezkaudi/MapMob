@@ -70,7 +70,7 @@ export function toCampaignSummary(summary: LiveOfferSummary): CampaignSummary {
     totalCount: summary.total,
     activeCount: summary.active,
     scheduledCount: summary.scheduled,
-    endedCount: summary.expired_or_stopped,
+    endedCount: summary.expired + summary.paused,
   };
 }
 

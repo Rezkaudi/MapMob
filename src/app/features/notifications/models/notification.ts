@@ -14,5 +14,7 @@ export interface AppNotification {
   readonly status: NotificationStatus;
   /** Damascus wall-clock time written `yyyy-mm-ddThh:mm`; `null` when it was sent at once with no time. */
   readonly sendAt: string | null;
+  /** When the server really sent it, in the same form; `null` until then. */
+  readonly sentAt: string | null;
   readonly recipientCount: number;
 }

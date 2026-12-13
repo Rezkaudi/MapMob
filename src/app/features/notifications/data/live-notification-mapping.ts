@@ -39,6 +39,7 @@ export function toAppNotification(live: LiveNotification): AppNotification {
     kind: toKind(live),
     status: live.status,
     sendAt: live.sendAt?.slice(0, SEND_AT_LENGTH) ?? null,
+    sentAt: live.sentAt?.slice(0, SEND_AT_LENGTH) ?? null,
     recipientCount: toRecipientCount(live),
   };
 }

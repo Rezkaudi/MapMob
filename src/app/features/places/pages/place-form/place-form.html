@@ -55,7 +55,7 @@
       <app-working-hours-editor [week]="week()" (weekChange)="week.set($event)" />
     </app-form-section>
 
-    <app-place-subscription-section id="subscription" [form]="form" />
+    <app-place-subscription-section id="subscription" [form]="form" [plans]="planChoices()" />
     <app-place-media-section
       id="media"
       [images]="images()"

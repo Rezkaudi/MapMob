@@ -208,7 +208,7 @@ describe('PlaceForm', () => {
     expect(id).toBeNull();
     expect(request.value.name).toBe('صيدلية الحياة');
     expect(request.week).toHaveLength(7);
-    expect(request.previousPackage).toBeNull();
+    expect(request.previousPlan).toBeNull();
   });
 
   it('sends nothing on an edit that changed nothing, yet confirms the save', async () => {
@@ -317,18 +317,31 @@ describe('PlaceForm', () => {
     expect(fixture.componentInstance['form'].controls.name.touched).toBe(true);
   });
 
-  it('adds the products section and follows the package limit when the package changes', () => {
+  it('offers the real plans by name, free first', () => {
+    const options: HTMLOptionElement[] = Array.from(
+      render().nativeElement.querySelectorAll('select#package option'),
+    );
+
+    expect(options.map((option) => option.textContent?.trim())).toEqual([
+      'مجانية',
+      'الباقة الذهبية',
+    ]);
+    expect(options.map((option) => option.value)).toEqual(['free', 'golden-plan']);
+  });
+
+  it('adds the products section and follows the limits of the plan picked', () => {
     const fixture = render();
     expect(fixture.nativeElement.textContent).toContain('المنتجات والخدمات');
     expect(fixture.nativeElement.textContent).toContain('0 / 3 منتجات وخدمات');
 
-    const packageField: HTMLSelectElement = fixture.nativeElement.querySelector('select#package');
-    packageField.value = 'premium';
-    packageField.dispatchEvent(new Event('change'));
+    const planField: HTMLSelectElement = fixture.nativeElement.querySelector('select#package');
+    planField.value = 'golden-plan';
+    planField.dispatchEvent(new Event('change'));
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('0 / 50 منتجات وخدمات');
-    expect(fixture.nativeElement.textContent).toContain('مميزة');
+    expect(fixture.nativeElement.textContent).toContain('0 / 100 صور');
+    expect(fixture.nativeElement.textContent).toContain('الباقة الذهبية');
   });
 
   it('keeps a product added through the dialog', () => {
@@ -376,7 +389,7 @@ describe('PlaceForm', () => {
       'https://instagram.com/alhayatpharmacy',
     );
     expect(fieldValue(fixture, 'textarea#description')).toBe(detail.description);
-    expect(fieldValue(fixture, 'select#package')).toBe(detail.subscription.package);
+    expect(fieldValue(fixture, 'select#package')).toBe(detail.subscription.plan.slug);
     expect(fieldValue(fixture, 'select#status')).toBe(detail.status);
   });
 

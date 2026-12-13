@@ -3,9 +3,9 @@
     <div class="flex flex-col gap-1">
       <app-field-label text="الباقة" forId="package" [isRequired]="true" />
       <app-place-select-frame>
-        <select id="package" formControlName="package" appPlaceFieldControl>
-          @for (option of packages; track option.value) {
-            <option [value]="option.value">{{ option.label }}</option>
+        <select id="package" formControlName="plan" appPlaceFieldControl>
+          @for (plan of plans(); track plan.slug) {
+            <option [value]="plan.slug">{{ plan.name }}</option>
           }
         </select>
       </app-place-select-frame>

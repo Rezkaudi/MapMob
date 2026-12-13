@@ -10,7 +10,9 @@ import { PlaceOffer } from '../models/place-offer';
 import { PlaceProduct } from '../models/place-product';
 import { PlaceSubscription } from '../models/place-subscription';
 import { LivePlaceDetail, LivePlaceOffer, LivePlaceProduct } from './live-place-detail';
-import { toPlacePackage, toPlaceStatus } from './live-place-mapping';
+import { toPlaceStatus } from './live-place-mapping';
+import { toPlacePlan } from './live-place-plan';
+import { FREE_PLACE_PLAN } from '../models/place-plan';
 import { toWorkingHoursRows } from './live-working-hours';
 
 const ACTIVE_OFFER = 'active';
@@ -89,10 +91,10 @@ function toSubscription(
   plans: readonly LivePlan[],
 ) {
   if (!live.subscription) {
-    return { package: 'free', status: placeStatus, renewsAt: '' } satisfies PlaceSubscription;
+    return { plan: FREE_PLACE_PLAN, status: placeStatus, renewsAt: '' } satisfies PlaceSubscription;
   }
   return {
-    package: toPlacePackage(live.subscription.plan.tier, plans),
+    plan: toPlacePlan(live.subscription.plan.tier, plans, live.subscription.plan.name),
     status: toPlaceStatus(live.subscription.status),
     renewsAt: live.subscription.endsOn ?? '',
   } satisfies PlaceSubscription;

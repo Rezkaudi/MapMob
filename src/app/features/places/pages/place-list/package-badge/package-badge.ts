@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { AppIcon } from '../../../../../shared/ui/app-icon/app-icon';
-import { PLACE_PACKAGE_LABEL, PlacePackage } from '../../../models/place-package';
+import { PlacePlan, PlacePlanTone } from '../../../models/place-plan';
 
-const PACKAGE_CLASSES: Record<PlacePackage, string> = {
+const PACKAGE_CLASSES: Record<PlacePlanTone, string> = {
   free: 'bg-text-muted',
   basic: 'bg-primary',
   premium: 'bg-accent',
@@ -15,8 +15,8 @@ const PACKAGE_CLASSES: Record<PlacePackage, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PackageBadge {
-  readonly package = input.required<PlacePackage>();
+  readonly plan = input.required<PlacePlan>();
 
-  protected readonly label = computed(() => PLACE_PACKAGE_LABEL[this.package()]);
-  protected readonly packageClasses = computed(() => PACKAGE_CLASSES[this.package()]);
+  protected readonly label = computed(() => this.plan().name);
+  protected readonly packageClasses = computed(() => PACKAGE_CLASSES[this.plan().tone]);
 }

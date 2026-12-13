@@ -26,7 +26,7 @@ export function toPlaceFormValue(detail: PlaceDetail): PlaceFormValue {
     website: contact.website,
     description: detail.description,
     englishDescription: detail.englishDescription,
-    package: subscription.package,
+    plan: subscription.plan.slug,
     status: detail.status,
     deliveryLinks: detail.deliveryLinks.map((link) => ({
       platformId: link.platform.id,

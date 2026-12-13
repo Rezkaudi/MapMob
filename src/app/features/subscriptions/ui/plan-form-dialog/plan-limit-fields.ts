@@ -10,6 +10,12 @@ export interface PlanLimitField {
 
 export const PLAN_LIMIT_FIELDS: readonly PlanLimitField[] = [
   {
+    key: 'products',
+    label: 'المنتجات والخدمات',
+    tag: 'منتج',
+    tagClasses: 'bg-status-success/16 text-status-success',
+  },
+  {
     key: 'adsPerMonth',
     label: 'عدد الحملات الإعلانية',
     tag: 'إعلان',

@@ -4,6 +4,7 @@ import { PackagePlan } from './package-plan';
 export const NEW_PLAN_TEMPLATE: PackagePlan = {
   id: '',
   name: '',
+  slug: '',
   tier: 'basic',
   tagline: '',
   badge: null,
@@ -17,6 +18,7 @@ export const NEW_PLAN_TEMPLATE: PackagePlan = {
     galleryImages: null,
     videos: null,
     activeStories: null,
+    products: null,
   },
   features: [],
   isActive: true,

@@ -12,7 +12,7 @@ export function createPlace(overrides: Partial<Place> = {}): Place {
     city: 'الرياض',
     rating: 4.9,
     status: 'active',
-    package: 'basic',
+    plan: { slug: 'silver', name: 'الباقة الفضية', tone: 'basic' },
     joinedAt: '2024-01-12T00:00:00.000Z',
     ...overrides,
   };

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Location } from '@angular/common';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { routes } from './app.routes';
@@ -17,6 +17,7 @@ import { PaymentRepository } from './features/payments/data/payment.repository';
 import { ReportsRepository } from './features/reports/data/reports.repository';
 import { AccountRepository } from './features/settings/data/account.repository';
 import { StoryRepository } from './features/stories/data/story.repository';
+import { PlanRequestRepository } from './features/subscriptions/data/plan-request.repository';
 import { SubscriptionRepository } from './features/subscriptions/data/subscription.repository';
 import { SAMPLE_PLANS } from './features/subscriptions/testing/plan-samples';
 
@@ -27,7 +28,7 @@ describe('app routes', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
-        provideRouter(routes),
+        provideRouter(routes, withComponentInputBinding()),
         { provide: AuthRepository, useValue: { signIn: () => of(USER) } },
         { provide: InboxRepository, useValue: { getNotifications: () => of([]) } },
         {
@@ -45,6 +46,10 @@ describe('app routes', () => {
           },
         },
         // Feature repositories live in `app.config.ts`, which these route tests do not load.
+        {
+          provide: PlanRequestRepository,
+          useValue: { getRequests: () => of({ items: [], totalCount: 0 }) },
+        },
         {
           provide: SubscriptionRepository,
           useValue: {
@@ -185,6 +190,15 @@ describe('app routes', () => {
 
     expect(TestBed.inject(Location).path()).toBe('/admin/subscriptions');
     expect(harness.fixture.nativeElement.querySelector('app-subscription-hub')).toBeTruthy();
+  });
+
+  it('opens the subscriptions page on the plan requests tab from the bell link', async () => {
+    signIn();
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/admin/subscriptions/requests');
+
+    const selectedTab = harness.fixture.nativeElement.querySelector('[aria-selected="true"]');
+    expect(selectedTab?.textContent).toContain('طلبات تغيير الباقة');
   });
 
   it('serves the payments page behind its nav link', async () => {

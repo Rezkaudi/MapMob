@@ -1,3 +1,4 @@
+import { NotificationCardAction } from '../../../shared/models/notification-card-action';
 import { NotificationCardView } from '../../../shared/models/notification-card-view';
 import { NotificationEdgeTone } from '../../../shared/models/notification-edge-tone';
 import { INBOX_CATEGORY_LABELS, InboxCategory } from '../models/inbox-category';
@@ -11,6 +12,11 @@ const EDGE_TONES: Record<InboxCategory, NotificationEdgeTone> = {
   system: 'muted',
 };
 
+const PLAN_REQUESTS_ACTION: NotificationCardAction = {
+  label: 'عرض الطلبات',
+  route: '/admin/subscriptions/requests',
+};
+
 export function toInboxCardView(notification: InboxNotification): NotificationCardView {
   return {
     id: notification.id,
@@ -20,6 +26,6 @@ export function toInboxCardView(notification: InboxNotification): NotificationCa
     edgeTone: EDGE_TONES[notification.category],
     receivedAt: notification.receivedAt,
     isRead: notification.isRead,
-    action: null,
+    action: notification.isPlanRequest ? PLAN_REQUESTS_ACTION : null,
   };
 }

@@ -101,13 +101,13 @@ describe('toOfferDetail', () => {
 });
 
 describe('toCampaignSummary', () => {
-  it('renames the four counts', () => {
-    expect(toCampaignSummary({ total: 9, active: 4, scheduled: 3, expired_or_stopped: 2 })).toEqual(
+  it('adds the ended and the stopped offers into one count, as the card names both', () => {
+    expect(toCampaignSummary({ total: 9, active: 4, scheduled: 0, paused: 1, expired: 5 })).toEqual(
       {
         totalCount: 9,
         activeCount: 4,
-        scheduledCount: 3,
-        endedCount: 2,
+        scheduledCount: 0,
+        endedCount: 6,
       },
     );
   });

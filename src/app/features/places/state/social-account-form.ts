@@ -32,7 +32,9 @@ export function resetSocialAccounts(
   saved: readonly PlaceSocialAccount[],
 ): void {
   accounts.clear({ emitEvent: false });
-  saved.forEach((account) => accounts.push(createSocialAccountGroup(account), { emitEvent: false }));
+  saved.forEach((account) =>
+    accounts.push(createSocialAccountGroup(account), { emitEvent: false }),
+  );
 }
 
 /** Blank links are not saved, and a card left with none is dropped. */

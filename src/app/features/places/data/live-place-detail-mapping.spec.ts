@@ -164,7 +164,7 @@ describe('toPlaceDetail', () => {
 
   it('reads the subscription plan and when it ends', () => {
     expect(detail.subscription).toEqual({
-      package: 'premium',
+      plan: { slug: 'golden-plan', name: 'الباقة الذهبية', tone: 'premium' },
       status: 'active',
       renewsAt: '2026-11-03',
     });
@@ -174,7 +174,7 @@ describe('toPlaceDetail', () => {
     expect(
       toPlaceDetail({ ...LIVE_DETAIL, subscription: null }, NOW, [LIVE_GOLD_PLAN], []).subscription,
     ).toEqual({
-      package: 'free',
+      plan: { slug: 'free', name: 'مجانية', tone: 'free' },
       status: 'suspended',
       renewsAt: '',
     });

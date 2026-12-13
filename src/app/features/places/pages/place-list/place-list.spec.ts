@@ -19,6 +19,7 @@ function configure(repository: Partial<PlaceRepository>) {
         useValue: {
           getStatusCounts: () => of(COUNTS),
           getCategoryOptions: () => of([{ value: 'مطعم', label: 'مطعم' }]),
+          getPlanOptions: () => of([{ value: 'كاش', label: 'كاش' }]),
           ...repository,
         },
       },
@@ -48,9 +49,13 @@ describe('PlaceList', () => {
     expect(search.placeholder).toBe('ابحث عن مكان أو مدينة...');
   });
 
-  it('renders the place code and package next to each row', () => {
+  it('renders the place code and its plan name next to each row', () => {
     configure({
-      getPlaces: () => of({ items: [createPlace({ package: 'premium' })], totalCount: 1 }),
+      getPlaces: () =>
+        of({
+          items: [createPlace({ plan: { slug: 'كاش', name: 'كاش', tone: 'basic' } })],
+          totalCount: 1,
+        }),
     });
 
     const fixture = TestBed.createComponent(PlaceList);
@@ -58,7 +63,7 @@ describe('PlaceList', () => {
 
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('ID #1024');
-    expect(text).toContain('مميزة');
+    expect(text).toContain('كاش');
   });
 
   it('shows the status chips with their counts', () => {

@@ -50,8 +50,20 @@ describe('live notification mapping', () => {
       kind: 'private',
       status: 'scheduled',
       sendAt: '2030-01-01T10:00',
+      sentAt: null,
       recipientCount: 2,
     });
+  });
+
+  it('keeps the minutes of the time the server really sent it', () => {
+    const sent = toAppNotification({
+      ...LIVE,
+      status: 'sent',
+      sendAt: null,
+      sentAt: '2026-12-13T10:57:31+03:00',
+    });
+
+    expect(sent.sentAt).toBe('2026-12-13T10:57');
   });
 
   it('calls a notification to everyone general', () => {

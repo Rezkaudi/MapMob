@@ -44,13 +44,13 @@ describe('SubscriptionHttpRepository', () => {
 
   it('asks the server for one filtered page and shows it as it comes', async () => {
     const response = firstValueFrom(
-      repository.getSubscriptions({ pageIndex: 1, pageSize: 10, status: 'paused', tier: 'free' }),
+      repository.getSubscriptions({ pageIndex: 1, pageSize: 10, status: 'paused', plan: 'كاش' }),
     );
 
     http.expectOne(PLANS_URL).flush({ data: [LIVE_GOLD_PLAN] });
     const request = http.expectOne((call) => call.url === SUBSCRIPTIONS_URL);
     expect(request.request.params.get('status')).toBe('cancelled');
-    expect(request.request.params.get('plan_tier')).toBe('free');
+    expect(request.request.params.get('plan_tier')).toBe('كاش');
     expect(request.request.params.get('page')).toBe('2');
     expect(request.request.params.get('per_page')).toBe('10');
     request.flush({ items: [LIVE_SUBSCRIPTION, EXPIRED_ROW], totalCount: 14 });
@@ -121,6 +121,7 @@ describe('SubscriptionHttpRepository', () => {
           galleryImages: 3,
           videos: null,
           activeStories: 2,
+          products: null,
         },
         features: [],
       }),
@@ -163,7 +164,6 @@ describe('SubscriptionHttpRepository', () => {
       repository.exportSubscriptions({ pageIndex: 2, pageSize: 10, status: 'expired' }),
     );
 
-    http.expectOne(PLANS_URL).flush({ data: [LIVE_GOLD_PLAN] });
     const request = http.expectOne((call) => call.url === `${SUBSCRIPTIONS_URL}/export`);
     expect(request.request.params.get('status')).toBe('expired');
     expect(request.request.params.has('page')).toBe(false);
@@ -180,11 +180,10 @@ describe('SubscriptionHttpRepository', () => {
         pageSize: 10,
         search: 'دمشق',
         status: 'paused',
-        tier: 'featured',
+        plan: LIVE_GOLD_PLAN.slug,
       }),
     );
 
-    http.expectOne(PLANS_URL).flush({ data: [LIVE_GOLD_PLAN] });
     const request = http.expectOne((call) => call.url === `${SUBSCRIPTIONS_URL}/export`);
     expect(request.request.params.get('search')).toBe('دمشق');
     expect(request.request.params.get('status')).toBe('cancelled');

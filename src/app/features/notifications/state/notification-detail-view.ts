@@ -25,18 +25,20 @@ export interface NotificationDetailView {
 
 const NO_SEND_TIME_LABEL = 'لم يحدد بعد';
 
-/** A scheduled one can move; one that went out (or is going out) can go again. */
+/** A scheduled one can move; one that went out, is going out or failed can go again. */
 const PRIMARY_ACTIONS: Record<NotificationStatus, NotificationPrimaryAction> = {
   scheduled: { kind: 'reschedule', label: 'إعادة جدولة' },
   sent: { kind: 'resend', label: 'إعادة إرسال الإشعار' },
   processing: { kind: 'resend', label: 'إعادة إرسال الإشعار' },
+  failed: { kind: 'resend', label: 'إعادة إرسال الإشعار' },
 };
 
 export function buildNotificationDetailView(
   notification: AppNotification,
   now: Date,
 ): NotificationDetailView {
-  const { sendAt, audience } = notification;
+  const { audience } = notification;
+  const sendAt = notification.sentAt ?? notification.sendAt;
   return {
     kindLabel: `إشعار ${NOTIFICATION_KIND_LABELS[notification.kind]}`,
     recipientLabel: RECIPIENT_MODE_LABELS[audience][notification.recipientMode],

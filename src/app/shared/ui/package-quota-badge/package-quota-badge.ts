@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 const FULL_BAR_PERCENT = 100;
+const NO_CAP_LABEL = 'غير محدود';
 
 /** The 291px "الباقة الحالية" chip with its progress bar, above every quota-capped field. */
 @Component({
@@ -17,7 +18,11 @@ export class PackageQuotaBadge {
   /** What is being counted: "صور", "فيديو", "منتجات وخدمات". */
   readonly noun = input.required<string>();
 
-  protected readonly quotaLabel = computed(() => `${this.used()} / ${this.limit()} ${this.noun()}`);
+  protected readonly quotaLabel = computed(() =>
+    Number.isFinite(this.limit())
+      ? `${this.used()} / ${this.limit()} ${this.noun()}`
+      : `${this.used()} ${this.noun()} (${NO_CAP_LABEL})`,
+  );
   /** Moving a place to a smaller package can leave it holding more than the package allows. */
   protected readonly isOverLimit = computed(() => this.used() > this.limit());
   protected readonly fillWidth = computed(() => {

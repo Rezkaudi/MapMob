@@ -28,7 +28,7 @@ describe('toPlaceFormValue', () => {
       socialAccounts: detail.socialAccounts,
       description: detail.description,
       englishDescription: detail.englishDescription,
-      package: detail.subscription.package,
+      plan: detail.subscription.plan.slug,
       status: detail.status,
       deliveryLinks: [
         {
@@ -40,7 +40,6 @@ describe('toPlaceFormValue', () => {
       ],
     });
   });
-
 });
 
 describe('fillPlaceForm', () => {

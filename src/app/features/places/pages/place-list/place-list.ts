@@ -19,7 +19,6 @@ import { SelectOption } from '../../../../shared/ui/select-field/select-option';
 import { TablePagination } from '../../../../shared/ui/table-pagination/table-pagination';
 import { Toast } from '../../../../shared/ui/toast/toast';
 import { ArabicDatePipe } from '../../../../shared/pipes/arabic-date.pipe';
-import { PLACE_PACKAGE_LABEL, PlacePackage } from '../../models/place-package';
 import { PLACE_SORT_LABEL, PlaceSort } from '../../models/place-sort';
 import { Place } from '../../models/place';
 import { PLACE_STATUS_LABEL, PlaceStatus } from '../../models/place-status';
@@ -89,7 +88,6 @@ export class PlaceList {
   protected readonly tableColumnCount = TABLE_COLUMN_COUNT;
   protected readonly statusTone = STATUS_TONE;
 
-  protected readonly packageOptions = toOptions<PlacePackage>(PLACE_PACKAGE_LABEL);
   protected readonly sortOptions = toOptions<PlaceSort>(PLACE_SORT_LABEL);
 
   protected readonly statusChips = computed<ChipOption[]>(() => {
@@ -121,6 +119,7 @@ export class PlaceList {
     this.store.loadPlaces();
     this.store.loadStatusCounts();
     this.store.loadCategoryOptions();
+    this.store.loadPlanOptions();
   }
 
   protected reload(): void {
@@ -140,8 +139,8 @@ export class PlaceList {
     this.store.setCategoryFilter(category);
   }
 
-  protected onPackageChange(placePackage: string | null): void {
-    this.store.setPackageFilter(placePackage as PlacePackage | null);
+  protected onPlanChange(plan: string | null): void {
+    this.store.setPlanFilter(plan);
   }
 
   protected onSortChange(sort: string | null): void {

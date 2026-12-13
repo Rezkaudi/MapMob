@@ -1,4 +1,4 @@
-import { PlacePackage } from './place-package';
+import { PlacePlan } from './place-plan';
 import { PlaceStatus } from './place-status';
 
 export interface Place {
@@ -12,6 +12,6 @@ export interface Place {
   readonly city: string;
   readonly rating: number;
   readonly status: PlaceStatus;
-  readonly package: PlacePackage;
+  readonly plan: PlacePlan;
   readonly joinedAt: string;
 }

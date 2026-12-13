@@ -15,6 +15,7 @@ import { MerchantSubscriptionRepository } from './merchant-subscription.reposito
 import { toMerchantPlans } from './to-merchant-plan';
 import { isPendingRequest, toPlanChangeRequest } from './to-plan-change-request';
 import { noPlanRecord, toSubscriptionRecord } from './to-subscription-record';
+import { toUsageCount } from './to-usage-count';
 
 @Injectable()
 export class MerchantSubscriptionHttpRepository implements MerchantSubscriptionRepository {
@@ -45,11 +46,11 @@ export class MerchantSubscriptionHttpRepository implements MerchantSubscriptionR
         ? toSubscriptionRecord(live.current)
         : noPlanRecord(toCalendarDay(this.clock())),
       usage: {
-        products: live.usage.productsAndServices,
-        galleryImages: live.usage.media,
-        activeOffers: live.usage.offers,
-        adsThisMonth: live.usage.ads,
-        activeStories: live.usage.stories,
+        products: toUsageCount(live.usage.productsAndServices),
+        galleryImages: toUsageCount(live.usage.media.imageQuota ?? live.usage.media),
+        activeOffers: toUsageCount(live.usage.offers),
+        adsThisMonth: toUsageCount(live.usage.ads),
+        activeStories: toUsageCount(live.usage.stories),
       },
       plans: toMerchantPlans(live.availablePlans),
       history: live.history.map(toSubscriptionRecord),

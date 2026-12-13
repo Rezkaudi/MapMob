@@ -185,7 +185,9 @@ describe('OfferForm', () => {
   it('has no "حفظ كمسودة" button, because the server has no draft offers', () => {
     const page = createPage();
 
-    const labels = [...page.element.querySelectorAll('button')].map((button) => button.textContent?.trim());
+    const labels = [...page.element.querySelectorAll('button')].map((button) =>
+      button.textContent?.trim(),
+    );
     expect(labels).not.toContain('حفظ كمسودة');
   });
 

@@ -70,7 +70,7 @@ describe('OfferHttpRepository', () => {
 
     http
       .expectOne(`${OFFERS_URL}/summary`)
-      .flush({ data: { total: 34, active: 16, scheduled: 14, expired_or_stopped: 4 } });
+      .flush({ data: { total: 34, active: 16, scheduled: 14, paused: 1, expired: 3 } });
     http.expectOne(`${OFFERS_URL}/2`).flush({ data: LIVE_OFFER });
 
     expect(await summaryResponse).toEqual({

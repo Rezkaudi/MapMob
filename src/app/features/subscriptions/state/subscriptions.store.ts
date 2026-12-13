@@ -43,10 +43,10 @@ export const SubscriptionsStore = signalStore(
   }),
   withMethods((store, repository = inject(SubscriptionRepository)) => {
     const currentSubscriptionQuery = (): SubscriptionQuery => {
-      const { tier, status, subscribedRange } = store.filters();
+      const { plan, status, subscribedRange } = store.filters();
       return {
         ...store.currentQuery(),
-        ...(tier ? { tier } : {}),
+        ...(plan ? { plan } : {}),
         ...(status ? { status } : {}),
         ...(subscribedRange.from ? { subscribedFrom: subscribedRange.from } : {}),
         ...(subscribedRange.to ? { subscribedTo: subscribedRange.to } : {}),

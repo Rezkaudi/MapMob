@@ -27,6 +27,7 @@ function buildLimitsGroup(limits: PackagePlanLimits) {
     videos: limitControl(limits.videos),
     // Not shown since the new design, but kept so a save sends the stories cap back unchanged.
     activeStories: limitControl(limits.activeStories),
+    products: limitControl(limits.products),
   });
 }
 
@@ -65,6 +66,7 @@ export function toPlanDraft(form: PlanFormGroup): PlanDraft {
       galleryImages: readLimit(value.limits.galleryImages),
       videos: readLimit(value.limits.videos),
       activeStories: readLimit(value.limits.activeStories),
+      products: readLimit(value.limits.products),
     },
     features: value.features.map((feature) => feature.trim()).filter(Boolean),
   };

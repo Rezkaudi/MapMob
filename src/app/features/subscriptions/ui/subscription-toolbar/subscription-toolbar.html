@@ -11,6 +11,7 @@
     <app-subscription-filter-panel
       class="mt-[11px] ml-0.5"
       [filters]="filters()"
+      [planOptions]="planOptions()"
       (applied)="filtersApply.emit($event); close()"
       (closed)="close()"
     />

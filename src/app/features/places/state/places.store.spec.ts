@@ -50,7 +50,7 @@ describe('PlacesStore', () => {
     expect(store.hasNoMatches()).toBe(true);
   });
 
-  it('counts the status and package filters too, but not the sort', () => {
+  it('counts the status and plan filters too, but not the sort', () => {
     const store = createStore({ getPlaces: () => of({ items: [], totalCount: 0 }) });
 
     store.setSort('rating');
@@ -60,7 +60,7 @@ describe('PlacesStore', () => {
     expect(store.hasActiveFilters()).toBe(true);
 
     store.setStatusFilter(null);
-    store.setPackageFilter('premium');
+    store.setPlanFilter('golden-plan');
     expect(store.hasActiveFilters()).toBe(true);
   });
 
@@ -69,7 +69,7 @@ describe('PlacesStore', () => {
     const store = createStore({
       getPlaces: (query) => {
         queries.push(
-          `${query.search}|${query.status}|${query.category}|${query.package}|${query.sort}`,
+          `${query.search}|${query.status}|${query.category}|${query.plan}|${query.sort}`,
         );
         return of({ items: [], totalCount: 0 });
       },
@@ -77,7 +77,7 @@ describe('PlacesStore', () => {
     store.setSearch('حياة');
     store.setStatusFilter('pending');
     store.setCategoryFilter('مطعم');
-    store.setPackageFilter('premium');
+    store.setPlanFilter('golden-plan');
     store.setSort('rating');
     store.changePage(2);
 
@@ -104,20 +104,20 @@ describe('PlacesStore', () => {
     expect(store.pageIndex()).toBe(0);
   });
 
-  it('passes the category, package and sort filters to the repository', () => {
+  it('passes the category, plan and sort filters to the repository', () => {
     const seen: string[] = [];
     const store = createStore({
       getPlaces: (query) => {
-        seen.push(`${query.category}|${query.package}|${query.sort}`);
+        seen.push(`${query.category}|${query.plan}|${query.sort}`);
         return of({ items: [], totalCount: 0 });
       },
     });
 
     store.setCategoryFilter('مطعم');
-    store.setPackageFilter('premium');
+    store.setPlanFilter('golden-plan');
     store.setSort('rating');
 
-    expect(seen.at(-1)).toBe('مطعم|premium|rating');
+    expect(seen.at(-1)).toBe('مطعم|golden-plan|rating');
   });
 
   it('loads the status counts behind the chips', () => {
@@ -267,5 +267,17 @@ describe('PlacesStore writes', () => {
     store.loadCategoryOptions();
 
     expect(store.categoryOptions()).toEqual(options);
+  });
+
+  it('loads the plan filter choices from the repository', () => {
+    const options = [
+      { value: 'free', label: 'مجانية' },
+      { value: 'كاش', label: 'كاش' },
+    ];
+    const store = createStore({ getPlanOptions: () => of(options) });
+
+    store.loadPlanOptions();
+
+    expect(store.planOptions()).toEqual(options);
   });
 });

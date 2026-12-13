@@ -34,7 +34,52 @@ describe('MerchantMediaHttpRepository', () => {
 
   afterEach(() => http.verify());
 
-  it('reads every file with the one shared limit of the plan', async () => {
+  it('reads the separate picture and video caps the server now sends', async () => {
+    const response = firstValueFrom(repository.getLibrary());
+
+    http.expectOne(`${MEDIA_URL}/summary`).flush({
+      data: {
+        plan: { id: '42', name: 'كاش' },
+        quota: {
+          limit: 5,
+          imageQuota: { used: 0, limit: 5 },
+          videoQuota: { used: 0, limit: 0 },
+        },
+      },
+    });
+    http
+      .expectOne((one) => one.url === MEDIA_URL)
+      .flush({ data: [], meta: { current_page: 1, last_page: 1 } });
+
+    const library = await response;
+    expect(library.imageLimit).toBe(5);
+    expect(library.videoLimit).toBe(0);
+    expect(library.totalLimit).toBeNull();
+  });
+
+  it('reads 9999 on a cap as no cap', async () => {
+    const response = firstValueFrom(repository.getLibrary());
+
+    http.expectOne(`${MEDIA_URL}/summary`).flush({
+      data: {
+        plan: { id: '1', name: 'الباقة الذهبية' },
+        quota: {
+          limit: 9999,
+          imageQuota: { used: 0, limit: 9999 },
+          videoQuota: { used: 0, limit: 3 },
+        },
+      },
+    });
+    http
+      .expectOne((one) => one.url === MEDIA_URL)
+      .flush({ data: [], meta: { current_page: 1, last_page: 1 } });
+
+    const library = await response;
+    expect(library.imageLimit).toBeNull();
+    expect(library.videoLimit).toBe(3);
+  });
+
+  it('falls back to the one shared limit when the server sends no split caps', async () => {
     const response = firstValueFrom(repository.getLibrary());
 
     http.expectOne(`${MEDIA_URL}/summary`).flush({

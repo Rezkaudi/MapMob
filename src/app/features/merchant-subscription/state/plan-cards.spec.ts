@@ -25,6 +25,16 @@ describe('plan cards', () => {
     ]);
   });
 
+  it('gives "الأكثر ملاءمة" to one plan only, even when two plans share the middle tier', () => {
+    const secondBasic = { ...BASIC_PLAN, id: 'plan-basic-2', monthlyPrice: 200000 };
+    const cards = buildPlanCards(
+      buildOverview({ plans: [FREE_PLAN, BASIC_PLAN, secondBasic, FEATURED_PLAN] }),
+      'monthly',
+    );
+
+    expect(cards.filter((card) => card.eyebrow === 'الأكثر ملاءمة')).toHaveLength(1);
+  });
+
   it('prices a paid plan by the month with grouped digits', () => {
     expect(basic.amountText).toBe('150,000');
     expect(basic.currencyText).toBe('ل.س');
