@@ -10,8 +10,7 @@ export interface LivePlanRequest {
   readonly createdAt: string;
 }
 
-/** This route nests its rows one level deeper than the other lists. */
 export interface LivePlanRequestPage {
-  readonly data: { readonly data: readonly LivePlanRequest[] };
+  readonly data: readonly LivePlanRequest[];
   readonly meta: { readonly total: number };
 }

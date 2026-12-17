@@ -36,7 +36,7 @@ describe('PlanRequestHttpRepository', () => {
     expect(request.request.params.get('status')).toBe('pending');
     expect(request.request.params.get('page')).toBe('2');
     expect(request.request.params.get('per_page')).toBe('5');
-    request.flush({ data: { data: [LIVE_PLAN_REQUEST] }, meta: { total: 6 } });
+    request.flush({ data: [LIVE_PLAN_REQUEST], meta: { total: 6 } });
 
     const result = await page;
     expect(result.totalCount).toBe(6);
@@ -48,7 +48,7 @@ describe('PlanRequestHttpRepository', () => {
 
     const request = http.expectOne((sent) => sent.url === REQUESTS_URL);
     expect(request.request.params.has('status')).toBe(false);
-    request.flush({ data: { data: [] }, meta: { total: 0 } });
+    request.flush({ data: [], meta: { total: 0 } });
   });
 
   it('approves a request on its own route', async () => {

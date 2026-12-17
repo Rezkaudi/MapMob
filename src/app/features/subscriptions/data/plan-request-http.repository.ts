@@ -21,7 +21,7 @@ export class PlanRequestHttpRepository implements PlanRequestRepository {
       .get<LivePlanRequestPage>(this.requestsUrl, { params: withPageNumber(filter, query) })
       .pipe(
         map((page) => ({
-          items: page.data.data.map(toPlanRequest),
+          items: page.data.map(toPlanRequest),
           totalCount: page.meta.total,
         })),
       );
