@@ -108,7 +108,16 @@ describe('PlaceHttpRepository', () => {
     answerPlans();
     const request = http.expectOne((candidate) => candidate.url === STORES_URL);
     expect(request.request.params.get('plan_tier')).toBe('golden-plan');
-    request.flush({ items: [{ ...LIVE_ROW, planTier: 'golden-plan' }], totalCount: 1 });
+    request.flush({
+      items: [
+        {
+          ...LIVE_ROW,
+          planTier: undefined,
+          plan: { id: '1', name: 'الباقة الذهبية', slug: 'golden-plan' },
+        },
+      ],
+      totalCount: 1,
+    });
 
     expect((await response).items[0].plan).toEqual({
       slug: 'golden-plan',

@@ -36,6 +36,26 @@ describe('live place mapping', () => {
     });
   });
 
+  it('reads a paid row by the plan the server sends, as it sends no planTier then', () => {
+    const paidRow = {
+      ...LIVE_ROW,
+      planTier: undefined,
+      plan: { id: '1', name: 'الباقة الذهبية', slug: 'golden-plan' },
+    };
+
+    expect(toPlace(paidRow, PLANS).plan).toEqual({
+      slug: 'golden-plan',
+      name: 'الباقة الذهبية',
+      tone: 'premium',
+    });
+  });
+
+  it('shows the server plan name when the plan is not in the plan list', () => {
+    const paidRow = { ...LIVE_ROW, planTier: undefined, plan: { id: '9', name: 'كاش', slug: 'cash' } };
+
+    expect(toPlace(paidRow, PLANS).plan.name).toBe('كاش');
+  });
+
   it('reads the server word "inactive" as suspended and sends it back the same way', () => {
     expect(toPlaceStatus('inactive')).toBe('suspended');
     expect(toPlaceStatus('suspended')).toBe('suspended');

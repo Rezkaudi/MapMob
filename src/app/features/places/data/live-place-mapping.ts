@@ -29,7 +29,7 @@ export function toPlace(row: LivePlaceRow, plans: readonly LivePlan[]): Place {
     city: row.governorate?.name ?? '',
     rating: row.rating,
     status: toPlaceStatus(row.status),
-    plan: toPlacePlan(row.planTier, plans),
+    plan: toPlacePlan(row.plan?.slug ?? row.planTier ?? null, plans, row.plan?.name),
     joinedAt: row.createdAt,
   };
 }
