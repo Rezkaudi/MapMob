@@ -1,6 +1,7 @@
-import { ActivationStatus } from '../../../shared/models/activation-status';
+import { UserStatus } from './user-status';
 
-export const USER_STATUS_LABEL: Record<ActivationStatus, string> = {
+export const USER_STATUS_LABEL: Record<UserStatus, string> = {
   active: 'نشط',
   suspended: 'موقوف',
+  deleted: 'محذوف',
 };

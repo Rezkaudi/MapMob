@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { ActivationStatus } from '../../models/activation-status';
+import { PillStatus } from '../../models/pill-status';
 
-const STATUS_BACKGROUND: Record<ActivationStatus, string> = {
+const STATUS_BACKGROUND: Record<PillStatus, string> = {
   active: 'bg-status-success',
   suspended: 'bg-closed',
+  deleted: 'bg-text-secondary',
 };
 
 @Component({
@@ -12,7 +13,7 @@ const STATUS_BACKGROUND: Record<ActivationStatus, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatusPill {
-  readonly status = input.required<ActivationStatus>();
+  readonly status = input.required<PillStatus>();
   /** Each feature words the status its own way, e.g. "معطلة" for a region, "معطل" for a category. */
   readonly label = input.required<string>();
 

@@ -26,6 +26,7 @@ interface UserTableRow {
   readonly accountTypeLabel: string;
   readonly lastActiveLabel: string;
   readonly statusLabel: string;
+  readonly canManage: boolean;
 }
 
 @Component({
@@ -63,6 +64,7 @@ export class UserTable {
       accountTypeLabel: USER_ACCOUNT_TYPE_LABEL[user.accountType],
       lastActiveLabel: formatArabicRelativeTime(user.lastActiveAt, now),
       statusLabel: USER_STATUS_LABEL[user.status],
+      canManage: user.status !== 'deleted',
     }));
   });
 }

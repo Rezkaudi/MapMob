@@ -83,6 +83,19 @@ describe('UserFilterPanel', () => {
     expect(buttonNamed(element, 'تطبيق الفلاتر').disabled).toBe(false);
   });
 
+  it('offers deleted accounts as a status to filter by', () => {
+    const fixture = render();
+    const applied = vi.fn();
+    fixture.componentInstance.applied.subscribe(applied);
+    const element = fixture.nativeElement as HTMLElement;
+
+    radioNamed(element, 'حالة الحساب', 'محذوف').click();
+    fixture.detectChanges();
+    buttonNamed(element, 'تطبيق الفلاتر').click();
+
+    expect(applied).toHaveBeenCalledWith(expect.objectContaining({ status: 'deleted' }));
+  });
+
   it('starts from the applied filters', () => {
     const element = render({
       ...NO_USER_FILTERS,

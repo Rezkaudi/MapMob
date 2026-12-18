@@ -1,5 +1,6 @@
-import { ActivationStatus } from '../../../shared/models/activation-status';
 import { UserAccountType } from './user-account-type';
+import { UserDeletion } from './user-deletion';
+import { UserStatus } from './user-status';
 
 export interface AppUser {
   readonly id: string;
@@ -10,5 +11,7 @@ export interface AppUser {
   readonly governorateName: string;
   readonly registeredAt: string;
   readonly lastActiveAt: string;
-  readonly status: ActivationStatus;
+  readonly status: UserStatus;
+  /** Set only when the account is deleted. */
+  readonly deletion: UserDeletion | null;
 }

@@ -39,4 +39,48 @@ describe('buildUserProfileView', () => {
     expect(view.emailLabel).toBe('غير متوفر');
     expect(view.phoneLabel).toBe('غير متوفر');
   });
+
+  it('has no delete details for an account that is not deleted', () => {
+    expect(buildUserProfileView(buildUser(), NOW).deletion).toBeNull();
+  });
+
+  it('shows a deleted account in grey and names the admin who deleted it', () => {
+    const view = buildUserProfileView(
+      buildUser({
+        status: 'deleted',
+        deletion: {
+          deletedAt: '2026-09-14T08:00:00.000Z',
+          deletedBy: { kind: 'admin', name: 'map mop' },
+        },
+      }),
+      NOW,
+    );
+
+    expect(view.presence).toEqual({ label: 'محذوف', toneClass: 'bg-text-secondary', hasDot: false });
+    expect(view.deletion).toEqual({
+      deletedByLabel: 'مشرف (map mop)',
+      deletedAt: '2026-09-14T08:00:00.000Z',
+    });
+  });
+
+  it('says the user deleted the account when they did it', () => {
+    const view = buildUserProfileView(
+      buildUser({
+        status: 'deleted',
+        deletion: { deletedAt: NOW.toISOString(), deletedBy: { kind: 'user', name: 'أحمد' } },
+      }),
+      NOW,
+    );
+
+    expect(view.deletion?.deletedByLabel).toBe('المستخدم نفسه');
+  });
+
+  it('says it is not known who deleted the account when the server does not say', () => {
+    const view = buildUserProfileView(
+      buildUser({ status: 'deleted', deletion: { deletedAt: NOW.toISOString(), deletedBy: null } }),
+      NOW,
+    );
+
+    expect(view.deletion?.deletedByLabel).toBe('غير معروف');
+  });
 });

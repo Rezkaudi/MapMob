@@ -1,4 +1,5 @@
 import { ActivationStatus } from './activation-status';
+import { PillStatus } from './pill-status';
 
 export type ConfirmAction = 'activate' | 'suspend' | 'delete';
 
@@ -9,7 +10,7 @@ const STATUS_AFTER: Record<StatusChangeAction, ActivationStatus> = {
   suspend: 'suspended',
 };
 
-export function statusChangeActionFor(status: ActivationStatus): StatusChangeAction {
+export function statusChangeActionFor(status: PillStatus): StatusChangeAction {
   return status === 'active' ? 'suspend' : 'activate';
 }
 

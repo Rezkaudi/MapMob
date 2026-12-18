@@ -6,7 +6,6 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
-import { ActivationStatus } from '../../../../shared/models/activation-status';
 import { AppIcon } from '../../../../shared/ui/app-icon/app-icon';
 import { isDateRangeValid } from '../../../../shared/formatting/date-range-summary';
 import { DatePeriod } from '../../../../shared/models/date-period';
@@ -14,6 +13,7 @@ import { DateRange } from '../../../../shared/models/date-range';
 import { DatePeriodFilter } from '../../../../shared/ui/date-period-filter/date-period-filter';
 import { UserAccountType } from '../../models/user-account-type';
 import { NO_USER_FILTERS, UserFilters } from '../../models/user-filters';
+import { UserStatus } from '../../models/user-status';
 import { FilterSegmentedControl } from '../filter-segmented-control/filter-segmented-control';
 import { SegmentOption } from '../filter-segmented-control/segment-option';
 
@@ -27,6 +27,7 @@ const STATUS_OPTIONS: readonly SegmentOption[] = [
   { value: null, label: 'الكل', tone: 'primary' },
   { value: 'active', label: 'نشط', tone: 'success' },
   { value: 'suspended', label: 'موقوف', tone: 'danger' },
+  { value: 'deleted', label: 'محذوف', tone: 'muted' },
 ];
 
 /** The 420px popover under "الفلاتر". Picks stay a draft until "تطبيق الفلاتر". */
@@ -55,7 +56,7 @@ export class UserFilterPanel {
   }
 
   protected pickStatus(status: string | null): void {
-    this.patchDraft({ status: status as ActivationStatus | null });
+    this.patchDraft({ status: status as UserStatus | null });
   }
 
   protected pickPeriod(registrationPeriod: DatePeriod): void {

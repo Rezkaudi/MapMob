@@ -68,6 +68,8 @@
             <td class="px-4 text-center">
               <app-row-actions-menu
                 primaryAction="view"
+                [isStatusChangeVisible]="row.canManage"
+                [isRemoveVisible]="row.canManage"
                 (view)="view.emit(row.user)"
                 (statusChange)="statusChange.emit(row.user)"
                 (remove)="remove.emit(row.user)"

@@ -12,6 +12,7 @@ export function buildUser(overrides: Partial<AppUser> = {}): AppUser {
     registeredAt: '2024-01-12T00:00:00.000Z',
     lastActiveAt: '2024-01-14T00:00:00.000Z',
     status: 'active',
+    deletion: null,
     ...overrides,
   };
 }

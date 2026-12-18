@@ -81,6 +81,27 @@
             <dd class="text-[#191c1e]">{{ profile().lastActiveLabel }}</dd>
           </div>
         </div>
+
+        @if (profile().deletion; as deletion) {
+          <div class="flex flex-wrap items-center gap-[17px]">
+            <div class="flex items-center gap-1">
+              <app-icon name="trash-filled" [size]="14" class="text-closed" aria-hidden="true" />
+              <dt class="text-text-secondary">حُذف بواسطة:</dt>
+              <dd class="text-[#191c1e]">{{ deletion.deletedByLabel }}</dd>
+            </div>
+            <span class="w-2 text-center text-[#94a3b8]" aria-hidden="true">•</span>
+            <div class="flex items-center gap-1">
+              <app-icon
+                name="calendar-filled"
+                [size]="15"
+                class="text-text-secondary"
+                aria-hidden="true"
+              />
+              <dt class="text-text-secondary">تاريخ الحذف:</dt>
+              <dd class="text-[#191c1e]">{{ deletion.deletedAt | latinDigitDate }}</dd>
+            </div>
+          </div>
+        }
       </dl>
     </div>
   </div>

@@ -1,4 +1,4 @@
-export type SegmentTone = 'primary' | 'success' | 'danger';
+export type SegmentTone = 'primary' | 'success' | 'danger' | 'muted';
 
 export interface SegmentOption {
   /** `null` stands for "الكل". */

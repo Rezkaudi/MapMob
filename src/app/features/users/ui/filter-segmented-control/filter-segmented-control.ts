@@ -20,6 +20,11 @@ const TONE_CLASSES: Record<SegmentTone, ToneClasses> = {
     idleDot: 'border-status-success',
   },
   danger: { pickedText: 'text-closed', pickedDot: 'bg-closed', idleDot: 'border-closed' },
+  muted: {
+    pickedText: 'text-text-secondary',
+    pickedDot: 'bg-text-secondary',
+    idleDot: 'border-text-secondary',
+  },
 };
 
 const PICKED_BUTTON = 'bg-white font-bold shadow-[0_0_0_1px_#e2e8f0,0_1px_2px_0_rgba(0,0,0,0.05)]';
@@ -32,7 +37,7 @@ interface SegmentItem {
   readonly dotClasses: string;
 }
 
-/** The grey pill track with three equal options the filter panel uses for type and status. */
+/** The grey pill track with equal options the filter panel uses for type and status. */
 @Component({
   selector: 'app-filter-segmented-control',
   templateUrl: './filter-segmented-control.html',

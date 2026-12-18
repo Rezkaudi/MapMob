@@ -30,4 +30,27 @@ describe('UserProfileCard', () => {
       'آخر نشاط: منذ 10 دقائق',
     ]);
   });
+
+  it('adds who deleted the account and when, for a deleted account', () => {
+    const user = buildUser({
+      status: 'deleted',
+      lastActiveAt: '2024-01-14T00:00:00.000Z',
+      deletion: {
+        deletedAt: '2024-01-13T10:00:00.000Z',
+        deletedBy: { kind: 'admin', name: 'map mop' },
+      },
+    });
+    const fixture = TestBed.createComponent(UserProfileCard);
+    fixture.componentRef.setInput('user', user);
+    fixture.componentRef.setInput('profile', buildUserProfileView(user, NOW));
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    const detailLines = Array.from(element.querySelectorAll('dl > div > div'), (item) =>
+      Array.from(item.querySelectorAll('dt, dd'), (part) => part.textContent?.trim()).join(' '),
+    );
+
+    expect(element.textContent).toContain('محذوف');
+    expect(detailLines).toContain('حُذف بواسطة: مشرف (map mop)');
+    expect(detailLines).toContain('تاريخ الحذف: 13 يناير 2024');
+  });
 });

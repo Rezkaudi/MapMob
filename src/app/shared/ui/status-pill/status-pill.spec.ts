@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivationStatus } from '../../models/activation-status';
+import { PillStatus } from '../../models/pill-status';
 import { StatusPill } from './status-pill';
 
 describe('StatusPill', () => {
-  function render(status: ActivationStatus, label: string): HTMLElement {
+  function render(status: PillStatus, label: string): HTMLElement {
     const fixture = TestBed.createComponent(StatusPill);
     fixture.componentRef.setInput('status', status);
     fixture.componentRef.setInput('label', label);
@@ -23,5 +23,12 @@ describe('StatusPill', () => {
 
     expect(pill.textContent?.trim()).toBe('معطل');
     expect(pill.className).toContain('bg-closed');
+  });
+
+  it('shows a deleted entry as a grey pill with its label', () => {
+    const pill = render('deleted', 'محذوف');
+
+    expect(pill.textContent?.trim()).toBe('محذوف');
+    expect(pill.className).toContain('bg-text-secondary');
   });
 });

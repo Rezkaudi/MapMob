@@ -153,6 +153,26 @@ describe('UserTable', () => {
     expect(remove).toHaveBeenCalledWith(AHMAD);
   });
 
+  it('marks a deleted account and offers only its details', () => {
+    const deletedUser = buildUser({
+      id: 'user-3',
+      status: 'deleted',
+      deletion: { deletedAt: '2024-01-13T00:00:00.000Z', deletedBy: null },
+    });
+    const fixture = render({ entries: [deletedUser] });
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(cellTexts(element.querySelector('tbody tr')!)).toContain('محذوف');
+    (element.querySelector('button[aria-haspopup]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const menuLabels = Array.from(
+      element.querySelectorAll('[data-testid="action-menu-panel"] button'),
+      (button) => button.textContent?.trim(),
+    );
+
+    expect(menuLabels).toEqual(['عرض التفاصيل']);
+  });
+
   it('draws placeholder rows while loading', () => {
     const fixture = render({ isLoading: true });
 

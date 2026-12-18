@@ -25,6 +25,7 @@ describe('toAppUser', () => {
       registeredAt: '2026-09-29T18:53:05.000000Z',
       lastActiveAt: '2026-10-12T08:00:00.000000Z',
       status: 'active',
+      deletion: null,
     });
   });
 
@@ -38,7 +39,44 @@ describe('toAppUser', () => {
     expect(toAppUser(withoutField).accountType).toBe('registered');
   });
 
-  it('reads every status but active as suspended', () => {
+  it('reads a deleted account as deleted, with when and who deleted it', () => {
+    const user = toAppUser({
+      ...LIVE_USER,
+      status: 'deleted',
+      deletedAt: '2026-12-17T18:06:25.000000Z',
+      deletedBy: { type: 'admin', id: 1, name: 'map mop' },
+    });
+
+    expect(user.status).toBe('deleted');
+    expect(user.deletion).toEqual({
+      deletedAt: '2026-12-17T18:06:25.000000Z',
+      deletedBy: { kind: 'admin', name: 'map mop' },
+    });
+  });
+
+  it('marks an account the user deleted with the user as the one who deleted it', () => {
+    const user = toAppUser({
+      ...LIVE_USER,
+      status: 'deleted',
+      deletedAt: '2026-12-17T18:06:38.000000Z',
+      deletedBy: { type: 'user', id: 11, name: 'mohamad' },
+    });
+
+    expect(user.deletion?.deletedBy).toEqual({ kind: 'user', name: 'mohamad' });
+  });
+
+  it('keeps the delete date when the server does not say who deleted the account', () => {
+    const user = toAppUser({
+      ...LIVE_USER,
+      status: 'deleted',
+      deletedAt: '2026-12-17T10:15:54.000000Z',
+      deletedBy: null,
+    });
+
+    expect(user.deletion).toEqual({ deletedAt: '2026-12-17T10:15:54.000000Z', deletedBy: null });
+  });
+
+  it('reads every status but active and deleted as suspended', () => {
     expect(toAppUser({ ...LIVE_USER, status: 'suspended' }).status).toBe('suspended');
     expect(toAppUser({ ...LIVE_USER, status: 'banned' }).status).toBe('suspended');
   });
