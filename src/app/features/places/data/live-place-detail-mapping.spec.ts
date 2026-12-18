@@ -216,4 +216,10 @@ describe('toPlaceDetail', () => {
       updatedLabel: 'منذ يومين',
     });
   });
+
+  it('reads the video length the server sends in seconds', () => {
+    const videos = [{ id: '5', url: 'https://api.test/5.mp4', durationSeconds: 84, duration: null }];
+
+    expect(toPlaceDetail({ ...LIVE_DETAIL, videos }, NOW, [], []).videos[0].duration).toBe('01:24');
+  });
 });

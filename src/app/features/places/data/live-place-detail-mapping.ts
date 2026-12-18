@@ -1,4 +1,5 @@
 import { toPlaceSocialAccounts } from './live-place-social-accounts';
+import { formatClockDuration } from '../../../shared/formatting/clock-duration';
 import { englishTextOf } from '../../../shared/data/english-text-of';
 import { LivePlan } from '../../../shared/data/live-plan';
 import { DeliveryLink } from '../../../shared/models/delivery-link';
@@ -78,7 +79,7 @@ export function toPlaceDetail(
       id: video.id,
       url: video.url,
       posterUrl: video.posterUrl ?? '',
-      duration: video.duration ?? '',
+      duration: video.duration || formatClockDuration(video.durationSeconds),
     })),
     deliveryLinks,
     isOpenNow: live.isOpenNow,

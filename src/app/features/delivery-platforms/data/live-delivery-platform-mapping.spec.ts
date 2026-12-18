@@ -49,6 +49,14 @@ describe('toDeliveryPlatformEntry', () => {
     ]);
   });
 
+  it('reads the linked store count and the referral count of each platform', () => {
+    const entry = toDeliveryPlatformEntry(
+      buildLiveDeliveryPlatform({ storeCount: 3, clickCount: 12 }),
+    );
+
+    expect([entry.linkedStoreCount, entry.referralCount]).toEqual([3, 12]);
+  });
+
   it('puts a platform with no position at zero', () => {
     expect(toDeliveryPlatformEntry(buildLiveDeliveryPlatform({ sort_order: null })).sortOrder).toBe(
       0,
@@ -57,6 +65,25 @@ describe('toDeliveryPlatformEntry', () => {
 });
 
 describe('toDeliveryPlatformSummary', () => {
+  it('reads the referrals, the most used platform and the linked stores', () => {
+    const summary = toDeliveryPlatformSummary({
+      total: 2,
+      active: 2,
+      inactive: 0,
+      clickCount: 7,
+      linkedStoreCount: 1,
+      topPlatform: { id: '37', name: 'مكوك' },
+    });
+
+    expect(summary).toEqual({
+      referralCount: 7,
+      mostUsedPlatform: { id: '37', name: 'مكوك', latinName: 'مكوك' },
+      linkedStoreCount: 1,
+      activeCount: 2,
+      platformCount: 2,
+    });
+  });
+
   it('fills the active and total counts, and leaves the rest unknown', () => {
     expect(toDeliveryPlatformSummary({ total: 5, active: 3, inactive: 2 })).toEqual({
       referralCount: null,

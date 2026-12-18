@@ -42,7 +42,9 @@ export interface LivePlaceVideo {
   readonly id: string;
   readonly url: string;
   readonly posterUrl?: string | null;
+  /** Older replies sent a ready text; the server now sends the length in seconds. */
   readonly duration?: string | null;
+  readonly durationSeconds?: number | null;
 }
 
 type LiveText = string | null;
