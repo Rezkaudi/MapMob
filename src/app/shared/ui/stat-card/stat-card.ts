@@ -5,6 +5,9 @@ import { Skeleton } from '../skeleton/skeleton';
 /** The subscriptions summary tints its chips three ways, all without an icon. */
 export type StatBadgeTone = 'success' | 'warning' | 'error';
 
+/** A rise is green with the arrow up; a fall is red with the arrow down. */
+export type StatDeltaTone = 'rise' | 'fall';
+
 /** The complaints summary marks each status card with a coloured dot instead of the icon tile. */
 export type StatDotTone = 'primary' | 'warning' | 'error' | 'success';
 
@@ -13,6 +16,12 @@ const BADGE_TONE_CLASSES: Record<StatBadgeTone, string> = {
   warning: 'bg-accent/16 text-accent',
   error: 'bg-closed/16 text-closed',
 };
+
+const DELTA_TONE_CLASSES: Record<StatDeltaTone, { readonly chip: string; readonly arrow: string }> =
+  {
+    rise: { chip: BADGE_TONE_CLASSES.success, arrow: '' },
+    fall: { chip: BADGE_TONE_CLASSES.error, arrow: 'rotate-180' },
+  };
 
 const DOT_TONE_CLASSES: Record<StatDotTone, string> = {
   primary: 'bg-primary',
@@ -34,6 +43,7 @@ export class StatCard {
   readonly value = input.required<string | number>();
   /** Optional "+320 جديد" style chip shown next to the value. */
   readonly delta = input<string | null>(null);
+  readonly deltaTone = input<StatDeltaTone>('rise');
   /** Optional red "تتطلب إجراء" style chip with a flag, for counts that need the admin. */
   readonly alert = input<string | null>(null);
   /** An iconless chip beside the value, as the subscriptions summary draws it. */
@@ -50,6 +60,7 @@ export class StatCard {
   readonly isLoading = input<boolean>(false);
 
   protected readonly heightClass = computed(() => (this.caption() ? 'h-[100px]' : 'h-[82px]'));
+  protected readonly deltaClasses = computed(() => DELTA_TONE_CLASSES[this.deltaTone()]);
   protected readonly badgeClasses = computed(() => BADGE_TONE_CLASSES[this.badgeTone()]);
   protected readonly dotClasses = computed(() => {
     const tone = this.dotTone();

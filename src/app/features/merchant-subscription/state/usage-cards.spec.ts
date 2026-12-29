@@ -4,10 +4,11 @@ import { buildUsageCards } from './usage-cards';
 describe('usage cards', () => {
   const cards = buildUsageCards(buildOverview().usage);
 
-  it('lists products, pictures, offers, ads then stories, so RTL puts products on the right', () => {
+  it('lists products, pictures, videos, offers, ads then stories, so RTL puts products on the right', () => {
     expect(cards.map((card) => card.title)).toEqual([
       'المنتجات والخدمات',
       'معرض الصور',
+      'الفيديوهات',
       'العروض الترويجية',
       'الإعلانات',
       'القصص النشطة',
@@ -18,6 +19,7 @@ describe('usage cards', () => {
     expect(cards.map((card) => [card.usedCount, card.limitText])).toEqual([
       [8, '/ 10 مستخدمة'],
       [15, '/ 20 صورة'],
+      [0, '/ 1 فيديو'],
       [2, '/ 5 عروض'],
       [2, '/ 5 إعلانات'],
       [1, '/ 2 قصتين'],
@@ -25,7 +27,14 @@ describe('usage cards', () => {
   });
 
   it('works out the used share', () => {
-    expect(cards.map((card) => card.percentText)).toEqual(['80%', '75%', '40%', '40%', '50%']);
+    expect(cards.map((card) => card.percentText)).toEqual([
+      '80%',
+      '75%',
+      '0%',
+      '40%',
+      '40%',
+      '50%',
+    ]);
     expect(cards[1].usedPercent).toBe(75);
   });
 
@@ -38,8 +47,9 @@ describe('usage cards', () => {
   it("says what is left on a card with room, in each kind's own words", () => {
     expect(cards.slice(1).map((card) => card.note)).toEqual([
       'متبقي 5 صور للرفع.',
+      'متبقي فيديو واحد للرفع.',
       'متبقي 3 عروض نشطة.',
-      'متبقي 3 إعلانات نشطة.',
+      'متبقي 3 إعلانات.',
       'متبقي قصة واحدة للنشر.',
     ]);
   });
@@ -53,6 +63,33 @@ describe('usage cards', () => {
     expect(full.usedPercent).toBe(100);
     expect(full.isNearLimit).toBe(true);
     expect(full.note).toBe('وصلت للحد الأقصى ضمن الباقة الحالية.');
+  });
+
+  it('says a kind the plan leaves out is not available, with no share and no warning', () => {
+    const ads = buildUsageCards({
+      ...buildOverview().usage,
+      adsThisMonth: { used: 0, limit: 0 },
+    }).find((card) => card.title === 'الإعلانات');
+
+    expect(ads).toEqual({
+      title: 'الإعلانات',
+      iconName: 'ads',
+      usedCount: 0,
+      limitText: '/ غير متاح',
+      usedPercent: 0,
+      percentText: '',
+      isNearLimit: false,
+      isAvailable: false,
+      note: 'غير متاح ضمن باقتك الحالية.',
+    });
+  });
+
+  it('leaves the videos card out when the server sends no video count', () => {
+    const titles = buildUsageCards({ ...buildOverview().usage, videos: null }).map(
+      (card) => card.title,
+    );
+
+    expect(titles).not.toContain('الفيديوهات');
   });
 
   it('shows no bar share for a kind the plan does not cap', () => {

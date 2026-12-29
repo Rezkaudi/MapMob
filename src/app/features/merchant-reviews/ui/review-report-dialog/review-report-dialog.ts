@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { formatCharacterCount } from '../../../../shared/formatting/character-count';
-import { ArabicDatePipe } from '../../../../shared/pipes/arabic-date.pipe';
+import { LatinDigitDatePipe } from '../../../../shared/pipes/latin-digit-date.pipe';
 import { AppIcon } from '../../../../shared/ui/app-icon/app-icon';
 import { FormDialogFrame } from '../../../../shared/ui/form-dialog-frame/form-dialog-frame';
 import { RadioDot } from '../../../../shared/ui/radio-dot/radio-dot';
@@ -20,7 +20,7 @@ const REASON_CHOICES = (Object.keys(REVIEW_REPORT_REASON_LABEL) as ReviewReportR
 /** "الإبلاغ عن مراجعة": a reason, optional details, then the report goes to the admins. */
 @Component({
   selector: 'app-review-report-dialog',
-  imports: [AppIcon, ArabicDatePipe, FormDialogFrame, RadioDot, StarRating, BusyLabel],
+  imports: [AppIcon, LatinDigitDatePipe, FormDialogFrame, RadioDot, StarRating, BusyLabel],
   templateUrl: './review-report-dialog.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

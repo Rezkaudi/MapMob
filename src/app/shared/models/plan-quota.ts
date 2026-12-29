@@ -1,4 +1,4 @@
-export type PlanQuotaTone = 'success' | 'error';
+export type PlanQuotaTone = 'success' | 'error' | 'neutral';
 
 /** What a usage card shows about one of the plan's limits. */
 export interface PlanQuota {

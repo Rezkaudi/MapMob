@@ -10,6 +10,7 @@ const NEAR_LIMIT_PERCENT = 80;
 const CARD_ORDER: readonly (keyof PlanUsage)[] = [
   'products',
   'galleryImages',
+  'videos',
   'activeOffers',
   'adsThisMonth',
   'activeStories',
@@ -24,7 +25,22 @@ function describeUncapped(copy: UsageKindCopy, used: number): UsageCardView {
     usedPercent: 0,
     percentText: '',
     isNearLimit: false,
+    isAvailable: true,
     note: 'استخدام غير محدود ضمن باقتك الحالية.',
+  };
+}
+
+function describeUnavailable(copy: UsageKindCopy, used: number): UsageCardView {
+  return {
+    title: copy.title,
+    iconName: copy.iconName,
+    usedCount: used,
+    limitText: '/ غير متاح',
+    usedPercent: 0,
+    percentText: '',
+    isNearLimit: false,
+    isAvailable: false,
+    note: 'غير متاح ضمن باقتك الحالية.',
   };
 }
 
@@ -49,6 +65,9 @@ function describeUsage(copy: UsageKindCopy, { used, limit }: UsageCount): UsageC
   if (limit === null) {
     return describeUncapped(copy, used);
   }
+  if (limit === 0) {
+    return describeUnavailable(copy, used);
+  }
   const remaining = Math.max(0, limit - used);
   const usedPercent = remaining === 0 ? FULL_PERCENT : Math.round((used / limit) * FULL_PERCENT);
   const isNearLimit = usedPercent >= NEAR_LIMIT_PERCENT;
@@ -60,10 +79,14 @@ function describeUsage(copy: UsageKindCopy, { used, limit }: UsageCount): UsageC
     usedPercent,
     percentText: `${usedPercent}%`,
     isNearLimit,
+    isAvailable: true,
     note: writeNote(copy, remaining, isNearLimit),
   };
 }
 
 export function buildUsageCards(usage: PlanUsage): readonly UsageCardView[] {
-  return CARD_ORDER.map((kind) => describeUsage(USAGE_KIND_COPY[kind], usage[kind]));
+  return CARD_ORDER.flatMap((kind) => {
+    const count = usage[kind];
+    return count ? [describeUsage(USAGE_KIND_COPY[kind], count)] : [];
+  });
 }

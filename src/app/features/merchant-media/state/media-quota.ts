@@ -1,53 +1,73 @@
 import { CountWords, formatArabicCount } from '../../../shared/formatting/arabic-count';
-import { PlanQuota } from '../../../shared/models/plan-quota';
-import { QuotaNouns } from '../../../shared/models/quota-nouns';
 import { describePlanQuota } from '../../../shared/state/plan-quota';
+import { MediaKind } from '../models/media-kind';
+import { MediaUsage } from '../models/media-usage';
 import { MerchantMediaLibrary } from '../models/merchant-media-library';
+import {
+  IMAGE_QUOTA_NOUNS,
+  MEDIA_QUOTA_NOUNS,
+  MEDIA_WORDS,
+  UNCAPPED_MEDIA_NOTICE,
+  VIDEO_QUOTA_NOUNS,
+} from './media-quota-nouns';
 
-const UNCAPPED_NOTICE = 'باقتك الحالية لا تحدّ عدد الصور والفيديوهات.';
-const UNCAPPED_LIMIT = 'بلا حد';
-
-const MEDIA_WORDS: CountWords = { one: 'وسيط واحد', two: 'وسيطان', few: 'وسائط', many: 'وسيطاً' };
-
-const MEDIA_QUOTA_NOUNS: QuotaNouns = {
-  limitWords: {
-    one: 'وسيط مستخدم',
-    two: 'وسيطين مستخدمين',
-    few: 'وسائط مستخدمة',
-    many: 'وسيطاً مستخدماً',
-  },
-  remainingWords: MEDIA_WORDS,
-  uncappedNotice: UNCAPPED_NOTICE,
-};
-
-/** The page shows one limit: the shared cap, else pictures and videos added up. null = no cap. */
-export function totalMediaLimit(library: MerchantMediaLibrary): number | null {
-  if (library.totalLimit !== null) {
-    return library.totalLimit;
-  }
-  if (library.imageLimit === null || library.videoLimit === null) {
-    return null;
-  }
-  return library.imageLimit + library.videoLimit;
+function countKind({ items }: MerchantMediaLibrary, kind: MediaKind): number {
+  return items.filter((item) => item.kind === kind).length;
 }
 
-export function describeMediaQuota(library: MerchantMediaLibrary): PlanQuota {
-  return describePlanQuota(library.items.length, totalMediaLimit(library), MEDIA_QUOTA_NOUNS);
+/** The plan caps pictures and videos apart, so each has its own card unless one cap covers both. */
+export function describeMediaUsage(library: MerchantMediaLibrary): readonly MediaUsage[] {
+  const { totalLimit, imageLimit, videoLimit, items } = library;
+  if (totalLimit !== null) {
+    return [
+      {
+        title: 'الوسائط المستخدمة',
+        quota: describePlanQuota(items.length, totalLimit, MEDIA_QUOTA_NOUNS),
+      },
+    ];
+  }
+  return [
+    {
+      title: 'الصور المستخدمة',
+      quota: describePlanQuota(countKind(library, 'image'), imageLimit, IMAGE_QUOTA_NOUNS),
+    },
+    {
+      title: 'الفيديوهات المستخدمة',
+      quota: describePlanQuota(countKind(library, 'video'), videoLimit, VIDEO_QUOTA_NOUNS),
+    },
+  ];
 }
 
-/** "الحد المسموح 5 وسائط", under the count tiles. */
-export function describeMediaLimit(library: MerchantMediaLibrary): string {
-  const limit = totalMediaLimit(library);
-  return `الحد المسموح ${limit === null ? UNCAPPED_LIMIT : formatArabicCount(limit, MEDIA_WORDS)}`;
+/** "الحد المسموح 5 وسائط", under the count tiles of a plan with one shared cap. */
+export function describeMediaLimit(totalLimit: number): string {
+  return `الحد المسموح ${formatArabicCount(totalLimit, MEDIA_WORDS)}`;
+}
+
+function writeLeft(used: number, limit: number | null, words: CountWords): string {
+  return limit === null
+    ? `${words.few} بلا حد`
+    : formatArabicCount(Math.max(0, limit - used), words);
 }
 
 /** The grey line at the top of the add dialog. */
 export function describeMediaDialogNotice(library: MerchantMediaLibrary): string {
-  const limit = totalMediaLimit(library);
-  if (limit === null) {
-    return UNCAPPED_NOTICE;
+  const { totalLimit, imageLimit, videoLimit, items, plan } = library;
+  if (totalLimit !== null) {
+    const left = writeLeft(items.length, totalLimit, MEDIA_WORDS);
+    return `متبقي لديك ${left} ضمن ${plan.name} (${describeMediaLimit(totalLimit)})`;
   }
-  const remaining = formatArabicCount(Math.max(0, limit - library.items.length), MEDIA_WORDS);
-  const allowed = formatArabicCount(limit, MEDIA_WORDS);
-  return `متبقي لديك ${remaining} ضمن ${library.plan.name} (الحد المسموح ${allowed})`;
+  if (imageLimit === null && videoLimit === null) {
+    return UNCAPPED_MEDIA_NOTICE;
+  }
+  const images = writeLeft(
+    countKind(library, 'image'),
+    imageLimit,
+    IMAGE_QUOTA_NOUNS.remainingWords,
+  );
+  const videos = writeLeft(
+    countKind(library, 'video'),
+    videoLimit,
+    VIDEO_QUOTA_NOUNS.remainingWords,
+  );
+  return `متبقي لديك ${images} و${videos} ضمن ${plan.name}`;
 }

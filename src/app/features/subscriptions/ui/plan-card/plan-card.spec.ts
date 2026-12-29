@@ -84,7 +84,7 @@ describe('PlanCard', () => {
   it('lists the usage limits, without the stories cap', () => {
     const rows = render().nativeElement.querySelectorAll('[data-role="limit-row"]');
 
-    expect(rows).toHaveLength(3);
+    expect(rows).toHaveLength(4);
     expect(render().nativeElement.textContent).not.toContain('القصص النشطة');
     expect(rows[0].textContent).toContain('عدد الإعلانات:');
     expect(rows[0].textContent).toContain('10 إعلانات شهرياً');

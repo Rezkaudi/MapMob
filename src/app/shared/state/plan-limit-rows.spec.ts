@@ -7,10 +7,15 @@ function limits(patch: Partial<PlanLimits> = {}): PlanLimits {
 }
 
 describe('buildPlanLimitRows', () => {
-  it('lists the three rows the card shows, in the design order', () => {
+  it('lists the four rows the card shows, in the design order', () => {
     const rows = buildPlanLimitRows(limits());
 
-    expect(rows.map((row) => row.label)).toEqual(['عدد الإعلانات:', 'عدد العروض:', 'معرض الصور:']);
+    expect(rows.map((row) => row.label)).toEqual([
+      'عدد الإعلانات:',
+      'عدد العروض:',
+      'معرض الصور:',
+      'الفيديوهات:',
+    ]);
   });
 
   it('writes an unlimited allowance as the design does', () => {
@@ -31,6 +36,19 @@ describe('buildPlanLimitRows', () => {
     expect(buildPlanLimitRows(limits({ activeOffers: 1 }))[1].value).toBe('1 عرض نشط');
     expect(buildPlanLimitRows(limits({ activeOffers: 2 }))[1].value).toBe('2 عروض نشطة');
     expect(buildPlanLimitRows(limits({ activeOffers: 20 }))[1].value).toBe('20 عرضاً نشطاً');
+  });
+
+  it('counts videos the way Arabic does', () => {
+    expect(buildPlanLimitRows(limits({ videos: 1 }))[3].value).toBe('فيديو واحد');
+    expect(buildPlanLimitRows(limits({ videos: 2 }))[3].value).toBe('فيديوهان');
+    expect(buildPlanLimitRows(limits({ videos: 5 }))[3].value).toBe('حتى 5 فيديوهات');
+    expect(buildPlanLimitRows(limits({ videos: 20 }))[3].value).toBe('20 فيديو');
+  });
+
+  it('says a kind the plan leaves out is not available', () => {
+    const none = limits({ adsPerMonth: 0, activeOffers: 0, galleryImages: 0, videos: 0 });
+
+    expect(buildPlanLimitRows(none).map((row) => row.value)).toEqual(Array(4).fill('غير متاح'));
   });
 
   it('counts gallery images the way Arabic does', () => {

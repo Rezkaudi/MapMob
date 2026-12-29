@@ -3,6 +3,7 @@ import { PlanLimits } from '../models/plan-limits';
 /** Arabic switches the counted noun again above ten. */
 export const LAST_PLURAL_COUNT = 10;
 export const UNLIMITED_LABEL = 'غير محدود ⚡';
+const UNAVAILABLE_LABEL = 'غير متاح';
 
 /** One "label: value" line inside the card's grey limits box. */
 export interface PlanLimitRow {
@@ -34,8 +35,21 @@ function formatImages(count: number): string {
   return count <= LAST_PLURAL_COUNT ? `حتى ${count} صور` : `${count} صورة`;
 }
 
+function formatVideos(count: number): string {
+  if (count === 1) {
+    return 'فيديو واحد';
+  }
+  if (count === 2) {
+    return 'فيديوهان';
+  }
+  return count <= LAST_PLURAL_COUNT ? `حتى ${count} فيديوهات` : `${count} فيديو`;
+}
+
 function format(limit: number | null, words: (count: number) => string): string {
-  return limit === null ? UNLIMITED_LABEL : words(limit);
+  if (limit === null) {
+    return UNLIMITED_LABEL;
+  }
+  return limit === 0 ? UNAVAILABLE_LABEL : words(limit);
 }
 
 export function buildPlanLimitRows(limits: PlanLimits): readonly PlanLimitRow[] {
@@ -43,5 +57,6 @@ export function buildPlanLimitRows(limits: PlanLimits): readonly PlanLimitRow[] 
     { label: 'عدد الإعلانات:', value: format(limits.adsPerMonth, formatAds) },
     { label: 'عدد العروض:', value: format(limits.activeOffers, formatOffers) },
     { label: 'معرض الصور:', value: format(limits.galleryImages, formatImages) },
+    { label: 'الفيديوهات:', value: format(limits.videos, formatVideos) },
   ];
 }

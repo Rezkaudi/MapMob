@@ -9,8 +9,8 @@ describe('toMerchantOfferRow', () => {
       offer,
       initial: 'خ',
       scopeText: '3 منتجات',
-      startsText: '١٢ يناير ٢٠٢٤',
-      endsText: '٢٦ يناير ٢٠٢٤',
+      startsText: '12 يناير 2024',
+      endsText: '26 يناير 2024',
     });
   });
 });

@@ -69,7 +69,7 @@
               </div>
             </td>
             <td class="text-center whitespace-nowrap text-text-secondary">
-              {{ row.review.createdAt | arabicDate }}
+              {{ row.review.createdAt | latinDigitDate }}
             </td>
             <td class="ps-6 text-center">
               <app-report-status-pill [status]="row.review.reportStatus" />

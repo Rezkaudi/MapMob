@@ -12,7 +12,7 @@ import { MerchantMediaItem } from '../models/merchant-media-item';
 import { MerchantMediaLibrary } from '../models/merchant-media-library';
 import { toMediaCard } from './media-card-view';
 import { countMedia } from './media-count-tiles';
-import { describeMediaLimit, describeMediaQuota } from './media-quota';
+import { describeMediaLimit, describeMediaUsage } from './media-quota';
 import { describeMediaRoom } from './media-room';
 import { buildMediaTabs, filterMediaByTab } from './media-tabs';
 
@@ -39,13 +39,14 @@ export function withMediaLibrary() {
         tabs: computed(() => buildMediaTabs(items())),
         countTiles: computed(() => countMedia(items())),
         planName: computed(() => library()?.plan.name ?? ''),
-        quota: computed(() => {
+        usage: computed(() => {
           const loaded = library();
-          return loaded ? describeMediaQuota(loaded) : null;
+          return loaded ? describeMediaUsage(loaded) : [];
         }),
-        limitText: computed(() => {
-          const loaded = library();
-          return loaded ? describeMediaLimit(loaded) : '';
+        /** Null when pictures and videos have a cap each: their own cards say it. */
+        sharedLimitText: computed(() => {
+          const totalLimit = library()?.totalLimit ?? null;
+          return totalLimit === null ? null : describeMediaLimit(totalLimit);
         }),
         room,
         isFull: computed(() => room()?.isFull ?? false),

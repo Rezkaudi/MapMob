@@ -14,7 +14,16 @@ const UNCAPPED_QUOTA = {
   remainingChipTone: 'success',
 } as const;
 
-/** `limit` null is a plan with no cap. */
+const UNAVAILABLE_QUOTA = {
+  limitText: '/ غير متاح',
+  usedPercent: 0,
+  isFull: true,
+  remainingChipText: 'غير متاح في باقتك',
+  remainingChipTone: 'neutral',
+  notice: 'هذه الميزة غير متاحة في باقتك الحالية. رقِّ باقتك لاستخدامها.',
+} as const;
+
+/** `limit` null is a plan with no cap; 0 is a plan that leaves this kind out. */
 export function describePlanQuota(
   usedCount: number,
   limit: number | null,
@@ -22,6 +31,9 @@ export function describePlanQuota(
 ): PlanQuota {
   if (limit === null) {
     return { usedCount, ...UNCAPPED_QUOTA, notice: nouns.uncappedNotice };
+  }
+  if (limit === 0) {
+    return { usedCount, ...UNAVAILABLE_QUOTA };
   }
   const remainingCount = Math.max(0, limit - usedCount);
   const isFull = remainingCount === 0;

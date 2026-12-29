@@ -25,8 +25,8 @@ describe('PlanDowngradeDialog', () => {
 
     expect(columns[0].textContent).toContain('الباقة الحالية');
     expect(columns[1].textContent).toContain('الباقة الجديدة');
-    expect(columns[1].querySelectorAll('dd')[3].textContent.trim()).toBe('0 (غير متاحة)');
-    expect(columns[1].querySelectorAll('dd')[3].className).toContain('text-[#94A3B8]');
+    expect(columns[1].querySelectorAll('dd')[4].textContent.trim()).toBe('0 (غير متاحة)');
+    expect(columns[1].querySelectorAll('dd')[4].className).toContain('text-[#94A3B8]');
   });
 
   it('warns about what the place loses', () => {

@@ -69,6 +69,19 @@ describe('StatCard', () => {
     expect(chip.querySelector('app-icon')).toBeTruthy();
   });
 
+  it('draws a fall in red with the arrow pointing down', () => {
+    const fixture = TestBed.createComponent(StatCard);
+    fixture.componentRef.setInput('label', 'مشاهدات متجرك');
+    fixture.componentRef.setInput('value', 5);
+    fixture.componentRef.setInput('delta', '%60-');
+    fixture.componentRef.setInput('deltaTone', 'fall');
+    fixture.detectChanges();
+
+    const chip: HTMLElement = fixture.nativeElement.querySelector('[data-role="delta"]');
+    expect(chip.className).toContain('text-closed');
+    expect(chip.querySelector('app-icon')?.className).toContain('rotate-180');
+  });
+
   it('shows an alert as a red chip with a flag, and no alert chip otherwise', () => {
     const plain = TestBed.createComponent(HostComponent);
     plain.detectChanges();

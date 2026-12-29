@@ -34,6 +34,15 @@ describe('BillingCycleToggle', () => {
     expect(fixture.nativeElement.textContent).not.toContain('خصم 20%');
   });
 
+  it('draws no badge when there is no saving to promise', () => {
+    const fixture = TestBed.createComponent(BillingCycleToggle);
+    fixture.componentRef.setInput('value', 'monthly');
+    fixture.componentRef.setInput('savingLabel', null);
+    fixture.detectChanges();
+
+    expect(buttonsOf(fixture.nativeElement)[1].querySelectorAll('span')).toHaveLength(1);
+  });
+
   it('raises only the chosen cycle onto a white card', () => {
     const buttons = buttonsOf(render().nativeElement);
 

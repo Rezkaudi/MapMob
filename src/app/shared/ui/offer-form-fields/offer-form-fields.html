@@ -41,13 +41,16 @@
     [isRequired]="true"
     [error]="errors().discountPercent"
   >
+    <!-- A wheel turn over a focused number box changes its value, so the box lets go. -->
     <input
+      #discountBox
       id="offer-discount"
       type="number"
       min="1"
       max="100"
       inputmode="numeric"
       placeholder="30%"
+      (wheel)="discountBox.blur()"
       [formControl]="form().controls.discountPercent"
       [class]="controlClasses.text"
       [attr.aria-invalid]="errors().discountPercent !== null"

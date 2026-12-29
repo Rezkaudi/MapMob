@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { formatReviewRating } from '../../../../shared/formatting/review-rating-label';
-import { ArabicDatePipe } from '../../../../shared/pipes/arabic-date.pipe';
+import { LatinDigitDatePipe } from '../../../../shared/pipes/latin-digit-date.pipe';
 import { AppIcon } from '../../../../shared/ui/app-icon/app-icon';
 import { FormDialogFrame } from '../../../../shared/ui/form-dialog-frame/form-dialog-frame';
 import { StarRating } from '../../../../shared/ui/star-rating/star-rating';
@@ -12,7 +12,7 @@ const TOP_RATING_LABEL = '/5.0';
 /** "تفاصيل المراجعة": the whole comment, with a way on to report it. */
 @Component({
   selector: 'app-review-details-dialog',
-  imports: [AppIcon, ArabicDatePipe, FormDialogFrame, StarRating],
+  imports: [AppIcon, LatinDigitDatePipe, FormDialogFrame, StarRating],
   templateUrl: './review-details-dialog.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

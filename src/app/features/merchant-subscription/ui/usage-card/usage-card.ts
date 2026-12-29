@@ -20,6 +20,20 @@ const NEAR_LIMIT_SKIN = {
   noteIconColour: 'text-[#B45309]',
 };
 
+const UNAVAILABLE_SKIN = {
+  ...ROOMY_SKIN,
+  noteIcon: 'info-circle-filled',
+  noteIconSize: 12,
+  noteIconColour: 'text-text-secondary',
+};
+
+function skinOf({ isAvailable, isNearLimit }: UsageCardView) {
+  if (!isAvailable) {
+    return UNAVAILABLE_SKIN;
+  }
+  return isNearLimit ? NEAR_LIMIT_SKIN : ROOMY_SKIN;
+}
+
 /** One "استخدام الباقة" card: count, share, bar and what is left. */
 @Component({
   selector: 'app-usage-card',
@@ -31,7 +45,5 @@ const NEAR_LIMIT_SKIN = {
 export class UsageCard {
   readonly card = input.required<UsageCardView>();
 
-  protected readonly skin = computed(() =>
-    this.card().isNearLimit ? NEAR_LIMIT_SKIN : ROOMY_SKIN,
-  );
+  protected readonly skin = computed(() => skinOf(this.card()));
 }

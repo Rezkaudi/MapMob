@@ -55,8 +55,8 @@ describe('MerchantOfferTable', () => {
     );
     expect(cellTexts(rows[0]).slice(2, 6)).toEqual([
       '3 منتجات',
-      '١٢ يناير ٢٠٢٤',
-      '٢٦ يناير ٢٠٢٤',
+      '12 يناير 2024',
+      '26 يناير 2024',
       'نشط',
     ]);
     expect(rows[0].querySelector('[data-role="offer-initial"]')?.textContent?.trim()).toBe('خ');

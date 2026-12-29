@@ -15,23 +15,26 @@
 @if (store.error(); as error) {
   <app-error-state class="mt-10" [message]="error" (retry)="store.load()" />
 } @else if (store.library()) {
-  <!-- RTL grid: the 8-column usage card comes first, so it takes the right-hand side. -->
+  <!-- RTL grid: the pictures card, or the one shared card, comes first and sits on the right. -->
   <div
     data-role="quota-grid"
     class="mt-10 grid auto-rows-[minmax(172px,auto)] grid-cols-12 items-start gap-2"
   >
-    @if (store.quota(); as quota) {
+    @for (usage of store.usage(); track usage.title) {
       <app-plan-usage-card
-        class="col-span-12 xl:col-span-8"
-        title="الوسائط المستخدمة"
+        class="col-span-12"
+        [class]="store.sharedLimitText() ? 'xl:col-span-8' : 'xl:col-span-6'"
+        [title]="usage.title"
         [planName]="store.planName()"
-        [quota]="quota"
+        [quota]="usage.quota"
       />
+    }
+    @if (store.sharedLimitText(); as limitText) {
       <app-distribution-card
         class="col-span-12 xl:col-span-4"
         heading="توزيع الوسائط"
         [tiles]="store.countTiles()"
-        [limitText]="store.limitText()"
+        [limitText]="limitText"
       />
     }
   </div>

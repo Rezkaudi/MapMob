@@ -56,11 +56,12 @@ describe('plan cards', () => {
     expect(yearlyBasic.priceNote).toBe('تجدد سنوياً بالدفع النقدي المعتمد');
   });
 
-  it('lists the ads, offers and pictures limits', () => {
+  it('lists the ads, offers, pictures and videos limits', () => {
     expect(featured.limitRows.map((row) => row.value)).toEqual([
       'غير محدود ⚡',
       'غير محدود ⚡',
       '100 صورة',
+      'غير محدود ⚡',
     ]);
   });
 

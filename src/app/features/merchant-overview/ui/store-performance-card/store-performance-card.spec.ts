@@ -21,7 +21,7 @@ describe('StorePerformanceCard', () => {
     const tabs = [...element.querySelectorAll('button[aria-pressed]')].map((tab) =>
       tab.textContent!.trim(),
     );
-    expect(tabs).toEqual(['اسبوعي', 'شهري', 'سنوي']);
+    expect(tabs).toEqual(['أسبوعي', 'شهري', 'سنوي']);
     expect(element.querySelector('app-icon[name="calendar"]')).toBeNull();
   });
 

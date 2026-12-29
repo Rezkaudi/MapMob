@@ -3,80 +3,82 @@ import {
   buildMediaLibrary,
   buildMediaVideo,
 } from '../testing/merchant-media-fixture';
-import {
-  describeMediaDialogNotice,
-  describeMediaLimit,
-  describeMediaQuota,
-  totalMediaLimit,
-} from './media-quota';
+import { describeMediaDialogNotice, describeMediaLimit, describeMediaUsage } from './media-quota';
 
 const LIBRARY = buildMediaLibrary({
-  imageLimit: 4,
+  imageLimit: 10,
   videoLimit: 1,
-  items: [buildMediaItem({ id: '1' }), buildMediaItem({ id: '2' }), buildMediaVideo()],
+  items: [buildMediaItem({ id: '1' })],
 });
+const SHARED_CAP = { ...LIBRARY, imageLimit: null, videoLimit: null, totalLimit: 5 };
 
-describe('totalMediaLimit', () => {
-  it('adds the picture and video limits into the one number the page shows', () => {
-    expect(totalMediaLimit(LIBRARY)).toBe(5);
-  });
+describe('describeMediaUsage', () => {
+  it('counts pictures and videos apart, each against its own cap', () => {
+    const [images, videos] = describeMediaUsage(LIBRARY);
 
-  it('uses the shared cap when the plan has one', () => {
-    expect(
-      totalMediaLimit({ ...LIBRARY, imageLimit: null, videoLimit: null, totalLimit: 20 }),
-    ).toBe(20);
-  });
-
-  it('is null when either kind has no cap', () => {
-    expect(totalMediaLimit({ ...LIBRARY, videoLimit: null })).toBeNull();
-  });
-});
-
-describe('describeMediaQuota', () => {
-  it('writes the usage card of the frame', () => {
-    const quota = describeMediaQuota(LIBRARY);
-
-    expect(quota.usedCount).toBe(3);
-    expect(quota.limitText).toBe('/ 5 وسائط مستخدمة');
-    expect(quota.usedPercent).toBe(60);
-    expect(quota.remainingChipText).toBe('متبقي لك وسيطان');
-    expect(quota.notice).toBe('متبقي لك وسيطان ضمن باقتك الحالية قبل الوصول للحد المتاح.');
-  });
-
-  it('says so when the plan has no cap', () => {
-    expect(describeMediaQuota({ ...LIBRARY, imageLimit: null }).notice).toBe(
-      'باقتك الحالية لا تحدّ عدد الصور والفيديوهات.',
+    expect(images.title).toBe('الصور المستخدمة');
+    expect(images.quota).toEqual(
+      expect.objectContaining({
+        usedCount: 1,
+        limitText: '/ 10 صور',
+        remainingChipText: 'متبقي لك 9 صور',
+      }),
     );
+    expect(videos.title).toBe('الفيديوهات المستخدمة');
+    expect(videos.quota).toEqual(
+      expect.objectContaining({
+        usedCount: 0,
+        limitText: '/ فيديو واحد',
+        remainingChipText: 'متبقي لك فيديو واحد',
+      }),
+    );
+  });
+
+  it('keeps the picture cap when only videos have none', () => {
+    const [images, videos] = describeMediaUsage({ ...LIBRARY, videoLimit: null });
+
+    expect(images.quota.limitText).toBe('/ 10 صور');
+    expect(videos.quota.notice).toBe('باقتك الحالية لا تحدّ عدد الفيديوهات.');
+  });
+
+  it('counts everything together when the plan has one shared cap', () => {
+    const items = [...LIBRARY.items, buildMediaVideo()];
+
+    const usage = describeMediaUsage({ ...SHARED_CAP, items });
+
+    expect(usage.map(({ title }) => title)).toEqual(['الوسائط المستخدمة']);
+    expect(usage[0].quota.usedCount).toBe(2);
+    expect(usage[0].quota.limitText).toBe('/ 5 وسائط مستخدمة');
   });
 });
 
 describe('describeMediaLimit', () => {
-  it('writes the line under the count tiles', () => {
-    expect(describeMediaLimit(LIBRARY)).toBe('الحد المسموح 5 وسائط');
-  });
-
-  it('says there is no cap', () => {
-    expect(describeMediaLimit({ ...LIBRARY, videoLimit: null })).toBe('الحد المسموح بلا حد');
+  it('writes the shared cap under the count tiles', () => {
+    expect(describeMediaLimit(5)).toBe('الحد المسموح 5 وسائط');
   });
 });
 
 describe('describeMediaDialogNotice', () => {
-  it('writes the grey line at the top of the add dialog', () => {
+  it('says how many of each kind are left', () => {
     expect(describeMediaDialogNotice(LIBRARY)).toBe(
-      'متبقي لديك وسيطان ضمن الباقة المجانية (الحد المسموح 5 وسائط)',
+      'متبقي لديك 9 صور وفيديو واحد ضمن الباقة المجانية',
     );
   });
 
-  it('counts past two with the plural', () => {
-    const empty = { ...LIBRARY, items: [] };
-
-    expect(describeMediaDialogNotice(empty)).toBe(
-      'متبقي لديك 5 وسائط ضمن الباقة المجانية (الحد المسموح 5 وسائط)',
+  it('names the kind that has no cap', () => {
+    expect(describeMediaDialogNotice({ ...LIBRARY, videoLimit: null })).toBe(
+      'متبقي لديك 9 صور وفيديوهات بلا حد ضمن الباقة المجانية',
     );
   });
 
-  it('says there is no cap', () => {
-    expect(describeMediaDialogNotice({ ...LIBRARY, imageLimit: null })).toBe(
+  it('counts the shared cap together', () => {
+    expect(describeMediaDialogNotice(SHARED_CAP)).toBe(
+      'متبقي لديك 4 وسائط ضمن الباقة المجانية (الحد المسموح 5 وسائط)',
+    );
+  });
+
+  it('says there is no cap when neither kind has one', () => {
+    expect(describeMediaDialogNotice({ ...LIBRARY, imageLimit: null, videoLimit: null })).toBe(
       'باقتك الحالية لا تحدّ عدد الصور والفيديوهات.',
     );
   });

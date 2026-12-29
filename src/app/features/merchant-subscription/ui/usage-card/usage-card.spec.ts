@@ -10,6 +10,7 @@ const ROOMY: UsageCardView = {
   usedPercent: 75,
   percentText: '75%',
   isNearLimit: false,
+  isAvailable: true,
   note: 'متبقي 5 صور للرفع.',
 };
 
@@ -47,6 +48,13 @@ describe('UsageCard', () => {
 
     expect(element.querySelector('[role="progressbar"] > div')?.className).toContain('bg-accent');
     expect(element.querySelector('[data-role="note"]')?.className).toContain('text-[#B45309]');
+    expect(element.innerHTML).toContain('info-circle-filled');
+  });
+
+  it('has no green tick on a kind the plan leaves out', () => {
+    const element = render({ ...ROOMY, isAvailable: false });
+
+    expect(element.innerHTML).not.toContain('check-circle-line');
     expect(element.innerHTML).toContain('info-circle-filled');
   });
 

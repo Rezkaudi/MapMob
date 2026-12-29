@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { ArabicDatePipe } from '../../../../shared/pipes/arabic-date.pipe';
+import { LatinDigitDatePipe } from '../../../../shared/pipes/latin-digit-date.pipe';
 import { TableEmpty } from '../../../../shared/ui/table-empty/table-empty';
 import { TableSkeleton } from '../../../../shared/ui/table-skeleton/table-skeleton';
 import { OwnerReview } from '../../models/owner-review';
@@ -23,7 +23,7 @@ interface OwnerReviewRow {
 
 @Component({
   selector: 'app-owner-review-table',
-  imports: [ArabicDatePipe, ReportStatusPill, ReviewRowMenu, TableEmpty, TableSkeleton],
+  imports: [LatinDigitDatePipe, ReportStatusPill, ReviewRowMenu, TableEmpty, TableSkeleton],
   templateUrl: './owner-review-table.html',
   host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,

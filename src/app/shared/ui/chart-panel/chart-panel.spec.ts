@@ -6,7 +6,7 @@ import { ChartPeriodOption } from './chart-period-option';
 
 const PERIODS: readonly ChartPeriodOption[] = [
   { value: 'daily', label: 'يومي' },
-  { value: 'weekly', label: 'اسبوعي' },
+  { value: 'weekly', label: 'أسبوعي' },
   { value: 'monthly', label: 'شهري' },
 ];
 
@@ -57,7 +57,7 @@ describe('ChartPanel', () => {
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('الإيرادات');
     expect(text).toContain('يومي');
-    expect(text).toContain('اسبوعي');
+    expect(text).toContain('أسبوعي');
     expect(text).toContain('شهري');
   });
 

@@ -11,10 +11,11 @@ import { MerchantSubscriptionPage } from './merchant-subscription-page';
 class FakeRepository extends MerchantSubscriptionRepository {
   failure: Error | null = null;
   isPending = false;
+  overview = buildOverview();
 
   getOverview(): Observable<MerchantSubscriptionOverview> {
     if (this.isPending) return NEVER;
-    return this.failure ? throwError(() => this.failure) : of(buildOverview());
+    return this.failure ? throwError(() => this.failure) : of(this.overview);
   }
   requestPlanChange(draft: PlanChangeDraft): Observable<PlanChangeRequest> {
     return of({
@@ -53,7 +54,7 @@ describe('MerchantSubscriptionPage', () => {
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('الاشتراكات و الباقات');
     expect(element.querySelector('app-subscription-hero-card')).toBeTruthy();
-    expect(element.querySelectorAll('app-usage-card')).toHaveLength(5);
+    expect(element.querySelectorAll('app-usage-card')).toHaveLength(6);
     expect(element.querySelectorAll('app-plan-offer-card')).toHaveLength(3);
     expect(element.querySelectorAll('app-subscription-history-table tbody tr')).toHaveLength(2);
     expect(
@@ -74,6 +75,16 @@ describe('MerchantSubscriptionPage', () => {
     expect(
       fixture.nativeElement.querySelector('app-plan-offer-card [data-role="period"]').textContent,
     ).toContain('سنوياً');
+  });
+
+  it('promises no yearly saving when no plan has a yearly price', () => {
+    const fixture = render((repository) => {
+      const plans = repository.overview.plans.map((plan) => ({ ...plan, yearlyPrice: null }));
+      repository.overview = { ...repository.overview, plans };
+    });
+    const toggle: HTMLElement = fixture.nativeElement.querySelector('app-billing-cycle-toggle');
+
+    expect(toggle.textContent).not.toContain('وفر');
   });
 
   it('opens the details from the hero and closes them', () => {

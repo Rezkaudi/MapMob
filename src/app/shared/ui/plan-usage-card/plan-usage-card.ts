@@ -8,6 +8,7 @@ const SUBSCRIPTION_ROUTE = '/merchant/subscription';
 const CHIP_BACKGROUNDS: Record<PlanQuotaTone, string> = {
   success: 'bg-status-success',
   error: 'bg-error',
+  neutral: 'bg-text-secondary',
 };
 
 /** The stories frame sets the plan pill 16px from the title; the other pages 4px. */

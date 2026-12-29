@@ -74,6 +74,7 @@ export function buildOverview(
     usage: {
       products: { used: 8, limit: 10 },
       galleryImages: { used: 15, limit: 20 },
+      videos: { used: 0, limit: 1 },
       activeOffers: { used: 2, limit: 5 },
       adsThisMonth: { used: 2, limit: 5 },
       activeStories: { used: 1, limit: 2 },

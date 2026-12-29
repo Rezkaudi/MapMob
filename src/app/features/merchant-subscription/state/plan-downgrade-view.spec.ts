@@ -20,10 +20,11 @@ describe('plan downgrade view', () => {
     expect(view.current.rows.map((row) => [row.label, row.value])).toEqual([
       ['عدد المنتجات والخدمات:', '10'],
       ['عدد الصور:', '20'],
+      ['عدد الفيديوهات:', '1'],
       ['عدد العروض:', '5'],
       ['عدد الإعلانات:', '5'],
     ]);
-    expect(view.target.rows.map((row) => row.value)).toEqual(['3', '5', '1', '1']);
+    expect(view.target.rows.map((row) => row.value)).toEqual(['3', '5', '0 (غير متاحة)', '1', '1']);
   });
 
   it('greys out a limit the new plan takes away, and spells out no cap', () => {
@@ -35,7 +36,7 @@ describe('plan downgrade view', () => {
       value: 'غير محدود',
       isUnavailable: false,
     });
-    expect(rows[3]).toEqual({
+    expect(rows[4]).toEqual({
       label: 'عدد الإعلانات:',
       value: '0 (غير متاحة)',
       isUnavailable: true,

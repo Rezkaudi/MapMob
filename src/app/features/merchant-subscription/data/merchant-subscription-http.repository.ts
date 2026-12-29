@@ -48,6 +48,7 @@ export class MerchantSubscriptionHttpRepository implements MerchantSubscriptionR
       usage: {
         products: toUsageCount(live.usage.productsAndServices),
         galleryImages: toUsageCount(live.usage.media.imageQuota ?? live.usage.media),
+        videos: live.usage.media.videoQuota ? toUsageCount(live.usage.media.videoQuota) : null,
         activeOffers: toUsageCount(live.usage.offers),
         adsThisMonth: toUsageCount(live.usage.ads),
         activeStories: toUsageCount(live.usage.stories),

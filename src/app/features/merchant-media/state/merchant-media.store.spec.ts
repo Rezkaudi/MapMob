@@ -66,8 +66,7 @@ describe('MerchantMediaStore', () => {
     expect(store.tabs().map((tab) => tab.count)).toEqual([3, 2, 1]);
     expect(store.countTiles().map((tile) => tile.count)).toEqual([2, 1]);
     expect(store.planName()).toBe('الباقة المجانية');
-    expect(store.quota()?.limitText).toBe('/ 5 وسائط مستخدمة');
-    expect(store.limitText()).toBe('الحد المسموح 5 وسائط');
+    expect(store.usage().map(({ quota }) => quota.limitText)).toEqual(['/ 4 صور', '/ فيديو واحد']);
     expect(store.hasNoMedia()).toBe(false);
   });
 
@@ -101,7 +100,7 @@ describe('MerchantMediaStore', () => {
       startKind: 'image',
       canAddImage: true,
       canAddVideo: false,
-      notice: 'متبقي لديك وسيطان ضمن الباقة المجانية (الحد المسموح 5 وسائط)',
+      notice: 'متبقي لديك صورتان و0 فيديوهات ضمن الباقة المجانية',
     });
 
     store.closeDialog();

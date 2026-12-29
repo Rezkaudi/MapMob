@@ -9,5 +9,7 @@ export interface UsageCardView {
   /** Empty when the plan does not cap this kind. */
   readonly percentText: string;
   readonly isNearLimit: boolean;
+  /** False when the plan leaves this kind out. */
+  readonly isAvailable: boolean;
   readonly note: string;
 }

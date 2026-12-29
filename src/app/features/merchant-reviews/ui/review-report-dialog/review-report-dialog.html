@@ -15,7 +15,7 @@
           {{ review().author.name }}
         </h3>
         <span class="text-[11px]/[20px] text-text-secondary">{{
-          review().createdAt | arabicDate
+          review().createdAt | latinDigitDate
         }}</span>
       </div>
       @if (review().rating; as rating) {

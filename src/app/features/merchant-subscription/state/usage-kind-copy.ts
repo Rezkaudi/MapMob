@@ -28,6 +28,13 @@ export const USAGE_KIND_COPY: Record<keyof PlanUsage, UsageKindCopy> = {
     remainingWords: { one: 'صورة واحدة', two: 'صورتان', few: 'صور', many: 'صورة' },
     roomyNoteEnding: ' للرفع',
   },
+  videos: {
+    title: 'الفيديوهات',
+    iconName: 'video',
+    limitWords: { one: 'فيديو', two: 'فيديوهين', few: 'فيديوهات', many: 'فيديو' },
+    remainingWords: { one: 'فيديو واحد', two: 'فيديوهان', few: 'فيديوهات', many: 'فيديو' },
+    roomyNoteEnding: ' للرفع',
+  },
   activeOffers: {
     title: 'العروض الترويجية',
     iconName: 'offers',
@@ -44,12 +51,7 @@ export const USAGE_KIND_COPY: Record<keyof PlanUsage, UsageKindCopy> = {
     title: 'الإعلانات',
     iconName: 'ads',
     limitWords: { one: 'إعلان', two: 'إعلانين', few: 'إعلانات', many: 'إعلاناً' },
-    remainingWords: {
-      one: 'إعلان نشط واحد',
-      two: 'إعلانان نشطان',
-      few: 'إعلانات نشطة',
-      many: 'إعلاناً نشطاً',
-    },
+    remainingWords: { one: 'إعلان واحد', two: 'إعلانان', few: 'إعلانات', many: 'إعلاناً' },
     roomyNoteEnding: '',
   },
   activeStories: {

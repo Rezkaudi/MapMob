@@ -6,7 +6,7 @@ export function countOffers(offers: readonly MerchantOffer[]): readonly CountTil
   const countWith = (status: MerchantOffer['status']) =>
     offers.filter((offer) => offer.status === status).length;
   return [
-    { label: 'إجمالي العروض منذ الانضمام', count: offers.length },
+    { label: 'إجمالي العروض', count: offers.length },
     { label: 'العروض النشطة', count: countWith('active') },
     { label: 'العروض المنتهية', count: countWith('expired') },
   ];

@@ -36,7 +36,7 @@ describe('PlanOfferCard', () => {
   it('lists the limits, label first so RTL puts it on the right', () => {
     const rows = render(BASIC).nativeElement.querySelectorAll('[data-role="limit-row"]');
 
-    expect(rows).toHaveLength(3);
+    expect(rows).toHaveLength(4);
     expect(rows[0].children[0].textContent.trim()).toBe('عدد الإعلانات:');
     expect(rows[0].children[1].textContent.trim()).toBe('5 إعلانات شهرياً');
   });

@@ -69,9 +69,14 @@ describe('buildPlanCardView', () => {
     expect(view.subscriberLine).toBe('210 شركات مميزة مشتركة');
   });
 
-  it('lists the three shared limit rows only, as the new design drops the stories cap', () => {
+  it('lists the four shared limit rows only, as the new design drops the stories cap', () => {
     const rows = buildPlanCardView(plan()).limitRows;
 
-    expect(rows.map((row) => row.label)).toEqual(['عدد الإعلانات:', 'عدد العروض:', 'معرض الصور:']);
+    expect(rows.map((row) => row.label)).toEqual([
+      'عدد الإعلانات:',
+      'عدد العروض:',
+      'معرض الصور:',
+      'الفيديوهات:',
+    ]);
   });
 });

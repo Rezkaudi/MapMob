@@ -29,9 +29,10 @@
         @if (delta(); as deltaLabel) {
           <span
             data-role="delta"
-            class="flex items-center gap-0.5 rounded-2xl bg-status-success/16 px-1 py-0.5 text-[12px]/[16px] font-medium text-status-success"
+            class="flex items-center gap-0.5 rounded-2xl px-1 py-0.5 text-[12px]/[16px] font-medium"
+            [class]="deltaClasses().chip"
           >
-            <app-icon name="arrow-up" [size]="14" />
+            <app-icon name="arrow-up" [size]="14" [class]="deltaClasses().arrow" />
             <bdi>{{ deltaLabel }}</bdi>
           </span>
         }

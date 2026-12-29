@@ -39,10 +39,16 @@ describe('describePlanQuota', () => {
     expect(full.notice).toBe('وصلت للحد المتاح في باقتك الحالية. رقِّ باقتك لإضافة المزيد.');
   });
 
-  it('treats a plan that allows none as full rather than dividing by zero', () => {
-    expect(describePlanQuota(0, 0, OFFER_NOUNS)).toEqual(
-      expect.objectContaining({ usedPercent: 100, isFull: true }),
-    );
+  it('says a kind the plan leaves out is not available, not that its limit was reached', () => {
+    expect(describePlanQuota(0, 0, OFFER_NOUNS)).toEqual({
+      usedCount: 0,
+      limitText: '/ غير متاح',
+      usedPercent: 0,
+      isFull: true,
+      remainingChipText: 'غير متاح في باقتك',
+      remainingChipTone: 'neutral',
+      notice: 'هذه الميزة غير متاحة في باقتك الحالية. رقِّ باقتك لاستخدامها.',
+    });
   });
 
   it('describes a plan with no cap (a null limit) as never full', () => {

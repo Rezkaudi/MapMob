@@ -85,13 +85,13 @@ describe('ReportOverview', () => {
       );
 
     expect(tabsOf('نمو المستخدمين و التفاعل')).toEqual([
-      ['اسبوعي', 'true'],
+      ['أسبوعي', 'true'],
       ['شهري', 'false'],
       ['سنوي', 'false'],
     ]);
     expect(tabsOf('الإيرادات')).toEqual([
       ['يومي', 'false'],
-      ['اسبوعي', 'false'],
+      ['أسبوعي', 'false'],
       ['شهري', 'true'],
     ]);
   });

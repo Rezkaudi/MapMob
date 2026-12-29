@@ -55,6 +55,17 @@ function labels(element: HTMLElement): string[] {
 }
 
 describe('OfferFormFields', () => {
+  it('lets go of the discount box on a wheel turn, so scrolling cannot change the number', () => {
+    const { element } = render();
+    document.body.append(element);
+    const discount = element.querySelector('#offer-discount') as HTMLInputElement;
+    discount.focus();
+
+    discount.dispatchEvent(new WheelEvent('wheel'));
+
+    expect(document.activeElement).not.toBe(discount);
+  });
+
   it('lays the admin fields out in the frame order: names, place and discount, category and status', () => {
     const { element } = render();
     const grid = element.querySelector('[data-role="offer-fields"]') as HTMLElement;

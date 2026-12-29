@@ -48,7 +48,7 @@ describe('OwnerReviewTable', () => {
     expect(rating).toBe('5.0');
     expect(comment).toContain(AHMAD.comment);
     expect(comment).toContain('عرض المراجعة كاملة');
-    expect(date).toBe('١٢ يناير ٢٠٢٤');
+    expect(date).toBe('12 يناير 2024');
     expect(status).toBe('غير مبلغ عنه');
     expect(cellsOf(rows[1])[2]).toBe('—');
   });

@@ -123,6 +123,7 @@ describe('MerchantSubscriptionHttpRepository', () => {
     expect(overview.usage).toEqual({
       products: { used: 3, limit: 100 },
       galleryImages: { used: 1, limit: 20 },
+      videos: null,
       activeOffers: { used: 2, limit: 5 },
       adsThisMonth: { used: 0, limit: 10 },
       activeStories: { used: 2, limit: 20 },
@@ -175,6 +176,23 @@ describe('MerchantSubscriptionHttpRepository', () => {
     });
 
     expect((await response).usage.galleryImages).toEqual({ used: 1, limit: 20 });
+  });
+
+  it('counts videos against their own cap', async () => {
+    const response = firstValueFrom(repository.getOverview());
+    const media = { used: 1, limit: 11, videoQuota: { used: 0, limit: 1 } };
+
+    http.expectOne(SUBSCRIPTION_URL).flush({
+      data: {
+        current: null,
+        history: [],
+        availablePlans: [],
+        usage: { ...USAGE, media },
+        requests: [],
+      },
+    });
+
+    expect((await response).usage.videos).toEqual({ used: 0, limit: 1 });
   });
 
   it('stands in a "بدون باقة" record that has run out while the place has no plan', async () => {

@@ -17,6 +17,7 @@ import { buildHistoryRows } from './history-rows';
 import { buildPlanCards } from './plan-cards';
 import { buildSubscriptionHero } from './subscription-hero';
 import { buildUsageCards } from './usage-cards';
+import { yearlySavingLabel } from './yearly-saving-label';
 
 interface SubscriptionOverviewState {
   readonly overview: MerchantSubscriptionOverview | null;
@@ -40,6 +41,7 @@ export function withSubscriptionOverview() {
         const loaded = overview();
         return loaded ? buildUsageCards(loaded.usage) : [];
       }),
+      yearlySaving: computed(() => yearlySavingLabel(overview()?.plans ?? [])),
       planCards: computed(() => {
         const loaded = overview();
         return loaded ? buildPlanCards(loaded, cycle()) : [];

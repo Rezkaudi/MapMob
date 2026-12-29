@@ -12,6 +12,7 @@ import { priceForCycle } from './plan-price';
 const COMPARED_LIMITS: readonly { key: keyof MerchantPlanLimits; label: string }[] = [
   { key: 'products', label: 'عدد المنتجات والخدمات:' },
   { key: 'galleryImages', label: 'عدد الصور:' },
+  { key: 'videos', label: 'عدد الفيديوهات:' },
   { key: 'activeOffers', label: 'عدد العروض:' },
   { key: 'adsPerMonth', label: 'عدد الإعلانات:' },
 ];

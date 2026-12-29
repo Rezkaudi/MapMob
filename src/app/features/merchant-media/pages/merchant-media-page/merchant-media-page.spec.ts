@@ -52,28 +52,34 @@ function build(configure: (repository: FakeRepository) => void = () => undefined
 const hostOf = (fixture: ReturnType<typeof build>): HTMLElement => fixture.nativeElement;
 
 describe('MerchantMediaPage', () => {
-  it('shows the header, the usage card, the distribution card, the tabs and the grid', () => {
+  it('shows the header, a usage card per kind, the tabs and the grid', () => {
     const host = hostOf(build());
 
     expect(host.querySelector('h1')?.textContent?.trim()).toBe('الصور و الوسائط');
     expect(host.textContent).toContain(
       'إدارة الصور والوسائط الخاصة بمكانك و التي تظهر للمستخدمين على المنصة',
     );
-    expect(host.querySelector('app-plan-usage-card')?.textContent).toContain('الوسائط المستخدمة');
-    expect(host.querySelector('app-distribution-card')?.textContent).toContain(
-      'الحد المسموح 5 وسائط',
-    );
+    const [images, videos] = host.querySelectorAll('app-plan-usage-card');
+    expect(images.textContent).toContain('الصور المستخدمة');
+    expect(videos.textContent).toContain('الفيديوهات المستخدمة');
+    expect(host.querySelector('app-distribution-card')).toBeNull();
     expect(host.querySelectorAll('app-media-tabs [role="tab"]')).toHaveLength(3);
     expect(host.querySelectorAll('app-media-card')).toHaveLength(3);
     expect(host.querySelector('app-media-add-tile')).not.toBeNull();
   });
 
-  it('puts the usage card on the right with 8 columns and the tiles on 4', () => {
-    const grid = hostOf(build()).querySelector('[data-role="quota-grid"]')!;
+  it('puts one shared usage card on the right with 8 columns and the tiles on 4', () => {
+    const host = hostOf(
+      build((fake) => {
+        fake.library = { ...fake.library, imageLimit: null, videoLimit: null, totalLimit: 5 };
+      }),
+    );
+    const grid = host.querySelector('[data-role="quota-grid"]')!;
 
     expect(grid.children[0].tagName).toBe('APP-PLAN-USAGE-CARD');
     expect(grid.children[0].className).toContain('xl:col-span-8');
     expect(grid.children[1].className).toContain('xl:col-span-4');
+    expect(grid.children[1].textContent).toContain('الحد المسموح 5 وسائط');
   });
 
   it('filters the grid by tab', () => {

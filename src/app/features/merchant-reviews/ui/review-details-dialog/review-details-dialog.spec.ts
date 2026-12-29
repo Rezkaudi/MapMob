@@ -27,7 +27,7 @@ describe('ReviewDetailsDialog', () => {
 
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('تفاصيل المراجعة');
     expect(element.querySelector('[data-role="author"]')?.textContent?.trim()).toBe('أحمد محمد');
-    expect(element.querySelector('[data-role="date"]')?.textContent?.trim()).toBe('١٥ سبتمبر ٢٠٢٦');
+    expect(element.querySelector('[data-role="date"]')?.textContent?.trim()).toBe('15 سبتمبر 2026');
     expect(element.querySelector('[data-role="score"]')?.textContent?.trim()).toBe('5.0');
     expect(element.querySelector('[role="img"]')?.getAttribute('aria-label')).toBe('5 من 5 نجوم');
     expect(element.querySelector('[data-role="comment"]')?.textContent).toContain(AHMAD.comment);

@@ -10,8 +10,11 @@ export interface LiveOwnerSubscriptionOverview {
   readonly availablePlans: readonly LiveOwnerPlan[];
   readonly usage: {
     readonly productsAndServices: LiveOwnerUsageCount;
-    /** `limit` adds pictures and videos together; the picture cap sits in `imageQuota`. */
-    readonly media: LiveOwnerUsageCount & { readonly imageQuota?: LiveOwnerUsageCount };
+    /** `limit` adds pictures and videos together; each kind has its own cap beside it. */
+    readonly media: LiveOwnerUsageCount & {
+      readonly imageQuota?: LiveOwnerUsageCount;
+      readonly videoQuota?: LiveOwnerUsageCount;
+    };
     readonly offers: LiveOwnerUsageCount;
     readonly ads: LiveOwnerUsageCount;
     readonly stories: LiveOwnerUsageCount;

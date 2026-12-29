@@ -11,7 +11,7 @@ describe('countOffers', () => {
     ];
 
     expect(countOffers(offers)).toEqual([
-      { label: 'إجمالي العروض منذ الانضمام', count: 4 },
+      { label: 'إجمالي العروض', count: 4 },
       { label: 'العروض النشطة', count: 2 },
       { label: 'العروض المنتهية', count: 1 },
     ]);
