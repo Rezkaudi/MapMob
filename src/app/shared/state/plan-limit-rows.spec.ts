@@ -34,7 +34,7 @@ describe('buildPlanLimitRows', () => {
 
   it('counts offers the way Arabic does', () => {
     expect(buildPlanLimitRows(limits({ activeOffers: 1 }))[1].value).toBe('عرض نشط واحد');
-    expect(buildPlanLimitRows(limits({ activeOffers: 2 }))[1].value).toBe('2 عروض نشطة');
+    expect(buildPlanLimitRows(limits({ activeOffers: 2 }))[1].value).toBe('عرضان نشطان');
     expect(buildPlanLimitRows(limits({ activeOffers: 20 }))[1].value).toBe('20 عرضاً نشطاً');
   });
 

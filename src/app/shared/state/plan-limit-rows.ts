@@ -25,6 +25,9 @@ function formatOffers(count: number): string {
   if (count === 1) {
     return 'عرض نشط واحد';
   }
+  if (count === 2) {
+    return 'عرضان نشطان';
+  }
   return count <= LAST_PLURAL_COUNT ? `${count} عروض نشطة` : `${count} عرضاً نشطاً`;
 }
 

@@ -4,6 +4,8 @@ import { UsageCardView } from '../models/usage-card-view';
 import { UsageCount } from '../models/usage-count';
 import { USAGE_KIND_COPY, UsageKindCopy } from './usage-kind-copy';
 
+/** Arabic says two by the noun alone. */
+const TWO = 2;
 const FULL_PERCENT = 100;
 /** The frame turns the products card amber at 80%. */
 const NEAR_LIMIT_PERCENT = 80;
@@ -48,7 +50,8 @@ function writeLimit(copy: UsageKindCopy, limit: number): string {
   if (!copy.limitWords) {
     return `/ ${limit} مستخدمة`;
   }
-  return `/ ${limit} ${pickArabicCountWord(limit, copy.limitWords)}`;
+  const word = pickArabicCountWord(limit, copy.limitWords);
+  return limit === TWO ? `/ ${word}` : `/ ${limit} ${word}`;
 }
 
 function writeNote(copy: UsageKindCopy, remaining: number, isNearLimit: boolean): string {

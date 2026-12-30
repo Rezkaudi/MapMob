@@ -58,6 +58,15 @@ describe('ActionCenter', () => {
     expect(rows[1].textContent).toContain('37 متجر بانتظار الموافقة');
   });
 
+  it('lets a row grow with a long label, so the lines never leave it', () => {
+    const fixture = TestBed.createComponent(HostComponent);
+    fixture.detectChanges();
+
+    const row: HTMLElement = fixture.nativeElement.querySelector('li');
+    expect(row.className).toContain('min-h-[60px]');
+    expect(row.className.split(' ')).not.toContain('h-[60px]');
+  });
+
   it('gives every row a review button', () => {
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();

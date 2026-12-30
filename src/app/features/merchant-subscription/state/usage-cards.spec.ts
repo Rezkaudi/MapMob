@@ -22,7 +22,7 @@ describe('usage cards', () => {
       [0, '/ 1 فيديو'],
       [2, '/ 5 عروض'],
       [2, '/ 5 إعلانات'],
-      [1, '/ 2 قصتين'],
+      [1, '/ قصتين'],
     ]);
   });
 
@@ -90,6 +90,15 @@ describe('usage cards', () => {
     );
 
     expect(titles).not.toContain('الفيديوهات');
+  });
+
+  it('says a limit of two by its noun alone', () => {
+    const offers = buildUsageCards({
+      ...buildOverview().usage,
+      activeOffers: { used: 1, limit: 2 },
+    }).find((card) => card.title === 'العروض الترويجية');
+
+    expect(offers?.limitText).toBe('/ عرضين');
   });
 
   it('shows no bar share for a kind the plan does not cap', () => {

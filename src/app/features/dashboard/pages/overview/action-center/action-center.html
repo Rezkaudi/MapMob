@@ -10,7 +10,7 @@
     <a
       data-role="view-all"
       routerLink="/admin/inbox"
-      class="text-[14px]/[24px] font-bold text-accent"
+      class="shrink-0 text-[14px]/[24px] font-bold whitespace-nowrap text-accent"
       >عرض الكل</a
     >
   </header>
@@ -25,11 +25,11 @@
     <ul class="flex flex-col gap-4">
       @for (row of rows(); track row.item.id) {
         <li
-          class="flex h-[60px] items-center justify-between rounded-xl p-4"
+          class="flex min-h-[60px] items-center justify-between gap-3 rounded-xl p-3"
           [class]="rowClasses[row.item.tone]"
         >
           <!-- RTL: the tinted icon tile leads on the right, the review button sits on the left. -->
-          <div class="flex items-center gap-4">
+          <div class="flex items-center gap-3">
             <span
               class="flex shrink-0 items-center justify-center rounded-lg p-2 text-white"
               [class]="iconClasses[row.item.tone]"
@@ -45,7 +45,7 @@
             <a
               data-role="review"
               [routerLink]="reviewRoute"
-              class="rounded-lg px-4 py-2 text-[16px]/[24px] font-bold text-text-primary"
+              class="shrink-0 rounded-lg px-1 py-2 text-[14px]/[24px] font-bold text-text-primary"
             >
               مراجعة
             </a>
