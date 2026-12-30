@@ -41,7 +41,7 @@ export const MerchantOverviewStore = signalStore(
     ({ overview, performance, isLoading, isPerformanceLoading }, clock = inject(CLOCK)) => ({
       greeting: computed(() => {
         const placeName = overview()?.placeName;
-        return placeName ? `مرحباً ${placeName}،إليك ملخص أداء متجرك و آخر التحديثات.` : null;
+        return placeName ? `مرحباً ${placeName}، إليك ملخص أداء متجرك وآخر التحديثات.` : null;
       }),
       statCards: computed(() => {
         const stats = overview()?.stats;

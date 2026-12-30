@@ -12,7 +12,7 @@ class HostComponent {}
 
 @Component({
   imports: [FormCard],
-  template: `<app-form-card heading="محتوى الإشعار و الرسالة"><p>الحقول</p></app-form-card>`,
+  template: `<app-form-card heading="محتوى الإشعار والرسالة"><p>الحقول</p></app-form-card>`,
 })
 class IconlessHostComponent {}
 
@@ -35,7 +35,7 @@ describe('FormCard', () => {
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
 
-    expect(element.querySelector('h2')?.textContent?.trim()).toBe('محتوى الإشعار و الرسالة');
+    expect(element.querySelector('h2')?.textContent?.trim()).toBe('محتوى الإشعار والرسالة');
     expect(element.querySelector('header app-icon')).toBeNull();
   });
 });

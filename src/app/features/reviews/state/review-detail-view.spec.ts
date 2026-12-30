@@ -16,11 +16,11 @@ describe('buildReviewDetailView', () => {
       title: 'تفاصيل المراجعة والبلاغ',
       hasReport: true,
       placeReferenceLabel: 'ID: #4920',
-      placeMetaLabel: 'صيدلية · طرطوس،طرطوس المدينة',
+      placeMetaLabel: 'صيدلية · طرطوس، طرطوس المدينة',
       reviewerInitials: 'س م',
       reviewerMetaLabel: 'عضو موثق منذ يناير 2024 · 14 تقييم',
       ratingLabel: '(2.0)',
-      submittedLabel: 'تاريخ الإرسال: الإثنين 07 سبتمبر 2026 - الساعة 08:42 مساءً',
+      submittedLabel: 'تاريخ الإرسال: الاثنين 07 سبتمبر 2026 - الساعة 08:42 مساءً',
       moderation: 'settleReport',
     });
   });

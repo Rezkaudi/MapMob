@@ -12,9 +12,9 @@ export interface NotificationFormErrors {
 
 const MESSAGES = {
   title: 'اكتب عنوان الإشعار',
-  englishTitle: 'اكتب عنوان الإشعار بالانكليزي في 60 حرفاً أو أقل',
+  englishTitle: 'اكتب عنوان الإشعار بالإنكليزي في 60 حرفاً أو أقل',
   body: 'اكتب نص الإشعار التفصيلي',
-  englishBody: 'اكتب نص الإشعار التفصيلي بالانكليزي',
+  englishBody: 'اكتب نص الإشعار التفصيلي بالإنكليزي',
   governorateId: 'اختر المحافظة',
   recipientIds: 'اختر مستلماً واحداً على الأقل',
   sendTimeRequired: 'اختر تاريخ الإرسال وساعته',

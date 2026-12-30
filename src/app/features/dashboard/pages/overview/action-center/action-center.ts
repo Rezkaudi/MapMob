@@ -25,9 +25,9 @@ const PLACEHOLDER_ROWS = [0, 1, 2, 3];
 /** The page that clears each queue. An id with no page here loses its review button. */
 const REVIEW_ROUTES: Record<string, string> = {
   complaints: '/admin/complaints',
-  'reported-reviews': '/admin/reviews',
-  'pending-places': '/admin/places',
-  'expiring-subscriptions': '/admin/subscriptions',
+  'reviews-reported': '/admin/reviews',
+  'places-pending': '/admin/places',
+  'subscriptions-ending': '/admin/subscriptions',
 };
 
 const ICON_NAMES: Record<ActionItemTone, string> = {

@@ -1,6 +1,8 @@
+import { pickArabicCountWord } from '../../../shared/formatting/arabic-count';
 import { formatGroupedNumber } from '../../../shared/formatting/grouped-number';
 import { GameStatCard } from '../models/game-stat-card';
 import { GameSummary } from '../models/game-summary';
+import { WINNER_TOTAL_WORDS } from '../models/game-count-words';
 
 const SINCE_APP_LAUNCH = 'منذ انطلاق التطبيق';
 const SINCE_GAME_LAUNCH = 'منذ انطلاق اللعبة';
@@ -30,7 +32,7 @@ export function buildGameStatCards(summary: GameSummary | null): readonly GameSt
     {
       label: 'الجوائز المسلّمة',
       value: formatGroupedNumber(summary?.deliveredPrizeCount ?? 0),
-      note: `من أصل ${formatGroupedNumber(winnerCount)} فائز`,
+      note: `من أصل ${formatGroupedNumber(winnerCount)} ${pickArabicCountWord(winnerCount, WINNER_TOTAL_WORDS)}`,
       icon: 'building',
     },
   ];

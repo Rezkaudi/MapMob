@@ -9,7 +9,7 @@ import { toPaymentKindLabel } from '../../models/payment-kind-labels';
 
 /**
  * Column widths as shares of the design's columns (checkbox 67 / رقم العملية 120 / الشركة 150 /
- * المبلغ 140 / التاريخ 126 / الطريقة 132 / الايصال 140 / نوع الدفعة 118px) plus a 70px action column.
+ * المبلغ 140 / التاريخ 126 / الطريقة 132 / الإيصال 140 / نوع الدفعة 118px) plus a 70px action column.
  */
 const COLUMN_WIDTHS = [
   '6.30%',

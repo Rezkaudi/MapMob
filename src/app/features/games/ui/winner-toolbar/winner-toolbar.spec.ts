@@ -13,7 +13,7 @@ describe('WinnerToolbar', () => {
 
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('الفائزون وحالة تسليم الجوائز');
     const input = element.querySelector('input[type="search"]') as HTMLInputElement;
-    expect(input.placeholder).toBe('ابحث باسم الفائز أو برقم الهاتف....');
+    expect(input.placeholder).toBe('ابحث باسم الفائز أو برقم الهاتف...');
     input.value = 'سارة';
     input.dispatchEvent(new Event('input'));
     (element.querySelector('[data-role="export"]') as HTMLButtonElement).click();

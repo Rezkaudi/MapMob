@@ -63,4 +63,10 @@ describe('buildSubscriptionStatCards', () => {
 
     expect(cards[0].badge).toBe('88% من الإجمالي');
   });
+
+  it('counts a few subscribers with the few word', () => {
+    const cards = buildSubscriptionStatCards({ ...summary, topPlanSubscriberCount: 3 });
+
+    expect(cards[3].badge).toBe('3 مشتركين');
+  });
 });

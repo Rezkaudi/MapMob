@@ -49,7 +49,7 @@ export function buildReviewDetailView(detail: ReviewDetail): ReviewDetailView {
     title: report ? TITLE_WITH_REPORT : TITLE_WITHOUT_REPORT,
     hasReport: report !== null,
     placeReferenceLabel: `ID: #${place.referenceNumber}`,
-    placeMetaLabel: `${place.categoryName}${META_SEPARATOR}${place.governorateName}،${place.areaName}`,
+    placeMetaLabel: `${place.categoryName}${META_SEPARATOR}${place.governorateName}، ${place.areaName}`,
     reviewerInitials: getNameInitials(reviewer.name),
     reviewerMetaLabel: describeReviewer(reviewer),
     ratingLabel: ratingLabel ? `(${ratingLabel})` : null,

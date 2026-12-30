@@ -6,7 +6,9 @@ import { ActionCenter } from './action-center';
 
 const ITEMS: readonly ActionItem[] = [
   { id: 'complaints', label: 'بلاغ جديد', count: 12, tone: 'error' },
-  { id: 'pending-places', label: 'متجر بانتظار الموافقة', count: 37, tone: 'info' },
+  { id: 'places-pending', label: 'متجر بانتظار الموافقة', count: 37, tone: 'info' },
+  { id: 'reviews-reported', label: 'مراجعات مبلّغ عنها', count: 4, tone: 'warning' },
+  { id: 'subscriptions-ending', label: 'اشتراكات تنتهي قريباً', count: 2, tone: 'success' },
 ];
 
 @Component({ imports: [ActionCenter], template: `<app-action-center [items]="items" />` })
@@ -51,7 +53,7 @@ describe('ActionCenter', () => {
     fixture.detectChanges();
 
     const rows = fixture.nativeElement.querySelectorAll('li');
-    expect(rows.length).toBe(2);
+    expect(rows.length).toBe(4);
     expect(rows[0].textContent).toContain('12 بلاغ جديد');
     expect(rows[1].textContent).toContain('37 متجر بانتظار الموافقة');
   });
@@ -61,7 +63,7 @@ describe('ActionCenter', () => {
     fixture.detectChanges();
 
     const buttons = fixture.nativeElement.querySelectorAll('li [data-role="review"]');
-    expect(buttons.length).toBe(2);
+    expect(buttons.length).toBe(4);
     expect(buttons[0].textContent.trim()).toBe('مراجعة');
   });
 
@@ -75,6 +77,8 @@ describe('ActionCenter', () => {
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       '/admin/complaints',
       '/admin/places',
+      '/admin/reviews',
+      '/admin/subscriptions',
     ]);
   });
 

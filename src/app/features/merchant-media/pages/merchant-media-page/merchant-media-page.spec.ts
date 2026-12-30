@@ -55,9 +55,9 @@ describe('MerchantMediaPage', () => {
   it('shows the header, a usage card per kind, the tabs and the grid', () => {
     const host = hostOf(build());
 
-    expect(host.querySelector('h1')?.textContent?.trim()).toBe('الصور و الوسائط');
+    expect(host.querySelector('h1')?.textContent?.trim()).toBe('الصور والوسائط');
     expect(host.textContent).toContain(
-      'إدارة الصور والوسائط الخاصة بمكانك و التي تظهر للمستخدمين على المنصة',
+      'إدارة الصور والوسائط الخاصة بمكانك والتي تظهر للمستخدمين على المنصة',
     );
     const [images, videos] = host.querySelectorAll('app-plan-usage-card');
     expect(images.textContent).toContain('الصور المستخدمة');
@@ -114,7 +114,7 @@ describe('MerchantMediaPage', () => {
       'لا توجد وسائط مضافة حتى الآن',
     );
     expect(host.textContent).toContain(
-      'أضف صورة أو فيديو جديد لمكانك لتظهر للمستخدمين في تطبيق MapMob.',
+      'أضف صورة أو فيديو جديداً لمكانك لتظهر للمستخدمين في تطبيق MapMob.',
     );
   });
 
@@ -155,7 +155,7 @@ describe('MerchantMediaPage', () => {
   it('shows the skeleton while the gallery loads', () => {
     const host = hostOf(build((fake) => (fake.isPending = true)));
 
-    expect(host.querySelector('h1')?.textContent?.trim()).toBe('الصور و الوسائط');
+    expect(host.querySelector('h1')?.textContent?.trim()).toBe('الصور والوسائط');
     expect(host.querySelector('app-merchant-media-skeleton')).not.toBeNull();
     expect(host.querySelector('app-media-tabs')).toBeNull();
   });

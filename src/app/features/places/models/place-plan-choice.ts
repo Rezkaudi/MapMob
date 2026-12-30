@@ -11,5 +11,5 @@ export interface PlacePlanChoice extends PlacePlan {
   readonly limits: PlacePlanLimits;
 }
 
-/** The free plan is not one of the server's plans; the design states its caps. */
+/** Used only when the server's plans hold no free one. */
 export const FREE_PLAN_LIMITS: PlacePlanLimits = { products: 3, images: 3, videos: 1 };

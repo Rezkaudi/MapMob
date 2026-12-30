@@ -20,7 +20,7 @@ describe('GameWinnerList', () => {
         .filter(Boolean);
     expect(texts('th')).toEqual([
       'اسم الفائز',
-      'رقم الهاتف/الايميل',
+      'رقم الهاتف/الإيميل',
       'الجائزة المستحقة',
       'حالة تسليم الجائزة',
     ]);
@@ -38,7 +38,7 @@ describe('GameWinnerList', () => {
     let search = '';
     fixture.componentInstance.searchChange.subscribe((value) => (search = value));
     const input = element.querySelector('input') as HTMLInputElement;
-    expect(input.placeholder).toBe('ابحث باسم الفائز أو برقم هاتفه....');
+    expect(input.placeholder).toBe('ابحث باسم الفائز أو برقم هاتفه...');
     input.value = 'أحمد';
     input.dispatchEvent(new Event('input'));
     expect(search).toBe('أحمد');

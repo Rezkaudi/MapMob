@@ -18,7 +18,7 @@ describe('AdminTable', () => {
   it('heads the columns right to left as the design does', () => {
     expect(cellTexts(render([]).querySelector('thead tr') as Element)).toEqual([
       'المشرف',
-      'البريد الالكتروني',
+      'البريد الإلكتروني',
       'الدور',
       'الحالة',
       'آخر تسجيل دخول',

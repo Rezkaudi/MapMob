@@ -14,5 +14,8 @@ export const PLAN_TIER_PITCH: Record<PlanTier, PlanTierPitch> = {
     eyebrow: 'الأكثر ملاءمة',
     priceNote: (cycle) => `تجدد ${TERM_ADVERB[cycle]} بالدفع النقدي المعتمد`,
   },
-  featured: { eyebrow: 'أقصى وصول وتأثير', priceNote: () => 'تتضمن دعم فني مخصص وأولوية ترويج' },
+  featured: {
+    eyebrow: 'أقصى وصول وتأثير',
+    priceNote: () => 'تتضمن دعماً فنياً مخصصاً وأولوية ترويج',
+  },
 };

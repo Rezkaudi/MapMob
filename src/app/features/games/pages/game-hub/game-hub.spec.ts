@@ -35,7 +35,7 @@ function render() {
 describe('GameHub', () => {
   it('heads the page and fills the cards, the banner and the sessions table', () => {
     const { element } = render();
-    expect(element.querySelector('h1')?.textContent?.trim()).toBe('لعبة الأكثرية و الأقلية');
+    expect(element.querySelector('h1')?.textContent?.trim()).toBe('لعبة الأكثرية والأقلية');
     expect(element.querySelectorAll('app-stat-card')).toHaveLength(4);
     expect(element.querySelector('app-upcoming-game-banner')).not.toBeNull();
     expect(element.querySelector('app-game-table')).not.toBeNull();

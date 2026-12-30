@@ -28,7 +28,7 @@ function render(expandedIds: readonly string[], question: GameQuestion = VOTED) 
 describe('GameQuestionList', () => {
   it('heads the list with its count', () => {
     const { element } = render([]);
-    expect(element.querySelector('h3')?.textContent?.trim()).toBe('أسئلة و أجوبة اللعبة');
+    expect(element.querySelector('h3')?.textContent?.trim()).toBe('أسئلة وأجوبة اللعبة');
     expect(element.querySelector('[data-role="count"]')?.textContent?.trim()).toBe('10 أسئلة');
   });
 
@@ -40,7 +40,7 @@ describe('GameQuestionList', () => {
     const options = items[0].querySelectorAll('[data-role="option"]');
     expect(options[0].getAttribute('data-leading')).toBe('true');
     expect(options[0].textContent).toContain('71%');
-    expect(options[0].textContent).toContain('(124 صوت)');
+    expect(options[0].textContent).toContain('(124 صوتاً)');
     expect((options[0].querySelector('[data-role="bar-fill"]') as HTMLElement).style.width).toBe(
       '71%',
     );

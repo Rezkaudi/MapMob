@@ -73,8 +73,8 @@ describe('MerchantProductsPage', () => {
   it('shows the header, the usage card, the tiles, the toolbar and the table in order', () => {
     const host: HTMLElement = build().nativeElement;
 
-    expect(host.querySelector('h1')?.textContent?.trim()).toBe('الخدمات و المنتجات');
-    expect(host.textContent).toContain('إدارة الخدمات و المنتجات التي تظهر في صفحة مكانك .');
+    expect(host.querySelector('h1')?.textContent?.trim()).toBe('الخدمات والمنتجات');
+    expect(host.textContent).toContain('إدارة الخدمات والمنتجات التي تظهر في صفحة مكانك.');
     expect(host.querySelector('app-add-button')?.textContent?.trim()).toBe('إضافة خدمة أو منتج');
     expect([...host.children].map((child) => child.tagName.toLowerCase())).toEqual([
       'app-page-header',
@@ -110,7 +110,7 @@ describe('MerchantProductsPage', () => {
     expect(host.querySelector('app-product-dialog')).not.toBeNull();
     expect(host.textContent).not.toContain('يستخدم لنقل المستخدم');
     expect(host.textContent).toContain('اسم المنتج أو الخدمة عربي');
-    expect(host.textContent).toContain('اسم المنتج أو الخدمة انكليزي');
+    expect(host.textContent).toContain('اسم المنتج أو الخدمة إنكليزي');
 
     const name = host.querySelector('[data-testid="product-name"]') as HTMLInputElement;
     name.value = 'جل';

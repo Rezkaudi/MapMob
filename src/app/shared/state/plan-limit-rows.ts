@@ -13,17 +13,17 @@ export interface PlanLimitRow {
 
 function formatAds(count: number): string {
   if (count === 1) {
-    return '1 إعلان شهرياً';
+    return 'إعلان واحد شهرياً';
   }
   if (count === 2) {
-    return '2 إعلانين شهرياً';
+    return 'إعلانان شهرياً';
   }
   return `${count} ${count <= LAST_PLURAL_COUNT ? 'إعلانات' : 'إعلاناً'} شهرياً`;
 }
 
 function formatOffers(count: number): string {
   if (count === 1) {
-    return '1 عرض نشط';
+    return 'عرض نشط واحد';
   }
   return count <= LAST_PLURAL_COUNT ? `${count} عروض نشطة` : `${count} عرضاً نشطاً`;
 }

@@ -34,7 +34,7 @@ describe('GovernorateList', () => {
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('المحافظات والمناطق');
     expect(element.textContent).toContain(
-      'إدارة المحافظات و المناطق المستخدمة في تحديد مواقع الأماكن',
+      'إدارة المحافظات والمناطق المستخدمة في تحديد مواقع الأماكن',
     );
     expect((element.querySelector('input[type="search"]') as HTMLInputElement).placeholder).toBe(
       'ابحث عن محافظة...',
@@ -49,7 +49,7 @@ describe('GovernorateList', () => {
     const element = render({ getGovernorates: pageOf([]) }).nativeElement as HTMLElement;
 
     expect(element.textContent).toContain('لا توجد محافظات مضافة حتى الآن');
-    expect(element.textContent).toContain('أضف أول محافظة إلى المنصة .');
+    expect(element.textContent).toContain('أضف أول محافظة إلى المنصة.');
     expect(element.querySelector('table')).toBeNull();
     expect(element.querySelectorAll('app-add-button')).toHaveLength(1);
   });

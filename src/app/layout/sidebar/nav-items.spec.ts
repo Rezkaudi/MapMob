@@ -8,15 +8,15 @@ describe('nav items', () => {
       'التصنيفات',
       'المحافظات والمناطق',
       'المستخدمون',
-      'التقييمات و المراجعات',
+      'التقييمات والمراجعات',
       'العروض',
       'الإعلانات',
       'القصص',
       'الاشتراكات والباقات',
       'المدفوعات',
       'الألعاب',
-      'منصات الطلبات و التوصيل',
-      'الإحصائيات و التقارير',
+      'منصات الطلبات والتوصيل',
+      'الإحصائيات والتقارير',
       'إدارة المحتوى',
     ]);
   });
@@ -43,7 +43,7 @@ describe('nav items', () => {
 
   it('links the delivery platforms to their page with the truck icon', () => {
     expect(NAV_ITEMS.find((item) => item.route === '/admin/delivery-platforms')).toEqual({
-      label: 'منصات الطلبات و التوصيل',
+      label: 'منصات الطلبات والتوصيل',
       route: '/admin/delivery-platforms',
       icon: 'delivery',
       requiredGrant: 'places.view',

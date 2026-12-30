@@ -44,9 +44,9 @@ describe('StoreBasicInfoCard', () => {
       labels.map((label) => [...label.children].map((part) => part.textContent?.trim())),
     ).toEqual([
       ['اسم المتجر التجاري بالعربي', '*'],
-      ['اسم المتجر التجاري بالانكليزي', '*'],
+      ['اسم المتجر التجاري بالإنكليزي', '*'],
       ['وصف المتجر ونبذة التعريف بالعربي', '*'],
-      ['وصف المتجر ونبذة التعريف بالانكليزي', '*'],
+      ['وصف المتجر ونبذة التعريف بالإنكليزي', '*'],
     ]);
     expect(element.querySelector('#store-english-name')?.getAttribute('dir')).toBe('ltr');
     expect(element.querySelector('[data-role="counter"]')?.textContent?.trim()).toBe('300/39');

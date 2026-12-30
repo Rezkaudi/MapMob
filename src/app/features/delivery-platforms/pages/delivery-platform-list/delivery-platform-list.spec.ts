@@ -49,8 +49,8 @@ describe('DeliveryPlatformList', () => {
   it('shows the header, the four cards, the toolbar, the rows and the page range', () => {
     const { element } = render();
 
-    expect(element.querySelector('h1')?.textContent?.trim()).toBe('منصات الطلبات و التوصيل');
-    expect(element.textContent).toContain('إدارة منصات الطلبات والتوصيل المتاحة .');
+    expect(element.querySelector('h1')?.textContent?.trim()).toBe('منصات الطلبات والتوصيل');
+    expect(element.textContent).toContain('إدارة منصات الطلبات والتوصيل المتاحة.');
     expect(buttonNamed(element, 'إضافة منصة توصيل')).toBeTruthy();
     expect(element.querySelectorAll('app-stat-card')).toHaveLength(4);
     expect(element.querySelector('app-delivery-platform-toolbar')).not.toBeNull();

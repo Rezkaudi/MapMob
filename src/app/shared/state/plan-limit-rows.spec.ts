@@ -26,14 +26,14 @@ describe('buildPlanLimitRows', () => {
   });
 
   it('counts ads the way Arabic does', () => {
-    expect(buildPlanLimitRows(limits({ adsPerMonth: 1 }))[0].value).toBe('1 إعلان شهرياً');
-    expect(buildPlanLimitRows(limits({ adsPerMonth: 2 }))[0].value).toBe('2 إعلانين شهرياً');
+    expect(buildPlanLimitRows(limits({ adsPerMonth: 1 }))[0].value).toBe('إعلان واحد شهرياً');
+    expect(buildPlanLimitRows(limits({ adsPerMonth: 2 }))[0].value).toBe('إعلانان شهرياً');
     expect(buildPlanLimitRows(limits({ adsPerMonth: 10 }))[0].value).toBe('10 إعلانات شهرياً');
     expect(buildPlanLimitRows(limits({ adsPerMonth: 24 }))[0].value).toBe('24 إعلاناً شهرياً');
   });
 
   it('counts offers the way Arabic does', () => {
-    expect(buildPlanLimitRows(limits({ activeOffers: 1 }))[1].value).toBe('1 عرض نشط');
+    expect(buildPlanLimitRows(limits({ activeOffers: 1 }))[1].value).toBe('عرض نشط واحد');
     expect(buildPlanLimitRows(limits({ activeOffers: 2 }))[1].value).toBe('2 عروض نشطة');
     expect(buildPlanLimitRows(limits({ activeOffers: 20 }))[1].value).toBe('20 عرضاً نشطاً');
   });

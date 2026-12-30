@@ -13,7 +13,7 @@ function describeVoucher(sponsorName: string | null): string {
   return `قسيمة شرائية مقدمة من ${sponsorName ?? ''}`.trim();
 }
 
-/** "50,000 ل.س جائزة نقدية" or "قسيمة شرائية مقدمة من كافية النور". */
+/** "50,000 ل.س جائزة نقدية" or "قسيمة شرائية مقدمة من كافيه النور". */
 export function describeBannerPrize(prize: GamePrize): string {
   if (prize.kind === 'voucher') {
     return describeVoucher(prize.sponsorName);

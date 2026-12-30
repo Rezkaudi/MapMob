@@ -43,11 +43,11 @@ describe('PaymentTable', () => {
     expect(headers).toEqual([
       '',
       'رقم العملية',
-      'اسم الشركة /المتجر',
+      'اسم الشركة/المتجر',
       'المبلغ والعملة',
       'تاريخ الدفع',
       'طريقة الدفع',
-      'رقم الايصال',
+      'رقم الإيصال',
       'نوع الدفعة',
       'الإجراء',
     ]);
@@ -70,9 +70,9 @@ describe('PaymentTable', () => {
 
   it('shows a dash when the server sends no payment type', () => {
     const [first] = Array.from(
-      (render({ entries: [{ ...PHARMACY, kind: null }] }).nativeElement as HTMLElement).querySelectorAll(
-        'tbody tr',
-      ),
+      (
+        render({ entries: [{ ...PHARMACY, kind: null }] }).nativeElement as HTMLElement
+      ).querySelectorAll('tbody tr'),
     );
 
     expect(cellsOf(first)[7]).toBe('—');

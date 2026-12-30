@@ -10,7 +10,7 @@ export interface LiveWorkingDay {
 }
 
 export interface LivePlaceSubscription {
-  readonly plan: { readonly id: string; readonly name: string; readonly tier: string | null };
+  readonly plan: { readonly id: string; readonly name: string; readonly slug: string | null };
   readonly status: string;
   readonly startsOn: string | null;
   readonly endsOn: string | null;

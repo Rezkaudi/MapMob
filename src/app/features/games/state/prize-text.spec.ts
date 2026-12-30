@@ -8,7 +8,7 @@ const CASH: GamePrize = {
   sponsorName: null,
   maxWinnerCount: 10,
 };
-const VOUCHER: GamePrize = { ...CASH, kind: 'voucher', sponsorName: 'كافية النور' };
+const VOUCHER: GamePrize = { ...CASH, kind: 'voucher', sponsorName: 'كافيه النور' };
 
 describe('prize text', () => {
   it('groups the amount and adds the currency sign', () => {
@@ -17,7 +17,7 @@ describe('prize text', () => {
 
   it('describes the banner prize by its value or its sponsor', () => {
     expect(describeBannerPrize(CASH)).toBe('50,000 ل.س جائزة نقدية');
-    expect(describeBannerPrize(VOUCHER)).toBe('قسيمة شرائية مقدمة من كافية النور');
+    expect(describeBannerPrize(VOUCHER)).toBe('قسيمة شرائية مقدمة من كافيه النور');
   });
 
   it('describes what one winner gets', () => {

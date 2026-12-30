@@ -17,7 +17,7 @@ describe('MapSettingsCard', () => {
     const unit = element.querySelector('#map-distance-unit') as HTMLSelectElement;
 
     expect(Array.from(unit.options).map((option) => option.textContent?.trim())).toEqual([
-      'كيلو متر (كم / km) - افتراضي',
+      'كيلومتر (كم / km) - افتراضي',
       'ميل (mi)',
     ]);
     expect((element.querySelector('#map-search-radius') as HTMLInputElement).value).toBe('15');

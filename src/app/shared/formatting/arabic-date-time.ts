@@ -1,5 +1,5 @@
 /** Written out because `Intl` spells Monday "الاثنين" and the evening "م", unlike the design. */
-const WEEKDAY_NAMES = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const WEEKDAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 const MORNING_WORD = 'صباحاً';
 const EVENING_WORD = 'مساءً';
 const NOON_HOUR = 12;
@@ -14,7 +14,7 @@ function pad(value: number): string {
   return String(value).padStart(PADDED_LENGTH, '0');
 }
 
-/** "الإثنين 01 سبتمبر 2026 - الساعة 08:42 مساءً", in the viewer's own time zone. */
+/** "الاثنين 01 سبتمبر 2026 - الساعة 08:42 مساءً", in the viewer's own time zone. */
 export function formatArabicDateTime(moment: Date): string {
   const hours = moment.getHours();
   const clockHour = hours % NOON_HOUR || NOON_HOUR;

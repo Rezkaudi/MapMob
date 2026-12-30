@@ -43,7 +43,7 @@ describe('MerchantOffersPage', () => {
 
     expect(host.querySelector('h1')?.textContent?.trim()).toBe('العروض');
     expect(host.querySelector('app-page-header p')?.textContent?.trim()).toBe(
-      'إدارة العروض الترويجية لمتجرك .',
+      'إدارة العروض الترويجية لمتجرك.',
     );
     expect([...host.children].map((child) => child.tagName.toLowerCase())).toEqual([
       'app-page-header',

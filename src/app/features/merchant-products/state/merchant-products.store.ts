@@ -6,7 +6,7 @@ import { MerchantProductRepository } from '../data/merchant-product.repository';
 import { withProductCatalog } from './with-product-catalog';
 import { withProductDialogs } from './with-product-dialogs';
 
-/** The merchant's "الخدمات و المنتجات" page. */
+/** The merchant's "الخدمات والمنتجات" page. */
 export const MerchantProductsStore = signalStore(
   withProductCatalog(),
   withProductDialogs(),

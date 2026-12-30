@@ -7,7 +7,7 @@ import { FormDialogFrame } from './form-dialog-frame';
   template: `
     <app-form-dialog-frame
       heading="إضافة وسائط"
-      subheading="أضف صورة او فيديو جديداً لمكانك."
+      subheading="أضف صورة أو فيديو جديداً لمكانك."
       (closed)="closedCount = closedCount + 1"
     >
       <p data-role="body-text">الحقول</p>
@@ -48,7 +48,7 @@ describe('FormDialogFrame', () => {
     const title = element.querySelector(`#${dialog.getAttribute('aria-labelledby')}`);
 
     expect(title?.textContent?.trim()).toBe('إضافة وسائط');
-    expect(element.textContent).toContain('أضف صورة او فيديو جديداً لمكانك.');
+    expect(element.textContent).toContain('أضف صورة أو فيديو جديداً لمكانك.');
   });
 
   it('puts the projected body and footer in their places', () => {

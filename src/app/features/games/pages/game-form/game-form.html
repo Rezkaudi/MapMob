@@ -37,7 +37,7 @@
             id="game-description"
             type="text"
             formControlName="description"
-            placeholder="صوت مع الاغلبية واربح جوائز"
+            placeholder="صوت مع الأغلبية واربح جوائز"
             [class]="controlClasses.text"
           />
         </app-form-field>
@@ -125,7 +125,7 @@
           [isRequired]="true"
           [error]="errors.voteSeconds"
         >
-          <!-- RTL: the clock and number on the right, "ثوان" at the left end. -->
+          <!-- RTL: the clock and number on the right, "ثوانٍ" at the left end. -->
           <div class="relative">
             <input
               id="game-vote-seconds"
@@ -145,7 +145,7 @@
             />
             <span
               class="pointer-events-none absolute end-[21px] top-1/2 -translate-y-1/2 text-[14px]/[17px] text-[#94a3b8]"
-              >ثوان</span
+              >ثوانٍ</span
             >
           </div>
         </app-form-field>
@@ -286,7 +286,7 @@
               id="game-sponsor"
               type="text"
               formControlName="sponsorName"
-              placeholder="مثال: كافية النور"
+              placeholder="مثال: كافيه النور"
               [class]="controlClasses.text"
               [attr.aria-invalid]="errors.sponsorName !== null"
             />

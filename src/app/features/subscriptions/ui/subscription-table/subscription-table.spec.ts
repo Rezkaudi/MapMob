@@ -49,7 +49,7 @@ describe('SubscriptionTable', () => {
     );
 
     expect(headers.slice(1)).toEqual([
-      'اسم الشركة /المتجر',
+      'اسم الشركة/المتجر',
       'الباقة',
       'السعر',
       'تاريخ البدء',

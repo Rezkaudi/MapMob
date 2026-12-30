@@ -4,7 +4,7 @@ import { QuickAction } from '../models/quick-action';
 export const MERCHANT_QUICK_ACTIONS: readonly QuickAction[] = [
   {
     title: 'إضافة خدمة أو منتج',
-    description: 'أضف خدمة جديدة أو منتج لمتجرك',
+    description: 'أضف خدمة جديدة أو منتجاً لمتجرك',
     route: '/merchant/products',
     icon: 'package',
     tileClass: 'bg-white/20 text-white',

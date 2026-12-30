@@ -26,7 +26,7 @@ describe('PlanOfferCard', () => {
     expect(textOf(element, 'amount')).toBe('300,000');
     expect(textOf(element, 'currency')).toBe('ل.س');
     expect(textOf(element, 'period')).toBe('/ شهرياً');
-    expect(textOf(element, 'price-note')).toBe('تتضمن دعم فني مخصص وأولوية ترويج');
+    expect(textOf(element, 'price-note')).toBe('تتضمن دعماً فنياً مخصصاً وأولوية ترويج');
   });
 
   it('leaves the period out of a free price', () => {

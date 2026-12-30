@@ -122,7 +122,7 @@ describe('live payment mapping', () => {
     });
   });
 
-  it('writes "other" when the admin picks آخرى', () => {
+  it('writes "other" when the admin picks أخرى', () => {
     const body = toLivePaymentBody({ ...DRAFT, paymentMethod: 'other' }, 9);
 
     expect(body['payment_method']).toBe('other');

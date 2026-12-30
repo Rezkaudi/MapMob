@@ -26,7 +26,7 @@ describe('ContentPageList page', () => {
     expect(element.querySelector('h1')?.textContent?.trim()).toBe(
       'إدارة المحتوى والصفحات التعريفية',
     );
-    expect(element.textContent).toContain('إدارة نصوص و صفحات التطبيق الثابتة.');
+    expect(element.textContent).toContain('إدارة نصوص وصفحات التطبيق الثابتة.');
   });
 
   it('lists the pages, and narrows them by the search box', () => {
@@ -34,7 +34,7 @@ describe('ContentPageList page', () => {
     expect(element.querySelectorAll('tbody tr')).toHaveLength(2);
 
     const search = element.querySelector('input[type="search"]') as HTMLInputElement;
-    expect(search.placeholder).toBe('ابحث عن صفحة بالاسم....');
+    expect(search.placeholder).toBe('ابحث عن صفحة بالاسم...');
     search.value = 'تواصل';
     search.dispatchEvent(new Event('input'));
     fixture.detectChanges();

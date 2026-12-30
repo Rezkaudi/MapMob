@@ -60,7 +60,7 @@ describe('StoryList', () => {
     const { element } = render();
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('القصص');
-    expect(element.textContent).toContain('إدارة ومتابعة القصص المنشورة من المتاجر .');
+    expect(element.textContent).toContain('إدارة ومتابعة القصص المنشورة من المتاجر.');
     expect(buttonNamed(element, 'تصدير')).toBeTruthy();
     expect(element.querySelector('app-add-button')).toBeNull();
     expect(element.querySelectorAll('app-stat-card')).toHaveLength(4);

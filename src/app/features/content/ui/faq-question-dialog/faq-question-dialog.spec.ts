@@ -42,10 +42,10 @@ describe('FaqQuestionDialog', () => {
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('إضافة سؤال جديد');
     expect(element.textContent).toContain('سيظهر هذا السؤال مباشرة في قائمة الأسئلة الشائعة.');
     expect((element.querySelector('#faq-question') as HTMLInputElement).placeholder).toBe(
-      'اكتب نص السؤال بوضوع',
+      'اكتب نص السؤال بوضوح',
     );
     expect((element.querySelector('#faq-answer') as HTMLTextAreaElement).placeholder).toBe(
-      'اكتب نص الإجابة بوضوع',
+      'اكتب نص الإجابة بوضوح',
     );
     expect(element.querySelector('[data-role="answer-count"]')?.textContent?.trim()).toBe(
       '0 / 250',
@@ -58,8 +58,8 @@ describe('FaqQuestionDialog', () => {
     const labelOf = (id: string) =>
       element.querySelector(`label[for="${id}"]`)?.textContent?.replace(/\s+/g, ' ').trim();
 
-    expect(labelOf('faq-english-question')).toBe('نص السؤال بالانكليزي');
-    expect(labelOf('faq-english-answer')).toBe('نص الإجابة التفصيلية بالانكليزي');
+    expect(labelOf('faq-english-question')).toBe('نص السؤال بالإنكليزي');
+    expect(labelOf('faq-english-answer')).toBe('نص الإجابة التفصيلية بالإنكليزي');
     expect(element.querySelector('#faq-english-question')?.getAttribute('dir')).toBe('ltr');
     type(element, '#faq-english-answer', 'Yes');
     fixture.detectChanges();

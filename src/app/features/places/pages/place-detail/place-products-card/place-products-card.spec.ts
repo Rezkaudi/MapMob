@@ -36,7 +36,7 @@ describe('PlaceProductsCard', () => {
   it('shows the heading, subtitle and add action from the design', () => {
     const text = build(PRODUCTS).nativeElement.textContent;
 
-    expect(text).toContain('المنتجات و الخدمات');
+    expect(text).toContain('المنتجات والخدمات');
     expect(text).toContain('بعض من المنتجات والخدمات التي يقدمها المكان.');
     expect(text).toContain('إضافة منتج أو خدمة');
   });

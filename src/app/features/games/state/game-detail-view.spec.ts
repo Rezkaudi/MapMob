@@ -18,10 +18,10 @@ describe('toGameDetailView', () => {
     const detail = buildGameDetail();
     const view = toGameDetailView({
       ...detail,
-      prize: { ...detail.prize, kind: 'voucher', sponsorName: 'كافية النور' },
+      prize: { ...detail.prize, kind: 'voucher', sponsorName: 'كافيه النور' },
     });
     expect(view.prizeKindLabel).toBe('قسيمة شرائية');
-    expect(view.highlight).toEqual({ label: 'الجهة المقدمة للجائزة', value: 'كافية النور' });
+    expect(view.highlight).toEqual({ label: 'الجهة المقدمة للجائزة', value: 'كافيه النور' });
   });
 
   it('gives a finished game its numbers and winners tab, and nothing to change', () => {

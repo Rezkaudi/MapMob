@@ -5,7 +5,7 @@ import { DistanceUnit } from '../models/distance-unit';
 import { SettingsChoice } from '../models/settings-choice';
 
 export const DISTANCE_UNIT_CHOICES: readonly SettingsChoice<DistanceUnit>[] = [
-  { value: 'kilometer', label: 'كيلو متر (كم / km) - افتراضي' },
+  { value: 'kilometer', label: 'كيلومتر (كم / km) - افتراضي' },
   { value: 'mile', label: 'ميل (mi)' },
 ];
 

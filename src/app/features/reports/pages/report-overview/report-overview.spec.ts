@@ -54,9 +54,9 @@ describe('ReportOverview', () => {
   it('shows the header with the design copy and an export button', () => {
     const { element } = createPage();
 
-    expect(element.querySelector('h1')?.textContent?.trim()).toBe('الاحصائيات و التقارير');
+    expect(element.querySelector('h1')?.textContent?.trim()).toBe('الإحصائيات والتقارير');
     expect(element.textContent).toContain(
-      'نظرة عامة على أداء المنصة و نشاط المستخدمين والشركات و الايرادات التشغيلية',
+      'نظرة عامة على أداء المنصة ونشاط المستخدمين والشركات والإيرادات التشغيلية',
     );
     expect(element.querySelector('app-page-header app-export-button')).toBeTruthy();
     expect(element.querySelector('app-page-header app-add-button')).toBeNull();
@@ -68,8 +68,8 @@ describe('ReportOverview', () => {
     expect(element.querySelector('app-category-share-chart')?.textContent).toContain(
       'الشركات والمتاجر حسب التصنيف',
     );
-    expect(chartPanelTitled(element, 'نمو المستخدمين و التفاعل')).toBeTruthy();
-    expect(chartPanelTitled(element, 'نشاط المستخدمين و سلوك الاستخدام')).toBeTruthy();
+    expect(chartPanelTitled(element, 'نمو المستخدمين والتفاعل')).toBeTruthy();
+    expect(chartPanelTitled(element, 'نشاط المستخدمين وسلوك الاستخدام')).toBeTruthy();
     expect(element.querySelector('app-governorate-activity-list')?.textContent).toContain(
       '16,750 زيارة',
     );
@@ -84,7 +84,7 @@ describe('ReportOverview', () => {
         (tab) => [tab.textContent?.trim(), tab.getAttribute('aria-pressed')],
       );
 
-    expect(tabsOf('نمو المستخدمين و التفاعل')).toEqual([
+    expect(tabsOf('نمو المستخدمين والتفاعل')).toEqual([
       ['أسبوعي', 'true'],
       ['شهري', 'false'],
       ['سنوي', 'false'],
@@ -99,7 +99,7 @@ describe('ReportOverview', () => {
   it('reloads the usage card when one of its tabs is picked', () => {
     const { element, requestedUsagePeriods } = createPage();
     const yearlyTab = Array.from(
-      chartPanelTitled(element, 'نشاط المستخدمين و سلوك الاستخدام').querySelectorAll('button'),
+      chartPanelTitled(element, 'نشاط المستخدمين وسلوك الاستخدام').querySelectorAll('button'),
     ).find((tab) => tab.textContent?.trim() === 'سنوي')!;
 
     yearlyTab.click();

@@ -25,7 +25,7 @@ describe('buildNotificationFormErrors', () => {
       title: 'اكتب عنوان الإشعار',
       englishTitle: null,
       body: 'اكتب نص الإشعار التفصيلي',
-      englishBody: 'اكتب نص الإشعار التفصيلي بالانكليزي',
+      englishBody: 'اكتب نص الإشعار التفصيلي بالإنكليزي',
       governorateId: null,
       recipientIds: 'اختر مستلماً واحداً على الأقل',
       sendTime: 'اختر تاريخ الإرسال وساعته',

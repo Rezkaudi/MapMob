@@ -31,7 +31,7 @@ describe('NotificationFilterPanel', () => {
     expect(groupLabels(element, 'الفئة المستهدفة')).toEqual([
       'الكل',
       'المستخدمون',
-      'الشركات و المتاجر',
+      'الشركات والمتاجر',
     ]);
     expect(groupLabels(element, 'نوع الإشعار')).toEqual(['الكل', 'عام', 'خاص']);
     expect(groupLabels(element, 'الحالة')).toEqual(['الكل', 'مرسل', 'مجدول']);

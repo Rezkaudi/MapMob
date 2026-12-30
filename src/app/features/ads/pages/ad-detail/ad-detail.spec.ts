@@ -73,7 +73,7 @@ describe('AdDetailPage', () => {
     expect(element.querySelector('nav')?.textContent).toContain('الإعلانات');
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('تفاصيل الإعلان');
     expect(element.textContent).toContain(
-      'عرض جميع تفاصيل الإعلان و حالته وفترة ظهوره و أداه الإحصائي',
+      'عرض جميع تفاصيل الإعلان وحالته وفترة ظهوره وأدائه الإحصائي',
     );
   });
 

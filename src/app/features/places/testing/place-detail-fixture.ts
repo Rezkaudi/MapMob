@@ -45,7 +45,7 @@ export function createPlaceDetail(overrides: Partial<PlaceDetail> = {}): PlaceDe
     location: {
       city: 'طرطوس',
       region: 'المركز',
-      address: 'طرطوس ، شارع الثورة، بجانب',
+      address: 'طرطوس، شارع الثورة، بجانب',
       englishAddress: 'Tartus, Al Thawra Street',
       latitude: 34.889,
       longitude: 35.886,

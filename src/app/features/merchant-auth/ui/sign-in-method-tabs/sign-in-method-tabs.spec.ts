@@ -14,7 +14,7 @@ describe('SignInMethodTabs', () => {
     const { element } = render('phone');
 
     const tabs = [...element.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    expect(tabs.map((tab) => tab.textContent!.trim())).toEqual(['البريد الالكتروني', 'رقم الهاتف']);
+    expect(tabs.map((tab) => tab.textContent!.trim())).toEqual(['البريد الإلكتروني', 'رقم الهاتف']);
     expect(tabs.map((tab) => tab.getAttribute('aria-selected'))).toEqual(['false', 'true']);
   });
 

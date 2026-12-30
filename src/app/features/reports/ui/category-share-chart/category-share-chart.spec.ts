@@ -107,4 +107,23 @@ describe('CategoryShareChart', () => {
     expect(host.querySelector('app-skeleton')).toBeTruthy();
     expect(host.querySelector('svg')).toBeNull();
   });
+
+  it('leaves out a category with nothing in it', () => {
+    const host = render([...SHARES, { categoryName: 'مكاتب', share: 0 }]);
+
+    expect(host.querySelectorAll('path')).toHaveLength(2);
+    expect(host.querySelector('svg')?.textContent).not.toContain('مكاتب');
+  });
+
+  it('hides a name that has no free room, and keeps its slice readable', () => {
+    const crowd = Array.from({ length: 40 }, (_, index) => ({
+      categoryName: `تصنيف طويل الاسم ${index}`,
+      share: 2.5,
+    }));
+
+    const host = render(crowd);
+
+    expect(host.querySelectorAll('path')).toHaveLength(40);
+    expect(host.querySelectorAll('svg text').length).toBeLessThan(40);
+  });
 });

@@ -15,7 +15,7 @@ describe('DeliveryPlatformToolbar', () => {
       'app-list-search-field',
       'app-sort-select',
     ]);
-    expect(bar.querySelector('input')?.placeholder).toBe('ابحث عن منصة توصيل..');
+    expect(bar.querySelector('input')?.placeholder).toBe('ابحث عن منصة توصيل...');
   });
 
   it('reports the search and the sort', () => {

@@ -58,7 +58,7 @@ describe('LegalPageEditor page', () => {
     const { element } = render('terms');
 
     expect((element.querySelector('#page-title') as HTMLInputElement).value).toBe(
-      'الشروط و الأحكام',
+      'الشروط والأحكام',
     );
     expect(element.querySelector('[contenteditable="true"]')?.innerHTML).toBe(
       '<p>مرحباً بك في MapMob.</p>',

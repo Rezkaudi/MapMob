@@ -22,7 +22,7 @@ describe('ReviewToolbar', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     const search = element.querySelector('input[type="search"]') as HTMLInputElement;
-    expect(search.placeholder).toBe('ابحث عن تقييم..');
+    expect(search.placeholder).toBe('ابحث عن تقييم...');
     search.value = 'سارة';
     search.dispatchEvent(new Event('input'));
 

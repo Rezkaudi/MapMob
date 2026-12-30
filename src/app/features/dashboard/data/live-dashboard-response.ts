@@ -1,6 +1,5 @@
 import { LiveReference } from '../../../core/http/live-reference';
 import { ActionItem } from '../models/action-item';
-import { PlaceStatus } from '../models/recent-place';
 
 export interface LiveDashboardSummary {
   readonly revenue: readonly { readonly amount: number; readonly currency: string }[];
@@ -18,7 +17,8 @@ export interface LiveRecentPlace {
   readonly category: LiveReference | null;
   readonly governorate: LiveReference | null;
   readonly rating: number;
-  readonly status: PlaceStatus;
+  /** "active", "pending" or "inactive". */
+  readonly status: string;
   readonly createdAt: string;
 }
 

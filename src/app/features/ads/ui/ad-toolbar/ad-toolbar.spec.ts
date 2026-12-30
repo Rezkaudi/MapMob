@@ -10,7 +10,7 @@ describe('AdToolbar', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(element.querySelector('input')?.getAttribute('placeholder')).toBe(
-      'ابحث باسم الإعلان أو الشركة..',
+      'ابحث باسم الإعلان أو الشركة...',
     );
     (element.querySelector('button[aria-controls="ad-filter-panel"]') as HTMLButtonElement).click();
     fixture.detectChanges();

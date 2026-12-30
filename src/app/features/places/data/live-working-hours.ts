@@ -2,7 +2,7 @@ import { WorkingHoursRow } from '../models/working-hours-row';
 import { LiveWorkingDay } from './live-place-detail';
 
 // The server numbers days like JavaScript: 0 is Sunday.
-const DAY_NAMES = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const DAY_NAMES = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 const TODAY_NOTE = ' (اليوم)';
 
 export function toWorkingHoursRows(

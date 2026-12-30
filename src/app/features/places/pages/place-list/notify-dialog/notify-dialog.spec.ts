@@ -23,7 +23,7 @@ describe('NotifyDialog', () => {
       'سيتم إرسال هذا التنبيه مباشرة لتطبيقات ولوحات تحكم جميع المتاجر المحددة.',
     );
     expect(text).toContain('المستلمون المستهدفون:');
-    expect(text).toContain('5 متجر محدد');
+    expect(text).toContain('5 متاجر محددة');
     expect(text).toContain('عنوان الإشعار');
     expect(text).toContain('نوع وأهمية الإشعار');
     expect(text).toContain('نص الإشعار');

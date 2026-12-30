@@ -68,7 +68,25 @@ describe('toPlacePlanChoices', () => {
     expect(choices[2].limits.products).toBe(Number.POSITIVE_INFINITY);
   });
 
-  it('gives the free plan the limits the design states', () => {
+  it('gives the free plan the limits the server keeps for it', () => {
+    const freePlan = {
+      ...LIVE_GOLD_PLAN,
+      id: 44,
+      name: 'Free',
+      slug: 'free',
+      price: 0,
+      max_products: 5,
+      max_images: 3,
+      max_videos: 0,
+    };
+
+    const [free] = toPlacePlanChoices([...PLANS, freePlan]);
+
+    expect(free.name).toBe('مجانية');
+    expect(free.limits).toEqual({ products: 5, images: 3, videos: 0 });
+  });
+
+  it('gives the free plan the limits the design states when the server has none', () => {
     expect(toPlacePlanChoices([])[0]).toEqual({
       slug: 'free',
       name: 'مجانية',

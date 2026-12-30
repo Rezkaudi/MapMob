@@ -4,7 +4,7 @@ import { ChoiceOption } from '../../../shared/ui/choice-chips/choice-option';
 export const AUDIENCE_CHOICES: readonly ChoiceOption[] = [
   { value: null, label: 'الكل' },
   { value: 'users', label: 'المستخدمون' },
-  { value: 'companies', label: 'الشركات و المتاجر' },
+  { value: 'companies', label: 'الشركات والمتاجر' },
 ];
 
 export const KIND_CHOICES: readonly ChoiceOption[] = [

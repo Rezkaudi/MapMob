@@ -1,6 +1,6 @@
 import { CurrencyCode } from '../../../shared/money/currency-code';
 
-/** One row of the merchant's "الخدمات و المنتجات" page. */
+/** One row of the merchant's "الخدمات والمنتجات" page. */
 export interface MerchantProduct {
   readonly id: string;
   readonly name: string;

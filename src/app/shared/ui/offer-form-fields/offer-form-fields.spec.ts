@@ -72,12 +72,12 @@ describe('OfferFormFields', () => {
 
     expect(labels(element)).toEqual([
       'اسم العرض بالعربي',
-      'اسم العرض بالانكليزي',
+      'اسم العرض بالإنكليزي',
       'قيمة الخصم',
       'حالة العرض',
       'مدة العرض',
       'وصف العرض بالعربي',
-      'وصف العرض بالانكليزي',
+      'وصف العرض بالإنكليزي',
       'نطاق العرض',
       'صورة العرض',
     ]);
@@ -95,7 +95,7 @@ describe('OfferFormFields', () => {
     ) as HTMLTextAreaElement;
 
     expect(englishTitle.placeholder).toBe('New offer');
-    expect(englishDescription.placeholder).toBe('اكتب وصفاً موجزاً عن العرض بالانكليزي ...');
+    expect(englishDescription.placeholder).toBe('اكتب وصفاً موجزاً عن العرض بالإنكليزي...');
     expect(englishDescription.getAttribute('dir')).toBe('ltr');
     expect(englishDescription.classList).toContain('placeholder-shown:[direction:rtl]');
   });
@@ -122,18 +122,18 @@ describe('OfferFormFields', () => {
 
     expect(labels(element)).toEqual([
       'اسم العرض عربي',
-      'اسم العرض انكليزي',
+      'اسم العرض إنكليزي',
       'قيمة الخصم',
       'حالة العرض',
       'مدة العرض',
       'وصف العرض عربي',
-      'وصف العرض انكليزي',
+      'وصف العرض إنكليزي',
       'نطاق العرض',
       'صورة العرض',
     ]);
     fixture.componentInstance.form.markAllAsTouched();
     fixture.detectChanges();
-    expect(element.textContent).toContain('اكتب اسم العرض بالانكليزي');
+    expect(element.textContent).toContain('اكتب اسم العرض بالإنكليزي');
   });
 
   it('writes what is typed and picked into the form', () => {

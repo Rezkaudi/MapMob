@@ -23,9 +23,9 @@ describe('UserProfileCard', () => {
     expect(text).toContain('مسجل');
     expect(text).toContain('نشط الآن');
     expect(detailLines).toEqual([
-      'البريد الالكتروني: ahmad@email.com',
+      'البريد الإلكتروني: ahmad@email.com',
       'رقم الهاتف: +966 50 123 4567',
-      'المحافظة : طرطوس',
+      'المحافظة: طرطوس',
       'تاريخ التسجيل: 12 يناير 2024',
       'آخر نشاط: منذ 10 دقائق',
     ]);

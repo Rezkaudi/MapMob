@@ -22,10 +22,10 @@ const LINK_MESSAGE = WEB_ADDRESS_MESSAGE;
 /** Checked in this order, so an empty field is asked for before its shape is judged. */
 const MESSAGES: Record<StoreTextField, ErrorMessages> = {
   name: { required: 'أدخل اسم المتجر', maxlength: 'الاسم 150 حرفاً كحد أقصى' },
-  englishName: { required: 'أدخل اسم المتجر بالانكليزي', maxlength: 'الاسم 150 حرفاً كحد أقصى' },
+  englishName: { required: 'أدخل اسم المتجر بالإنكليزي', maxlength: 'الاسم 150 حرفاً كحد أقصى' },
   description: { required: 'أدخل وصف المتجر', maxlength: 'الوصف 300 حرف كحد أقصى' },
   englishDescription: {
-    required: 'أدخل وصف المتجر بالانكليزي',
+    required: 'أدخل وصف المتجر بالإنكليزي',
     maxlength: 'الوصف 300 حرف كحد أقصى',
   },
   phone: { required: 'أدخل رقم الهاتف الأساسي', pattern: 'أدخل رقم هاتف صحيح' },

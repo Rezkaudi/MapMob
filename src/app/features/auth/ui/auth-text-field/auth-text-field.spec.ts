@@ -4,7 +4,7 @@ import { AuthTextField } from './auth-text-field';
 
 function render(control = new FormControl('', { nonNullable: true })) {
   const fixture = TestBed.createComponent(AuthTextField);
-  fixture.componentRef.setInput('label', 'البريد الالكتروني');
+  fixture.componentRef.setInput('label', 'البريد الإلكتروني');
   fixture.componentRef.setInput('inputId', 'email');
   fixture.componentRef.setInput('placeholder', 'name@gmail.com');
   fixture.componentRef.setInput('control', control);

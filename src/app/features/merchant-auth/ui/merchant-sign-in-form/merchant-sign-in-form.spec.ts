@@ -155,7 +155,7 @@ describe('MerchantSignInForm', () => {
       'أدخل رقم هاتف صحيحاً من 9 أرقام يبدأ بـ 9',
     );
 
-    pickTab('البريد الالكتروني');
+    pickTab('البريد الإلكتروني');
     expect(element.querySelector('[role="alert"]')?.textContent?.trim() ?? '').toBe('');
   });
 

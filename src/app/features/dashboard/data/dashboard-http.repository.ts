@@ -7,7 +7,7 @@ import { ChartPeriod } from '../../../shared/models/chart-period';
 import { ChartSeries } from '../../../shared/models/chart-series';
 import { ActionItem } from '../models/action-item';
 import { DashboardSummary } from '../models/dashboard-summary';
-import { RecentPlace } from '../models/recent-place';
+import { PlaceStatus, RecentPlace } from '../models/recent-place';
 import { LiveChartSeries } from '../../../shared/data/live-chart-series';
 import { toChartSeries } from '../../../shared/data/to-chart-series';
 import { LiveCurrencyChartSeries } from '../../../shared/data/live-currency-chart-series';
@@ -63,6 +63,11 @@ function toMoney(revenue: LiveDashboardSummary['revenue'][number]): Money {
   return { amount: revenue.amount, currency: toCurrencyCode(revenue.currency) };
 }
 
+// The server keeps a suspended place as "inactive".
+function toPlaceStatus(liveStatus: string): PlaceStatus {
+  return liveStatus === 'active' || liveStatus === 'pending' ? liveStatus : 'suspended';
+}
+
 function toRecentPlace(place: LiveRecentPlace): RecentPlace {
   return {
     id: place.id,
@@ -70,7 +75,7 @@ function toRecentPlace(place: LiveRecentPlace): RecentPlace {
     category: place.category?.name ?? '',
     city: place.governorate?.name ?? '',
     rating: place.rating,
-    status: place.status,
+    status: toPlaceStatus(place.status),
     joinedAt: place.createdAt,
     logoUrl: place.logoUrl,
   };

@@ -42,7 +42,7 @@ describe('Sidebar', () => {
     fixture.detectChanges();
 
     const text = fixture.nativeElement.textContent;
-    expect(text).toContain('التقييمات و المراجعات');
+    expect(text).toContain('التقييمات والمراجعات');
     expect(text).toContain('المستخدمون');
   });
 

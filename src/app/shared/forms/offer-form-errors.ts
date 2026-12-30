@@ -11,7 +11,7 @@ export interface OfferFieldErrors {
 
 const MESSAGES = {
   title: 'اكتب اسم العرض',
-  englishTitle: 'اكتب اسم العرض بالانكليزي',
+  englishTitle: 'اكتب اسم العرض بالإنكليزي',
   discountPercent: 'اكتب قيمة خصم من 1 إلى 100',
   periodMissing: 'اختر تاريخ بداية العرض وتاريخ انتهائه',
   periodOrder: 'يجب أن يكون تاريخ الانتهاء بعد تاريخ البداية أو في يومها',

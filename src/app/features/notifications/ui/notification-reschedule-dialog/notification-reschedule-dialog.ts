@@ -19,7 +19,7 @@ import { BusyLabel } from '../../../../shared/ui/busy-label/busy-label';
 
 const EMPTY_MOMENT: SendMoment = { day: '', time: '' };
 
-/** The "إعادة جدولة الاشعار" frame, opened from a scheduled notification's details. */
+/** The "إعادة جدولة الإشعار" frame, opened from a scheduled notification's details. */
 @Component({
   selector: 'app-notification-reschedule-dialog',
   imports: [AppIcon, DialogFrame, SendMomentField, BusyLabel],

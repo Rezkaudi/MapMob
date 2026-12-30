@@ -6,7 +6,7 @@ import { ContentPagesStore } from './content-pages.store';
 
 const PAGES = [
   buildContentPage(),
-  buildContentPage({ kind: 'terms', title: 'الشروط و الأحكام' }),
+  buildContentPage({ kind: 'terms', title: 'الشروط والأحكام' }),
   buildContentPage({ kind: 'privacy', title: 'سياسة الخصوصية' }),
 ];
 

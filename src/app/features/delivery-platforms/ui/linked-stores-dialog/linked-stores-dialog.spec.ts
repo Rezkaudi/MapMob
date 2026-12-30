@@ -32,7 +32,7 @@ describe('LinkedStoresDialog', () => {
     expect(Array.from(element.querySelectorAll('th'), (cell) => cell.textContent?.trim())).toEqual([
       'اسم المتجر',
       'التصنيف',
-      'المحافظة-المنطقة',
+      'المحافظة - المنطقة',
       'رابط المتجر في طلبات',
       'تاريخ الربط',
     ]);

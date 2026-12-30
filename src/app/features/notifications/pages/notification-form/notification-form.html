@@ -13,7 +13,7 @@
   <!-- The cards start 24px under the heading, 24px apart; the action bar sits 17px under the last. -->
   <form class="mt-6 flex flex-col" novalidate [formGroup]="form" (ngSubmit)="publish()">
     <div class="flex flex-col gap-6">
-      <app-form-card heading="محتوى الإشعار و الرسالة">
+      <app-form-card heading="محتوى الإشعار والرسالة">
         <div class="flex flex-col gap-6">
           <!-- RTL: the Arabic title on the right, the English one on its left. -->
           <div class="grid gap-6 md:grid-cols-2">
@@ -40,7 +40,7 @@
 
             <app-form-field
               class="pb-[22px]"
-              label="عنوان الإشعار بالانكليزي"
+              label="عنوان الإشعار بالإنكليزي"
               forId="notification-english-title"
               [isLabelBold]="true"
               [counter]="englishTitleCounter"
@@ -81,7 +81,7 @@
 
           <app-form-field
             class="pb-2.5"
-            label="نص الإشعار التفصيلي بالانكليزي"
+            label="نص الإشعار التفصيلي بالإنكليزي"
             forId="notification-english-body"
             [isRequired]="true"
             [isLabelBold]="true"

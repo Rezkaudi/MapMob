@@ -34,7 +34,7 @@ describe('AdminSignInForm', () => {
     expect(element.textContent).toContain('سجّل الدخول إلى لوحة التحكم');
     expect(
       [...element.querySelectorAll('label')].map((label) => label.textContent!.trim()),
-    ).toEqual(['البريد الالكتروني', 'كلمة المرور']);
+    ).toEqual(['البريد الإلكتروني', 'كلمة المرور']);
   });
 
   it('does not offer a forgotten-password link, as admins have no reset flow', () => {

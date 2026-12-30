@@ -82,7 +82,7 @@ describe('CategoryFormDialog', () => {
       element.querySelector(`label[for="${id}"]`)?.textContent?.replace(/\s+/g, ' ').trim();
 
     expect(labelOf('category-name')).toBe('اسم التصنيف عربي*');
-    expect(labelOf('category-english-name')).toBe('اسم التصنيف انكليزي*');
+    expect(labelOf('category-english-name')).toBe('اسم التصنيف إنكليزي*');
     expect(element.querySelector('#category-english-name')?.getAttribute('dir')).toBe('ltr');
   });
 

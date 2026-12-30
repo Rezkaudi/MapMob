@@ -38,7 +38,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   },
   {
     path: 'admins',
-    label: 'مشرفوا لوحة التحكم',
+    label: 'مشرفو لوحة التحكم',
     icon: 'settings-users',
     iconSize: TAB_ICON_SIZE,
     labelClasses: ADMIN_LABEL_CLASSES,

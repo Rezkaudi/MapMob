@@ -107,7 +107,7 @@ describe('PlaceForm', () => {
       'منصات التوصيل',
       'أوقات العمل',
       'الباقة والحالة',
-      'معرض الصور و الفيديوهات',
+      'معرض الصور والفيديوهات',
       'المنتجات والخدمات',
     ]);
   });
@@ -580,11 +580,11 @@ describe('PlaceForm', () => {
       element.querySelector(`label[for="${id}"]`)?.textContent?.replace('*', '').trim();
 
     expect(labelOf('place-name')).toBe('اسم المكان بالعربي');
-    expect(labelOf('place-english-name')).toBe('اسم المكان بالانكليزي');
+    expect(labelOf('place-english-name')).toBe('اسم المكان بالإنكليزي');
     expect(labelOf('address')).toBe('العنوان بالتفصيل بالعربي');
-    expect(labelOf('english-address')).toBe('العنوان بالتفصيل بالانكليزي');
+    expect(labelOf('english-address')).toBe('العنوان بالتفصيل بالإنكليزي');
     expect(labelOf('description')).toBe('وصف المكان بالعربي');
-    expect(labelOf('english-description')).toBe('وصف المكان بالانكليزي');
+    expect(labelOf('english-description')).toBe('وصف المكان بالإنكليزي');
     for (const id of ['place-english-name', 'english-address', 'english-description']) {
       expect(element.querySelector(`#${id}`)?.getAttribute('dir'), id).toBe('ltr');
     }
@@ -601,8 +601,8 @@ describe('PlaceForm', () => {
       'owner-password',
     ]);
     expect(labels.map((label) => label.children[0].textContent?.trim())).toEqual([
-      'البريد الالكتروني',
-      'رقم هاتف المالك /المسؤول',
+      'البريد الإلكتروني',
+      'رقم هاتف المالك/المسؤول',
       'كلمة المرور',
     ]);
     expect(section.querySelector('h2')?.textContent?.trim()).toBe('معلومات حساب التاجر');

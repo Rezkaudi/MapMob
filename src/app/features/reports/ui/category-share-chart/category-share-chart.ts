@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 import { Skeleton } from '../../../../shared/ui/skeleton/skeleton';
 import { CategoryShare } from '../../models/category-share';
 import { PieCircle } from './pie-circle';
+import { placePieLabels } from './pie-label-placement';
 import { buildPieSlices } from './pie-slice-geometry';
 
 const PIE_SIZE = 224;
@@ -46,7 +47,7 @@ export class CategoryShareChart {
   });
 
   protected readonly slices = computed(() => {
-    const shares = this.shares();
+    const shares = this.shares().filter((category) => category.share > 0);
     const geometry = buildPieSlices(
       shares.map((category) => category.share),
       PIE_CIRCLE,
@@ -54,12 +55,15 @@ export class CategoryShareChart {
     return geometry.map((slice, index) => ({
       ...slice,
       name: shares[index].categoryName,
+      share: shares[index].share,
       spokenName: `${shares[index].categoryName} ${shares[index].share}%`,
       color: SLICE_COLORS[index % SLICE_COLORS.length],
       tooltipText: `${shares[index].categoryName} · ${shares[index].share}%`,
       index,
     }));
   });
+
+  protected readonly labels = computed(() => placePieLabels(this.slices(), PIE_CIRCLE));
 
   protected opacityOf(index: number): number {
     const hovered = this.hoveredIndex();

@@ -6,10 +6,10 @@ export interface ProductNameLabels {
 
 export const ADMIN_PRODUCT_NAME_LABELS: ProductNameLabels = {
   arabic: 'اسم المنتج بالعربي',
-  english: 'اسم المنتج بالانكليزي',
+  english: 'اسم المنتج بالإنكليزي',
 };
 
 export const MERCHANT_PRODUCT_NAME_LABELS: ProductNameLabels = {
   arabic: 'اسم المنتج أو الخدمة عربي',
-  english: 'اسم المنتج أو الخدمة انكليزي',
+  english: 'اسم المنتج أو الخدمة إنكليزي',
 };

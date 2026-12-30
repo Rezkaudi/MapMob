@@ -3,7 +3,7 @@ import { PlanChangeRequest } from './plan-change-request';
 import { PlanUsage } from './plan-usage';
 import { SubscriptionRecord } from './subscription-record';
 
-/** Everything the "الاشتراكات و الباقات" page reads in one request. */
+/** Everything the "الاشتراكات والباقات" page reads in one request. */
 export interface MerchantSubscriptionOverview {
   readonly current: SubscriptionRecord;
   readonly usage: PlanUsage;

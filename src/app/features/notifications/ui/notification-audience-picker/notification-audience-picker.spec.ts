@@ -35,7 +35,7 @@ describe('NotificationAudiencePicker', () => {
     expect(element.textContent).toContain('إرسال الإشعار إلى الشركات والمتاجر المسجلة');
     expect(titles(cardsIn(element, 'تحديد المستلمين'))).toEqual([
       'جميع المستخدمين',
-      'مستخدمين محددين',
+      'مستخدمون محددون',
       'مخصص حسب الموقع',
     ]);
     expect(cardsIn(element, 'تحديد المستلمين')[2].getAttribute('aria-checked')).toBe('true');

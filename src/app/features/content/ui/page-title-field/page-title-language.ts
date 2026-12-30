@@ -16,9 +16,9 @@ export const PAGE_TITLE_LANGUAGES: Readonly<Record<PageTitleLanguageKey, PageTit
     isLeftToRight: false,
   },
   en: {
-    label: 'عنوان الصفحة بالانكليزي',
+    label: 'عنوان الصفحة بالإنكليزي',
     fieldId: 'page-english-title',
-    missingMessage: 'اكتب عنوان الصفحة بالانكليزي',
+    missingMessage: 'اكتب عنوان الصفحة بالإنكليزي',
     isLeftToRight: true,
   },
 };

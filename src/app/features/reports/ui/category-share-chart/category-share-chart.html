@@ -31,16 +31,16 @@
             (blur)="hideTooltip()"
           ></path>
         }
-        @for (slice of slices(); track slice.name) {
+        @for (label of labels(); track label.name) {
           <text
             aria-hidden="true"
             class="pointer-events-none fill-white text-[13px]"
             text-anchor="middle"
             dominant-baseline="central"
-            [attr.x]="slice.labelX"
-            [attr.y]="slice.labelY"
+            [attr.x]="label.x"
+            [attr.y]="label.y"
           >
-            {{ slice.name }}
+            {{ label.name }}
           </text>
         }
       </svg>

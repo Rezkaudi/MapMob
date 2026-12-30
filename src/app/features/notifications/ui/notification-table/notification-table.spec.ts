@@ -52,7 +52,7 @@ describe('NotificationTable', () => {
 
     expect(headers).toEqual([
       '',
-      'الاشعار',
+      'الإشعار',
       'الفئة المستهدفة',
       'نوع الإشعار',
       'المستلمون',

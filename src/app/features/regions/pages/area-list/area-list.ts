@@ -56,7 +56,7 @@ export class AreaList {
 
   protected readonly title = computed(() => `مناطق ${this.store.governorateName()}`);
   protected readonly description = computed(
-    () => `إدارة المناطق التابعة لمحافظة ${this.store.governorateName()} .`,
+    () => `إدارة المناطق التابعة لمحافظة ${this.store.governorateName()}.`,
   );
   protected readonly emptyTitle = computed(
     () => `لا توجد مناطق مضافة في محافظة ${this.store.governorateName()} حتى الآن`,

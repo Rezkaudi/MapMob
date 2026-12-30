@@ -103,7 +103,7 @@ describe('ChartPanel while loading', () => {
 @Component({
   imports: [ChartPanel],
   template: `<app-chart-panel
-    title="نشاط المستخدمين و سلوك الاستخدام"
+    title="نشاط المستخدمين وسلوك الاستخدام"
     [periods]="[]"
     activePeriod="weekly"
     [appearance]="appearance()"

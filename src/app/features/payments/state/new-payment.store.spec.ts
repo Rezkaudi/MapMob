@@ -156,7 +156,7 @@ describe('NewPaymentStore', () => {
     expect(store.isOpen()).toBe(false);
   });
 
-  it('starts on cash and saves آخرى when the admin picks it', async () => {
+  it('starts on cash and saves أخرى when the admin picks it', async () => {
     const { store, created } = setUp();
     await store.open();
     store.setPlanId('basic');

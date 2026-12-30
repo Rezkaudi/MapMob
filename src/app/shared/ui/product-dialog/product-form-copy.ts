@@ -11,7 +11,7 @@ export const PRODUCT_FORM_COPY: Record<FormMode, ProductFormCopy> = {
   create: {
     heading: 'إضافة منتج أو خدمة',
     subtitle: 'أضف بيانات المنتج أو الخدمة ليظهر ضمن صفحة المكان.',
-    submitLabel: 'إضافة منتج او خدمة',
+    submitLabel: 'إضافة منتج أو خدمة',
     submitIcon: 'plus',
   },
   edit: {

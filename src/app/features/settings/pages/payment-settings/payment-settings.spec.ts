@@ -37,7 +37,7 @@ describe('PaymentSettings', () => {
 
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('إعدادات الدفع');
     expect(element.textContent).toContain(
-      'التحكم في بوابات الدفع الالكتروني والتحويل البنكي و رسوم الاشتراكات.',
+      'التحكم في بوابات الدفع الإلكتروني والتحويل البنكي ورسوم الاشتراكات.',
     );
     expect(
       element
@@ -97,7 +97,10 @@ describe('PaymentSettings', () => {
 
     (element.querySelector('button[aria-label="حذف دفع نقدي"]') as HTMLButtonElement).click();
     fixture.detectChanges();
-    buttonNamed(element.querySelector('app-confirm-action-dialog') as HTMLElement, 'حذف البوابة').click();
+    buttonNamed(
+      element.querySelector('app-confirm-action-dialog') as HTMLElement,
+      'حذف البوابة',
+    ).click();
     await settle(fixture);
 
     const toast = element.querySelector('app-toast');

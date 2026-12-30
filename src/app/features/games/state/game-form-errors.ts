@@ -30,13 +30,13 @@ type QuestionGroup = ReturnType<typeof createQuestionGroup>;
 function questionErrors({ controls }: QuestionGroup): GameQuestionErrors {
   return {
     text: touchedError(controls.text, 'اكتب نص السؤال بالعربي'),
-    englishText: touchedError(controls.englishText, 'اكتب نص السؤال بالانكليزي'),
+    englishText: touchedError(controls.englishText, 'اكتب نص السؤال بالإنكليزي'),
     firstOption: touchedError(controls.firstOption, 'اكتب الخيار الأول بالعربي'),
-    firstEnglishOption: touchedError(controls.firstEnglishOption, 'اكتب الخيار الأول بالانكليزي'),
+    firstEnglishOption: touchedError(controls.firstEnglishOption, 'اكتب الخيار الأول بالإنكليزي'),
     secondOption: touchedError(controls.secondOption, 'اكتب الخيار الثاني بالعربي'),
     secondEnglishOption: touchedError(
       controls.secondEnglishOption,
-      'اكتب الخيار الثاني بالانكليزي',
+      'اكتب الخيار الثاني بالإنكليزي',
     ),
   };
 }

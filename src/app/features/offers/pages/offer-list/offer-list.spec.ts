@@ -71,7 +71,7 @@ describe('OfferList', () => {
     const { element } = createPage();
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('العروض الترويجية');
-    expect(element.textContent).toContain('إدارة ومتابعة العروض التابعة للشركات و المتاجر.');
+    expect(element.textContent).toContain('إدارة ومتابعة العروض التابعة للشركات والمتاجر.');
     expect(element.querySelector('app-page-header app-add-button')?.textContent).toContain(
       'إضافة عرض جديد',
     );

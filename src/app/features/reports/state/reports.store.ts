@@ -25,7 +25,7 @@ interface ReportsState {
   readonly exportError: string | null;
 }
 
-/** The design marks اسبوعي active on growth and usage, and شهري on revenue. */
+/** The design marks أسبوعي active on growth and usage, and شهري on revenue. */
 const initialState: ReportsState = {
   categoryShares: [],
   governorateActivities: [],

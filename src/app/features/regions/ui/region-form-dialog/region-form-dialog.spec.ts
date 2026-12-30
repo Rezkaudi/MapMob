@@ -32,7 +32,7 @@ describe('RegionFormDialog', () => {
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('تعديل المحافظة');
     expect(element.textContent).toContain('تعديل بيانات المحافظة وإدارة حالتها');
     expect(element.textContent).toContain('اسم المحافظة عربي');
-    expect(element.textContent).toContain('اسم المحافظة انكليزي');
+    expect(element.textContent).toContain('اسم المحافظة إنكليزي');
     expect(element.textContent).toContain('الحالة');
     expect(submitButton(element).textContent?.trim()).toBe('حفظ التغييرات');
   });

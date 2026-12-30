@@ -6,7 +6,7 @@ describe('buildComplaintDetailView', () => {
     const view = buildComplaintDetailView(buildComplaintDetail());
 
     expect(view.ratingLabel).toBe('4.6');
-    expect(view.reviewCountLabel).toBe('(120 تقييماً )');
+    expect(view.reviewCountLabel).toBe('(120 تقييماً)');
   });
 
   it('keeps one decimal for a whole rating', () => {

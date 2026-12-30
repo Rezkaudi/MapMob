@@ -6,7 +6,7 @@ describe('PlaceLocationCard', () => {
     const fixture = TestBed.createComponent(PlaceLocationCard);
     fixture.componentRef.setInput('location', {
       city: 'طرطوس',
-      address: 'طرطوس ، شارع الثورة، بجانب',
+      address: 'طرطوس، شارع الثورة، بجانب',
       latitude: 0,
       longitude: 0,
     });

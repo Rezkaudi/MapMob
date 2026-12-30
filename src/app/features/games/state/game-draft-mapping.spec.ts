@@ -25,7 +25,7 @@ const VALUE: GameFormValue = {
   prizeKind: 'cash',
   currency: 'SYP',
   prizeAmount: 50000,
-  sponsorName: 'كافية النور',
+  sponsorName: 'كافيه النور',
   maxWinnerCount: 10,
 };
 
@@ -56,7 +56,7 @@ describe('game draft mapping', () => {
 
   it('keeps the sponsor of a voucher', () => {
     const draft = toGameDraft({ ...VALUE, prizeKind: 'voucher' });
-    expect(draft.prize.sponsorName).toBe('كافية النور');
+    expect(draft.prize.sponsorName).toBe('كافيه النور');
   });
 
   it('fills the form from a saved game, in its own time zone', () => {

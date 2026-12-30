@@ -16,7 +16,7 @@ const LIVE_AD: LiveAd = {
   id: 9,
   advertiser_type: 'store',
   store: { id: 4, name: 'متجر السعادة' },
-  title: 'اعلان الشتاء',
+  title: 'إعلان الشتاء',
   description: null,
   placement: 'home',
   starts_at: '2026-09-22T00:00:00.000000Z',

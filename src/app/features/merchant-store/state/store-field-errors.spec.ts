@@ -54,7 +54,7 @@ describe('findStoreFieldError', () => {
 
     expect(errors.name).toBe('أدخل اسم المتجر');
     expect(errors.telegram).toBeNull();
-    expect(errors.englishName).toBe('أدخل اسم المتجر بالانكليزي');
+    expect(errors.englishName).toBe('أدخل اسم المتجر بالإنكليزي');
     expect(Object.keys(errors)).toHaveLength(12);
   });
 });

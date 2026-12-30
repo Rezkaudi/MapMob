@@ -17,7 +17,7 @@ describe('GameToolbar', () => {
     let search = '';
     fixture.componentInstance.searchChange.subscribe((value) => (search = value));
     const input = element.querySelector('input[type="search"]') as HTMLInputElement;
-    expect(input.placeholder).toBe('ابحث برقم الجولة....');
+    expect(input.placeholder).toBe('ابحث برقم الجولة...');
     input.value = '104';
     input.dispatchEvent(new Event('input'));
     expect(search).toBe('104');

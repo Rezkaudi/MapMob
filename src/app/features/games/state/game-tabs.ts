@@ -10,7 +10,7 @@ export const GAME_PAGE_TABS: readonly IconTab<GameTab>[] = [
 
 const QUESTIONS_TAB: IconTab<GameDetailTab> = {
   value: 'questions',
-  label: 'أسئلة و أجوبة اللعبة',
+  label: 'أسئلة وأجوبة اللعبة',
   icon: 'games',
   iconSize: 20,
 };

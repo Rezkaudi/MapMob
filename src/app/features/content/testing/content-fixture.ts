@@ -32,7 +32,7 @@ export function buildAboutPage(overrides: Partial<AboutPage> = {}): AboutPage {
 
 export function buildLegalPage(overrides: Partial<LegalPage> = {}): LegalPage {
   return {
-    title: 'الشروط و الأحكام',
+    title: 'الشروط والأحكام',
     englishTitle: 'Terms and conditions',
     body: '<p>مرحباً بك في MapMob.</p>',
     englishBody: '<p>Welcome to MapMob.</p>',

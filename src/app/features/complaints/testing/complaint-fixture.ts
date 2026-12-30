@@ -17,7 +17,7 @@ export function buildComplaintDetail(overrides: Partial<ComplaintDetail> = {}): 
       id: 'place-4',
       name: 'مطعم الشام',
       categoryName: 'مطاعم',
-      address: 'طرطوس،طرطوس المدينة',
+      address: 'طرطوس، طرطوس المدينة',
       rating: 4.6,
       reviewCount: 120,
       imageUrl: 'assets/images/place-restaurant-hall.jpg',

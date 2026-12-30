@@ -1,8 +1,16 @@
+import { CountWords, formatArabicCount } from '../../../../../shared/formatting/arabic-count';
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { AppIcon } from '../../../../../shared/ui/app-icon/app-icon';
 import { NotificationDraft } from '../notification-draft';
 import { PriorityPicker } from './priority-picker/priority-picker';
 import { NotificationPriority } from '../notification-priority';
+
+const STORE_WORDS: CountWords = {
+  one: 'متجر واحد محدد',
+  two: 'متجران محددان',
+  few: 'متاجر محددة',
+  many: 'متجراً محدداً',
+};
 
 const MESSAGE_LIMIT = 500;
 
@@ -24,7 +32,9 @@ export class NotifyDialog {
   protected readonly message = signal('');
   protected readonly shouldEmailStore = signal(true);
 
-  protected readonly recipientsLabel = computed(() => `${this.selectedCount()} متجر محدد`);
+  protected readonly recipientsLabel = computed(() =>
+    formatArabicCount(this.selectedCount(), STORE_WORDS),
+  );
   protected readonly messageCounter = computed(() => `${this.message().length}/${MESSAGE_LIMIT}`);
   protected readonly canSend = computed(
     () => this.title().trim().length > 0 && this.message().trim().length > 0,

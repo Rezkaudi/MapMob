@@ -86,7 +86,7 @@ describe('PaymentHttpRepository', () => {
     request.flush({ data: [], pagination: { total: 0 } });
   });
 
-  it('asks for the payments saved as "other" when the filter says آخرى', () => {
+  it('asks for the payments saved as "other" when the filter says أخرى', () => {
     repository.getPayments({ pageIndex: 0, pageSize: 10, paymentMethod: 'other' }).subscribe();
 
     const request = http.expectOne((candidate) => candidate.url === PAYMENTS_URL);

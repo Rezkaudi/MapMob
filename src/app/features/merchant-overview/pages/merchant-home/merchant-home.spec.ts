@@ -33,7 +33,7 @@ describe('MerchantHome', () => {
 
     expect(element.querySelector('h1')!.textContent!.trim()).toBe('الرئيسية');
     expect(element.textContent).toContain(
-      'مرحباً مطعم الروابي،إليك ملخص أداء متجرك و آخر التحديثات.',
+      'مرحباً مطعم الروابي، إليك ملخص أداء متجرك وآخر التحديثات.',
     );
   });
 

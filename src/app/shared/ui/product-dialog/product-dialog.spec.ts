@@ -24,7 +24,7 @@ describe('ProductDialog', () => {
     expect(text).toContain('أضف بيانات المنتج أو الخدمة ليظهر ضمن صفحة المكان.');
     expect(text).toContain('الصورة');
     expect(text).toContain('اسم المنتج بالعربي');
-    expect(text).toContain('اسم المنتج بالانكليزي');
+    expect(text).toContain('اسم المنتج بالإنكليزي');
     expect(text).toContain('السعر');
     expect(text).toContain('الحالة');
     expect(text).toContain('رابط الطلب');
@@ -43,13 +43,13 @@ describe('ProductDialog', () => {
     const fixture = TestBed.createComponent(ProductDialog);
     fixture.componentRef.setInput('nameLabels', {
       arabic: 'اسم المنتج أو الخدمة عربي',
-      english: 'اسم المنتج أو الخدمة انكليزي',
+      english: 'اسم المنتج أو الخدمة إنكليزي',
     });
     fixture.detectChanges();
     const text = fixture.nativeElement.textContent;
 
     expect(text).toContain('اسم المنتج أو الخدمة عربي');
-    expect(text).toContain('اسم المنتج أو الخدمة انكليزي');
+    expect(text).toContain('اسم المنتج أو الخدمة إنكليزي');
   });
 
   it('keeps the submit button disabled until a name and a price are given', () => {

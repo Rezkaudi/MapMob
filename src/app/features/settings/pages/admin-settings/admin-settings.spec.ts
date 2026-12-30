@@ -37,7 +37,7 @@ describe('AdminSettings', () => {
   it('heads the section with its own title and add button', () => {
     const { element } = render();
 
-    expect(element.querySelector('h2')?.textContent?.trim()).toBe('مشرفوا لوحة التحكم');
+    expect(element.querySelector('h2')?.textContent?.trim()).toBe('مشرفو لوحة التحكم');
     expect(element.querySelector('app-settings-add-button')?.textContent?.trim()).toBe(
       'إضافة مشرف جديد',
     );

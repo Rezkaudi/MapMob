@@ -28,7 +28,7 @@ describe('buildOfferFieldErrors', () => {
     const form = createOfferFieldsFormGroup(true);
     form.markAllAsTouched();
 
-    expect(buildOfferFieldErrors(form).englishTitle).toBe('اكتب اسم العرض بالانكليزي');
+    expect(buildOfferFieldErrors(form).englishTitle).toBe('اكتب اسم العرض بالإنكليزي');
   });
 
   it('asks for both days while one is missing', () => {

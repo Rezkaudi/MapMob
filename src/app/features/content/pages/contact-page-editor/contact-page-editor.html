@@ -47,7 +47,7 @@
 
       <div>
         <app-content-field-label
-          text="النص التعريفي بالانكليزي"
+          text="النص التعريفي بالإنكليزي"
           forId="contact-english-introduction"
         />
         <input
@@ -73,7 +73,7 @@
             [errorMessage]="messages.phone"
           />
           <app-contact-channel-field
-            label="دعم البريد الالكتروني"
+            label="دعم البريد الإلكتروني"
             inputId="contact-email"
             type="email"
             icon="contact-mail"
@@ -85,9 +85,13 @@
       </div>
 
       <div>
-        <app-content-field-label text="معلومات التواصل الاجتماعي(حسابات MapMob الرسمية)" />
+        <app-content-field-label text="معلومات التواصل الاجتماعي (حسابات MapMob الرسمية)" />
         <div class="mt-2 flex max-w-[675px] flex-col gap-4">
-          @for (account of form.controls.socialAccounts.controls; track account; let index = $index) {
+          @for (
+            account of form.controls.socialAccounts.controls;
+            track account;
+            let index = $index
+          ) {
             <app-contact-channel-field
               size="compact"
               type="url"

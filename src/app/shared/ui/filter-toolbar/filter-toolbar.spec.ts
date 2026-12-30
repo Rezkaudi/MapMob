@@ -6,7 +6,7 @@ import { FilterToolbar } from './filter-toolbar';
   imports: [FilterToolbar],
   template: `
     <app-filter-toolbar
-      searchPlaceholder="ابحث عن تقييم.."
+      searchPlaceholder="ابحث عن تقييم..."
       panelId="test-filter-panel"
       [activeFilterCount]="activeFilterCount()"
       [controlGap]="8"
@@ -44,7 +44,7 @@ describe('FilterToolbar', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     const search = element.querySelector('input[type="search"]') as HTMLInputElement;
-    expect(search.placeholder).toBe('ابحث عن تقييم..');
+    expect(search.placeholder).toBe('ابحث عن تقييم...');
     search.value = 'سارة';
     search.dispatchEvent(new Event('input'));
     const sort = element.querySelector('select') as HTMLSelectElement;

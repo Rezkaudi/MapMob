@@ -85,7 +85,7 @@ describe('MerchantOverviewStore', () => {
 
     store.loadOverview();
 
-    expect(store.greeting()).toBe('مرحباً مطعم الروابي،إليك ملخص أداء متجرك و آخر التحديثات.');
+    expect(store.greeting()).toBe('مرحباً مطعم الروابي، إليك ملخص أداء متجرك وآخر التحديثات.');
   });
 
   it('derives the cards, the package progress and the chart footer', () => {

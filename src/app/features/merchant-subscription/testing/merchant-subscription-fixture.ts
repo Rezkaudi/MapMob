@@ -41,7 +41,7 @@ export const FEATURED_PLAN: MerchantPlan = {
     adsPerMonth: null,
     videos: null,
   },
-  features: ['منتجات و خدمات غير محدود.', 'عروض و خدمات غير محدودة.'],
+  features: ['منتجات وخدمات غير محدود.', 'عروض وخدمات غير محدودة.'],
 };
 
 export const CURRENT_RECORD: SubscriptionRecord = {

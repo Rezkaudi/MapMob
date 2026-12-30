@@ -66,6 +66,27 @@ describe('DashboardHttpRepository', () => {
     expect(await response).toEqual(items);
   });
 
+  it('shows a place the server keeps as inactive as suspended', async () => {
+    const response = firstValueFrom(repository.getRecentPlaces());
+
+    http.expectOne(`${DASHBOARD_URL}/recent-places`).flush({
+      data: [
+        {
+          id: '20',
+          name: 'متجر موقوف',
+          logoUrl: null,
+          category: null,
+          governorate: null,
+          rating: 0,
+          status: 'inactive',
+          createdAt: '2026-10-08T09:49:45+00:00',
+        },
+      ],
+    });
+
+    expect((await response)[0].status).toBe('suspended');
+  });
+
   it('turns the recent places into table rows', async () => {
     const response = firstValueFrom(repository.getRecentPlaces());
 

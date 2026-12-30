@@ -100,7 +100,7 @@ describe('NotificationForm', () => {
     expect(element.querySelector('nav a')?.textContent?.trim()).toBe('الإشعارات');
     expect(
       Array.from(element.querySelectorAll('app-form-card h2'), (h) => h.textContent?.trim()),
-    ).toEqual(['محتوى الإشعار و الرسالة', 'الفئة المستهدفة', 'موعد الإرسال وخطة الجدولة']);
+    ).toEqual(['محتوى الإشعار والرسالة', 'الفئة المستهدفة', 'موعد الإرسال وخطة الجدولة']);
     expect(element.textContent).toContain('صورة الإشعار (اختياري)');
     expect(element.querySelector('app-form-action-bar')?.textContent).toContain('إرسال الإشعار');
   });
@@ -128,7 +128,7 @@ describe('NotificationForm', () => {
     await settle(page);
     expect(page.element.textContent).toContain('الجمهور المقدر: 16,840 جهاز نشط');
 
-    pickCard(page, 'تحديد المستلمين', 'مستخدمين محددين');
+    pickCard(page, 'تحديد المستلمين', 'مستخدمون محددون');
     await settle(page);
     expect(page.element.querySelector('app-notification-location-criteria')).toBeNull();
     expect(page.element.textContent).toContain('سارة أحمد التميمي');
@@ -152,9 +152,9 @@ describe('NotificationForm', () => {
       page.element.querySelector(`label[for="${id}"]`)?.textContent?.replace('*', '').trim();
 
     expect(labelOf('notification-title')).toBe('عنوان الإشعار بالعربي');
-    expect(labelOf('notification-english-title')).toBe('عنوان الإشعار بالانكليزي');
+    expect(labelOf('notification-english-title')).toBe('عنوان الإشعار بالإنكليزي');
     expect(labelOf('notification-body')).toBe('نص الإشعار التفصيلي بالعربي');
-    expect(labelOf('notification-english-body')).toBe('نص الإشعار التفصيلي بالانكليزي');
+    expect(labelOf('notification-english-body')).toBe('نص الإشعار التفصيلي بالإنكليزي');
     type(page, '#notification-english-title', 'New');
     expect(page.element.textContent).toContain('60/3');
     expect(page.element.querySelector('#notification-english-body')?.getAttribute('dir')).toBe(

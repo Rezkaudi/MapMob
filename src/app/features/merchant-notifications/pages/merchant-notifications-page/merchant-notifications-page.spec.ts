@@ -52,7 +52,7 @@ describe('MerchantNotificationsPage', () => {
 
     expect(page.querySelector('h1')?.textContent?.trim()).toBe('الإشعارات');
     expect(page.querySelector('app-page-header p')?.textContent?.trim()).toBe(
-      'تابع آخر التحديثات و التنبيهات .',
+      'تابع آخر التحديثات والتنبيهات.',
     );
   });
 

@@ -52,7 +52,7 @@ describe('MerchantSubscriptionPage', () => {
   it('shows the header and the four sections in the frame order', () => {
     const element: HTMLElement = render().nativeElement;
 
-    expect(element.querySelector('h1')?.textContent?.trim()).toBe('الاشتراكات و الباقات');
+    expect(element.querySelector('h1')?.textContent?.trim()).toBe('الاشتراكات والباقات');
     expect(element.querySelector('app-subscription-hero-card')).toBeTruthy();
     expect(element.querySelectorAll('app-usage-card')).toHaveLength(6);
     expect(element.querySelectorAll('app-plan-offer-card')).toHaveLength(3);
@@ -134,7 +134,7 @@ describe('MerchantSubscriptionPage', () => {
       repository.isPending = true;
     }).nativeElement;
 
-    expect(element.querySelector('h1')?.textContent?.trim()).toBe('الاشتراكات و الباقات');
+    expect(element.querySelector('h1')?.textContent?.trim()).toBe('الاشتراكات والباقات');
     expect(element.querySelector('app-merchant-subscription-skeleton')).toBeTruthy();
     expect(element.querySelector('app-subscription-hero-card')).toBeNull();
   });

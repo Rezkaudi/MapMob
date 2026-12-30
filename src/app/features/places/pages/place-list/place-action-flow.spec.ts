@@ -39,7 +39,7 @@ describe('PlaceActionFlow', () => {
     expect(flow.note()).toBe('صيدلية الحياة');
 
     flow.askForSelection('delete', ['place-1', 'place-2']);
-    expect(flow.note()).toBe('تم تحديد 2 شركات');
+    expect(flow.note()).toBe('تم تحديد شركتين');
   });
 
   it('runs the action behind the dialog, then closes it', async () => {

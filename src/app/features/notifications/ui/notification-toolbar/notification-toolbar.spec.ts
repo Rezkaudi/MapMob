@@ -13,7 +13,7 @@ describe('NotificationToolbar', () => {
   it('searches notifications and keeps sort and "الفلاتر" 8px apart', () => {
     const element = render().nativeElement as HTMLElement;
 
-    expect(element.querySelector('input')?.getAttribute('placeholder')).toBe('ابحث عن إشعار..');
+    expect(element.querySelector('input')?.getAttribute('placeholder')).toBe('ابحث عن إشعار...');
     expect((element.querySelector('app-sort-select')?.parentElement as HTMLElement).style.gap).toBe(
       '8px',
     );

@@ -7,8 +7,8 @@ const LIVE_AD: LiveAd = {
   id: 1,
   advertiser_type: 'store',
   store: { id: 1, name: 'متجر دمشق المركزي' },
-  title: 'اعلان',
-  description: 'نص الاعلان',
+  title: 'إعلان',
+  description: 'نص الإعلان',
   placement: 'home',
   starts_at: '2026-09-22T00:00:00.000000Z',
   ends_at: '2026-12-22T00:00:00.000000Z',
@@ -27,7 +27,7 @@ describe('toAd', () => {
   it('turns a store ad into a table row', () => {
     expect(toAd(LIVE_AD, TODAY)).toEqual({
       id: '1',
-      title: 'اعلان',
+      title: 'إعلان',
       advertiserType: 'place',
       placeName: 'متجر دمشق المركزي',
       contentType: 'image',
@@ -101,7 +101,7 @@ describe('toAdDetail', () => {
       ad: toAd(LIVE_AD, TODAY),
       placeId: '1',
       position: 'topBanner',
-      text: 'نص الاعلان',
+      text: 'نص الإعلان',
       mediaUrl: 'https://api.test/storage/ads/1.jpg',
       createdOn: '2026-09-22',
       updatedOn: '2026-10-13',

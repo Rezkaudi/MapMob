@@ -1,5 +1,5 @@
 import { formatArabicCount } from '../../../shared/formatting/arabic-count';
-import { SECOND_WORDS } from '../models/game-count-words';
+import { SECOND_WORDS, VOTE_WORDS } from '../models/game-count-words';
 import { GameOption } from '../models/game-option';
 import { GameQuestion } from '../models/game-question';
 import { GameOptionView, GameQuestionView } from '../models/game-question-view';
@@ -40,7 +40,7 @@ function toOptionView(
     isLeading: totalVotes > 0 && votes === leadingVotes,
     percent,
     percentText: `${percent}%`,
-    votesText: `(${votes} صوت)`,
+    votesText: `(${formatArabicCount(votes, VOTE_WORDS)})`,
   };
 }
 

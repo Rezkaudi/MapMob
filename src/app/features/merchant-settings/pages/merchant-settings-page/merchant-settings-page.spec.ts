@@ -29,7 +29,7 @@ describe('MerchantSettingsPage', () => {
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('إعدادات الحساب');
     const description = element.querySelector('app-page-header p') as HTMLElement;
-    expect(description.textContent?.trim()).toBe('إدارة بيانات حسابك .');
+    expect(description.textContent?.trim()).toBe('إدارة بيانات حسابك.');
     expect(description.className).toContain('text-[12px]/[18px]');
   });
 

@@ -28,7 +28,7 @@ describe('PlanRequestDialog', () => {
   });
 
   it('explains how MapMob reviews the request', () => {
-    expect(render().nativeElement.textContent).toContain('آلية التفعيل و مراجعة الطلب :');
+    expect(render().nativeElement.textContent).toContain('آلية التفعيل ومراجعة الطلب:');
   });
 
   it('puts cancel on the right and send on the left, and reports each', () => {

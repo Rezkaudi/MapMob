@@ -16,7 +16,7 @@ describe('ResetCode', () => {
 
     expect(element.querySelector('h1')!.textContent!.trim()).toBe('رمز التحقق');
     expect(element.textContent).toContain(
-      'أرسلنا رمز تحقق مكونًا من 6 أرقام إلى بريدك الإلكتروني.',
+      'أرسلنا رمز تحقق مكوناً من 6 أرقام إلى بريدك الإلكتروني.',
     );
     const label = element.querySelector('#reset-code-label')!;
     expect(label.textContent!.trim()).toBe('أدخل الرمز');

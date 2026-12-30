@@ -4,7 +4,7 @@ import { FREE_PLAN_SLUG } from '../../../shared/data/live-plan-slug';
 import { toPlanTier } from '../../../shared/data/live-plan-tier';
 import { PlanTier } from '../../../shared/models/plan-tier';
 import { FREE_PLACE_PLAN, PlacePlan, PlacePlanTone } from '../models/place-plan';
-import { FREE_PLAN_LIMITS, PlacePlanChoice } from '../models/place-plan-choice';
+import { FREE_PLAN_LIMITS, PlacePlanChoice, PlacePlanLimits } from '../models/place-plan-choice';
 
 const UNKNOWN_PLAN_TONE: PlacePlanTone = 'basic';
 
@@ -42,23 +42,26 @@ function toLimit(liveLimit: number | null | undefined): number {
   return toPlanLimit(liveLimit) ?? Number.POSITIVE_INFINITY;
 }
 
-function toChoice(plan: LivePlan, plans: readonly LivePlan[]): PlacePlanChoice {
+function toLimits(plan: LivePlan): PlacePlanLimits {
   return {
-    ...toPlan(plan, plans),
-    limits: {
-      products: toLimit(plan.max_products),
-      images: toLimit(plan.max_images),
-      // Older plans cap pictures and videos together.
-      videos: toLimit(plan.max_videos === undefined ? plan.max_images : plan.max_videos),
-    },
+    products: toLimit(plan.max_products),
+    images: toLimit(plan.max_images),
+    // Older plans cap pictures and videos together.
+    videos: toLimit(plan.max_videos === undefined ? plan.max_images : plan.max_videos),
   };
+}
+
+function toChoice(plan: LivePlan, plans: readonly LivePlan[]): PlacePlanChoice {
+  return { ...toPlan(plan, plans), limits: toLimits(plan) };
 }
 
 /** Free first, then the active plans from the cheapest. */
 export function toPlacePlanChoices(plans: readonly LivePlan[]): readonly PlacePlanChoice[] {
+  const freePlan = plans.find((plan) => plan.slug === FREE_PLAN_SLUG);
+  const freeLimits = freePlan ? toLimits(freePlan) : FREE_PLAN_LIMITS;
   const paid = plans
     .filter((plan) => plan.is_active && !isFree(plan.slug))
     .sort((first, second) => first.price - second.price || first.sort_order - second.sort_order)
     .map((plan) => toChoice(plan, plans));
-  return [{ ...FREE_PLACE_PLAN, limits: FREE_PLAN_LIMITS }, ...paid];
+  return [{ ...FREE_PLACE_PLAN, limits: freeLimits }, ...paid];
 }

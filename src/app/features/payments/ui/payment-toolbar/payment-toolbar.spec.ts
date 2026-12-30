@@ -14,7 +14,7 @@ describe('PaymentToolbar', () => {
     const element = render().nativeElement as HTMLElement;
 
     expect(element.querySelector('input')?.getAttribute('placeholder')).toBe(
-      'ابحث عن شركة /متجر..',
+      'ابحث عن شركة/متجر...',
     );
     expect((element.querySelector('app-sort-select')?.parentElement as HTMLElement).style.gap).toBe(
       '8px',

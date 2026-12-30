@@ -8,9 +8,9 @@ describe('ForgotPassword', () => {
 
     expect(element.querySelector('h1')!.textContent!.trim()).toBe('نسيت كلمة المرور؟');
     expect(element.textContent).toContain(
-      'لا تقلق ،أدخل البريد الإلكتروني المرتبط بحسابك، وسنرسل رمز تحقق إلى بريدك الإلكتروني.',
+      'لا تقلق، أدخل البريد الإلكتروني المرتبط بحسابك، وسنرسل رمز تحقق إلى بريدك الإلكتروني.',
     );
-    expect(element.querySelector('label')!.textContent!.trim()).toBe('البريد الالكتروني');
+    expect(element.querySelector('label')!.textContent!.trim()).toBe('البريد الإلكتروني');
     expect(element.querySelector('a')!.getAttribute('href')).toBe('/login?role=merchant');
     expect(element.querySelector('button[type="submit"]')!.textContent!.trim()).toBe(
       'إرسال رمز التحقق',

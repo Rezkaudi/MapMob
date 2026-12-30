@@ -60,7 +60,7 @@ describe('StoryFormDialog', () => {
     expect(text).toContain('صورة حتى 5 ميجابايت (JPG, PNG) أو فيديو حتى 50 ميجابايت');
     expect(text).toContain('نص القصة (اختياري)');
     expect(query(fixture, 'textarea')?.getAttribute('placeholder')).toBe(
-      'اكتب نصاً قصيراً و جذاباً للقصة يظهر للعملاء.',
+      'اكتب نصاً قصيراً وجذاباً للقصة يظهر للعملاء.',
     );
     expect(submitOf(fixture).textContent?.trim()).toBe('نشر القصة');
   });

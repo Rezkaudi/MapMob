@@ -44,7 +44,7 @@ describe('SocialPlatformDialog', () => {
     expect(labels).toEqual([
       'أيقونة المنصة',
       'اسم وسيلة التواصل بالعربية',
-      'اسم وسيلة التواصل بالانكليزي',
+      'اسم وسيلة التواصل بالإنكليزي',
       'رابط الحساب الرسمي',
     ]);
     expect(element.textContent).toContain('PNG, JPG, SVG, WEBP (128x128)');

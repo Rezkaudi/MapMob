@@ -46,7 +46,7 @@ describe('CategoryList', () => {
     const element = render({ getCategories: pageOf([RESTAURANTS]) }).nativeElement as HTMLElement;
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('التصنيفات');
-    expect(element.textContent).toContain('إدارة و تنظيم التصنيفات الرئيسية و الفرعية.');
+    expect(element.textContent).toContain('إدارة وتنظيم التصنيفات الرئيسية والفرعية.');
     expect(buttonNamed(element, 'إنشاء تصنيف جديد')).toBeTruthy();
     expect(element.querySelector('app-filter-chips')?.textContent?.replace(/\s+/g, '')).toContain(
       'الكل(1)',

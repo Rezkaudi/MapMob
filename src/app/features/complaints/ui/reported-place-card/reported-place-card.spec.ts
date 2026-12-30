@@ -23,9 +23,9 @@ describe('ReportedPlaceCard', () => {
     expect(element.querySelector('img')?.getAttribute('alt')).toBe('مطعم الشام');
     expect(element.querySelector('h3')?.textContent?.trim()).toBe('مطعم الشام');
     expect(element.textContent).toContain('مطاعم');
-    expect(element.textContent).toContain('طرطوس،طرطوس المدينة');
+    expect(element.textContent).toContain('طرطوس، طرطوس المدينة');
     expect(element.querySelector('[data-role="rating"]')?.textContent?.trim()).toBe('4.6');
-    expect(element.textContent).toContain('(120 تقييماً )');
+    expect(element.textContent).toContain('(120 تقييماً)');
   });
 
   it('keeps a grey block when the place has no picture', () => {

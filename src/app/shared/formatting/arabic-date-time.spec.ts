@@ -3,7 +3,7 @@ import { formatArabicDateTime } from './arabic-date-time';
 describe('formatArabicDateTime', () => {
   it('writes the weekday, the day, the month, the year and the time as the review drawer does', () => {
     expect(formatArabicDateTime(new Date(2026, 8, 7, 20, 42))).toBe(
-      'الإثنين 07 سبتمبر 2026 - الساعة 08:42 مساءً',
+      'الاثنين 07 سبتمبر 2026 - الساعة 08:42 مساءً',
     );
   });
 

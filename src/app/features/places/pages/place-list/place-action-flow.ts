@@ -1,8 +1,16 @@
+import { CountWords, formatArabicCount } from '../../../../shared/formatting/arabic-count';
 import { computed, signal } from '@angular/core';
 import { statusAfter } from '../../../../shared/models/confirm-action';
 import { Place } from '../../models/place';
 import { PLACE_ACTION_DIALOG, PlaceAction } from './place-action';
 import { PlaceActionRequest } from './place-action-request';
+
+const COMPANY_WORDS: CountWords = {
+  one: 'شركة واحدة',
+  two: 'شركتين',
+  few: 'شركات',
+  many: 'شركة',
+};
 
 /** What the store runs when one of the place dialogs is confirmed. Each resolves `true` once done. */
 export interface PlaceWriteActions {
@@ -26,7 +34,7 @@ export class PlaceActionFlow {
     if (!request) {
       return '';
     }
-    return request.placeName || `تم تحديد ${request.ids.length} شركات`;
+    return request.placeName || `تم تحديد ${formatArabicCount(request.ids.length, COMPANY_WORDS)}`;
   });
 
   constructor(private readonly actions: PlaceWriteActions) {}

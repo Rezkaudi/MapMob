@@ -5,7 +5,7 @@ export type WeekDay =
 export const WEEK_DAY_LABEL: Readonly<Record<WeekDay, string>> = {
   saturday: 'السبت',
   sunday: 'الأحد',
-  monday: 'الإثنين',
+  monday: 'الاثنين',
   tuesday: 'الثلاثاء',
   wednesday: 'الأربعاء',
   thursday: 'الخميس',

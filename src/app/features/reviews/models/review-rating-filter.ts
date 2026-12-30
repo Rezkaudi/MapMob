@@ -6,7 +6,7 @@ export const REVIEW_RATING_FILTER_LABEL: Record<ReviewRatingFilter, string> = {
   fiveStars: '5 نجوم',
   fourStars: '4 نجوم',
   threeStars: '3 نجوم',
-  twoStars: 'نجمتين',
+  twoStars: 'نجمتان',
   oneStar: 'نجمة',
   unrated: 'بدون',
 };

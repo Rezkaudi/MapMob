@@ -18,7 +18,7 @@ export function buildComplaintDetailView(detail: ComplaintDetail): ComplaintDeta
     statusLabel: COMPLAINT_STATUS_LABELS[detail.status],
     ratingLabel: detail.place.rating.toFixed(RATING_DECIMALS),
     // The design keeps a space before the closing bracket.
-    reviewCountLabel: `(${detail.place.reviewCount} تقييماً )`,
+    reviewCountLabel: `(${detail.place.reviewCount} تقييماً)`,
     reporterProfileLink: `/admin/users/${detail.reporter.id}`,
     placeLink: `/admin/places/${detail.place.id}`,
   };

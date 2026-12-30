@@ -62,9 +62,9 @@ describe('GameForm', () => {
       'نص السؤال بالعربي',
       'الخيار الأول بالعربي',
       'الخيار الثاني بالعربي',
-      'نص السؤال بالانكليزي',
-      'الخيار الأول بالانكليزي',
-      'الخيار الثاني بالانكليزي',
+      'نص السؤال بالإنكليزي',
+      'الخيار الأول بالإنكليزي',
+      'الخيار الثاني بالإنكليزي',
     ]);
     expect(question.querySelectorAll('label span[aria-hidden="true"]')).toHaveLength(6);
     expect(question.querySelector('#game-question-0-english-text')?.getAttribute('dir')).toBe(

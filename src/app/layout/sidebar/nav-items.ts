@@ -25,7 +25,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   },
   { label: 'المستخدمون', route: '/admin/users', icon: 'users', requiredGrant: 'users.view' },
   {
-    label: 'التقييمات و المراجعات',
+    label: 'التقييمات والمراجعات',
     route: '/admin/reviews',
     icon: 'reviews',
     requiredGrant: 'reviews.view',
@@ -47,13 +47,13 @@ export const NAV_ITEMS: readonly NavItem[] = [
   },
   { label: 'الألعاب', route: '/admin/games', icon: 'games', requiredGrant: 'content.view' },
   {
-    label: 'منصات الطلبات و التوصيل',
+    label: 'منصات الطلبات والتوصيل',
     route: '/admin/delivery-platforms',
     icon: 'delivery',
     requiredGrant: 'places.view',
   },
   {
-    label: 'الإحصائيات و التقارير',
+    label: 'الإحصائيات والتقارير',
     route: '/admin/reports',
     icon: 'reports',
     requiredGrant: 'reports.view',

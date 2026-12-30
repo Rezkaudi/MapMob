@@ -25,7 +25,7 @@
     </app-settings-dialog-field>
 
     <app-settings-dialog-field
-      label="البريد الالكتروني المهني"
+      label="البريد الإلكتروني المهني"
       fieldId="admin-email"
       [error]="fieldError('email')"
     >
@@ -54,7 +54,7 @@
       >
         @for (role of roles(); track role.id) {
           <option [value]="role.id">
-            {{ role.name }} @if (role.englishName) {({{ role.englishName }})}
+            {{ role.englishName ? role.name + ' (' + role.englishName + ')' : role.name }}
           </option>
         }
       </select>

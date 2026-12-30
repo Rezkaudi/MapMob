@@ -14,22 +14,22 @@ export interface OfferLanguageCopy {
 
 export const ADMIN_OFFER_LANGUAGE_COPY: OfferLanguageCopy = {
   titleLabel: 'اسم العرض بالعربي',
-  englishTitleLabel: 'اسم العرض بالانكليزي',
+  englishTitleLabel: 'اسم العرض بالإنكليزي',
   englishTitlePlaceholder: 'New offer',
   isEnglishTitleRequired: false,
   descriptionLabel: 'وصف العرض بالعربي',
-  englishDescriptionLabel: 'وصف العرض بالانكليزي',
-  englishDescriptionPlaceholder: 'اكتب وصفاً موجزاً عن العرض بالانكليزي ...',
+  englishDescriptionLabel: 'وصف العرض بالإنكليزي',
+  englishDescriptionPlaceholder: 'اكتب وصفاً موجزاً عن العرض بالإنكليزي...',
   isEnglishDescriptionPlaceholderArabic: true,
 };
 
 export const MERCHANT_OFFER_LANGUAGE_COPY: OfferLanguageCopy = {
   titleLabel: 'اسم العرض عربي',
-  englishTitleLabel: 'اسم العرض انكليزي',
+  englishTitleLabel: 'اسم العرض إنكليزي',
   englishTitlePlaceholder: '30% off all products',
   isEnglishTitleRequired: true,
   descriptionLabel: 'وصف العرض عربي',
-  englishDescriptionLabel: 'وصف العرض انكليزي',
+  englishDescriptionLabel: 'وصف العرض إنكليزي',
   englishDescriptionPlaceholder: 'Write a short description of the offer...',
   isEnglishDescriptionPlaceholderArabic: false,
 };

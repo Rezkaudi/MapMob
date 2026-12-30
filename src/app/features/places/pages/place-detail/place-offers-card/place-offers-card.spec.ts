@@ -20,7 +20,7 @@ describe('PlaceOffersCard', () => {
 
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('العروض الترويجية');
-    expect(text).toContain('2 عروض');
+    expect(text).toContain('عرضان');
     expect(text).toContain('العروض الترويجية الحالية الخاصة بصيدلية الحياة');
     expect(text).toContain('إضافة عرض');
   });

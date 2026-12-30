@@ -23,7 +23,7 @@ interface DashboardState {
   readonly isGrowthLoading: boolean;
 }
 
-/** The design marks شهري active on the revenue chart and اسبوعي on the growth chart. */
+/** The design marks شهري active on the revenue chart and أسبوعي on the growth chart. */
 const initialState: DashboardState = {
   summary: null,
   actionItems: [],

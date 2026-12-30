@@ -20,7 +20,7 @@ describe('toWorkingDayRows', () => {
     expect(toWorkingDayRows(buildWeek()).map((row) => row.label)).toEqual([
       'السبت',
       'الأحد',
-      'الإثنين',
+      'الاثنين',
       'الثلاثاء',
       'الأربعاء',
       'الخميس',

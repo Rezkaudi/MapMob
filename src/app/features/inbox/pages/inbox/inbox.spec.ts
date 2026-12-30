@@ -50,7 +50,7 @@ describe('InboxPage', () => {
 
     expect(page.querySelector('h1')?.textContent?.trim()).toBe('الإشعارات الواردة');
     expect(page.querySelector('app-page-header p')?.textContent?.trim()).toBe(
-      'جميع الإشعارات والتنبيهات التي تتطلب انتباهك .',
+      'جميع الإشعارات والتنبيهات التي تتطلب انتباهك.',
     );
   });
 
@@ -91,7 +91,7 @@ describe('InboxPage', () => {
       'لم تصلك أي إشعارات حتى الآن',
     );
     expect(page.querySelector('app-empty-page-message p')?.textContent?.trim()).toBe(
-      'لا توجد إشعارات جديدة حاليًا. ستظهر هنا التنبيهات والتحديثات التي تحتاج إلى انتباهك.',
+      'لا توجد إشعارات جديدة حالياً. ستظهر هنا التنبيهات والتحديثات التي تحتاج إلى انتباهك.',
     );
   });
 

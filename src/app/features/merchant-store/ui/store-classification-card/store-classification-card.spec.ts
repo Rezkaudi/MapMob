@@ -42,7 +42,7 @@ describe('StoreClassificationCard', () => {
     const link = element.querySelector('a') as HTMLAnchorElement;
 
     expect(element.textContent).toContain(
-      'لا يمكن تعديل التصنيف من لوحة التاجر لطلب تعديل التصنيف تواصل مع المشرف',
+      'لا يمكن تعديل التصنيف من لوحة التاجر. لطلب تعديل التصنيف، تواصل مع المشرف',
     );
     expect(link.textContent?.trim()).toBe('طلب تغيير التصنيف');
     expect(link.getAttribute('href')).toBe('mailto:support@mapmob.sy');

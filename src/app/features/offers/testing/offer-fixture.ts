@@ -30,7 +30,7 @@ export function buildOfferDetail(overrides: Partial<OfferDetail> = {}): OfferDet
       id: 'place-7',
       name: 'ألبسة الجمال',
       categoryName: 'ألبسة',
-      address: 'طرطوس،طرطوس المدينة، شارع الثورة',
+      address: 'طرطوس، طرطوس المدينة، شارع الثورة',
     },
     discountPercent: 30,
     scope: 'selectedItems',

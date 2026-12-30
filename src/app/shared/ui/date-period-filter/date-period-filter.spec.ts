@@ -48,7 +48,7 @@ describe('DatePeriodFilter', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(buttonNamed(element, 'اليوم').getAttribute('aria-pressed')).toBe('true');
-    buttonNamed(element, 'آخر 30 يوم').click();
+    buttonNamed(element, 'آخر 30 يوماً').click();
 
     expect(periodChange).toHaveBeenCalledWith('last30Days');
   });

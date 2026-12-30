@@ -1,5 +1,13 @@
+import { CountWords, formatArabicCount } from '../../../shared/formatting/arabic-count';
 import { StatBadgeTone } from '../../../shared/ui/stat-card/stat-card';
 import { SubscriptionSummary } from '../models/subscription-summary';
+
+const SUBSCRIBER_WORDS: CountWords = {
+  one: 'مشترك واحد',
+  two: 'مشتركان',
+  few: 'مشتركين',
+  many: 'مشتركاً',
+};
 
 const PERCENT = 100;
 
@@ -42,7 +50,7 @@ export function buildSubscriptionStatCards(
       icon: 'trending-up',
       label: 'الباقة الأكثر طلباً',
       value: summary.topPlanName,
-      badge: `${summary.topPlanSubscriberCount} مشتركاً`,
+      badge: formatArabicCount(summary.topPlanSubscriberCount, SUBSCRIBER_WORDS),
       badgeTone: 'error',
     },
   ];

@@ -12,7 +12,7 @@ import { BusyLabel } from '../../../../shared/ui/busy-label/busy-label';
 
 const NOTES_MAX_LENGTH = 500;
 const SUBHEADING =
-  'إذا كنت تعتقد أن هذه المراجعة مسيئة أو غير صحيحة ، يمكنك إرسال بلاغ رسمي إلى فريق رقابة MapMob للتحقق منها واتخاذ الإجراء المناسب.';
+  'إذا كنت تعتقد أن هذه المراجعة مسيئة أو غير صحيحة، يمكنك إرسال بلاغ رسمي إلى فريق رقابة MapMob للتحقق منها واتخاذ الإجراء المناسب.';
 const REASON_CHOICES = (Object.keys(REVIEW_REPORT_REASON_LABEL) as ReviewReportReason[]).map(
   (reason) => ({ reason, label: REVIEW_REPORT_REASON_LABEL[reason] }),
 );

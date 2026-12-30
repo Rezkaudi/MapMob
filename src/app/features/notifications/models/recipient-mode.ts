@@ -5,7 +5,7 @@ export type RecipientMode = 'all' | 'selected' | 'location';
 export const RECIPIENT_MODE_LABELS: Record<NotificationAudience, Record<RecipientMode, string>> = {
   users: {
     all: 'جميع المستخدمين',
-    selected: 'مستخدمين محددين',
+    selected: 'مستخدمون محددون',
     location: 'مخصص حسب الموقع',
   },
   companies: {

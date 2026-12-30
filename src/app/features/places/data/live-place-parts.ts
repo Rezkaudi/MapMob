@@ -10,7 +10,7 @@ export type LiveMediaType = 'image' | 'video';
 export type PartSaveMode = 'create' | 'update';
 
 // The server numbers days like JavaScript: 0 is Sunday.
-const SERVER_DAY_ORDER = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const SERVER_DAY_ORDER = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 const SLUG_KEY_LENGTH = 8;
 
 export interface LiveWorkingHourBody {

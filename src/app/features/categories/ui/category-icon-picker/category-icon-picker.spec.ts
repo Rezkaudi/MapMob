@@ -35,7 +35,7 @@ describe('CategoryIconPicker', () => {
   it('asks to search for an icon with the design copy', () => {
     const box = render().nativeElement.querySelector('input') as HTMLInputElement;
 
-    expect(box.placeholder).toBe('ابحث عن أيقونة للتصنيف....');
+    expect(box.placeholder).toBe('ابحث عن أيقونة للتصنيف...');
     expect(box.getAttribute('aria-label')).toBe('ابحث عن أيقونة للتصنيف');
   });
 

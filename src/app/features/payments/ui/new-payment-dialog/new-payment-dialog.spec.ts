@@ -165,7 +165,7 @@ describe('NewPaymentDialog', () => {
 
     expect(Array.from(select.options).map((option) => option.textContent?.trim())).toEqual([
       'نقداً',
-      'آخرى',
+      'أخرى',
     ]);
     select.value = 'other';
     select.dispatchEvent(new Event('change'));

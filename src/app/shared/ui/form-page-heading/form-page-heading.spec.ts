@@ -98,7 +98,7 @@ describe('FormPageHeading on a content page', () => {
   imports: [FormPageHeading],
   template: `
     <app-form-page-heading
-      parentLabel="الشركات و المتاجر"
+      parentLabel="الشركات والمتاجر"
       parentLink="/admin/places"
       title="صيدلية الحياة"
       appearance="detail"

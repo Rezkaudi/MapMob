@@ -2,7 +2,7 @@
   <!-- RTL: email on the right, phone on its left, password under the email. The frame keeps the grid 219px tall. -->
   <div class="grid min-h-[171px] grid-cols-2 content-start gap-6" [formGroup]="form()">
     <div class="flex flex-col gap-1">
-      <app-field-label text="البريد الالكتروني" forId="owner-email" [isRequired]="true" />
+      <app-field-label text="البريد الإلكتروني" forId="owner-email" [isRequired]="true" />
       <input
         id="owner-email"
         type="email"
@@ -16,7 +16,7 @@
       />
     </div>
     <div class="flex flex-col gap-1">
-      <app-field-label text="رقم هاتف المالك /المسؤول" forId="owner-phone" [isRequired]="true" />
+      <app-field-label text="رقم هاتف المالك/المسؤول" forId="owner-phone" [isRequired]="true" />
       <input
         id="owner-phone"
         type="tel"

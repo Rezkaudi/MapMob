@@ -44,7 +44,7 @@
             <input
               id="role-name"
               type="text"
-              placeholder="مثال مشرف عمليات"
+              placeholder="مثال: مشرف عمليات"
               formControlName="name"
               [class]="inputClasses"
               [attr.aria-invalid]="nameError !== null"
@@ -125,7 +125,6 @@
             (grantToggled)="toggle($event)"
           />
         </section>
-
       </div>
 
       <!-- Outside the scrolling part, so a failed save is seen right above the buttons. -->

@@ -95,7 +95,7 @@ function toSubscription(
     return { plan: FREE_PLACE_PLAN, status: placeStatus, renewsAt: '' } satisfies PlaceSubscription;
   }
   return {
-    plan: toPlacePlan(live.subscription.plan.tier, plans, live.subscription.plan.name),
+    plan: toPlacePlan(live.subscription.plan.slug, plans, live.subscription.plan.name),
     status: toPlaceStatus(live.subscription.status),
     renewsAt: live.subscription.endsOn ?? '',
   } satisfies PlaceSubscription;

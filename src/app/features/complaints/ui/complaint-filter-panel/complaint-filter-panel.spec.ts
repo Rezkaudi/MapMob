@@ -33,7 +33,7 @@ describe('ComplaintFilterPanel', () => {
     const { fixture, element, applied } = render();
 
     buttonNamed(element, 'قيد المراجعة').click();
-    buttonNamed(element, 'آخر 30 يوم').click();
+    buttonNamed(element, 'آخر 30 يوماً').click();
     fixture.detectChanges();
     buttonNamed(element, 'تطبيق الفلاتر').click();
 

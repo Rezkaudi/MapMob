@@ -80,7 +80,7 @@ describe('AdminShell', () => {
     const labels = Array.from(
       (fixture.nativeElement as HTMLElement).querySelectorAll('app-sidebar nav a'),
     ).map((link) => link.textContent?.trim());
-    expect(labels).toEqual(['الشركات والمتاجر', 'منصات الطلبات و التوصيل', 'الإعدادات']);
+    expect(labels).toEqual(['الشركات والمتاجر', 'منصات الطلبات والتوصيل', 'الإعدادات']);
     adminAccess = of({ isFullAccess: true, permissions: [] });
   });
 });

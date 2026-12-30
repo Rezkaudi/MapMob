@@ -30,7 +30,7 @@ const SAVE_CHANGES_LABEL = 'حفظ التغييرات';
 export function buildFormCopy(kind: RegionKind, mode: FormMode): RegionFormCopy {
   const { singular, definite } = NOUNS[kind];
   const nameLabel = `اسم ${definite} عربي`;
-  const englishNameLabel = `اسم ${definite} انكليزي`;
+  const englishNameLabel = `اسم ${definite} إنكليزي`;
   if (mode === 'edit') {
     return {
       title: `تعديل ${definite}`,

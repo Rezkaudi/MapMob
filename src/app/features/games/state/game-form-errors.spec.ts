@@ -31,7 +31,7 @@ describe('buildGameFormErrors', () => {
     expect(errors.startTime).toBe('اختر وقت انطلاق الجلسة');
     expect(errors.voteSeconds).toBe('أدخل عدد ثوانٍ أكبر من صفر');
     expect(errors.questions[0].text).toBe('اكتب نص السؤال بالعربي');
-    expect(errors.questions[0].englishText).toBe('اكتب نص السؤال بالانكليزي');
+    expect(errors.questions[0].englishText).toBe('اكتب نص السؤال بالإنكليزي');
   });
 
   it('refuses a start that has already passed', () => {

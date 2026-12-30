@@ -58,13 +58,13 @@ describe('ContactPageEditor page', () => {
       buildContactPage().introduction,
     );
     expect(element.textContent).toContain('معلومات الدعم المباشر');
-    expect(element.textContent).toContain('معلومات التواصل الاجتماعي(حسابات MapMob الرسمية)');
+    expect(element.textContent).toContain('معلومات التواصل الاجتماعي (حسابات MapMob الرسمية)');
     const channels = Array.from(element.querySelectorAll('app-contact-channel-field label')).map(
       (label) => label.firstChild?.textContent?.trim(),
     );
     expect(channels).toEqual([
       'الدعم الهاتفي',
-      'دعم البريد الالكتروني',
+      'دعم البريد الإلكتروني',
       'Facebook',
       'Instagram',
       'Telegram',

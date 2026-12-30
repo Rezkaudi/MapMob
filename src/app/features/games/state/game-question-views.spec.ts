@@ -41,7 +41,7 @@ describe('toGameQuestionViews', () => {
       isLeading: true,
       percent: 71,
       percentText: '71%',
-      votesText: '(124 صوت)',
+      votesText: '(124 صوتاً)',
     });
     expect(tea.letter).toBe('ب');
     expect(tea.isLeading).toBe(false);

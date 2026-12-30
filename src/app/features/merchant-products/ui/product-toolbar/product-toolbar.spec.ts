@@ -19,7 +19,7 @@ describe('ProductToolbar', () => {
     ]);
 
     const search = host.querySelector('input[type="search"]') as HTMLInputElement;
-    expect(search.placeholder).toBe('ابحث عن منتج / خدمة بالاسم..');
+    expect(search.placeholder).toBe('ابحث عن منتج / خدمة بالاسم...');
     search.value = 'مرطب';
     search.dispatchEvent(new Event('input'));
     const sort = host.querySelector('select') as HTMLSelectElement;

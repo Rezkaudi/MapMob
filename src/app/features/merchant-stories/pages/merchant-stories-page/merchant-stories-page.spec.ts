@@ -72,7 +72,7 @@ describe('MerchantStoriesPage', () => {
 
     expect(host.querySelector('h1')?.textContent?.trim()).toBe('القصص');
     expect(host.textContent).toContain(
-      'شارك أخبار و عروض متجرك مع العملاء لمدة 24 ساعة لتعزيز المبيعات والمتابعة الفورية',
+      'شارك أخبار وعروض متجرك مع العملاء لمدة 24 ساعة لتعزيز المبيعات والمتابعة الفورية',
     );
     expect(host.querySelector('app-plan-usage-card')?.textContent).toContain('القصص المستخدمة');
     const tiles = host.querySelector('app-distribution-card')!;

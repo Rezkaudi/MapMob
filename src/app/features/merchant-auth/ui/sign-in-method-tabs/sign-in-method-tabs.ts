@@ -10,7 +10,7 @@ interface SignInTab {
 
 /** Email comes first in markup, so RTL puts it on the right as the frame does. */
 const TABS: readonly SignInTab[] = [
-  { method: 'email', label: 'البريد الالكتروني', width: 'w-[200px]' },
+  { method: 'email', label: 'البريد الإلكتروني', width: 'w-[200px]' },
   { method: 'phone', label: 'رقم الهاتف', width: 'w-[180px]' },
 ];
 

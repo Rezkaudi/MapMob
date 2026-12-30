@@ -13,7 +13,7 @@ export interface PaymentStatCard {
 export function buildPaymentStatCards(summary: PaymentSummary | null): readonly PaymentStatCard[] {
   return [
     {
-      label: 'إجمالي المدفعوعات التراكمية',
+      label: 'إجمالي المدفوعات التراكمية',
       value: formatMoneyTotals(summary?.cumulativeTotals),
       icon: ICON,
     },

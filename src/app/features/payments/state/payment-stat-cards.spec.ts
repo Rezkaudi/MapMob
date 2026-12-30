@@ -15,7 +15,7 @@ describe('buildPaymentStatCards', () => {
   it('builds the four cards right to left as the design draws them, one amount per currency', () => {
     expect(buildPaymentStatCards(SUMMARY)).toEqual([
       {
-        label: 'إجمالي المدفعوعات التراكمية',
+        label: 'إجمالي المدفوعات التراكمية',
         value: '\u20681,200 $\u2069 · \u206870,000 ل.س\u2069',
         icon: 'payments',
       },

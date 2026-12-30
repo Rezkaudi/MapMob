@@ -6,7 +6,7 @@ import { MerchantMediaRepository } from '../data/merchant-media.repository';
 import { withMediaDialogs } from './with-media-dialogs';
 import { withMediaLibrary } from './with-media-library';
 
-/** The merchant's "الصور و الوسائط" page. */
+/** The merchant's "الصور والوسائط" page. */
 export const MerchantMediaStore = signalStore(
   withMediaLibrary(),
   withMediaDialogs(),

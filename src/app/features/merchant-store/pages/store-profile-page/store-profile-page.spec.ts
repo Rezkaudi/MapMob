@@ -47,7 +47,7 @@ describe('StoreProfilePage', () => {
     const { element, saveButton } = render();
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('بيانات المتجر');
-    expect(element.textContent).toContain('حدث معلومات المتجر لتعزيز ظهورك المحلي.');
+    expect(element.textContent).toContain('حدّث معلومات المتجر لتعزيز ظهورك المحلي.');
     expect(saveButton().textContent?.trim()).toBe('حفظ التغييرات');
   });
 

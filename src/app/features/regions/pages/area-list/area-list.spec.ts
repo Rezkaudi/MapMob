@@ -38,11 +38,11 @@ describe('AreaList', () => {
     const element = render([SAFITA]).fixture.nativeElement as HTMLElement;
 
     const crumb = element.querySelector('nav a') as HTMLAnchorElement;
-    expect(crumb.textContent?.trim()).toBe('المحافظات و المناطق');
+    expect(crumb.textContent?.trim()).toBe('المحافظات والمناطق');
     expect(crumb.getAttribute('href')).toBe('/admin/regions');
     expect(element.querySelector('nav')?.textContent).toContain('المناطق');
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('مناطق طرطوس');
-    expect(element.textContent).toContain('إدارة المناطق التابعة لمحافظة طرطوس .');
+    expect(element.textContent).toContain('إدارة المناطق التابعة لمحافظة طرطوس.');
     expect((element.querySelector('input[type="search"]') as HTMLInputElement).placeholder).toBe(
       'ابحث عن منطقة...',
     );
@@ -55,7 +55,7 @@ describe('AreaList', () => {
     const element = render([]).fixture.nativeElement as HTMLElement;
 
     expect(element.textContent).toContain('لا توجد مناطق مضافة في محافظة طرطوس حتى الآن');
-    expect(element.textContent).toContain('أضف أول منطقة إلى المنصة .');
+    expect(element.textContent).toContain('أضف أول منطقة إلى المنصة.');
   });
 
   it('adds an area inside the governorate, showing the governorate locked', async () => {

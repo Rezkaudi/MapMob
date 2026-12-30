@@ -43,7 +43,7 @@ describe('RoleSettings', () => {
   it('heads the section and shows a card per role', () => {
     const { element } = render();
 
-    expect(element.querySelector('h2')?.textContent?.trim()).toBe('الأدوار و الصلاحيات');
+    expect(element.querySelector('h2')?.textContent?.trim()).toBe('الأدوار والصلاحيات');
     expect(element.textContent).toContain('إدارة أدوار المشرفين وتحديد الصلاحيات المتاحة لكل دور.');
     expect(element.querySelectorAll('app-role-card')).toHaveLength(2);
   });

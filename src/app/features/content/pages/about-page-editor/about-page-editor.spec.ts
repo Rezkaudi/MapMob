@@ -59,7 +59,7 @@ describe('AboutPageEditor page', () => {
       'رقم الهاتف الرسمي',
       'البريد الإلكتروني',
       'الموقع الجغرافي / المقر الرئيسي بالعربي',
-      'الموقع الجغرافي / المقر الرئيسي بالانكليزي',
+      'الموقع الجغرافي / المقر الرئيسي بالإنكليزي',
     ]);
     expect((element.querySelector('#about-english-address') as HTMLInputElement).value).toBe(
       'Tartus, Al Thawra Street',

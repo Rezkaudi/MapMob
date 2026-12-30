@@ -39,7 +39,7 @@ const LIVE_DETAIL: LivePlaceDetail = {
     { day: 1, isOpen: false, openTime: null, closeTime: null },
   ],
   subscription: {
-    plan: { id: '1', name: 'الذهبية', tier: 'golden-plan' },
+    plan: { id: '1', name: 'الذهبية', slug: 'golden-plan' },
     status: 'active',
     startsOn: '2026-10-04',
     endsOn: '2026-11-03',
@@ -218,7 +218,9 @@ describe('toPlaceDetail', () => {
   });
 
   it('reads the video length the server sends in seconds', () => {
-    const videos = [{ id: '5', url: 'https://api.test/5.mp4', durationSeconds: 84, duration: null }];
+    const videos = [
+      { id: '5', url: 'https://api.test/5.mp4', durationSeconds: 84, duration: null },
+    ];
 
     expect(toPlaceDetail({ ...LIVE_DETAIL, videos }, NOW, [], []).videos[0].duration).toBe('01:24');
   });

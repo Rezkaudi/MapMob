@@ -79,7 +79,7 @@ describe('NotificationList', () => {
     const { element } = createPage();
 
     expect(element.querySelector('h1')?.textContent?.trim()).toBe('الإشعارات');
-    expect(element.textContent).toContain('إدارة و إنشاء إشعارات للمستخدمين والشركات');
+    expect(element.textContent).toContain('إدارة وإنشاء إشعارات للمستخدمين والشركات');
     expect(element.querySelector('app-page-header app-add-button')?.textContent).toContain(
       'إنشاء إشعار جديد',
     );

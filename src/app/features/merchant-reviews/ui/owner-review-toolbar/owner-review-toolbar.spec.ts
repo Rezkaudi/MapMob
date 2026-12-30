@@ -16,7 +16,7 @@ describe('OwnerReviewToolbar', () => {
     fixture.componentInstance.searchChange.subscribe((search) => searches.push(search));
 
     const search = element.querySelector('input[type="search"]') as HTMLInputElement;
-    expect(search.placeholder).toBe('ابحث باسم صاحب تعليق ..');
+    expect(search.placeholder).toBe('ابحث باسم صاحب التعليق...');
     search.value = 'أحمد';
     search.dispatchEvent(new Event('input'));
 

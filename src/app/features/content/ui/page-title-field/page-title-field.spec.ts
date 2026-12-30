@@ -33,7 +33,7 @@ describe('PageTitleField', () => {
     const element = fixture.nativeElement as HTMLElement;
     const input = element.querySelector('input') as HTMLInputElement;
 
-    expect(element.querySelector('label')?.textContent?.trim()).toBe('عنوان الصفحة بالانكليزي');
+    expect(element.querySelector('label')?.textContent?.trim()).toBe('عنوان الصفحة بالإنكليزي');
     expect(input.id).toBe('page-english-title');
     expect(input.getAttribute('dir')).toBe('ltr');
   });

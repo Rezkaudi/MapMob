@@ -6,7 +6,7 @@ import { MerchantSubscriptionRepository } from '../data/merchant-subscription.re
 import { withSubscriptionDialogs } from './with-subscription-dialogs';
 import { withSubscriptionOverview } from './with-subscription-overview';
 
-/** The merchant's "الاشتراكات و الباقات" page. */
+/** The merchant's "الاشتراكات والباقات" page. */
 export const MerchantSubscriptionStore = signalStore(
   withSubscriptionOverview(),
   withSubscriptionDialogs(),

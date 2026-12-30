@@ -130,7 +130,7 @@ describe('PlaceDetail', () => {
   it('shows the products and services table', () => {
     const text = render().nativeElement.textContent;
 
-    expect(text).toContain('المنتجات و الخدمات');
+    expect(text).toContain('المنتجات والخدمات');
     expect(text).toContain('بعض من المنتجات والخدمات التي يقدمها المكان.');
     expect(text).toContain('سيروم تحت العين');
     expect(text).toContain('200 ل.س');
